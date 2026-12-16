@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="53">
+<meta name="content-version" content="54">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -537,7 +537,6 @@ function draw(){
     g.fillStyle=GOLD;g.beginPath();g.arc(cx0,cy0,6.5*pop,0,7);g.fill();g.strokeStyle=NAVY;g.lineWidth=1;g.beginPath();g.arc(cx0,cy0,4.4*pop,0,7);g.stroke();
     if(pop>1)requestAnimationFrame(draw)}
   g.font='11px Georgia,serif';g.textAlign='left';g.fillStyle=DIM;
-  g.fillText('Swipe or tap. Moons onto ✦.',22,62);
   dbgBtn=null;let pillR=W-22;g.font='11px Georgia,serif';g.textAlign='right';
   if(DEBUG){const tw=g.measureText('DEBUG').width+16;
     dbgBtn=[pillR-tw,50,pillR,68];g.strokeStyle=DIM;g.lineWidth=1;rrect(dbgBtn[0],dbgBtn[1],tw,18,9);g.stroke();g.fillStyle=GOLD;g.fillText('DEBUG',pillR-8,63);pillR-=tw+8}
@@ -626,7 +625,7 @@ function drawAdBadge(xr,yt){ // small "▶ AD" tag on the button's top-right cor
 let galaxyNodes=[];
 function drawGalaxyBar(){
   const test=isTest(level),gal=Math.floor(level/PER_GALAXY),base=test?MAIN:gal*PER_GALAXY,n=test?TEST_LEVELS.length:Math.min(PER_GALAXY,LEVELS.length-base);
-  const y=94,x0=Math.max(W*0.22,98),x1=W-x0,step=(x1-x0)/(n-1);
+  const y=84,x0=Math.max(W*0.22,98),x1=W-x0,step=(x1-x0)/(n-1);
   g.font='11px Georgia,serif';g.textAlign='right';g.fillStyle=DIM;g.fillText(test?'TEST':'GALAXY '+roman(gal+1),x0-16,y+4);
   let solvedN=0;for(let i=0;i<n;i++)if(store.get('solved'+(base+i),0))solvedN++;
   g.textAlign='left';g.fillText(solvedN+'/'+n,x1+16,y+4);
