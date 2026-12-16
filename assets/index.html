@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="119">
+<meta name="content-version" content="120">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -523,6 +523,13 @@ const GEN_STAGES=[
   null, // galaxy finale: placeholder (a copy of stage 1) until finales are made
 ];
 GEN_STAGES.forEach(L=>{if(L){LEVELS.push({name:L.name,rings:L.rings});SOLUTIONS.push(L.sol)}else{LEVELS.push({...JSON.parse(JSON.stringify(LEVELS[0])),placeholder:true,finale:true});SOLUTIONS.push(SOLUTIONS[0])}});
+// Stage 1 is the tutorial. Every other stage moves up one place, except galaxy finales (stage 5 of galaxies II–XL:
+// the spinning-ring finales and the finale placeholders), which stay put. The last regular stage spills into slot 201.
+// STAGE_FROM[new index] = index before this change (-1 for the tutorial).
+const STAGE_FROM=(()=>{const fixed=k=>k>=PER_GALAXY&&k%PER_GALAXY==PER_GALAXY-1,n=LEVELS.length,q=[-1];
+  for(let k=0;k<n;k++)if(!fixed(k))q.push(k);const out=[];for(let k=0;k<n;k++)out.push(fixed(k)?k:q.shift());return out.concat(q)})();
+{const OL=LEVELS.slice(),OS=SOLUTIONS.slice(),TUTORIAL={name:"Primer",rings:["...#....","@.$..o.."],tutorial:true};
+  LEVELS.length=0;SOLUTIONS.length=0;STAGE_FROM.forEach(o=>{LEVELS.push(o<0?TUTORIAL:OL[o]);SOLUTIONS.push(o<0?"0000":OS[o])})}
 // ---- Test galaxy (debug only, kept apart from the main charts: no coins, unlocks or achievements).
 // spin: one ring turns clockwise, carrying whatever is on it. mode 'move' = one sector after each
 // move (solver and hints follow it); mode 'time' = one sector every SPIN_EVERY ms on its own.
@@ -532,8 +539,6 @@ const TEST_LEVELS=[
   {name:"Gemini Gears", rings:[".#.#@#.#", "$$..o..$", ".....o..", "..#.o.#."], spin:{rings:[[2,1],[3,-1]],mode:'move'}, sol:"202123133202233200301321112000"}, // 30 moves
   // the long one: two opposite turning rings (ring 2 clockwise, ring 4 counter-clockwise)
   {name:"Ouroboros", rings:["#####.###.##", "......$$$$..", "#.#.#...###.", "....o..o....", "#.######.##.", "...o+####..."], spin:{rings:[[2,1],[4,-1]],mode:'move'}, sol:"101010101011111331133000001111132000000111230000020010101300000111113222101032111330000011200130000011111322211231113300000203000221113211102200001111331133000001111132221123111330000020200010112200013311"}, // 204 moves
-  // tutorial: a nearly empty practice chart; the step-by-step guide opens when it loads
-  {name:"Primer",   rings:["...#....", "@.$..o.."], tutorial:true},
   // ---- Test galaxy II: mechanic playtests (see the mechanics block below). T = twin moon, H = heavy moon.
   // Wormholes: a moon pushed into one swirl pops out of the other.
   {name:"Wormholes", tg:2, colors:true, rings:["$..o#.$.", ".$..#o.@", "..#o...."], worm:[[2,2],[1,7]], sol:"300021112113302121131111102111",
@@ -552,12 +557,14 @@ const TEST_LEVELS=[
 ];
 // Placeholder galaxies XLI–CVII: one galaxy per approved theme beyond the first forty. Until real stages are made they
 // repeat the existing stages in order (XLI copies I, XLII copies II, ...). 107 galaxies = Galaxy I + 106 approved themes.
-const REAL_STAGES=LEVELS.length,GALAXY_COUNT=107;
-for(let i=REAL_STAGES;i<GALAXY_COUNT*PER_GALAXY;i++){const src=i%REAL_STAGES;LEVELS.push({...JSON.parse(JSON.stringify(LEVELS[src])),placeholder:true});SOLUTIONS[i]=SOLUTIONS[src]}
+const REAL_STAGES=LEVELS.length,GALAXY_COUNT=107,PLAN_STAGES=200; // REAL_STAGES = 201: the 200 planned slots + the one that spilled over
+// repeats copy the planned slots (galaxy-aligned) and never the tutorial's guide
+const repeatSrc=i=>i%PLAN_STAGES||1;
+for(let i=REAL_STAGES;i<GALAXY_COUNT*PER_GALAXY;i++){const src=repeatSrc(i);LEVELS.push({...JSON.parse(JSON.stringify(LEVELS[src])),placeholder:true});SOLUTIONS[i]=SOLUTIONS[src]}
 // fewest pushes possible for each real stage (found offline by a search that counts only pushes; walking is free).
 // Placeholder stages copy a real stage, so they use its number. Light Touch counts stages solved this way.
-const MIN_PUSHES=[5,9,8,10,19,7,8,16,17,18,25,24,16,27,16,23,15,20,31,11,29,11,30,30,13,26,25,31,28,10,26,28,33,36,8,29,35,36,35,11,24,35,36,39,15,20,35,32,31,10,24,33,34,24,5,16,13,38,23,5,12,17,17,31,5,27,21,40,33,5,21,13,27,22,5,11,27,26,20,5,13,23,15,35,5,26,26,15,36,5,10,20,33,32,5,21,17,18,24,5,31,22,20,23,5,16,27,25,29,5,31,21,16,21,5,19,17,14,33,5,22,25,26,36,5,36,28,15,32,5,16,21,23,49,5,11,35,33,31,5,19,13,33,31,5,17,28,12,38,5,25,12,37,34,5,17,28,29,24,5,29,25,35,29,5,31,14,31,19,5,16,19,24,29,5,11,22,13,26,5,22,24,43,36,5,16,30,16,40,5,13,23,31,24,5,37,34,28,28,5];
-const minPushes=i=>i<GALAXY_COUNT*PER_GALAXY?MIN_PUSHES[i%REAL_STAGES]:null;
+const OLD_MIN_PUSHES=[5,9,8,10,19,7,8,16,17,18,25,24,16,27,16,23,15,20,31,11,29,11,30,30,13,26,25,31,28,10,26,28,33,36,8,29,35,36,35,11,24,35,36,39,15,20,35,32,31,10,24,33,34,24,5,16,13,38,23,5,12,17,17,31,5,27,21,40,33,5,21,13,27,22,5,11,27,26,20,5,13,23,15,35,5,26,26,15,36,5,10,20,33,32,5,21,17,18,24,5,31,22,20,23,5,16,27,25,29,5,31,21,16,21,5,19,17,14,33,5,22,25,26,36,5,36,28,15,32,5,16,21,23,49,5,11,35,33,31,5,19,13,33,31,5,17,28,12,38,5,25,12,37,34,5,17,28,29,24,5,29,25,35,29,5,31,14,31,19,5,16,19,24,29,5,11,22,13,26,5,22,24,43,36,5,16,30,16,40,5,13,23,31,24,5,37,34,28,28,5],MIN_PUSHES=STAGE_FROM.map(o=>o<0?3:OLD_MIN_PUSHES[o]);
+const minPushes=i=>i<GALAXY_COUNT*PER_GALAXY?MIN_PUSHES[i<REAL_STAGES?i:repeatSrc(i)]:null;
 const pushNote=()=>{const mp=minPushes(level);if(mp==null||(cheated&&!autoSolved))return '';return pushes<=mp?'◆ fewest pushes':'fewest pushes possible: '+mp};
 const MAIN=LEVELS.length, ALL=LEVELS.concat(TEST_LEVELS), isTest=i=>i>=MAIN;
 // test stages are split into test galaxies (tg, default 1); each one's stages sit next to each other
@@ -1693,6 +1700,13 @@ const pfx=id=>id==0?'orbitals.':'orbitals.p'+id+'.';
 const storeFor=id=>({get(k,d){const v=LS.get(pfx(id)+k);return v==null?d:+v},set(k,v){LS.set(pfx(id)+k,v)}});
 const store={get:(k,d)=>storeFor(playerId).get(k,d),set:(k,v)=>{themeCache=null;achCache=null;storeFor(playerId).set(k,v)}};
 const savePlayers=()=>{LS.set('orbitals.players',JSON.stringify(players));LS.set('orbitals.player',playerId)};
+// One-time move of every player's per-stage progress to the new stage order (tutorial first).
+(function migrateStageOrder(){if(LS.get('orbitals.stageOrder')=='2')return;const keys=['solved','perfect','gentle','steady','nohint','hint','undo'];
+  const newOf=o=>{const n=STAGE_FROM.indexOf(o);return n<0?o:n};
+  for(const pl of players){const st=storeFor(pl.id),old={};for(const k of keys)for(let o=0;o<STAGE_FROM.length;o++)old[k+o]=st.get(k+o,0);
+    for(const k of keys)for(let n=0;n<STAGE_FROM.length;n++){const o=STAGE_FROM[n];st.set(k+n,o<0?(k=='solved'&&st.get('unlocked',0)>0?1:0):old[k+o])}
+    const u=st.get('unlocked',0),lv=st.get('level',0);if(u>0)st.set('unlocked',Math.min(LEVELS.length-1,newOf(u)));if(lv<STAGE_FROM.length&&lv>0)st.set('level',newOf(lv))}
+  LS.set('orbitals.stageOrder','2')})();
 let unlocked=store.get('unlocked',0);
 const rnd=seed=>()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
 const stars=[];{const r=rnd(7);for(let i=0;i<90;i++)stars.push([r(),r(),0.2+r()*0.6])}
@@ -1709,7 +1723,7 @@ function load(i){
   spin=ALL[i].spin||null;spinR=spin?(spin.rings||[[spin.ring,1]]):[];spinAnim=null;spinTurns=0;if(spinTimer){clearInterval(spinTimer);spinTimer=null}
   const A=ALL[i];MECH=(A.worm||A.lanes||/[TH]/.test(A.rings.join('')))?mechOf(A):null;
   const fresh=ALL[i].tutorial?[]:stageTuts(i).filter(([f])=>!store.get(f,0));
-  if(ALL[i].tutorial)setTimeout(()=>openTutorial(),250);
+  if(ALL[i].tutorial&&!store.get('solved'+i,0))setTimeout(()=>{if(level==i)openTutorial()},250);
   else if(fresh.length){fresh.forEach(([f])=>store.set(f,1));setTimeout(()=>{if(level==i)openTutorial([].concat(...fresh.map(x=>x[1])),'NEW')},250)}
   else if(A.intro)setTimeout(()=>{if(level==i)showToast(A.intro,6000)},300);
   if(spin&&spin.mode=='time')spinTimer=setInterval(()=>{if(won||level!=i)return;spinStep(0)},SPIN_EVERY);
