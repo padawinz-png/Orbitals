@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="127">
+<meta name="content-version" content="128">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -221,7 +221,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <button data-a="givehint">Refill this stage's hint and undos</button>
 <button data-a="galdone">Play galaxy-complete animation</button>
 <button data-a="resettut">Show new-mechanic popups again</button>
-<button data-a="unlock">Unlock all stages</button>
+<button data-a="unlock">Unlock all stages and themes</button>
 <button data-a="reset">Reset all progress</button>
 <button data-a="unpremium">Remove unlimited undos (test)</button>
 <button data-a="unowntrails">Unown all trails and comets</button>
@@ -1963,7 +1963,8 @@ function applyUI(){const p=uiPal(),r=document.documentElement.style,rgb=h=>{cons
 // Themes (inventory): reaching a galaxy unlocks its look. The player can follow each galaxy's own look (default)
 // or keep one unlocked theme everywhere. themePick: -1 = follow the galaxy, otherwise a THEMES index.
 // owned only by playing there: the previous galaxy's last stage (or one of this galaxy's stages) is solved; debug 'unlock all' doesn't count
-const galReached=gl=>{if(gl==0)return true;for(let i=gl*PER_GALAXY-1;i<(gl+1)*PER_GALAXY;i++)if(store.get('solved'+i,0)==1)return true;return false};
+const galReached=gl=>{if(gl==0||store.get('unlockAll',0))return true; // debug Unlock all also unlocks every theme
+  for(let i=gl*PER_GALAXY-1;i<(gl+1)*PER_GALAXY;i++)if(store.get('solved'+i,0)==1)return true;return false};
 // Worked out once and cached: the HUD asks every frame, and each answer needs many storage reads.
 // Any store write (a solved stage, a pick, a seen mark) or a player switch clears the cache.
 var themeCache=null;
@@ -3007,7 +3008,7 @@ dbg.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if
     showToast(!window.Android?'Browser: vibration only where the browser allows it':!has?'App v'+v+' can\'t vibrate. Install app v5: tap Download on the update banner.':(v<5?'App v'+v+': if you felt nothing, install app v5.':'Vibration sent (app v'+v+').')+(setting('haptics')?'':' Moves won\'t vibrate: the Vibration setting is off.'),4500)}
   else if(a=='complete')completeNow();
   else if(a=='autosolve'){load(level);autoSolve()}
-  else if(a=='unlock'){unlocked=LEVELS.length-1;store.set('unlocked',unlocked);store.set('unlockAll',1);draw();showToast('All stages unlocked')}
+  else if(a=='unlock'){unlocked=LEVELS.length-1;store.set('unlocked',unlocked);store.set('unlockAll',1);for(let t=1;t<THEMES.length;t++)store.set('themeKnown.'+t,1);draw();showToast('All stages and themes unlocked')}
   else if(a=='galdone'){closeDbg();openGalaxyDone(true)}
   else if(a=='resettut'){TUT_FLAGS.forEach(f=>store.set(f,0));closeDbg();load(level)}
   else if(a=='givehint'){resetAids(level);draw();showToast('Hint and undos refilled')}
