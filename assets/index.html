@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="77">
+<meta name="content-version" content="78">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -742,11 +742,11 @@ function drawComet(r,s,k){const x=sx(r,s),y=sy(r,s),a=angle(s),rx=Math.cos(a),ry
 // automatic achievements, excluding Perfect Orbits, Steady Hand and Lone Navigator).
 const TRAILS=[
   {id:'classic',name:'Classic',desc:'Three straight streaks. The original.',price:0},
-  {id:'stardust',name:'Stardust',desc:'A scatter of tiny stars that fade behind you.',price:80},
-  {id:'ribbon',name:'Ribbon',desc:'Two silk ribbons twisting round each other.',price:140},
-  {id:'ember',name:'Ember Wake',desc:'A hot tapered flame with drifting sparks.',price:220},
-  {id:'aurora',name:'Aurora',desc:'A fan of polar lights in green, blue and violet.',price:330},
-  {id:'constellation',name:'Constellation',desc:'Your path drawn as a little star chart.',price:440},
+  {id:'stardust',name:'Stardust',desc:'A scatter of tiny stars that fade behind you.',price:40},
+  {id:'ribbon',name:'Ribbon',desc:'Two silk ribbons twisting round each other.',price:60},
+  {id:'ember',name:'Ember Wake',desc:'A hot tapered flame with drifting sparks.',price:100},
+  {id:'aurora',name:'Aurora',desc:'A fan of polar lights in green, blue and violet.',price:150},
+  {id:'constellation',name:'Constellation',desc:'Your path drawn as a little star chart.',price:200},
 ];
 // a newly bought trail is marked with a dot until it has been equipped once
 const trailIsNew=id=>store.get('trailNew.'+id,0)==1&&trailOwned(id);
@@ -764,35 +764,143 @@ function moonPhase(x,y,r,p){ // p: 0 new, .25 first quarter, .5 full, .75 last q
   g.strokeStyle=GOLD;g.lineWidth=1.3;g.beginPath();g.arc(x,y,r,0,7);g.stroke()}
 const HEADS=[
  {id:'classic',name:'Classic',desc:'The original cream comet.',price:0,draw:(x,y,k)=>{g.fillStyle=CREAM;g.beginPath();g.arc(x,y,k*0.5,0,7);g.fill();g.strokeStyle=GOLD;g.lineWidth=1.4;g.stroke();g.fillStyle=GOLD;g.beginPath();g.arc(x,y,k*0.2,0,7);g.fill()}},
- {id:'astrolabe',name:'Astrolabe',desc:'An engraved brass instrument with a turning pointer.',price:140,draw:(x,y,k,tm)=>{const r=k*0.52;
+ {id:'astrolabe',name:'Astrolabe',desc:'An engraved brass instrument with a turning pointer.',price:60,draw:(x,y,k,tm)=>{const r=k*0.52;
    g.fillStyle=CREAM;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.strokeStyle=GOLD;g.lineWidth=1.4;g.stroke();
    g.lineWidth=0.8;g.beginPath();g.arc(x,y,r*0.68,0,7);g.stroke();
    for(let i=0;i<12;i++){const a=i*Math.PI/6;g.beginPath();g.moveTo(x+r*0.78*Math.cos(a),y+r*0.78*Math.sin(a));g.lineTo(x+r*0.95*Math.cos(a),y+r*0.95*Math.sin(a));g.stroke()}
    const a=tm*0.7-0.6;g.lineWidth=1.4;g.beginPath();g.moveTo(x-r*0.6*Math.cos(a),y-r*0.6*Math.sin(a));g.lineTo(x+r*0.6*Math.cos(a),y+r*0.6*Math.sin(a));g.stroke();
    g.fillStyle=GOLD;g.beginPath();g.arc(x,y,r*0.13,0,7);g.fill()}},
- {id:'ringed',name:'Ringed',desc:'A little planet-comet wearing a tilted ring.',price:220,draw:(x,y,k)=>{const r=k*0.42;
+ {id:'ringed',name:'Ringed',desc:'A little planet-comet wearing a tilted ring.',price:100,draw:(x,y,k)=>{const r=k*0.42;
    g.strokeStyle=GOLD;g.lineWidth=1.6;g.beginPath();g.ellipse(x,y,r*1.9,r*0.55,-0.4,Math.PI,2*Math.PI);g.stroke();
    g.fillStyle=CREAM;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.strokeStyle=GOLD;g.lineWidth=1.3;g.stroke();
    g.strokeStyle=SHADE;g.lineWidth=1;g.beginPath();g.arc(x,y,r*0.62,0.3,2.6);g.stroke();
    g.strokeStyle=GOLD;g.lineWidth=1.6;g.beginPath();g.ellipse(x,y,r*1.9,r*0.55,-0.4,0,Math.PI);g.stroke()}},
- {id:'compass',name:'Compass Rose',desc:'An eight-point compass rose from an old sea chart.',price:250,draw:(x,y,k)=>{const r=k*0.72;
+ {id:'compass',name:'Compass Rose',desc:'An eight-point compass rose from an old sea chart.',price:110,draw:(x,y,k)=>{const r=k*0.72;
    const pt=(n,rr,inner,fillA,fillB)=>{for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n+(n==4?Math.PI/4:0),b1=a-Math.PI/n,b2=a+Math.PI/n;
      g.fillStyle=fillA;g.beginPath();g.moveTo(x,y);g.lineTo(x+rr*Math.cos(a),y+rr*Math.sin(a));g.lineTo(x+inner*Math.cos(b1),y+inner*Math.sin(b1));g.closePath();g.fill();
      g.fillStyle=fillB;g.beginPath();g.moveTo(x,y);g.lineTo(x+rr*Math.cos(a),y+rr*Math.sin(a));g.lineTo(x+inner*Math.cos(b2),y+inner*Math.sin(b2));g.closePath();g.fill()}};
    pt(4,r*0.62,r*0.18,SHADE,CREAM);pt(4,r,r*0.2,GOLD,CREAM);g.strokeStyle=GOLD;g.lineWidth=0.8;g.beginPath();g.arc(x,y,r*0.35,0,7);g.stroke()}},
- {id:'pearl',name:'Pearl',desc:'A shimmering pearl with a rainbow sheen.',price:330,draw:(x,y,k,tm)=>{const r=k*0.5,a=tm*0.8;
+ {id:'pearl',name:'Pearl',desc:'A shimmering pearl with a rainbow sheen.',price:150,draw:(x,y,k,tm)=>{const r=k*0.5,a=tm*0.8;
    const gr=g.createLinearGradient(x+r*Math.cos(a),y+r*Math.sin(a),x-r*Math.cos(a),y-r*Math.sin(a));
    gr.addColorStop(0,'#fde7f1');gr.addColorStop(0.35,'#e4f2ff');gr.addColorStop(0.65,'#efe7ff');gr.addColorStop(1,'#fff6df');
    g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.strokeStyle=GOLD;g.lineWidth=1.3;g.stroke();
    g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.ellipse(x-r*0.32,y-r*0.38,r*0.26,r*0.13,-0.6,0,7);g.fill()}},
- {id:'eclipse',name:'Eclipse',desc:'A dark core ringed with burning light.',price:410,draw:(x,y,k,tm)=>{const r=k*0.48;
+ {id:'eclipse',name:'Eclipse',desc:'A dark core ringed with burning light.',price:190,draw:(x,y,k,tm)=>{const r=k*0.48;
    g.save();g.shadowColor='#ffd27a';g.shadowBlur=10;g.strokeStyle='#ffe3a3';g.lineWidth=2.2;g.beginPath();g.arc(x,y,r,0,7);g.stroke();g.restore();
    g.strokeStyle='rgba(255,210,122,.55)';g.lineWidth=1;for(let i=0;i<3;i++){const a=tm*0.8+i*2.1;g.beginPath();g.arc(x,y,r*1.35,a,a+0.9);g.stroke()}
    g.fillStyle='#05070d';g.beginPath();g.arc(x,y,r*0.92,0,7);g.fill();g.fillStyle='rgba(255,227,163,.9)';g.beginPath();g.arc(x+r*0.55,y-r*0.55,r*0.16,0,7);g.fill()}},
-].concat([['newmoon','New Moon',0,190,'All shadow, a gold rim and a faint glow.'],['waxcres','Waxing Crescent',0.18,110,'The first sliver of light.'],['firstq','First Quarter',0.25,110,'Half lit, on the right.'],
-  ['waxgib','Waxing Gibbous',0.38,140,'Almost full, growing.'],['fullmoon','Full Moon',0.5,190,'Fully lit, every crater showing.'],['wangib','Waning Gibbous',0.62,140,'Just past full, shrinking.'],
-  ['lastq','Last Quarter',0.75,110,'Half lit, on the left.'],['wancres','Waning Crescent',0.82,110,'The last sliver before the new moon.']]
+].concat([['newmoon','New Moon',0,90,'All shadow, a gold rim and a faint glow.'],['waxcres','Waxing Crescent',0.18,50,'The first sliver of light.'],['firstq','First Quarter',0.25,50,'Half lit, on the right.'],
+  ['waxgib','Waxing Gibbous',0.38,60,'Almost full, growing.'],['fullmoon','Full Moon',0.5,90,'Fully lit, every crater showing.'],['wangib','Waning Gibbous',0.62,60,'Just past full, shrinking.'],
+  ['lastq','Last Quarter',0.75,50,'Half lit, on the left.'],['wancres','Waning Crescent',0.82,50,'The last sliver before the new moon.']]
   .map(([id,name,p,price,desc])=>({id,name,desc,price,set:'Lunar Phases',draw:(x,y,k)=>moonPhase(x,y,k*0.5,p)})));
+// ---- second set of trails and comet heads (added in 1.0.78). Appended after the first set so saved equip indices stay valid.
+function rgbaHex(h,a){const n=parseInt(h.slice(1),16);return 'rgba('+(n>>16)+','+(n>>8&255)+','+(n&255)+','+a+')'}
+const NEW_TRAILS={
+ dust:{name:'Comet Dust',price:40,desc:'A soft glowing plume that breathes as you fly.',draw(x,y,tx,ty,k,tm){
+   const px=-ty,py=tx,L=k*3.4,w=k*0.55*(1+0.08*Math.sin(tm*2));
+   for(const [s,a] of [[1.5,0.22],[1,0.45],[0.5,0.8]]){const gr=g.createLinearGradient(x,y,x+tx*L,y+ty*L);gr.addColorStop(0,rgbaHex(CREAM,a));gr.addColorStop(1,rgbaHex(CREAM,0));
+     g.fillStyle=gr;g.beginPath();g.moveTo(x+px*w*0.4*s,y+py*w*0.4*s);
+     g.quadraticCurveTo(x+tx*L*0.5+px*w*1.3*s,y+ty*L*0.5+py*w*1.3*s,x+tx*L*s**0.3+px*w*1.5*s,y+ty*L*s**0.3+py*w*1.5*s);
+     g.quadraticCurveTo(x+tx*L*0.5-px*w*0.5*s,y+ty*L*0.5-py*w*0.5*s,x-px*w*0.4*s,y-py*w*0.4*s);g.fill()}
+   const r=rnd(7);for(let i=0;i<8;i++){const t=(r()+tm*0.25)%1,o=(r()-0.3)*k*1.3*t;g.globalAlpha=(1-t)*0.8;g.fillStyle=CREAM;g.beginPath();g.arc(x+tx*L*t+px*o,y+ty*L*t+py*o,k*0.06,0,7);g.fill()}g.globalAlpha=1}},
+ parade:{name:'Planet Parade',price:50,desc:'Five little planets bobbing along behind you.',draw(x,y,tx,ty,k,tm){
+   const px=-ty,py=tx,L=k*3.3,cols=['#e8a87c','#7fb8e8','#c9b48a','#d98c8c','#a8d8a0'];
+   g.strokeStyle=rgbaHex(CREAM,0.35);g.lineWidth=0.8;g.setLineDash([1.5,2.5]);g.beginPath();g.moveTo(x,y);g.lineTo(x+tx*L,y+ty*L);g.stroke();g.setLineDash([]);
+   for(let i=0;i<5;i++){const t=(i+1)/5.4,o=Math.sin(tm*2.4-i*1.1)*k*0.28,qx=x+tx*L*t+px*o,qy=y+ty*L*t+py*o,r=k*(0.26-i*0.03);
+     g.fillStyle=cols[i];g.beginPath();g.arc(qx,qy,r,0,7);g.fill();g.strokeStyle=NAVY;g.lineWidth=1;g.stroke();
+     if(i==2){g.strokeStyle=GOLD;g.lineWidth=0.9;g.beginPath();g.ellipse(qx,qy,r*1.9,r*0.5,-0.4,0,7);g.stroke()}}}},
+ quill:{name:'Ink & Quill',price:60,desc:'A gold pen stroke with ink drops, signed on the chart.',draw(x,y,tx,ty,k,tm){
+   const px=-ty,py=tx,L=k*3.4,N=28;let pr=null;
+   for(let i=0;i<=N;i++){const t=i/N,o=Math.sin(t*Math.PI*1.6-tm*1.2)*k*0.55*t,q=[x+tx*L*t+px*o,y+ty*L*t+py*o];
+     if(pr){g.strokeStyle=GOLD;g.lineCap='round';g.lineWidth=k*0.32*(1-t)*(0.6+0.4*Math.abs(Math.cos(t*5)))+0.4;g.beginPath();g.moveTo(pr[0],pr[1]);g.lineTo(q[0],q[1]);g.stroke()}pr=q}
+   const r=rnd(3);for(let i=0;i<4;i++){const t=0.35+((r()+tm*0.3)%1)*0.7,o=(r()-0.5)*k*0.9;g.globalAlpha=Math.max(0,1.05-t);g.fillStyle=SHADE;g.beginPath();g.arc(x+tx*L*t+px*o,y+ty*L*t+py*o,k*(0.07+r()*0.06),0,7);g.fill()}g.globalAlpha=1}},
+ halo:{name:'Halo Wake',price:70,desc:'Gold rings ripple out behind you like a wake.',draw(x,y,tx,ty,k,tm){
+   const px=-ty,py=tx,L=k*3.2,an=Math.atan2(py,px);
+   for(let i=0;i<4;i++){const t=((i/4)+tm*0.35)%1,cx=x+tx*L*t,cy=y+ty*L*t,r=k*(0.3+t*0.75);
+     g.globalAlpha=(1-t)*0.95;g.strokeStyle=i%2?CREAM:GOLD;g.lineWidth=1.4;g.beginPath();g.ellipse(cx,cy,r,r*0.32,an,0,7);g.stroke()}
+   g.globalAlpha=0.6;g.strokeStyle=CREAM;g.lineWidth=1;g.beginPath();g.moveTo(x,y);g.lineTo(x+tx*L*0.9,y+ty*L*0.9);g.stroke();g.globalAlpha=1}},
+ meteor:{name:'Meteor Shower',price:80,desc:'Shooting stars race past each other down the tail.',draw(x,y,tx,ty,k,tm){
+   const px=-ty,py=tx,L=k*3.4,r=rnd(17);
+   for(let i=0;i<6;i++){const o=(r()-0.5)*k*1.3,sp=0.5+r()*0.4,t=(r()+tm*sp)%1,a=t*L,b=Math.min(L,a+k*1.1),fade=1-t*0.8;
+     const ax=x+tx*a+px*o*t,ay=y+ty*a+py*o*t,bx=x+tx*b+px*o*t,by=y+ty*b+py*o*t,gr=g.createLinearGradient(ax,ay,bx,by);
+     gr.addColorStop(0,rgbaHex(CREAM,fade));gr.addColorStop(1,rgbaHex(CREAM,0));g.strokeStyle=gr;g.lineWidth=1.4;g.lineCap='round';g.beginPath();g.moveTo(ax,ay);g.lineTo(bx,by);g.stroke();
+     g.globalAlpha=fade;g.fillStyle=CREAM;g.beginPath();g.arc(ax,ay,k*0.09,0,7);g.fill();g.globalAlpha=1}}},
+ sparkler:{name:'Sparkler',price:90,desc:'A crackling spray of gold sparks.',draw(x,y,tx,ty,k,tm){
+   const px=-ty,py=tx,r=rnd(1+Math.floor(tm*9)%50);g.lineCap='round';
+   for(let i=0;i<16;i++){const sp=(r()-0.5)*1.4,d=k*(0.8+r()*2.2),ex=tx+px*sp,ey=ty+py*sp,s=k*0.4+r()*k*0.6;
+     g.strokeStyle=i%3?'#ffd27a':'#fff4d6';g.globalAlpha=0.5+r()*0.5;g.lineWidth=i%4?0.8:1.3;g.beginPath();g.moveTo(x+ex*s,y+ey*s);g.lineTo(x+ex*d,y+ey*d);g.stroke();
+     if(i%3==0){g.fillStyle='#fff4d6';g.beginPath();g.arc(x+ex*d,y+ey*d,0.9,0,7);g.fill()}}
+   g.globalAlpha=1;g.lineCap='butt'}},
+ ion:{name:'Twin Tails',price:110,desc:'A real comet’s pair: a straight blue ion tail and a curved dust tail.',draw(x,y,tx,ty,k,tm){
+   const px=-ty,py=tx,L=k*3.5;
+   {const c=0.9+0.1*Math.sin(tm*2.5),gr=g.createLinearGradient(x,y,x+tx*L,y+ty*L);gr.addColorStop(0,rgbaHex(CREAM,0.85));gr.addColorStop(1,rgbaHex(CREAM,0));
+    g.fillStyle=gr;g.beginPath();g.moveTo(x+px*k*0.2,y+py*k*0.2);g.quadraticCurveTo(x+tx*L*0.5+px*k*0.9*c,y+ty*L*0.5+py*k*0.9*c,x+tx*L*0.85+px*k*1.6*c,y+ty*L*0.85+py*k*1.6*c);
+    g.quadraticCurveTo(x+tx*L*0.5+px*k*0.2,y+ty*L*0.5+py*k*0.2,x-px*k*0.2,y-py*k*0.2);g.fill()}
+   g.save();g.shadowColor='#7fd0ff';g.shadowBlur=6;for(const [o,w,a] of [[0,1.8,1],[-0.18,0.8,0.6],[0.12,0.8,0.5]]){const fl=1+0.06*Math.sin(tm*6+o*20);
+     g.strokeStyle='rgba(140,210,255,'+a+')';g.lineWidth=w;g.beginPath();g.moveTo(x,y);g.lineTo(x+(tx*L*1.1+px*o*k)*fl,y+(ty*L*1.1+py*o*k)*fl);g.stroke()}g.restore()}},
+ lightning:{name:'Lightning',price:120,desc:'A forked bolt that strikes again and again.',draw(x,y,tx,ty,k,tm){
+   const px=-ty,py=tx,L=k*3.4,r=rnd(1+Math.floor(tm*5)%40),pts=[[x,y]];
+   for(let i=1;i<=7;i++){const t=i/7,o=(r()-0.5)*k*0.9*Math.min(1,t*2);pts.push([x+tx*L*t+px*o,y+ty*L*t+py*o])}
+   const br=[pts[3]];for(let i=1;i<=3;i++){const t=3/7+i*0.1,o=k*0.35*i+(r()-0.5)*k*0.3;br.push([x+tx*L*t+px*o,y+ty*L*t+py*o])}
+   const flash=0.6+0.4*Math.max(0,Math.cos(tm*5*Math.PI*2));
+   for(const [col,w,blur] of [['rgba(150,200,255,.55)',3.2,8],['#eaf6ff',1.2,0]]){g.save();g.shadowColor='#9cd3ff';g.shadowBlur=blur;g.strokeStyle=col;g.lineWidth=w;g.lineJoin='round';g.globalAlpha=flash;
+     for(const P of [pts,br]){g.beginPath();P.forEach(([a,b],i)=>i?g.lineTo(a,b):g.moveTo(a,b));g.stroke()}g.restore()}}},
+ nebula:{name:'Nebula',price:150,desc:'Drifting clouds of pink and violet gas.',draw(x,y,tx,ty,k,tm){
+   const px=-ty,py=tx,L=k*3.3,cols=[[255,140,200],[170,130,255],[120,190,255]];
+   for(let i=0;i<9;i++){const t=(i+1)/9.5,o=Math.sin(tm*0.9+i*1.9)*k*0.45*t,cx=x+tx*L*t+px*o,cy=y+ty*L*t+py*o,rr=k*(0.35+t*0.6),c=cols[i%3];
+     const gr=g.createRadialGradient(cx,cy,0,cx,cy,rr);gr.addColorStop(0,'rgba('+c+','+(0.55*(1-t*0.6))+')');gr.addColorStop(1,'rgba('+c+',0)');g.fillStyle=gr;g.beginPath();g.arc(cx,cy,rr,0,7);g.fill()}
+   const r=rnd(9);for(let i=0;i<6;i++){const t=0.2+r()*0.8,o=(r()-0.5)*k*1.2,tw=0.5+0.5*Math.sin(tm*3+i*2);g.globalAlpha=tw*(1-t*0.5);g.fillStyle='#fff';g.beginPath();g.arc(x+tx*L*t+px*o,y+ty*L*t+py*o,0.8,0,7);g.fill()}g.globalAlpha=1}},
+ prism:{name:'Prism',price:170,desc:'Light split into a flowing rainbow band.',draw(x,y,tx,ty,k,tm){
+   const px=-ty,py=tx,L=k*3.4,cols=['#ff6b6b','#ffb15c','#ffe66b','#7ee08a','#6bb8ff','#b28cff'];g.lineCap='round';
+   for(let c=0;c<6;c++){g.strokeStyle=cols[c];g.lineWidth=1.5;g.globalAlpha=0.9;g.beginPath();
+     for(let i=0;i<=24;i++){const t=i/24,sp=(c-2.5)*k*0.15*(0.3+t*1.2),o=Math.sin(t*Math.PI*2-tm*2.5)*k*0.3*t+sp,qx=x+tx*L*t+px*o,qy=y+ty*L*t+py*o;i?g.lineTo(qx,qy):g.moveTo(qx,qy)}
+     g.stroke()}g.globalAlpha=1;g.lineCap='butt'}},
+};
+const NEW_HEADS={
+ star:{name:'Lodestar',price:50,desc:'A five-point gold star that pulses.',draw(x,y,k,tm){const s=1+0.06*Math.sin(tm*3),R=k*0.62*s,ri=R*0.45;
+   g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?ri:R;i?g.lineTo(x+rr*Math.cos(a),y+rr*Math.sin(a)):g.moveTo(x+rr*Math.cos(a),y+rr*Math.sin(a))}g.closePath();
+   g.fillStyle=GOLD;g.fill();g.lineJoin='round';g.strokeStyle=CREAM;g.lineWidth=1.2;g.stroke();g.lineJoin='miter';g.fillStyle=CREAM;g.beginPath();g.arc(x,y,ri*0.45,0,7);g.fill()}},
+ mars:{name:'Mars',price:70,desc:'The red planet, with a frosty polar cap.',draw(x,y,k,tm){const r=k*0.5;g.save();g.beginPath();g.arc(x,y,r,0,7);g.fillStyle='#c4553a';g.fill();g.clip();
+   g.fillStyle='#8f3626';const sh=(tm*2)%(r*4);for(const [dx,dy,rr] of [[-0.3,0.1,0.28],[0.4,0.3,0.2],[0.1,-0.25,0.15],[-0.6,0.45,0.18]]){g.beginPath();g.ellipse(x+((dx*r+sh+r*2)%(r*4))-r*2,y+dy*r,rr*r*1.4,rr*r,0,0,7);g.fill()}
+   g.fillStyle='#fbefe4';g.beginPath();g.ellipse(x,y-r*0.95,r*0.55,r*0.25,0,0,7);g.fill();g.restore();g.strokeStyle=GOLD;g.lineWidth=1.3;g.beginPath();g.arc(x,y,r,0,7);g.stroke()}},
+ gear:{name:'Clockwork',price:80,desc:'A brass gear that keeps turning.',draw(x,y,k,tm){const R=k*0.6,ri=R*0.78,n=10,a0=tm*0.8;
+   g.beginPath();for(let i=0;i<n;i++){const a=a0+i*2*Math.PI/n,d=Math.PI/n*0.5;for(const [aa,rr] of [[a-d*1.2,ri],[a-d*0.7,R],[a+d*0.7,R],[a+d*1.2,ri]])g.lineTo(x+rr*Math.cos(aa),y+rr*Math.sin(aa));
+     const b=a+Math.PI/n;g.lineTo(x+ri*Math.cos(b),y+ri*Math.sin(b))}g.closePath();g.fillStyle=GOLD;g.fill();
+   g.fillStyle=CREAM;g.beginPath();g.arc(x,y,ri*0.72,0,7);g.fill();g.fillStyle=GOLD;for(let i=0;i<4;i++){const a=-a0*0.5+i*Math.PI/2;g.beginPath();g.arc(x+ri*0.42*Math.cos(a),y+ri*0.42*Math.sin(a),ri*0.13,0,7);g.fill()}
+   g.beginPath();g.arc(x,y,ri*0.16,0,7);g.fill()}},
+ nautilus:{name:'Nautilus',price:90,desc:'A spiral seashell, chambered like a star chart.',draw(x,y,k,tm){const r=k*0.52;
+   g.fillStyle=CREAM;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.strokeStyle=GOLD;g.lineWidth=1.3;g.stroke();
+   const b=0.2,rot=Math.sin(tm*0.8)*0.15,sp=t=>[x+r*0.9*Math.exp(b*(t-4*Math.PI))*Math.cos(t+rot),y+r*0.9*Math.exp(b*(t-4*Math.PI))*Math.sin(t+rot)];
+   g.lineWidth=1.1;g.beginPath();for(let t=0;t<=4*Math.PI;t+=0.1){const [a,c]=sp(t);t?g.lineTo(a,c):g.moveTo(a,c)}g.stroke();
+   g.lineWidth=0.7;for(let t=2*Math.PI;t<=4*Math.PI;t+=Math.PI/4){const [a,c]=sp(t),[a2,c2]=sp(t-2*Math.PI);g.beginPath();g.moveTo(a,c);g.lineTo(a2,c2);g.stroke()}}},
+ earth:{name:'Blue Marble',price:110,desc:'A tiny Earth, slowly turning.',draw(x,y,k,tm){const r=k*0.5;g.save();g.beginPath();g.arc(x,y,r,0,7);g.fillStyle='#2f6fca';g.fill();g.clip();
+   const sh=(tm*3)%(r*4);g.fillStyle='#5cb85c';for(const [dx,dy,rx,ry] of [[-0.4,-0.2,0.35,0.25],[0.3,0.25,0.25,0.4],[0.9,-0.4,0.3,0.2],[-1.2,0.4,0.3,0.25],[1.6,0.1,0.25,0.35]]){
+     g.beginPath();g.ellipse(x+((dx*r+sh+r*2)%(r*4))-r*2,y+dy*r,rx*r,ry*r,0.4,0,7);g.fill()}
+   g.fillStyle='rgba(255,255,255,.85)';g.beginPath();g.ellipse(x,y-r,r*0.6,r*0.2,0,0,7);g.fill();g.beginPath();g.ellipse(x,y+r,r*0.5,r*0.18,0,0,7);g.fill();
+   const gr=g.createRadialGradient(x-r*0.4,y-r*0.4,0,x,y,r*1.1);gr.addColorStop(0,'rgba(255,255,255,.25)');gr.addColorStop(1,'rgba(0,0,30,.35)');g.fillStyle=gr;g.fillRect(x-r,y-r,2*r,2*r);g.restore();
+   g.strokeStyle=GOLD;g.lineWidth=1.3;g.beginPath();g.arc(x,y,r,0,7);g.stroke()}},
+ jupiter:{name:'Jupiter',price:130,desc:'The giant planet, bands drifting and a great red spot.',draw(x,y,k,tm){const r=k*0.54;g.save();g.beginPath();g.arc(x,y,r,0,7);g.fillStyle='#e8d4b0';g.fill();g.clip();
+   for(const [dy,h,c] of [[-0.62,0.16,'#b98a5e'],[-0.3,0.14,'#c99b6c'],[0.05,0.2,'#a8744a'],[0.42,0.14,'#c99b6c'],[0.72,0.12,'#b98a5e']]){g.fillStyle=c;g.beginPath();
+     for(let i=0;i<=20;i++){const xx=x-r+i*r/10;g.lineTo(xx,y+dy*r+Math.sin(i*0.9+tm*1.5)*r*0.03)}for(let i=20;i>=0;i--){const xx=x-r+i*r/10;g.lineTo(xx,y+(dy+h)*r+Math.sin(i*0.9+tm*1.5+1)*r*0.03)}g.fill()}
+   const sx=x+(((tm*0.15)%1)*2.4-1.2)*r;g.fillStyle='#c4553a';g.beginPath();g.ellipse(sx,y+r*0.3,r*0.22,r*0.12,0,0,7);g.fill();g.restore();
+   g.strokeStyle=GOLD;g.lineWidth=1.3;g.beginPath();g.arc(x,y,r,0,7);g.stroke()}},
+ sun:{name:'Sol',price:140,desc:'A blazing sun with slowly turning rays.',draw(x,y,k,tm){const r=k*0.38,a0=tm*0.4;
+   g.fillStyle=GOLD;for(let i=0;i<12;i++){const a=a0+i*Math.PI/6,R=r*(i%2?1.55:1.85);g.beginPath();g.moveTo(x+r*0.9*Math.cos(a-0.22),y+r*0.9*Math.sin(a-0.22));g.lineTo(x+R*Math.cos(a),y+R*Math.sin(a));g.lineTo(x+r*0.9*Math.cos(a+0.22),y+r*0.9*Math.sin(a+0.22));g.fill()}
+   const gr=g.createRadialGradient(x-r*0.3,y-r*0.3,0,x,y,r);gr.addColorStop(0,'#fff6d6');gr.addColorStop(1,'#ffc94d');g.save();g.shadowColor='#ffd27a';g.shadowBlur=8;g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.restore();
+   g.strokeStyle=GOLD;g.lineWidth=1.2;g.beginPath();g.arc(x,y,r,0,7);g.stroke()}},
+ armillary:{name:'Armillary',price:160,desc:'A celestial sphere of turning gold rings.',draw(x,y,k,tm){const r=k*0.56;
+   g.fillStyle=CREAM;g.beginPath();g.arc(x,y,r*0.32,0,7);g.fill();g.strokeStyle=GOLD;g.lineWidth=1.3;g.beginPath();g.arc(x,y,r,0,7);g.stroke();
+   g.lineWidth=1;for(const [rot,ph] of [[0,0],[Math.PI/3,1.3],[-Math.PI/3,2.6]]){const s=Math.abs(Math.cos(tm*0.9+ph));g.beginPath();g.ellipse(x,y,r,r*Math.max(0.08,s),rot,0,7);g.stroke()}
+   g.strokeStyle=CREAM;g.lineWidth=1.2;g.beginPath();g.ellipse(x,y,r*1.05,r*0.22,-0.35,0,7);g.stroke()}},
+ blackhole:{name:'Event Horizon',price:210,desc:'A black hole with a swirling disc of fire.',draw(x,y,k,tm){const r=k*0.3;
+   const disc=(from,to)=>{for(let i=0;i<3;i++){const R=r*(1.5+i*0.35);g.strokeStyle=['#ffe3a3','#ffaa4d','#e0612a'][i];g.lineWidth=1.6-i*0.3;g.setLineDash([4+i,2.5]);g.lineDashOffset=-tm*(14-i*3);
+     g.beginPath();g.ellipse(x,y,R,R*0.28,-0.25,from,to);g.stroke()}g.setLineDash([]);g.lineDashOffset=0};
+   disc(Math.PI,2*Math.PI);
+   g.save();g.shadowColor='#ffb85c';g.shadowBlur=9;g.strokeStyle='#ffd27a';g.lineWidth=1.4;g.beginPath();g.arc(x,y,r*1.08,0,7);g.stroke();g.restore();
+   g.fillStyle='#000';g.beginPath();g.arc(x,y,r,0,7);g.fill();disc(0,Math.PI)}},
+};
+TRAILS.push(...Object.entries(NEW_TRAILS).map(([id,t])=>({id,...t})));
+HEADS.push(...Object.entries(NEW_HEADS).map(([id,h])=>({id,...h})));
 const headOwned=id=>id=='classic'||store.get('head.'+id,0)==1;
 const headFor=pid=>{const st=storeFor(pid),h=HEADS[st.get('headEq',0)];return h&&(h.id=='classic'||st.get('head.'+h.id,0)==1)?h.id:'classic'};
 const trailFor=pid=>{const st=storeFor(pid),t=TRAILS[st.get('trailEq',0)];return t&&(t.id=='classic'||st.get('trail.'+t.id,0)==1)?t.id:'classic'};
@@ -810,6 +918,7 @@ function brightStar(x,y,k){g.beginPath();for(let i=0;i<8;i++){const a=-Math.PI/2
 // Each trail has a gentle idle animation driven by the clock (see trailLoop below).
 function drawTrail(x,y,tx,ty,k,id){
   const px=-ty,py=tx,len=k*2.4,tm=setting('trailAnim')?performance.now()/1000:0.6;g.lineCap='round';
+  const tr=TRAILS.find(t=>t.id==id);if(tr&&tr.draw){tr.draw(x,y,tx,ty,k,tm);g.lineCap='butt';g.lineJoin='miter';g.globalAlpha=1;return}
   if(id=='stardust'){ // stars twinkle one after another
     const r=rnd(11);g.strokeStyle=CREAM;g.globalAlpha=0.4;g.lineWidth=1;g.beginPath();g.moveTo(x,y);g.lineTo(x+tx*len*1.1,y+ty*len*1.1);g.stroke();
     for(let i=1;i<=9;i++){const t=i/9,o=(r()-0.5)*k*1.1*t,qx=x+tx*len*1.35*t+px*o,qy=y+ty*len*1.35*t+py*o,tw=0.5+0.5*Math.sin(tm*3.2-i*1.1);

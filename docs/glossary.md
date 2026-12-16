@@ -53,14 +53,17 @@ Every term the game uses, with a one-line meaning.
 - **Shop**: the bag icon.
 - **Hint refill**: costs 5 coins.
 - **Undo refill**: costs 3 coins.
-- **Comets**: comet head cosmetics.
-  - Astrolabe: 140 coins.
-  - Ringed: 220 coins.
-  - Compass Rose: 250 coins.
-  - Pearl: 330 coins.
-  - Eclipse: 410 coins.
-  - The Lunar Phases set of 8 moon phases: 110 to 190 coins each.
-- **Comet trails**: Stardust, Ribbon, Ember Wake, Aurora and Constellation. Classic is free.
+- **Comets**: comet head cosmetics. Classic is free. All prices are scaled so the whole collection (trails and comets) takes about 1,000 stages of earnings.
+  - 50 coins: Lodestar, and the Waxing Crescent, First Quarter, Last Quarter and Waning Crescent moons.
+  - 60 coins: Astrolabe, Waxing Gibbous and Waning Gibbous.
+  - 70 coins: Mars. 80 coins: Clockwork. 90 coins: Nautilus, New Moon and Full Moon.
+  - 100 coins: Ringed. 110 coins: Compass Rose and Blue Marble. 130 coins: Jupiter. 140 coins: Sol.
+  - 150 coins: Pearl. 160 coins: Armillary. 190 coins: Eclipse. 210 coins: Event Horizon.
+  - The Lunar Phases set is the 8 moon-phase comets.
+- **Comet trails**: Classic is free.
+  - 40 coins: Stardust and Comet Dust. 50 coins: Planet Parade. 60 coins: Ribbon and Ink & Quill. 70 coins: Halo Wake.
+  - 80 coins: Meteor Shower. 90 coins: Sparkler. 100 coins: Ember Wake. 110 coins: Twin Tails. 120 coins: Lightning.
+  - 150 coins: Aurora and Nebula. 170 coins: Prism. 200 coins: Constellation.
 - **Unlimited undos (Premium)**: a one-time real-money purchase, $1.99 placeholder, and a mock checkout for now.
 
 ## Achievements
