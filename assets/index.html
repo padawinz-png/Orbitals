@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="36">
+<meta name="content-version" content="37">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -51,6 +51,9 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 #lb input{flex:1;min-width:0;padding:8px;font:14px Georgia,serif;background:#0b1428;color:#efe3c2;border:1px solid rgba(217,181,106,.5);border-radius:6px}
 #lb .add button,#lb .close{padding:8px 12px;font:14px Georgia,serif;background:#d9b56a;color:#101b33;border:0;border-radius:6px}
 #lb .close{display:block;width:100%;margin-top:12px;padding:10px}
+/* small × close button pinned to each pop-up's top-right corner (sticky so it stays visible while scrolling) */
+.xbtn{position:sticky;top:0;float:right;z-index:2;width:30px;height:30px;margin:-8px -8px 0 6px;padding:0;border:1px solid #d9b56a88;border-radius:50%;background:#101b33;color:#d9b56a;font:20px/27px Georgia,serif;text-align:center;cursor:pointer}
+.xbtn:active{background:#d9b56a;color:#101b33}
 #ach{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,10,22,.75)}
 #ach .box{background:#101b33;border:1.5px solid #d9b56a;border-radius:12px;padding:16px;width:min(330px,88vw);max-height:84vh;overflow:auto;color:#efe3c2;font:14px Georgia,serif}
 #ach h3{margin:0 0 2px;color:#d9b56a;font-weight:normal;font-size:20px;text-align:center}
@@ -101,7 +104,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <canvas id="bg"></canvas>
 <canvas id="c"></canvas>
 <div id="dbg"><div class="box">
-<h3>Debug menu</h3><div class="sub" id="dbgInfo"></div>
+<button class="xbtn" aria-label="Close">×</button><h3>Debug menu</h3><div class="sub" id="dbgInfo"></div>
 <button data-a="checkupd">Check for update now</button>
 <button data-a="complete">Complete this chart</button>
 <button data-a="autosolve">Auto-solve (watch the solution)</button>
@@ -113,7 +116,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <button data-a="close" class="close">Close</button>
 </div></div>
 <div id="lb"><div class="box">
-<h3>Leaderboard</h3><div class="sub">Players on this device</div>
+<button class="xbtn" aria-label="Close">×</button><h3>Leaderboard</h3><div class="sub">Players on this device</div>
 <div class="tabs"><button data-t="level" class="on">Highest level</button><button data-t="moves">Most moves</button></div>
 <ol id="lbList"></ol>
 <h4>Who's playing?</h4><div class="players" id="lbPlayers"></div>
@@ -121,13 +124,13 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <button class="close" id="lbClose">Close</button>
 </div></div>
 <div id="ach"><div class="box">
-<h3>Achievements</h3><div class="sub" id="achSub"></div>
+<button class="xbtn" aria-label="Close">×</button><h3>Achievements</h3><div class="sub" id="achSub"></div>
 <div class="top"><div class="bar big"><i id="achTopBar"></i></div><div class="tn" id="achTopN"></div></div>
 <div id="achList"></div>
 <button class="close" id="achClose">Close</button>
 </div></div>
 <div id="shop"><div class="box">
-<h3>Shop</h3><div class="bal"><span class="coin"></span><span id="shopBal"></span></div>
+<button class="xbtn" aria-label="Close">×</button><h3>Shop</h3><div class="bal"><span class="coin"></span><span id="shopBal"></span></div>
 <div id="premium"></div>
 <div id="shopList"></div>
 <button class="close" id="shopClose">Close</button>
@@ -592,6 +595,7 @@ function openDbg(){
   document.getElementById('dbgGo').onclick=()=>{closeDbg();load(+ss.value)};
   dbg.style.display='flex'}
 function closeDbg(){dbg.style.display='none'}
+document.querySelectorAll('.xbtn').forEach(x=>x.onclick=e=>{e.stopPropagation();x.closest('.box').querySelector('.close').click()});
 dbg.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(e.target==dbg){closeDbg();return}if(!a)return;closeDbg();
   if(a=='checkupd')checkUpdateNow();
   else if(a=='complete')completeNow();
