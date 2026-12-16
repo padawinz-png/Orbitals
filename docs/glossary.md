@@ -53,17 +53,35 @@ Every term the game uses, with a one-line meaning.
 - **Shop**: the bag icon.
 - **Hint refill**: costs 5 coins.
 - **Undo refill**: costs 3 coins.
-- **Comets**: comet head cosmetics. Classic is free. All prices are scaled so the whole collection (trails and comets) takes about 1,000 stages of earnings.
-  - 50 coins: Lodestar, and the Waxing Crescent, First Quarter, Last Quarter and Waning Crescent moons.
-  - 60 coins: Astrolabe, Waxing Gibbous and Waning Gibbous.
-  - 70 coins: Mars. 80 coins: Clockwork. 90 coins: Nautilus, New Moon and Full Moon.
-  - 100 coins: Ringed. 110 coins: Compass Rose and Blue Marble. 130 coins: Jupiter. 140 coins: Sol.
-  - 150 coins: Pearl. 160 coins: Armillary. 190 coins: Eclipse. 210 coins: Event Horizon.
+- **Comets**: comet head cosmetics. Classic is free. Prices are scaled so buying everything (trails and comets) takes about 1,000 stages of earnings, 3,630 coins in total.
+  - 40 coins: First Quarter, Last Quarter, Lodestar, Waning Crescent, Waxing Crescent.
+  - 50 coins: Astrolabe, Waning Gibbous, Waxing Gibbous.
+  - 60 coins: Mars.
+  - 70 coins: Clockwork.
+  - 80 coins: Full Moon, Nautilus, New Moon.
+  - 90 coins: Ringed.
+  - 100 coins: Blue Marble, Compass Rose.
+  - 110 coins: Jupiter.
+  - 120 coins: Sol.
+  - 130 coins: Pearl.
+  - 140 coins: Armillary.
+  - 170 coins: Eclipse.
+  - 190 coins: Event Horizon.
   - The Lunar Phases set is the 8 moon-phase comets.
 - **Comet trails**: Classic is free.
-  - 40 coins: Stardust and Comet Dust. 50 coins: Planet Parade. 60 coins: Ribbon and Ink & Quill. 70 coins: Halo Wake.
-  - 80 coins: Meteor Shower. 100 coins: Ember Wake. 110 coins: Twin Tails. 120 coins: Lightning.
-  - 150 coins: Aurora and Nebula. 170 coins: Prism. 200 coins: Constellation.
+  - 40 coins: Comet Dust, Planet Parade, Stardust.
+  - 50 coins: Ink & Quill, Ribbon.
+  - 60 coins: Halo Wake.
+  - 70 coins: Meteor Shower.
+  - 90 coins: Ember Wake.
+  - 100 coins: Twin Tails.
+  - 110 coins: Lightning, The Maw.
+  - 120 coins: Quasar.
+  - 130 coins: Aurora, Nebula.
+  - 140 coins: Singularity.
+  - 150 coins: Abyss, Prism.
+  - 180 coins: Constellation.
+- **Dark Star**: the special comet and its matching trail. It is never sold, and it unlocks by itself once you own every buyable trail and comet.
 - **Unlimited undos (Premium)**: a one-time real-money purchase, $1.99 placeholder, and a mock checkout for now.
 
 ## Achievements
