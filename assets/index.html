@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="114">
+<meta name="content-version" content="115">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -944,7 +944,8 @@ const A=[
 {name:'Radar Screen',idea:'An air-traffic radar: sweeping beam wedge, range rings with bearing ticks, blip moons, ground-clutter rocks',fx:['dot','#7aff7a',0.05,0.05],
  pal:{bg:'#020a04',line:'#4ae84a',light:'#c8ffc8',dim:'rgba(74,232,74,.3)',shade:'#2a8a2a'},
  bg(){g.fillStyle='#010702';g.fillRect(0,0,W,H);g.strokeStyle='rgba(74,232,74,.1)';g.lineWidth=1;for(let i=0;i<12;i++){const a=i*TAU/12;line(W/2,H/2,W/2+W*Math.cos(a),H/2+W*Math.sin(a))}const q=g.createRadialGradient(W/2,H/2,0,W/2,H/2,W*0.9);q.addColorStop(0,'rgba(74,232,74,.08)');q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(0,0,W,H)},
- sun(sr){const a0=-0.6;for(let i=0;i<30;i++){g.fillStyle='rgba(74,232,74,'+(0.012*(30-i))+')';g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,radius(R)+10,a0-i*0.03-0.03,a0-i*0.03);g.fill()}g.strokeStyle='#8aff8a';g.lineWidth=1.5;line(cx,cy,cx+(radius(R)+10)*Math.cos(a0),cy+(radius(R)+10)*Math.sin(a0));g.fillStyle='#8aff8a';circ(cx,cy,3);g.fill()},
+ sun(sr){const a0=-0.6+(performance.now()/5000%1)*TAU; // the beam sweeps a full turn every 5 s (redrawn with the live frame)
+   for(let i=0;i<30;i++){g.fillStyle='rgba(74,232,74,'+(0.012*(30-i))+')';g.beginPath();g.moveTo(cx,cy);g.arc(cx,cy,radius(R)+10,a0-i*0.03-0.03,a0-i*0.03);g.fill()}g.strokeStyle='#8aff8a';g.lineWidth=1.5;line(cx,cy,cx+(radius(R)+10)*Math.cos(a0),cy+(radius(R)+10)*Math.sin(a0));g.fillStyle='#8aff8a';circ(cx,cy,3);g.fill()},
  rings(){for(let r=1;r<=R;r++){const rr=radius(r);g.strokeStyle='rgba(74,232,74,.7)';g.lineWidth=1;circ(cx,cy,rr);g.stroke();g.lineWidth=0.7;for(let i=0;i<36;i++){const a=i*TAU/36;line(cx+(rr-2)*Math.cos(a),cy+(rr-2)*Math.sin(a),cx+(rr+2)*Math.cos(a),cy+(rr+2)*Math.sin(a))}}},
  moon(x,y,k,on){const m=k*0.7;shadow('#4ae84a',10);g.fillStyle='#c8ffc8';circ(x,y,m*0.6);g.fill();noShadow();g.strokeStyle='rgba(74,232,74,.5)';g.lineWidth=1;circ(x,y,m);g.stroke();txt('A'+Math.abs(Math.round(x*7+y*3))%90,x+m*1.6,y-m*1.2,8,'rgba(200,255,200,.7)');if(on)onRing(x,y,k,'#4ae84a')},
  rock(x,y,k,seed){const r=rnd(Math.round(seed*1000));g.fillStyle='rgba(74,232,74,.45)';for(let i=0;i<14;i++){circ(x+(r()-0.5)*k*1.6,y+(r()-0.5)*k*1.4,r()*2+0.6);g.fill()}},
