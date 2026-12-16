@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="35">
+<meta name="content-version" content="36">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -767,7 +767,7 @@ function openAch(){checkAchievements();renderAch();achEl.style.display='flex'}
 function renderAch(){
   migrateAch();
   const me=players.find(p=>p.id==playerId).name;
-  document.getElementById('achList').innerHTML=ACHIEVEMENTS.map(a=>{
+  document.getElementById('achList').innerHTML=ACHIEVEMENTS.map((a,idx)=>{
     const pend=toClaim(a);let bar,foot,head='',done,title=a.name;
     if(isTiered(a)){const r=tiersReached(a),p=a.progress(),cl=store.get('ach.'+a.id+'.claimed',0);done=r>=a.tiers&&pend==0;
       const lo=r?need(a,r):0,hi=need(a,Math.min(r+1,a.tiers)),inTier=r>=a.tiers?hi-lo:p-lo;bar=r>=a.tiers?100:100*inTier/(hi-lo);
@@ -781,8 +781,11 @@ function renderAch(){
     else{const n=Math.min(a.progress(),a.goal),st=store.get('ach.'+a.id,0);done=st==2;bar=100*n/a.goal;
       head='<span style="color:#d9b56a">Reward: '+a.reward+' coins</span>';
       foot=st==2?'<div class="n">Claimed ✓</div>':st==1?'<div class="n">Reached!</div><button class="claim" data-id="'+a.id+'">Claim</button>':'<div class="n">'+n+' / '+a.goal+'</div>'}
-    return '<div class="a'+(done?' done':'')+'" id="a_'+a.id+'"><div class="medal">'+a.icon+'</div><div style="flex:1"><div class="t">'+title+'</div><div class="d">'+a.desc+'<br>'+head+'</div>'+
-      '<div class="bar"><i style="width:'+bar+'%"></i></div>'+foot+'</div></div>'}).join('');
+    const html='<div class="a'+(done?' done':'')+'" id="a_'+a.id+'"><div class="medal">'+a.icon+'</div><div style="flex:1"><div class="t">'+title+'</div><div class="d">'+a.desc+'<br>'+head+'</div>'+
+      '<div class="bar"><i style="width:'+bar+'%"></i></div>'+foot+'</div></div>';
+    return {html,idx,bar,grp:pend?0:done?2:1}})
+    // sorted by completion: ready-to-claim first, then highest % toward the next rank, finished last
+    .sort((x,y)=>x.grp-y.grp||y.bar-x.bar||x.idx-y.idx).map(x=>x.html).join('');
   // endless achievements never complete, so the top bar counts only the finite ones
   const fin=ACHIEVEMENTS.filter(a=>a.tiers!==Infinity),comp=fin.filter(isComplete).length,tot=fin.length,pend=ACHIEVEMENTS.reduce((n,a)=>n+toClaim(a),0);
   document.getElementById('achSub').textContent=me;
