@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="63">
+<meta name="content-version" content="64">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -1174,6 +1174,8 @@ function drawCustomPreviews(){
       if(sz>1.5){g.strokeStyle=T.pcolor;g.lineWidth=1;g.beginPath();g.moveTo(x,y);g.lineTo(x+sz*4,y);g.stroke()}
       g.beginPath();g.arc(x,y,sz,0,7);g.fill()}}
   g.globalAlpha=1;
+  // the orbit arc the comet rides along, drawn over the particles
+  g.strokeStyle=DIM;g.lineWidth=1;g.beginPath();g.arc(150,420,370,Math.PI*1.25,Math.PI*1.75);g.stroke();
   drawCometAt(225,55,-1,0,22,equippedTrail());g=saved}
 customEl.querySelector('.close').onclick=()=>hide(customEl);
 customEl.addEventListener('click',e=>{if(e.target==customEl)hide(customEl)});
