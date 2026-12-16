@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="96">
+<meta name="content-version" content="97">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -1083,6 +1083,104 @@ HEADS.push({id:SPECIAL,name:'Dark Star',price:0,special:true,desc:'An engraved g
     g.strokeStyle=GOLD;g.lineWidth=1.5;g.beginPath();g.arc(x,y,r,0,7);g.stroke();g.lineWidth=0.7;g.beginPath();g.arc(x,y,r*0.78,0,7);g.stroke();
     for(let i=0;i<16;i++){const a=i*Math.PI/8+tm*0.3,l=i%2?0.12:0.22;g.beginPath();g.moveTo(x+r*Math.cos(a),y+r*Math.sin(a));g.lineTo(x+r*(1+l)*Math.cos(a),y+r*(1+l)*Math.sin(a));g.stroke()}
     for(let i=0;i<8;i++){const a=-i*Math.PI/4-tm*0.6;g.fillStyle=GOLD;g.globalAlpha=0.5+0.5*Math.sin(tm*2+i);g.beginPath();g.arc(x+r*0.6*Math.cos(a),y+r*0.6*Math.sin(a),0.7,0,7);g.fill()}g.globalAlpha=1}});
+// ---- Third set (approved in the concept picker): 9 trails and 13 comets. Ids start with c3_ so they never clash.
+{
+const P=(x,y,px,py,tx,ty,L,t,o)=>[x+tx*L*t+px*o,y+ty*L*t+py*o];
+const star4=(x,y,s)=>{g.beginPath();g.moveTo(x,y-s);g.lineTo(x+s*0.22,y-s*0.22);g.lineTo(x+s,y);g.lineTo(x+s*0.22,y+s*0.22);g.lineTo(x,y+s);g.lineTo(x-s*0.22,y+s*0.22);g.lineTo(x-s,y);g.lineTo(x-s*0.22,y-s*0.22);g.closePath();g.fill()};
+const C3T={
+ planes:{name:"Paper Planes",price:60,desc:"A little squadron of folded paper planes.",draw:(x,y,tx,ty,k,tm)=>{const px=-ty,py=tx,L=k*3.6,a=Math.atan2(-ty,-tx);
+   for(let i=0;i<4;i++){const t=0.22+i*0.2,o=Math.sin(tm*2+i*1.6)*k*0.35*(i%2?1:-1),[qx,qy]=P(x,y,px,py,tx,ty,L,t,o),s=k*(0.42-i*0.05);
+     g.save();g.translate(qx,qy);g.rotate(a+Math.sin(tm*2+i*1.6)*0.15);g.globalAlpha=1-i*0.18;
+     g.fillStyle=CREAM;g.beginPath();g.moveTo(s,0);g.lineTo(-s,-s*0.55);g.lineTo(-s*0.55,0);g.closePath();g.fill();
+     g.fillStyle=SHADE;g.beginPath();g.moveTo(s,0);g.lineTo(-s,s*0.55);g.lineTo(-s*0.55,0);g.closePath();g.fill();g.restore()}g.globalAlpha=1}},
+ bubbles:{name:"Bubble Stream",price:70,desc:"Iridescent bubbles that wobble and pop.",draw:(x,y,tx,ty,k,tm)=>{const px=-ty,py=tx,L=k*3.8,r=rnd(9);
+   for(let i=0;i<9;i++){const sp=0.18+r()*0.1,t=(r()+tm*sp)%1,o=(r()-0.5)*k*0.9+Math.sin(tm*3+i)*k*0.12,[qx,qy]=P(x,y,px,py,tx,ty,L,0.12+t*0.88,o),rr=k*(0.12+r()*0.16)*(1+t*0.4);
+     const pop=t>0.93;g.globalAlpha=pop?0:1-t*0.6;const hue=(i*47+tm*40)%360;g.strokeStyle='hsla('+hue+',80%,82%,0.95)';g.lineWidth=1.1;g.beginPath();g.arc(qx,qy,rr,0,7);g.stroke();
+     g.fillStyle='rgba(255,255,255,.75)';g.beginPath();g.arc(qx-rr*0.35,qy-rr*0.35,rr*0.2,0,7);g.fill()}g.globalAlpha=1}},
+ melody:{name:"Melody",price:80,desc:"Music notes bobbing on a stave in your wake.",draw:(x,y,tx,ty,k,tm)=>{const px=-ty,py=tx,L=k*3.6;
+   g.strokeStyle=rgbaHex(CREAM,0.35);g.lineWidth=0.7;for(let s=-2;s<=2;s++){g.beginPath();for(let i=0;i<=16;i++){const t=0.1+i/16*0.9,[qx,qy]=P(x,y,px,py,tx,ty,L,t,s*k*0.13+Math.sin(t*5-tm*2)*k*0.1);i?g.lineTo(qx,qy):g.moveTo(qx,qy)}g.stroke()}
+   for(let i=0;i<4;i++){const t=0.2+i*0.2,bob=Math.sin(tm*3-i*1.3),[qx,qy]=P(x,y,px,py,tx,ty,L,t,bob*k*0.3),s=k*(0.2-i*0.02);
+     g.globalAlpha=1-i*0.18;g.fillStyle=g.strokeStyle=CREAM;g.lineWidth=1.2;g.beginPath();g.ellipse(qx,qy,s*1.2,s*0.85,-0.4,0,7);g.fill();
+     g.beginPath();g.moveTo(qx+s*1.05,qy);g.lineTo(qx+s*1.05,qy-s*3.2);if(i%2)g.quadraticCurveTo(qx+s*2.2,qy-s*2.6,qx+s*1.9,qy-s*1.6);g.stroke()}g.globalAlpha=1}},
+ fireflies:{name:"Firefly Swarm",price:90,desc:"A loose swarm of fireflies following you.",draw:(x,y,tx,ty,k,tm)=>{const px=-ty,py=tx,L=k*3.6,r=rnd(13);
+   for(let i=0;i<9;i++){const t=0.15+r()*0.85,ph=r()*6,o=(r()-0.5)*k*1.6+Math.sin(tm*1.3+ph)*k*0.25,[qx,qy]=P(x,y,px,py,tx,ty,L,t+Math.sin(tm*0.9+ph)*0.05,o),bl=Math.max(0,Math.sin(tm*2.2+ph))**2;
+     g.globalAlpha=0.25+0.75*bl;g.save();g.shadowColor='#d8ff6a';g.shadowBlur=8;g.fillStyle='#e6ff8a';g.beginPath();g.arc(qx,qy,k*0.09*(0.8+0.4*bl),0,7);g.fill();g.restore()}g.globalAlpha=1}},
+ sakura:{name:"Sakura",price:100,desc:"Cherry blossom petals tumbling behind.",draw:(x,y,tx,ty,k,tm)=>{const px=-ty,py=tx,L=k*3.8,r=rnd(17);
+   for(let i=0;i<9;i++){const sp=0.15+r()*0.08,t=(r()+tm*sp)%1,o=(r()-0.5)*k*0.8+Math.sin(tm*2+i)*k*0.25*t,[qx,qy]=P(x,y,px,py,tx,ty,L,0.1+t*0.9,o);
+     g.globalAlpha=1-t*0.7;g.save();g.translate(qx,qy);g.rotate(r()*6+tm*(1+i%3));g.fillStyle=i%3?'#f6b6cf':'#e88fb0';
+     g.beginPath();g.moveTo(0,-k*0.2);g.quadraticCurveTo(k*0.2,-k*0.05,0,k*0.2);g.quadraticCurveTo(-k*0.2,-k*0.05,0,-k*0.2);g.fill();g.restore()}g.globalAlpha=1}},
+ snow:{name:"Snowfall",price:100,desc:"Six-sided snowflakes spinning in the cold.",draw:(x,y,tx,ty,k,tm)=>{const px=-ty,py=tx,L=k*3.6,r=rnd(19);g.strokeStyle='#eef6ff';g.lineCap='round';
+   for(let i=0;i<7;i++){const sp=0.12+r()*0.06,t=(r()+tm*sp)%1,o=(r()-0.5)*k*1.2,[qx,qy]=P(x,y,px,py,tx,ty,L,0.1+t*0.9,o),s=k*(0.18+r()*0.14);
+     g.globalAlpha=1-t*0.7;g.lineWidth=1;g.save();g.translate(qx,qy);g.rotate(tm*(0.8+i*0.1)+i);
+     for(let j=0;j<6;j++){g.beginPath();g.moveTo(0,0);g.lineTo(s,0);g.moveTo(s*0.6,0);g.lineTo(s*0.8,s*0.18);g.moveTo(s*0.6,0);g.lineTo(s*0.8,-s*0.18);g.stroke();g.rotate(Math.PI/3)}g.restore()}g.globalAlpha=1}},
+ pixels:{name:"8-Bit",price:110,desc:"Chunky retro pixels stepping off into the dark.",draw:(x,y,tx,ty,k,tm)=>{const px=-ty,py=tx,L=k*3.8,cols=['#ffd24a','#ff6a6a','#6ad8ff','#8aff7a','#c07aff','#ffa04a'],s=k*0.22,step=Math.floor(tm*6);
+   for(let i=0;i<10;i++){const t=0.12+i*0.09,lvl=((i+step)%3)-1,[qx,qy]=P(x,y,px,py,tx,ty,L,t,lvl*s*1.1);g.globalAlpha=1-i*0.08;g.fillStyle=cols[(i+step)%6];
+     g.fillRect(Math.round((qx-s/2)/2)*2,Math.round((qy-s/2)/2)*2,s,s)}g.globalAlpha=1}},
+ smoke:{name:"Smoke Rings",price:120,desc:"Rings of smoke that widen and fade.",draw:(x,y,tx,ty,k,tm)=>{const px=-ty,py=tx,L=k*3.8,a=Math.atan2(ty,tx);
+   for(let i=0;i<6;i++){const t=((i/6)+tm*0.18)%1,[qx,qy]=P(x,y,px,py,tx,ty,L,0.12+t*0.88,Math.sin(tm+i)*k*0.06),rr=k*(0.12+t*0.6);
+     g.globalAlpha=(1-t)*0.85;g.strokeStyle=CREAM;g.lineWidth=1.2+t;g.beginPath();g.ellipse(qx,qy,rr*0.3,rr,a,0,7);g.stroke()}g.globalAlpha=1}},
+ helix:{name:"Double Helix",price:130,desc:"Two strands winding round with glowing rungs.",draw:(x,y,tx,ty,k,tm)=>{const px=-ty,py=tx,L=k*3.6,N=36,pt=(t,ph)=>P(x,y,px,py,tx,ty,L,t,Math.sin(t*Math.PI*4-tm*3+ph)*k*0.35);
+   for(let i=0;i<=N;i+=3){const t=i/N,[a,b]=pt(t,0),[c,d]=pt(t,Math.PI);g.globalAlpha=(1-t)*0.8*(0.6+0.4*Math.sin(tm*4-i*0.5));g.strokeStyle='#fff1b0';g.lineWidth=1;g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()}
+   for(const [ph,col] of [[0,'#ff8ad8'],[Math.PI,'#7ad8ff']]){g.strokeStyle=col;g.lineWidth=1.8;g.beginPath();for(let i=0;i<=N;i++){const t=i/N,[a,b]=pt(t,ph);g.globalAlpha=1;i?g.lineTo(a,b):g.moveTo(a,b)}g.stroke()}g.globalAlpha=1}}};
+const C3H={
+ crescent:{name:"Crescent",price:40,desc:"A slim crescent moon with a glowing edge.",draw:(x,y,k,tm)=>{const r=k*0.48;g.fillStyle=CREAM;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.fillStyle=NAVY;g.beginPath();g.arc(x+r*(0.42+0.06*Math.sin(tm*0.8)),y-r*0.12,r*0.86,0,7);g.fill();
+   g.strokeStyle=GOLD;g.lineWidth=1.3;g.beginPath();g.arc(x,y,r,0,7);g.stroke()}},
+ icecore:{name:"Ice Core",price:60,desc:"A slowly turning core of blue ice.",draw:(x,y,k,tm)=>{const r=k*0.52,a0=tm*0.3,pt=i=>[x+r*Math.cos(a0+i*Math.PI/3),y+r*Math.sin(a0+i*Math.PI/3)*0.95];
+   const gr=g.createLinearGradient(x-r,y-r,x+r,y+r);gr.addColorStop(0,'#e8f8ff');gr.addColorStop(1,'#7cc4ec');g.fillStyle=gr;g.beginPath();for(let i=0;i<6;i++){const [a,b]=pt(i);i?g.lineTo(a,b):g.moveTo(a,b)}g.closePath();g.fill();
+   g.strokeStyle='#4f9ed0';g.lineWidth=1.1;g.stroke();g.lineWidth=0.6;g.strokeStyle='rgba(255,255,255,.8)';for(const i of [0,2,4]){const [a,b]=pt(i);g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.stroke()}
+   const tw=Math.max(0,Math.sin(tm*2));g.fillStyle='#fff';g.globalAlpha=tw;star4(x-r*0.3,y-r*0.35,r*0.4*tw);g.globalAlpha=1}},
+ neptune:{name:"Neptune",price:70,desc:"Deep-blue ice giant with a dark storm spot.",draw:(x,y,k,tm)=>{const r=k*0.5;g.save();g.beginPath();g.arc(x,y,r,0,7);g.fillStyle='#2a55c8';g.fill();g.clip();
+   for(let i=-3;i<=3;i++){g.fillStyle=i%2?'rgba(120,170,255,.35)':'rgba(20,40,140,.35)';g.fillRect(x-r,y+i*r*0.28-r*0.07,r*2,r*0.14)}
+   const sx=x-r+((tm*0.15)%1)*r*2.6-r*0.3;g.fillStyle='#142a78';g.beginPath();g.ellipse(sx,y+r*0.25,r*0.28,r*0.15,0,0,7);g.fill();
+   g.fillStyle='rgba(255,255,255,.7)';g.beginPath();g.ellipse(sx+r*0.05,y-r*0.05,r*0.18,r*0.04,0,0,7);g.fill();g.restore();
+   g.strokeStyle=GOLD;g.lineWidth=1.3;g.beginPath();g.arc(x,y,r,0,7);g.stroke()}},
+ venus:{name:"Venus",price:70,desc:"A pale gold world wrapped in drifting clouds.",draw:(x,y,k,tm)=>{const r=k*0.5;g.save();g.beginPath();g.arc(x,y,r,0,7);g.fillStyle='#f0d690';g.fill();g.clip();
+   for(let i=-3;i<=3;i++){const o=((tm*0.12+i*0.3)%1)*r*2-r;g.strokeStyle=i%2?'rgba(255,250,225,.75)':'rgba(205,165,80,.55)';g.lineWidth=r*0.16;g.beginPath();
+     for(let xx=-r;xx<=r;xx+=r/6)g.lineTo(x+xx,y+i*r*0.3+Math.sin(xx/r*3+o*2)*r*0.08);g.stroke()}g.restore();
+   g.strokeStyle=GOLD;g.lineWidth=1.3;g.beginPath();g.arc(x,y,r,0,7);g.stroke()}},
+ dandelion:{name:"Dandelion",price:80,desc:"A seed puff that loses a seed now and then.",draw:(x,y,k,tm)=>{const r=k*0.55,n=22,lost=Math.floor(tm*0.7)%n,ph=(tm*0.7)%1;
+   g.fillStyle=SHADE;g.beginPath();g.arc(x,y,r*0.16,0,7);g.fill();g.strokeStyle=CREAM;g.lineWidth=0.7;
+   for(let i=0;i<n;i++){const a=i*2*Math.PI/n+Math.sin(tm*1.5)*0.04;let ex=x+r*Math.cos(a),ey=y+r*Math.sin(a),al=1;
+     if(i==lost){ex+=ph*k*1.2;ey-=ph*k*0.6;al=1-ph}g.globalAlpha=al;
+     g.beginPath();g.moveTo(i==lost?ex-r*0.6*Math.cos(a):x,i==lost?ey-r*0.6*Math.sin(a):y);g.lineTo(ex,ey);g.stroke();
+     for(let j=-1;j<=1;j++){const b=a+j*0.5;g.beginPath();g.moveTo(ex,ey);g.lineTo(ex+r*0.22*Math.cos(b),ey+r*0.22*Math.sin(b));g.stroke()}}g.globalAlpha=1}},
+ binary:{name:"Binary",price:90,desc:"Two stars locked in orbit round each other.",draw:(x,y,k,tm)=>{const a=tm*1.6,d=k*0.3;for(const [o,rr,c] of [[0,k*0.24,CREAM],[Math.PI,k*0.17,'#bfe6ff']]){const bx=x+d*Math.cos(a+o),by=y+d*Math.sin(a+o)*0.6;
+   g.fillStyle=c;g.beginPath();g.arc(bx,by,rr,0,7);g.fill();g.strokeStyle=GOLD;g.lineWidth=1;g.stroke()}}},
+ lantern:{name:"Paper Lantern",price:90,desc:"A warm red lantern with a flickering glow.",draw:(x,y,k,tm)=>{const r=k*0.5,fl=0.85+0.15*Math.sin(tm*9)*Math.sin(tm*5.3);
+   g.save();g.shadowColor='rgba(255,150,60,'+(0.8*fl)+')';g.shadowBlur=12*fl;const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'#ffcf6a');gr.addColorStop(0.5+0.1*fl,'#e8452a');gr.addColorStop(1,'#a8261a');
+   g.fillStyle=gr;g.beginPath();g.ellipse(x,y,r*0.85,r,0,0,7);g.fill();g.restore();
+   g.strokeStyle='rgba(120,20,10,.6)';g.lineWidth=0.8;for(const s of [-0.5,0,0.5]){g.beginPath();g.ellipse(x,y,r*0.85*Math.abs(s)+0.01,r,0,0,7);g.stroke()}
+   g.fillStyle=GOLD;g.fillRect(x-r*0.4,y-r*1.12,r*0.8,r*0.2);g.fillRect(x-r*0.4,y+r*0.92,r*0.8,r*0.2);
+   g.strokeStyle=GOLD;g.lineWidth=1;g.beginPath();g.moveTo(x,y+r*1.12);g.lineTo(x+Math.sin(tm*2)*r*0.15,y+r*1.5);g.stroke()}},
+ hourglass:{name:"Hourglass",price:100,desc:"Sand trickling through a brass-framed glass.",draw:(x,y,k,tm)=>{const w=k*0.42,h=k*0.6,p=(tm*0.25)%1,flip=Math.floor(tm*0.25)%2;
+   g.save();g.translate(x,y);if(flip)g.rotate(Math.PI);
+   g.fillStyle='#e8c87a';g.beginPath();g.moveTo(-w*0.85*(1-p),-h*0.15-h*0.7*(1-p));g.lineTo(w*0.85*(1-p),-h*0.15-h*0.7*(1-p));g.lineTo(0,-h*0.08);g.closePath();g.fill();
+   g.beginPath();g.moveTo(-w*0.85,h*0.85);g.lineTo(w*0.85,h*0.85);g.lineTo(w*0.85*(1-p*0.6),h*0.85-h*0.55*p);g.lineTo(-w*0.85*(1-p*0.6),h*0.85-h*0.55*p);g.closePath();g.fill();
+   g.strokeStyle='#e8c87a';g.lineWidth=1;g.beginPath();g.moveTo(0,-h*0.08);g.lineTo(0,h*0.85);g.stroke();
+   g.strokeStyle=CREAM;g.lineWidth=1.2;g.beginPath();g.moveTo(-w,-h);g.lineTo(w,-h);g.lineTo(w*0.1,0);g.lineTo(w,h);g.lineTo(-w,h);g.lineTo(-w*0.1,0);g.closePath();g.stroke();
+   g.strokeStyle=GOLD;g.lineWidth=2;g.beginPath();g.moveTo(-w*1.2,-h);g.lineTo(w*1.2,-h);g.moveTo(-w*1.2,h);g.lineTo(w*1.2,h);g.stroke();g.restore()}},
+ solarflare:{name:"Solar Flare",price:110,desc:"A fierce little sun throwing off flares.",draw:(x,y,k,tm)=>{const r=k*0.36;g.strokeStyle='#ffb040';g.lineCap='round';
+   for(let i=0;i<12;i++){const a=i*Math.PI/6+tm*0.3,l=r*(1.45+0.3*Math.sin(tm*7+i*2.3));g.lineWidth=1.4;g.beginPath();g.moveTo(x+r*1.05*Math.cos(a),y+r*1.05*Math.sin(a));g.lineTo(x+l*Math.cos(a),y+l*Math.sin(a));g.stroke()}
+   const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,'#fff1b0');gr.addColorStop(1,'#ff9a2a');g.save();g.shadowColor='#ffa030';g.shadowBlur=8;g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.restore()}},
+ sputnik:{name:"Sputnik",price:110,desc:"A polished probe trailing four antennae.",draw:(x,y,k,tm)=>{const r=k*0.36;g.strokeStyle=CREAM;g.lineWidth=1;
+   for(let i=0;i<4;i++){const a=Math.PI*0.78+(i-1.5)*0.22+Math.sin(tm*2+i)*0.04;g.beginPath();g.moveTo(x+r*0.8*Math.cos(a),y+r*0.8*Math.sin(a));g.lineTo(x+k*1.3*Math.cos(a),y+k*1.3*Math.sin(a));g.stroke()}
+   const gr=g.createRadialGradient(x-r*0.4,y-r*0.4,0,x,y,r);gr.addColorStop(0,'#ffffff');gr.addColorStop(1,'#9aa6b8');g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill();
+   g.strokeStyle=GOLD;g.lineWidth=1;g.stroke();if(Math.sin(tm*4)>0){g.fillStyle='#ff4a4a';g.beginPath();g.arc(x+r*0.2,y-r*0.1,r*0.16,0,7);g.fill()}}},
+ balance:{name:"Balance",price:120,desc:"Light and shadow turning slowly round each other.",draw:(x,y,k,tm)=>{const r=k*0.48,a=tm*0.7;g.save();g.translate(x,y);g.rotate(a);
+   g.fillStyle=CREAM;g.beginPath();g.arc(0,0,r,0,7);g.fill();g.fillStyle='#0a0f1c';g.beginPath();g.arc(0,0,r,-Math.PI/2,Math.PI/2);g.arc(0,r/2,r/2,Math.PI/2,-Math.PI/2,true);g.arc(0,-r/2,r/2,Math.PI/2,-Math.PI/2);g.fill();
+   g.fillStyle=CREAM;g.beginPath();g.arc(0,r/2,r*0.14,0,7);g.fill();g.fillStyle='#0a0f1c';g.beginPath();g.arc(0,-r/2,r*0.14,0,7);g.fill();g.restore();
+   g.strokeStyle=GOLD;g.lineWidth=1.3;g.beginPath();g.arc(x,y,r,0,7);g.stroke()}},
+ crystal:{name:"Crystal Ball",price:130,desc:"A seer's orb with mist swirling inside.",draw:(x,y,k,tm)=>{const r=k*0.5;g.fillStyle=GOLD;g.beginPath();g.moveTo(x-r*0.6,y+r*1.15);g.lineTo(x+r*0.6,y+r*1.15);g.lineTo(x+r*0.4,y+r*0.8);g.lineTo(x-r*0.4,y+r*0.8);g.fill();
+   g.save();g.beginPath();g.arc(x,y,r,0,7);const gr=g.createRadialGradient(x-r*0.3,y-r*0.3,0,x,y,r);gr.addColorStop(0,'#d8c8ff');gr.addColorStop(1,'#4a2f9a');g.fillStyle=gr;g.fill();g.clip();
+   g.strokeStyle='rgba(230,220,255,.75)';g.lineWidth=1.2;for(let j=0;j<2;j++){g.beginPath();for(let i=0;i<=40;i++){const a=i/40*Math.PI*3+tm*1.2+j*Math.PI,rr=r*0.8*i/40;i?g.lineTo(x+rr*Math.cos(a),y+rr*Math.sin(a)*0.8):g.moveTo(x,y)}g.stroke()}g.restore();
+   g.strokeStyle=GOLD;g.lineWidth=1.2;g.beginPath();g.arc(x,y,r,0,7);g.stroke();g.fillStyle='rgba(255,255,255,.8)';g.beginPath();g.ellipse(x-r*0.35,y-r*0.45,r*0.2,r*0.1,-0.6,0,7);g.fill()}},
+ mirrorball:{name:"Mirror Ball",price:150,desc:"A disco ball scattering little glints.",draw:(x,y,k,tm)=>{const r=k*0.5;g.save();g.beginPath();g.arc(x,y,r,0,7);g.fillStyle='#8f9ab0';g.fill();g.clip();const s=r/3.2,off=(tm*s*1.5)%s;
+   for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++){const cx=x+i*s+off,cy=y+j*s,lt=0.5+0.5*Math.sin(i*1.7+j*2.3+tm*3);g.fillStyle='rgba(235,240,255,'+(0.35+0.6*lt)+')';g.fillRect(cx-s*0.42,cy-s*0.42,s*0.84,s*0.84)}g.restore();
+   g.strokeStyle=GOLD;g.lineWidth=1.2;g.beginPath();g.arc(x,y,r,0,7);g.stroke();
+   g.fillStyle='#fff';for(let i=0;i<3;i++){const tw=Math.max(0,Math.sin(tm*2.5+i*2.1));if(tw>0){const a=i*2.1+0.5;star4(x+k*0.95*Math.cos(a),y+k*0.95*Math.sin(a),k*0.22*tw)}}}}};
+TRAILS.push(...Object.entries(C3T).map(([id,t])=>({id:'c3_'+id,...t})));
+HEADS.push(...Object.entries(C3H).map(([id,h])=>({id:'c3_'+id,...h})));
+}
 const headOwned=id=>id=='classic'||(id==SPECIAL?specialOwned(store):store.get('head.'+id,0)==1);
 const headFor=pid=>{const st=storeFor(pid),h=HEADS[st.get('headEq',0)];return h&&(h.id=='classic'||(h.id==SPECIAL?specialOwned(st):st.get('head.'+h.id,0)==1))?h.id:'classic'};
 const trailFor=pid=>{const st=storeFor(pid),t=TRAILS[st.get('trailEq',0)];return t&&!t.retired&&(t.id=='classic'||(t.id==SPECIAL?specialOwned(st):st.get('trail.'+t.id,0)==1))?t.id:'classic'};
