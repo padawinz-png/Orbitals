@@ -59,6 +59,7 @@ Every term the game uses, with a one-line meaning.
 ## Currency and shop
 - **Coins**: the in-game currency. You earn 1 coin the first time you solve each stage, plus achievement rewards.
 - **Shop**: the bag icon.
+- **Shop releases**: the shop starts with the 3 cheapest comets and trails (`SHOP_STARTER`). Each completed galaxy adds the next comet and the next trail in price order, shown on a "Galaxy N rewards" card after the galaxy-complete flight. Items you own stay in your inventory either way.
 - **Hint refill**: costs 5 coins.
 - **Undo refill**: costs 3 coins.
 - **Comets**: comet head cosmetics. Classic is free. Prices are scaled so buying everything (trails and comets) takes about 1,000 stages of earnings, 3,630 coins in total.

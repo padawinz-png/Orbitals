@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="116">
+<meta name="content-version" content="117">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -74,6 +74,12 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 @keyframes burst{from{transform:translate(0,-50%) scale(.4);opacity:1}to{transform:translate(var(--dx),calc(-50% + var(--dy))) scale(1.2);opacity:0}}
 #ach .top{margin:0 2px 14px}#ach .bar.big{height:10px;border-radius:5px}#ach .bar i{transition:width .4s}#ach .tn{text-align:center;font-size:12px;color:var(--uL);margin-top:5px}
 #ach .close{display:block;width:100%;margin-top:6px;padding:10px;font:14px Georgia,serif;background:var(--uL);color:var(--uB);border:0;border-radius:6px}
+#newShop{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,10,22,.78)}
+#newShop .box{background:var(--uB);border:1.5px solid var(--uL);border-radius:12px;padding:16px;width:min(320px,88vw);color:var(--uC);font:14px Georgia,serif;text-align:center}
+#newShop .step{font-size:11px;letter-spacing:.12em;color:rgba(var(--uLr),.7)}#newShop h3{margin:4px 0 10px;color:var(--uL);font-weight:normal;font-size:22px}
+#newShop canvas{position:static;display:block;width:100%;height:auto;aspect-ratio:300/110;border:1px solid rgba(var(--uLr),.25);border-radius:10px;margin:0 0 4px}
+#newShop .nm{margin:0 0 12px;font-size:13px}#newShop .nm b{color:var(--uL);font-weight:normal}#newShop .nm span{color:rgba(var(--uCr),.7);font-style:italic}
+#newShop button{width:100%;padding:11px;font:15px Georgia,serif;border-radius:6px;margin-top:6px}#newShop .next{border:0;background:var(--uL);color:var(--uB)}#newShop .close{background:transparent;border:1px solid var(--uL);color:var(--uL)}
 #galDone{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,10,22,.78)}
 #galDone .box{background:var(--uB);border:1.5px solid var(--uL);border-radius:12px;padding:16px;width:min(320px,88vw);color:var(--uC);font:14px Georgia,serif;text-align:center}
 #galDone .step{font-size:11px;letter-spacing:.12em;color:rgba(var(--uLr),.7)}
@@ -274,6 +280,10 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <canvas id="gdPv" width="900" height="330"></canvas>
 <p id="gdText"></p>
 <button class="next" id="gdGo">Travel to next galaxy</button>
+</div></div>
+<div id="newShop"><div class="box">
+<div class="step" id="nsStep">NEW IN THE SHOP</div><h3 id="nsTitle"></h3><div id="nsList"></div>
+<button class="next" id="nsShop">Open the shop</button><button class="close" id="nsClose">Continue</button>
 </div></div>
 <div id="tut"><div class="box">
 <div class="step" id="tutStep"></div><h3 id="tutTitle"></h3>
@@ -2394,6 +2404,13 @@ const anyNewHead=()=>HEADS.some(h=>headIsNew(h.id));
 // display order: cheapest first (Classic, free, leads); keeps each item's original index for saving
 // Comet screen: owned items first, each group still by price
 const ownedFirst=(list,own)=>list.filter(([x])=>own(x.id)).concat(list.filter(([x])=>!own(x.id)));
+// Shop releases: the shop starts with the SHOP_STARTER cheapest comets and trails, and every completed galaxy
+// adds the next comet and the next trail (in price order). Owned items always stay in the inventory.
+const SHOP_STARTER=3;
+const shopQueue=arr=>byPrice(arr).filter(([x])=>x.id!='classic'&&!x.special&&x.price);
+const shopReleased=()=>SHOP_STARTER+galaxiesDone();
+const headInShop=id=>{const q=shopQueue(HEADS),k=q.findIndex(([h])=>h.id==id);return k>=0&&k<shopReleased()};
+const trailInShop=id=>{const q=shopQueue(TRAILS),k=q.findIndex(([t])=>t.id==id);return k>=0&&k<shopReleased()};
 const byPrice=arr=>arr.map((x,i)=>[x,i]).filter(([x])=>!x.retired).sort((a,b)=>(a[0].special?1e9:a[0].price)-(b[0].special?1e9:b[0].price)||a[1]-b[1]);
 const trailOwned=id=>id=='classic'||(id==SPECIAL?specialOwned(store):store.get('trail.'+id,0)==1&&!TRAILS.find(t=>t.id==id)?.retired);
 const equippedTrail=()=>{const id=TRAILS[store.get('trailEq',0)]?TRAILS[store.get('trailEq',0)].id:'classic';return trailOwned(id)?id:'classic'};
@@ -2809,12 +2826,13 @@ function renderShop(){showShopTab();
 function renderTrails(){
   const eq=equippedTrail(),el=document.getElementById('trailList');
   // the shop only sells trails; equipping happens on the Comet screen. Classic is free, so it isn't listed.
-  el.innerHTML=byPrice(TRAILS).map(([t,i])=>{if(t.id=='classic'||t.special||trailOwned(t.id))return ''; // bought trails leave the shop
+  el.innerHTML=byPrice(TRAILS).map(([t,i])=>{if(t.id=='classic'||t.special||trailOwned(t.id)||!trailInShop(t.id))return ''; // bought trails leave the shop
 const own=trailOwned(t.id),on=eq==t.id;
     return '<div class="it"><canvas class="pv" data-t="'+t.id+'" width="192" height="120"></canvas><div style="flex:1"><div class="t">'+t.name+'</div><div class="d">'+t.desc+(!own&&coins()<t.price?'<br><i>Not enough coins</i>':'')+'</div></div>'+
       (own?'<button class="eq" disabled>'+(on?'Equipped':'Owned')+'</button>'
           :'<button class="buy tb" data-i="'+i+'"'+(coins()>=t.price?'':' disabled')+'><span class="coin"></span>'+t.price+'</button>')+'</div>'}).join('');
-  if(!el.innerHTML.trim())el.innerHTML='<div class="done">✦ All trails collected</div>';
+  if(!el.innerHTML.trim())el.innerHTML='<div class="done">'+(shopReleased()<shopQueue(TRAILS).length?'Complete a galaxy to bring a new trail to the shop':'✦ All trails collected')+'</div>';
+  else if(shopReleased()<shopQueue(TRAILS).length)el.innerHTML+='<div class="done"><i>Each galaxy you complete brings a new trail</i></div>';
   // small previews, drawn with the game's own comet code
   drawTrailPreviews();
   if(0)el.querySelectorAll('canvas.pv').forEach(c=>{const saved=g;g=c.getContext('2d');g.setTransform(3,0,0,3,0,0);g.fillStyle=NAVY;g.fillRect(0,0,64,40);
@@ -2825,12 +2843,13 @@ const own=trailOwned(t.id),on=eq==t.id;
 }
 function renderHeads(){
   const eq=equippedHead(),el=document.getElementById('headList');
-  el.innerHTML=byPrice(HEADS).map(([h,i])=>{if(h.id=='classic'||h.special||headOwned(h.id))return ''; // bought comets leave the shop
+  el.innerHTML=byPrice(HEADS).map(([h,i])=>{if(h.id=='classic'||h.special||headOwned(h.id)||!headInShop(h.id))return ''; // bought comets leave the shop
 const own=headOwned(h.id),on=eq==h.id;
     return '<div class="it"><canvas class="pv" data-h="'+h.id+'" width="192" height="120"></canvas><div style="flex:1"><div class="t">'+h.name+'</div><div class="d">'+(h.set?h.set+' · ':'')+h.desc+(!own&&coins()<h.price?'<br><i>Not enough coins</i>':'')+'</div></div>'+
       (own?'<button class="eq" disabled>'+(on?'Equipped':'Owned')+'</button>'
           :'<button class="buy hb" data-i="'+i+'"'+(coins()>=h.price?'':' disabled')+'><span class="coin"></span>'+h.price+'</button>')+'</div>'}).join('');
-  if(!el.innerHTML.trim())el.innerHTML='<div class="done">✦ All comets collected</div>';
+  if(!el.innerHTML.trim())el.innerHTML='<div class="done">'+(shopReleased()<shopQueue(HEADS).length?'Complete a galaxy to bring a new comet to the shop':'✦ All comets collected')+'</div>';
+  else if(shopReleased()<shopQueue(HEADS).length)el.innerHTML+='<div class="done"><i>Each galaxy you complete brings a new comet</i></div>';
   el.querySelectorAll('canvas.pv').forEach(drawPv);
   el.querySelectorAll('.hb').forEach(b=>b.onclick=()=>{const h=HEADS[+b.dataset.i];if(headOwned(h.id)||coins()<h.price)return;
     addCoins(-h.price);store.set('head.'+h.id,1);store.set('headNew.'+h.id,1);coinPop=performance.now();renderShop();draw();showToast(h.name+' bought',2000);checkAchievements()});
@@ -2839,7 +2858,7 @@ function drawTrailPreviews(){
   document.querySelectorAll('#trailList canvas.pv,#headList canvas.pv').forEach(drawPv)}
 // Idle trail animation: redraw ~20 times a second, only while the page is visible and nothing else is
 // animating. With a pop-up open the board is paused; the shop animates just its previews.
-const popupOpen=()=>['pcard','tut','dbg','lb','ach','shop','ad','custom','settings','stages'].some(id=>getComputedStyle(document.getElementById(id)).display!='none');
+const popupOpen=()=>['newShop','pcard','tut','dbg','lb','ach','shop','ad','custom','settings','stages'].some(id=>getComputedStyle(document.getElementById(id)).display!='none');
 let lastTrailFrame=0;
 (function trailLoop(now){requestAnimationFrame(trailLoop);
   if(document.hidden||now-lastTrailFrame<50)return;lastTrailFrame=now;
@@ -3047,7 +3066,25 @@ function openGalaxyDone(preview){const gal=isTest(level)?0:Math.floor(level/PER_
       document.getElementById('gdRes').textContent=th.name;document.getElementById('gdText').textContent='Galaxy '+roman(ng+1)+' is uncharted. Five new stages are waiting.';document.getElementById('gdGo').textContent='Arriving…'}
     requestAnimationFrame(lp)};requestAnimationFrame(lp)}
 document.getElementById('gdGo').onclick=()=>{if(gdFly)return;gdFly=performance.now();const go=document.getElementById('gdGo');go.disabled=true;go.textContent='Travelling…';
-  setTimeout(()=>{gdEl.style.display='none';if(gdNext>=0)load(gdNext);else draw()},(GD.inB+GD.hold)*1000)};
+  const gal=isTest(level)?0:Math.floor(level/PER_GALAXY),prev=gdNext<0;
+  setTimeout(()=>{gdEl.style.display='none';if(gdNext>=0)load(gdNext);else draw();showNewShop(gal,prev)},(GD.inB+GD.hold)*1000)};
+// After the galaxy-complete flight: the comet and trail this galaxy brought to the shop.
+// k = position in the release queue. A real completion shows it once (shopSeen remembers how many were shown);
+// the debug preview always shows what the current galaxy brings.
+const nsEl=document.getElementById('newShop');let nsLoop=0;
+function showNewShop(gal,preview){let k;
+  if(preview)k=SHOP_STARTER+gal;
+  else{const rel=shopReleased(),seen=Math.max(SHOP_STARTER,store.get('shopSeen',SHOP_STARTER));if(rel<=seen)return;store.set('shopSeen',rel);k=rel-1}
+  const h=shopQueue(HEADS)[k],t=shopQueue(TRAILS)[k];if(!h&&!t)return;
+  document.getElementById('nsTitle').textContent='Galaxy '+roman(gal+1)+' rewards';
+  const it=(x,kind)=>'<canvas width="900" height="330" data-k="'+kind+'" data-id="'+x.id+'"></canvas><div class="nm"><b>'+x.name+'</b> <span>· new '+kind+' · '+x.price+' coins</span></div>';
+  document.getElementById('nsList').innerHTML=(h?it(h[0],'comet'):'')+(t?it(t[0],'trail'):'');
+  nsEl.style.display='flex';const me=++nsLoop;
+  const lp=()=>{if(nsEl.style.display!='flex'||me!=nsLoop)return;
+    nsEl.querySelectorAll('canvas').forEach(c=>drawBigPreview(c,c.dataset.k=='trail'?c.dataset.id:'classic',c.dataset.k=='comet'?c.dataset.id:'classic'));requestAnimationFrame(lp)};lp()}
+document.getElementById('nsClose').onclick=()=>hide(nsEl);
+document.getElementById('nsShop').onclick=()=>{nsEl.style.display='none';openShop()};
+nsEl.addEventListener('click',e=>{if(e.target==nsEl)hide(nsEl)});
 function drawBigPreview(c,trailId,headId,fly,opt){opt=opt||{};const saved=g;g=c.getContext('2d');g.setTransform(3,0,0,3,0,0);
   {const lg=g.createLinearGradient(0,0,0,110);lg.addColorStop(0,T.bgTop);lg.addColorStop(1,T.bg);g.fillStyle=lg;g.fillRect(0,0,300,110)}
   // particles streaming past, in the current galaxy's colours: the comet looks like it's flying
