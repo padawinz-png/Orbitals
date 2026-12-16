@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="38">
+<meta name="content-version" content="39">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -742,9 +742,9 @@ const ACHIEVEMENTS=[
    progress:()=>store.get('totalPushes',0)},
   {id:'stargazer',icon:'✧',name:'Stargazer',desc:'Reach every galaxy and see all its skies.',goal:Math.ceil(LEVELS.length/PER_GALAXY),reward:50,
    progress:()=>Math.min(Math.ceil(LEVELS.length/PER_GALAXY),Math.floor(Math.max(unlocked,store.get('unlocked',0))/PER_GALAXY)+1)},
-  {id:'astronomer',icon:'☄',name:'Astronomer',desc:'Every 100 different charts completed. Grows as new charts arrive.',step:100,tiers:Infinity,reward:25,
+  {id:'astronomer',icon:'☄',name:'Astronomer',desc:'Every 100 different charts completed.',step:100,tiers:Infinity,reward:25,
    progress:solvedCount},
-  {id:'surveyor',icon:'◎',name:'Orbit Surveyor',desc:'Every 100 orbits charted. Each chart adds its rings the first time you complete it.',step:100,tiers:Infinity,reward:20,
+  {id:'surveyor',icon:'◎',name:'Orbit Surveyor',desc:'Every 100 orbits charted.',step:100,tiers:Infinity,reward:20,
    progress:orbitsCharted},
   {id:'galaxies',icon:'✺',name:'Galaxy Voyager',desc:'Every 5 galaxies you complete.',step:5,tiers:Math.floor(Math.ceil(LEVELS.length/PER_GALAXY)/5),reward:25,progress:galaxiesDone},
 ];
