@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="30">
+<meta name="content-version" content="31">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -758,7 +758,7 @@ function renderAch(){
       // named by rank: Cartographer I, II, III… The title shows the next rank to claim or earn.
       title=a.name+' '+roman(Math.min(cl+1,a.tiers));
       head='<span style="color:#d9b56a">'+a.reward+' coins per rank</span>';
-      foot=(r>=a.tiers?'<div class="n">'+(done?'All ranks claimed ✓':'All ranks reached')+'</div>':'<div class="n">'+inTier+' / '+a.step+' to '+a.name+' '+roman(r+1)+'</div>')+
+      foot=(r>=a.tiers?'<div class="n">'+(done?'All ranks claimed ✓':'All ranks reached')+'</div>':'<div class="n">'+inTier+' / '+a.step+' to next rank</div>')+
         (pend?'<button class="claim" data-id="'+a.id+'">Claim '+a.name+' '+roman(cl+1)+' · '+a.reward+' coins</button>'+(pend>1?'<div class="n">'+pend+' ranks ready</div>':''):'')}
     else{const n=Math.min(a.progress(),a.goal),st=store.get('ach.'+a.id,0);done=st==2;bar=100*n/a.goal;
       head='<span style="color:#d9b56a">Reward: '+a.reward+' coins</span>';
