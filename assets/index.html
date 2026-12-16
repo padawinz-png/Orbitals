@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="123">
-<meta name="min-app-version" content="2">
+<meta name="content-version" content="124">
+<meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
 :root{--uL:#d9b56a;--uB:#101b33;--uC:#efe3c2;--uB2:#0b1428;--uLr:217,181,106;--uCr:239,227,194}
@@ -212,6 +212,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <canvas id="c"></canvas>
 <div id="dbg"><div class="box">
 <button class="xbtn" aria-label="Close">×</button><h3>Debug menu</h3><div class="sub" id="dbgInfo"></div>
+<button data-a="buzztest">Test vibration</button>
 <button id="dbgStatsBtn">Game stats</button>
 <div id="dbgStats" style="display:none"></div>
 <button data-a="checkupd">Check for update now</button>
@@ -2700,6 +2701,9 @@ document.getElementById('dbgStatsBtn').onclick=e=>{e.stopPropagation();const el=
 document.querySelectorAll('.xbtn').forEach(x=>x.onclick=e=>{e.stopPropagation();x.closest('.box').querySelector('.close').click()});
 dbg.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(e.target==dbg){closeDbg();return}if(!a)return;closeDbg();
   if(a=='checkupd')checkUpdateNow();
+  else if(a=='buzztest'){const v=appVer(),has=window.Android&&Android.haptic;
+    if(has){try{Android.haptic()}catch(e){}}else if(navigator.vibrate)navigator.vibrate(60);
+    showToast(!window.Android?'Browser: vibration only where the browser allows it':!has?'App v'+v+' can\'t vibrate. Install app v5: tap Download on the update banner.':(v<5?'App v'+v+': if you felt nothing, install app v5.':'Vibration sent (app v'+v+').')+(setting('haptics')?'':' Moves won\'t vibrate: the Vibration setting is off.'),4500)}
   else if(a=='complete')completeNow();
   else if(a=='autosolve'){load(level);autoSolve()}
   else if(a=='unlock'){unlocked=LEVELS.length-1;store.set('unlocked',unlocked);store.set('unlockAll',1);draw();showToast('All stages unlocked')}

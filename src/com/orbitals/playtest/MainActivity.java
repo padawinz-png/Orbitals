@@ -56,10 +56,20 @@ public class MainActivity extends Activity {
         showBest();
     }
 
-    /** Light haptic tick, ignoring the system 'touch feedback' switch only where Android allows it. */
+    /** A short, light buzz of the vibration motor (finger feedback for a move). Uses the Vibrator directly,
+     *  so it works even when the phone's own "touch vibration" setting is off. */
     void tick() {
-        web.performHapticFeedback(android.view.HapticFeedbackConstants.KEYBOARD_TAP,
-            android.view.HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
+        try {
+            android.os.Vibrator v = (android.os.Vibrator) getSystemService(VIBRATOR_SERVICE);
+            if (v == null || !v.hasVibrator()) return;
+            if (android.os.Build.VERSION.SDK_INT >= 26) {
+                // VibrationEffect.createOneShot(18 ms, amplitude 90), by reflection: the build uses the API 23 SDK
+                Class<?> ve = Class.forName("android.os.VibrationEffect");
+                Object effect = ve.getMethod("createOneShot", long.class, int.class).invoke(null, 18L, 90);
+                v.getClass().getMethod("vibrate", ve).invoke(v, effect);
+            } else
+                v.vibrate(18);
+        } catch (Exception ignored) { }
     }
 
     /** Loads whichever page is newest: the one in the APK or the downloaded one. */
