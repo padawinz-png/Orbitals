@@ -4,11 +4,12 @@ import sys
 out=sys.argv[3] if len(sys.argv)>3 else 'results.jsonl';done={}
 if os.path.exists(out):
     for l in open(out):d=json.loads(l);done[d['stage']]=d
-seen={' '.join(d['rings']) for d in done.values()}|{' '.join(json.loads(l)['rings']) for l in open('results.jsonl')}
+seen={' '.join(d['rings']) for d in done.values()}|{' '.join(json.loads(l)['rings']) for f in ('results.jsonl','results2.jsonl') for l in open(f)}
 def cfgs(t,g):
     if g>=41:
         return {4:[(5,14,4,26),(5,12,5,26),(6,12,4,28)],5:[(6,12,4,26),(6,12,5,30),(6,12,4,24)],
-                6:[(5,14,5,28),(6,12,5,30),(5,14,4,24)],7:[(6,12,5,30),(6,12,4,26),(6,14,4,32)]}[(g-1)//10]
+                6:[(5,14,5,28),(6,12,5,30),(5,14,4,24)],7:[(6,12,5,30),(6,12,4,26),(6,14,4,32)],
+                8:[(6,12,5,30),(6,14,4,32),(6,12,4,26)],9:[(6,14,4,32),(6,12,5,30),(6,14,5,34)]}[(g-1)//10]
     if t<=100: c=[(4,14,4,18),(5,12,4,22),(4,12,4,14)]
     elif t<=120: c=[(5,12,4,22),(5,14,4,24),(4,14,4,18)]
     else: c=[(5,14,4,24),(5,12,4,22),(5,14,4,26)]
