@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="32">
+<meta name="content-version" content="33">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -227,7 +227,8 @@ applyTheme(0);
 const cv=document.getElementById('c'), g=cv.getContext('2d');
 let W=0,H=0,DPR=1;
 let level=0,R,S,wall,target,moon,pr,ps,moves,pushes,won,lastDir=0,undo=[];
-let anim=null; const ANIM_MS=110; let hint=null, toast=null, solving=null, cheated=false, autoSolved=false, perfectNow=false, coinPop=0;
+let anim=null; const ANIM_MS=110; let usedUndo=false, usedHint=false;
+let hint=null, toast=null, solving=null, cheated=false, autoSolved=false, perfectNow=false, coinPop=0;
 const coins=()=>store.get('coins',0);
 function addCoins(n){store.set('coins',coins()+n)}
 let cx,cy,sunR,gap; let btns=[], dbgBtn=null, lbBtn=null, achBtn=null, shopBtn=null;
@@ -250,7 +251,7 @@ function load(i){
   for(let r=1;r<=R;r++)for(let s=0;s<S;s++){const ch=L[r-1][s];
     wall[r][s]=ch=='#'; target[r][s]='o*+'.includes(ch); moon[r][s]='$*'.includes(ch);
     if(ch=='@'||ch=='+'){pr=r;ps=s}}
-  moves=pushes=0;won=false;undo=[];anim=null;lastDir=0;hint=null;stopSolve();cheated=false;autoSolved=false;
+  moves=pushes=0;won=false;undo=[];anim=null;lastDir=0;hint=null;stopSolve();cheated=false;autoSolved=false;usedUndo=false;usedHint=false;
   store.set('level',i); draw();
 }
 const snap=()=>({pr,ps,moves,pushes,lastDir,moon:moon.map(a=>a.slice())});
@@ -264,7 +265,7 @@ function tryMove(d){
   const before=snap(); let mv=null;
   if(moon[nr][ns]){const [mr,ms]=stepCell(nr,ns,d);
     if(!free(mr,ms)||moon[mr][ms])return;
-    moon[nr][ns]=false;moon[mr][ms]=true;mv={r:mr,s:ms,fr:nr,fs:ns};pushes++}
+    moon[nr][ns]=false;moon[mr][ms]=true;mv={r:mr,s:ms,fr:nr,fs:ns};pushes++;store.set('totalPushes',store.get('totalPushes',0)+1)}
   undo.push(before);hint=null;
   anim={t0:performance.now(),fr:pr,fs:ps,moon:mv};
   pr=nr;ps=ns;moves++;lastDir=d;store.set('totalMoves',store.get('totalMoves',0)+1);
@@ -356,7 +357,7 @@ function doHint(){
   if(path===null){showToast('Stuck: no solution from here. Undo or Restart.',3500);return}
   if(!path.length)return;
   const d=path[0],[r,s]=stepCell(pr,ps,d);
-  hint={r,s,d,t0:performance.now(),left:path.length};store.set('hint'+level,1);
+  hint={r,s,d,t0:performance.now(),left:path.length};store.set('hint'+level,1);usedHint=true;
   showToast('Hint: move '+DIRNAME[d],3000);
   (function pulse(){if(hint){draw();requestAnimationFrame(pulse)}})();
 }
@@ -380,6 +381,7 @@ function checkWin(){
   setTimeout(checkAchievements,0);
   // a perfect orbit: solved in the fewest moves possible (debug auto-solve counts, Complete doesn't)
   perfectNow=false;
+  if(!cheated||autoSolved){if(!usedUndo)store.set('steady'+level,1);if(!usedHint)store.set('nohint'+level,1)}
   if((!cheated||autoSolved)&&SOLUTIONS[level]&&moves<=SOLUTIONS[level].length){perfectNow=!store.get('perfect'+level,0);store.set('perfect'+level,1);checkAchievements()}
   // Solving a chart yourself gives its hint back (debug solves don't count).
   if(!cheated)resetAids(level);
@@ -569,7 +571,7 @@ function onTap(x,y){
 function button(i){
   if(i==0&&level>0)load(level-1);
   else if(i==1){if(undosLeft(level)==0){adOffer('undo');return}
-    if(undo.length){stopSolve();restore(undo.pop());if(!premiumUndo())store.set('undo'+level,store.get('undo'+level,0)+1);draw()}}
+    if(undo.length){stopSolve();restore(undo.pop());usedUndo=true;if(!premiumUndo())store.set('undo'+level,store.get('undo'+level,0)+1);draw()}}
   else if(i==2)doHint();
   else if(i==3)load(level);
   else if(i==4&&level<Math.min(unlocked,LEVELS.length-1))load(level+1)}
@@ -597,7 +599,7 @@ dbg.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if
   else if(a=='unlock'){unlocked=LEVELS.length-1;store.set('unlocked',unlocked);draw();showToast('All charts unlocked')}
   else if(a=='givehint'){resetAids(level);draw();showToast('Hint and undos refilled')}
   else if(a=='unpremium'){LS.set('orbitals.premiumUndo','0');draw();showToast('Unlimited undos removed')}
-  else if(a=='reset'){unlocked=0;store.set('unlocked',0);LEVELS.forEach((L,i)=>{resetAids(i);store.set('solved'+i,0)});store.set('totalMoves',0);store.set('coins',0);LEVELS.forEach((L,i)=>store.set('perfect'+i,0));ACHIEVEMENTS.forEach(a=>{store.set('ach.'+a.id,0);store.set('ach.'+a.id+'.claimed',0);store.set('ach.'+a.id+'.seen',0)});load(0);showToast('Progress reset')}});
+  else if(a=='reset'){unlocked=0;store.set('unlocked',0);LEVELS.forEach((L,i)=>{resetAids(i);store.set('solved'+i,0)});store.set('totalMoves',0);store.set('coins',0);LEVELS.forEach((L,i)=>{store.set('perfect'+i,0);store.set('steady'+i,0);store.set('nohint'+i,0)});store.set('totalPushes',0);ACHIEVEMENTS.forEach(a=>{store.set('ach.'+a.id,0);store.set('ach.'+a.id+'.claimed',0);store.set('ach.'+a.id+'.seen',0)});load(0);showToast('Progress reset')}});
 
 // ---- updates (called by the app)
 const upd=document.getElementById('upd');
@@ -720,12 +722,21 @@ document.getElementById('lbAdd').onclick=()=>{const inp=document.getElementById(
 // ---- achievements (per player). Add more entries here later.
 // One-time achievements have goal+reward. Tiered (repeating) ones have step+tiers+reward:
 // every `step` of progress unlocks one tier that can be claimed for `reward` coins.
+const countFlag=f=>{let n=0;for(let i=0;i<LEVELS.length;i++)if(store.get(f+i,0))n++;return n};
 const solvedCount=()=>{let n=0;for(let i=0;i<LEVELS.length;i++)if(store.get('solved'+i,0))n++;return n};
 const galaxiesDone=()=>{let n=0;for(let g=0;g*PER_GALAXY<LEVELS.length;g++){let all=true;for(let k=0;k<PER_GALAXY&&g*PER_GALAXY+k<LEVELS.length;k++)if(!store.get('solved'+(g*PER_GALAXY+k),0))all=false;if(all)n++}return n};
 const ACHIEVEMENTS=[
   {id:'perfect10',icon:'✦',name:'Perfect Orbits',desc:'Every 5 charts solved in the fewest moves possible.',step:5,tiers:Math.floor(LEVELS.length/5),reward:20,
    progress:()=>{let n=0;for(let i=0;i<LEVELS.length;i++)if(store.get('perfect'+i,0))n++;return n}},
   {id:'charts',icon:'☉',name:'Cartographer',desc:'Every 10 charts you complete.',step:10,tiers:Math.floor(LEVELS.length/10),reward:5,progress:solvedCount},
+  {id:'steady',icon:'✋',name:'Steady Hand',desc:'Every 5 charts solved without using undo.',step:5,tiers:Math.floor(LEVELS.length/5),reward:10,
+   progress:()=>countFlag('steady')},
+  {id:'lone',icon:'☾',name:'Lone Navigator',desc:'Every galaxy finished without using a hint.',step:1,tiers:Math.ceil(LEVELS.length/PER_GALAXY),reward:15,
+   progress:()=>{let n=0;for(let g=0;g*PER_GALAXY<LEVELS.length;g++){let all=true;for(let k=0;k<PER_GALAXY;k++)if(!store.get('nohint'+(g*PER_GALAXY+k),0))all=false;if(all)n++}return n}},
+  {id:'pushes',icon:'⟳',name:'Orbit Keeper',desc:'Push moons along their orbits.',thresholds:[100,500,1000,2500,5000],tiers:5,reward:10,
+   progress:()=>store.get('totalPushes',0)},
+  {id:'stargazer',icon:'✧',name:'Stargazer',desc:'Reach every galaxy and see all its skies.',goal:Math.ceil(LEVELS.length/PER_GALAXY),reward:50,
+   progress:()=>Math.min(Math.ceil(LEVELS.length/PER_GALAXY),Math.floor(Math.max(unlocked,store.get('unlocked',0))/PER_GALAXY)+1)},
   {id:'galaxies',icon:'✺',name:'Galaxy Voyager',desc:'Every 5 galaxies you complete.',step:5,tiers:Math.floor(Math.ceil(LEVELS.length/PER_GALAXY)/5),reward:25,progress:galaxiesDone},
 ];
 const achEl=document.getElementById('ach');
@@ -735,13 +746,16 @@ const achEl=document.getElementById('ach');
 function migrateAch(){const old=store.get('ach.perfect10',0);if(!old)return;
   store.set('ach.perfect10.claimed',Math.max(store.get('ach.perfect10.claimed',0),old==2?1:0));
   store.set('ach.perfect10.seen',Math.max(store.get('ach.perfect10.seen',0),1));store.set('ach.perfect10',0)}
-const tiersReached=a=>Math.min(a.tiers,Math.floor(a.progress()/a.step));
-const toClaim=a=>a.step?tiersReached(a)-store.get('ach.'+a.id+'.claimed',0):(store.get('ach.'+a.id,0)==1?1:0);
-const isComplete=a=>a.step?tiersReached(a)>=a.tiers:store.get('ach.'+a.id,0)>=1;
+// rank k (1-based) needs thresholds[k-1], or k*step for evenly spaced ranks
+const isTiered=a=>!!(a.step||a.thresholds);
+const need=(a,k)=>a.thresholds?a.thresholds[k-1]:a.step*k;
+const tiersReached=a=>{const p=a.progress();let r=0;while(r<a.tiers&&p>=need(a,r+1))r++;return r};
+const toClaim=a=>isTiered(a)?tiersReached(a)-store.get('ach.'+a.id+'.claimed',0):(store.get('ach.'+a.id,0)==1?1:0);
+const isComplete=a=>isTiered(a)?tiersReached(a)>=a.tiers:store.get('ach.'+a.id,0)>=1;
 function checkAchievements(){
   migrateAch();
   for(const a of ACHIEVEMENTS){
-    if(a.step){const r=tiersReached(a),seen=store.get('ach.'+a.id+'.seen',0);
+    if(isTiered(a)){const r=tiersReached(a),seen=store.get('ach.'+a.id+'.seen',0);
       if(r>seen){store.set('ach.'+a.id+'.seen',r);setTimeout(()=>showToast(a.name+' '+roman(r)+' reached. Claim '+a.reward+' coins!',3500),600)}
       continue}
     if(store.get('ach.'+a.id,0))continue;
@@ -753,13 +767,14 @@ function renderAch(){
   const me=players.find(p=>p.id==playerId).name;
   document.getElementById('achList').innerHTML=ACHIEVEMENTS.map(a=>{
     const pend=toClaim(a);let bar,foot,head='',done,title=a.name;
-    if(a.step){const r=tiersReached(a),p=a.progress(),cl=store.get('ach.'+a.id+'.claimed',0);done=r>=a.tiers&&pend==0;
-      const inTier=r>=a.tiers?a.step:p-r*a.step;bar=100*inTier/a.step;
+    if(isTiered(a)){const r=tiersReached(a),p=a.progress(),cl=store.get('ach.'+a.id+'.claimed',0);done=r>=a.tiers&&pend==0;
+      const lo=r?need(a,r):0,hi=need(a,Math.min(r+1,a.tiers)),inTier=r>=a.tiers?hi-lo:p-lo;bar=r>=a.tiers?100:100*inTier/(hi-lo);
+      const progTxt=a.thresholds?p+' / '+hi:inTier+' / '+a.step;
       // named by rank: Cartographer I, II, III… The title shows the rank already earned
       // (no numeral before the first); the progress line names the next rank to earn.
       title=a.name+(r?' '+roman(r):'');
       head='<span style="color:#d9b56a">'+a.reward+' coins per rank</span>';
-      foot=(r>=a.tiers?'<div class="n">'+(done?'All ranks claimed ✓':'All ranks reached')+'</div>':'<div class="n">'+inTier+' / '+a.step+' to '+a.name+' '+roman(r+1)+'</div>')+
+      foot=(r>=a.tiers?'<div class="n">'+(done?'All ranks claimed ✓':'All ranks reached')+'</div>':'<div class="n">'+progTxt+' to '+a.name+' '+roman(r+1)+'</div>')+
         (pend?'<button class="claim" data-id="'+a.id+'">Claim '+a.name+' '+roman(cl+1)+' · '+a.reward+' coins</button>'+(pend>1?'<div class="n">'+pend+' ranks ready</div>':''):'')}
     else{const n=Math.min(a.progress(),a.goal),st=store.get('ach.'+a.id,0);done=st==2;bar=100*n/a.goal;
       head='<span style="color:#d9b56a">Reward: '+a.reward+' coins</span>';
@@ -774,8 +789,8 @@ function renderAch(){
 }
 function claimAch(id){
   const a=ACHIEVEMENTS.find(x=>x.id==id);if(toClaim(a)<=0)return;
-  if(a.step)store.set('ach.'+id+'.claimed',store.get('ach.'+id+'.claimed',0)+1);else store.set('ach.'+id,2);
-  const rank=a.step?' '+roman(store.get('ach.'+id+'.claimed',0)):'';
+  if(isTiered(a))store.set('ach.'+id+'.claimed',store.get('ach.'+id+'.claimed',0)+1);else store.set('ach.'+id,2);
+  const rank=isTiered(a)?' '+roman(store.get('ach.'+id+'.claimed',0)):'';
   addCoins(a.reward||0);coinPop=performance.now();renderAch();draw();showToast(a.name+rank+': +'+(a.reward||0)+' coins',2500);
   const card=document.getElementById('a_'+id);
   for(let i=0;i<14;i++){const sp=document.createElement('span');sp.className='spark';sp.textContent=i%2?'✦':'✧';
