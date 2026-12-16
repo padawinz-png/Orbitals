@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="73">
+<meta name="content-version" content="74">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -118,6 +118,8 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 #custom .gridv .t{font-size:12px;line-height:1.2}#custom .gridv .d{font-size:10px}
 #custom .gridv .newdot{position:absolute;top:5px;right:5px;margin:0}
 #custom .gridv .eq{padding:3px 10px;font-size:12px}
+/* cosmetics you don't own yet: dimmed and grey, Shop button stays bright */
+#custom .it.locked canvas.pv,#custom .it.locked .t,#custom .it.locked .d{filter:grayscale(1);opacity:.4}
 #custom .soon{padding:10px;border:1px dashed rgba(217,181,106,.35);border-radius:10px;font-size:12px;color:rgba(239,227,194,.6);text-align:center}
 #settings .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px solid rgba(217,181,106,.15)}
 #settings .row .d{font-size:11px;color:rgba(239,227,194,.6)}
@@ -1280,13 +1282,13 @@ function openCustom(){renderCustom();customEl.style.display='flex'}
 function renderCustom(){
   const eq=equippedTrail(),el=document.getElementById('customTrails');
   el.innerHTML=byPrice(TRAILS).map(([t,i])=>{const own=trailOwned(t.id),on=eq==t.id;
-    return '<div class="it'+(on?' on':'')+'"><canvas class="pv" data-t="'+t.id+'" width="192" height="120"></canvas><div style="flex:1"><div class="t">'+t.name+(trailIsNew(t.id)?' <b class="newdot"></b>':'')+'</div><div class="d">'+(own?(on?'Equipped':'Owned'):'In the shop · '+t.price+' coins')+'</div></div>'+
+    return '<div class="it'+(on?' on':'')+(own?'':' locked')+'"><canvas class="pv" data-t="'+t.id+'" width="192" height="120"></canvas><div style="flex:1"><div class="t">'+t.name+(trailIsNew(t.id)?' <b class="newdot"></b>':'')+'</div><div class="d">'+(own?(on?'Equipped':'Owned'):'In the shop · '+t.price+' coins')+'</div></div>'+
       (own?'<button class="eq" data-i="'+i+'"'+(on?' disabled':'')+'>'+(on?'✓':'Equip')+'</button>':'<button class="eq shopgo">Shop</button>')+'</div>'}).join('');
   el.querySelectorAll('.eq[data-i]').forEach(b=>b.onclick=()=>{store.set('trailEq',+b.dataset.i);store.set('trailNew.'+TRAILS[+b.dataset.i].id,0);draw();renderCustom();showToast(TRAILS[+b.dataset.i].name+' equipped',1800)});
   el.querySelectorAll('.shopgo').forEach(b=>b.onclick=()=>{customEl.style.display='none';openShop();setTimeout(()=>document.getElementById('trailList').scrollIntoView({block:'start'}),30)});
   const eh=equippedHead(),hl=document.getElementById('customHeads');
   hl.innerHTML=byPrice(HEADS).map(([h,i])=>{const own=headOwned(h.id),on=eh==h.id;
-    return '<div class="it'+(on?' on':'')+'"><canvas class="pv" data-h="'+h.id+'" width="192" height="120"></canvas><div style="flex:1"><div class="t">'+h.name+(headIsNew(h.id)?' <b class="newdot"></b>':'')+'</div><div class="d">'+(own?(on?'Equipped':'Owned'):'In the shop · '+h.price+' coins')+'</div></div>'+
+    return '<div class="it'+(on?' on':'')+(own?'':' locked')+'"><canvas class="pv" data-h="'+h.id+'" width="192" height="120"></canvas><div style="flex:1"><div class="t">'+h.name+(headIsNew(h.id)?' <b class="newdot"></b>':'')+'</div><div class="d">'+(own?(on?'Equipped':'Owned'):'In the shop · '+h.price+' coins')+'</div></div>'+
       (own?'<button class="eq" data-h="'+i+'"'+(on?' disabled':'')+'>'+(on?'✓':'Equip')+'</button>':'<button class="eq shopgoh">Shop</button>')+'</div>'}).join('');
   hl.querySelectorAll('.eq[data-h]').forEach(b=>b.onclick=()=>{const i=+b.dataset.h;store.set('headEq',i);store.set('headNew.'+HEADS[i].id,0);draw();renderCustom();showToast(HEADS[i].name+' equipped',1800)});
   hl.querySelectorAll('.shopgoh').forEach(b=>b.onclick=()=>{customEl.style.display='none';openShop();setTimeout(()=>document.getElementById('headList').scrollIntoView({block:'start'}),30)});
