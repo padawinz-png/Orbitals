@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="50">
+<meta name="content-version" content="51">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -103,7 +103,11 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 #stages .st.cur{box-shadow:0 0 0 2px #101b33,0 0 0 3.5px #efe3c2}
 #stages .st.locked{border-color:rgba(217,181,106,.2);color:rgba(239,227,194,.25)}
 #stages .st i{position:absolute;right:-2px;top:-4px;font-style:normal;font-size:11px;color:#efe3c2}
-#stages .key{display:flex;justify-content:center;gap:12px;font-size:11px;color:rgba(239,227,194,.7);margin-top:12px}
+#stages .key{display:flex;justify-content:center;gap:14px;font-size:11px;color:rgba(239,227,194,.7);margin-top:12px}
+#stages .key span{display:flex;align-items:center;gap:5px}
+/* legend dots: same size, styled like the stage tiles above */
+#stages .key .dot{display:inline-block;width:11px;height:11px;box-sizing:border-box;border-radius:50%;border:1px solid rgba(217,181,106,.55)}
+#stages .key .dot.solved{background:rgba(217,181,106,.18)}#stages .key .dot.perfect{background:#d9b56a;border-color:#d9b56a}
 #custom .close,#settings .close,#stages .close{display:block;width:100%;margin-top:12px;padding:10px;font:14px Georgia,serif;background:#d9b56a;color:#101b33;border:0;border-radius:6px}
 #shop{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,10,22,.75)}
 #shop .box{background:#101b33;border:1.5px solid #d9b56a;border-radius:12px;padding:16px;width:min(330px,88vw);max-height:84vh;overflow:auto;color:#efe3c2;font:14px Georgia,serif}
@@ -195,7 +199,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <div id="stages"><div class="box"><button class="xbtn" aria-label="Close">×</button>
 <h3>Stages</h3><div class="sub" id="stagesSub"></div>
 <div id="stagesList"></div>
-<div class="key"><span>◯ open</span><span>◐ solved</span><span>● perfect</span></div>
+<div class="key"><span><b class="dot"></b>open</span><span><b class="dot solved"></b>solved</span><span><b class="dot perfect"></b>perfect</span></div>
 <button class="close">Close</button>
 </div></div>
 <div id="ad"><div class="box" id="adBox"></div></div>
