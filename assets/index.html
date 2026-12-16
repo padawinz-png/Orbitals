@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="98">
+<meta name="content-version" content="99">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -1191,6 +1191,8 @@ const equippedHead=()=>{const h=HEADS[store.get('headEq',0)];return h&&headOwned
 const headIsNew=id=>store.get('headNew.'+id,0)==1&&headOwned(id);
 const anyNewHead=()=>HEADS.some(h=>headIsNew(h.id));
 // display order: cheapest first (Classic, free, leads); keeps each item's original index for saving
+// Comet screen: owned items first, each group still by price
+const ownedFirst=(list,own)=>list.filter(([x])=>own(x.id)).concat(list.filter(([x])=>!own(x.id)));
 const byPrice=arr=>arr.map((x,i)=>[x,i]).filter(([x])=>!x.retired).sort((a,b)=>(a[0].special?1e9:a[0].price)-(b[0].special?1e9:b[0].price)||a[1]-b[1]);
 const trailOwned=id=>id=='classic'||(id==SPECIAL?specialOwned(store):store.get('trail.'+id,0)==1&&!TRAILS.find(t=>t.id==id)?.retired);
 const equippedTrail=()=>{const id=TRAILS[store.get('trailEq',0)]?TRAILS[store.get('trailEq',0)].id:'classic';return trailOwned(id)?id:'classic'};
@@ -1740,13 +1742,13 @@ const setting=k=>LS.get('orbitals.set.'+k)!='0';
 function openCustom(){renderCustom();customEl.style.display='flex'}
 function renderCustom(){
   const eq=equippedTrail(),el=document.getElementById('customTrails');
-  el.innerHTML=byPrice(TRAILS).map(([t,i])=>{const own=trailOwned(t.id),on=eq==t.id;
+  el.innerHTML=ownedFirst(byPrice(TRAILS),trailOwned).map(([t,i])=>{const own=trailOwned(t.id),on=eq==t.id;
     return '<div class="it'+(on?' on':'')+(own?'':' locked')+'"><canvas class="pv" data-t="'+t.id+'" width="192" height="120"></canvas><div style="flex:1"><div class="t">'+t.name+(trailIsNew(t.id)?' <b class="newdot"></b>':'')+'</div><div class="d">'+(own?(on?'Equipped':'Owned'):t.special?'Claim the Dark Star achievement':'In the shop · '+t.price+' coins')+'</div></div>'+
       (own?'<button class="eq" data-i="'+i+'"'+(on?' disabled':'')+'>'+(on?'✓':'Equip')+'</button>':t.special?'<button class="eq" disabled>Locked</button>':'<button class="eq shopgo">Shop</button>')+'</div>'}).join('');
   el.querySelectorAll('.eq[data-i]').forEach(b=>b.onclick=()=>{store.set('trailEq',+b.dataset.i);store.set('trailNew.'+TRAILS[+b.dataset.i].id,0);draw();renderCustom();showToast(TRAILS[+b.dataset.i].name+' equipped',1800)});
   el.querySelectorAll('.shopgo').forEach(b=>b.onclick=()=>{customEl.style.display='none';openShop();setTimeout(()=>document.getElementById('trailList').scrollIntoView({block:'start'}),30)});
   const eh=equippedHead(),hl=document.getElementById('customHeads');
-  hl.innerHTML=byPrice(HEADS).map(([h,i])=>{const own=headOwned(h.id),on=eh==h.id;
+  hl.innerHTML=ownedFirst(byPrice(HEADS),headOwned).map(([h,i])=>{const own=headOwned(h.id),on=eh==h.id;
     return '<div class="it'+(on?' on':'')+(own?'':' locked')+'"><canvas class="pv" data-h="'+h.id+'" width="192" height="120"></canvas><div style="flex:1"><div class="t">'+h.name+(headIsNew(h.id)?' <b class="newdot"></b>':'')+'</div><div class="d">'+(own?(on?'Equipped':'Owned'):h.special?'Claim the Dark Star achievement':'In the shop · '+h.price+' coins')+'</div></div>'+
       (own?'<button class="eq" data-h="'+i+'"'+(on?' disabled':'')+'>'+(on?'✓':'Equip')+'</button>':h.special?'<button class="eq" disabled>Locked</button>':'<button class="eq shopgoh">Shop</button>')+'</div>'}).join('');
   hl.querySelectorAll('.eq[data-h]').forEach(b=>b.onclick=()=>{const i=+b.dataset.h;store.set('headEq',i);store.set('headNew.'+HEADS[i].id,0);draw();renderCustom();showToast(HEADS[i].name+' equipped',1800)});
