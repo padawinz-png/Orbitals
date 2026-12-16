@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="113">
+<meta name="content-version" content="114">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -1510,7 +1510,7 @@ const infCoins=()=>LS.get('orbitals.infCoins')=='1';
 const coins=()=>infCoins()?Infinity:store.get('coins',0);
 const coinText=()=>infCoins()?'∞':String(coins());
 function addCoins(n){if(infCoins()){if(n>0)store.set('coins',store.get('coins',0)+n);return}store.set('coins',coins()+n)}
-let cx,cy,sunR,gap; let btns=[], updBtn=null, settingsBtn=null, dbgBtn=null, lbBtn=null, achBtn=null, shopBtn=null;
+let cx,cy,sunR,gap; let btns=[], galJump=[], updBtn=null, settingsBtn=null, dbgBtn=null, lbBtn=null, achBtn=null, shopBtn=null;
 // ---- player profiles (local). Player 0 keeps the original save keys.
 // Saved data is read from a memory copy: the screen asks for hundreds of values every frame
 // (owned items, new-item dots, stage progress), and reading the phone's storage that often makes the game lag.
@@ -1865,6 +1865,12 @@ function draw(){
     if((i==1&&uLeft==0)||(i==2&&hUsed))drawAdBadge(x1,by);
     else if(i==1)drawCountBadge(x1,by,uLeft==Infinity?'∞':uLeft);else if(i==2)drawCountBadge(x1,by,1);
     if(i==0&&(anyNewTrail()||anyNewHead()||anyNewTheme())){g.fillStyle=CREAM;g.beginPath();g.arc(x1-5,by+5,3.5,0,7);g.fill()}}
+  // TEMPORARY quick galaxy switch (playtest): ‹ › above the bottom row jump to the previous / next galaxy's first stage
+  galJump=[];if(!isTest(level)){const gl=Math.floor(level/PER_GALAXY),NG=Math.ceil(LEVELS.length/PER_GALAXY),jy=by-36,jw=74;
+    g.font='13px Georgia,serif';
+    [[18+3,-1,'‹ '+roman((gl-1+NG)%NG+1)],[W-18-3-jw,1,roman((gl+1)%NG+1)+' ›']].forEach(([x0,d,lab])=>{galJump.push([x0,jy,x0+jw,jy+28,d]);
+      if(plate){g.globalAlpha=0.82;g.fillStyle=NAVY;rrect(x0,jy,jw,28,14);g.fill();g.globalAlpha=1}
+      g.strokeStyle=g.fillStyle=GOLD;g.lineWidth=1;rrect(x0,jy,jw,28,14);g.stroke();g.textAlign='center';g.fillText(lab,x0+jw/2,jy+18.5)})}
   if(won&&t>=1&&!galEndStage(level)){const test=isTest(level),bh=146,last=!test&&level==LEVELS.length-1,galEnd=!test&&(level+1)%PER_GALAXY==0;
     g.globalAlpha=0.9;g.fillStyle=NAVY;g.fillRect(30,cy-bh/2,W-60,bh);g.globalAlpha=1;
     g.strokeStyle=GOLD;g.lineWidth=1.4;g.strokeRect(30,cy-bh/2,W-60,bh);
@@ -2449,6 +2455,7 @@ cv.addEventListener('pointerup',e=>{swallowClickUntil=performance.now()+450;if(!
   const a=angle(ps),rx=Math.cos(a),ry=Math.sin(a),radial=dx*rx+dy*ry,tang=-dx*ry+dy*rx;
   if(Math.abs(radial)>Math.abs(tang))tryMove(radial>0?2:3);else tryMove(tang>0?0:1)});
 function onTap(x,y){
+  for(const b of galJump)if(x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3]){const NG=Math.ceil(LEVELS.length/PER_GALAXY);load(((Math.floor(level/PER_GALAXY)+b[4]+NG)%NG)*PER_GALAXY);return}
   for(let i=0;i<btns.length;i++){const b=btns[i];if(b&&x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3]){button(i);return}}
   for(const [nx,ny,i,open] of galaxyNodes)if(Math.hypot(x-nx,y-ny)<16){if(open&&i!=level)load(i);return}
   if(dbgBtn&&x>=dbgBtn[0]-4&&x<=dbgBtn[2]+8&&y>=dbgBtn[1]-10&&y<=dbgBtn[3]+10){openDbg();return}
