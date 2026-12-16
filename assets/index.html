@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="95">
+<meta name="content-version" content="96">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -72,6 +72,14 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 @keyframes burst{from{transform:translate(0,-50%) scale(.4);opacity:1}to{transform:translate(var(--dx),calc(-50% + var(--dy))) scale(1.2);opacity:0}}
 #ach .top{margin:0 2px 14px}#ach .bar.big{height:10px;border-radius:5px}#ach .bar i{transition:width .4s}#ach .tn{text-align:center;font-size:12px;color:#d9b56a;margin-top:5px}
 #ach .close{display:block;width:100%;margin-top:6px;padding:10px;font:14px Georgia,serif;background:#d9b56a;color:#101b33;border:0;border-radius:6px}
+#galDone{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,10,22,.78)}
+#galDone .box{background:#101b33;border:1.5px solid #d9b56a;border-radius:12px;padding:16px;width:min(320px,88vw);color:#efe3c2;font:14px Georgia,serif;text-align:center}
+#galDone .step{font-size:11px;letter-spacing:.12em;color:rgba(217,181,106,.7)}
+#galDone h3{margin:4px 0 10px;color:#d9b56a;font-weight:normal;font-size:22px}
+#galDone canvas{position:static;display:block;width:100%;height:auto;aspect-ratio:300/110;border:1px solid rgba(217,181,106,.25);border-radius:10px;margin-bottom:12px}
+#galDone p{margin:0 0 14px;line-height:1.45}
+#galDone .next{width:100%;padding:11px;font:15px Georgia,serif;border-radius:6px;border:0;background:#d9b56a;color:#101b33}
+#galDone .next:disabled{opacity:.55}
 #tut{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,10,22,.72)}
 #tut .box{background:#101b33;border:1.5px solid #d9b56a;border-radius:12px;padding:16px;width:min(320px,88vw);color:#efe3c2;font:14px Georgia,serif;text-align:center}
 #tut .step{font-size:11px;letter-spacing:.12em;color:rgba(217,181,106,.7)}
@@ -250,6 +258,12 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <div id="stagesList"></div>
 <div class="key"><span><b class="dot"></b>open</span><span><b class="dot solved"></b>solved</span><span><b class="dot perfect"></b>perfect</span></div>
 <button class="close">Close</button>
+</div></div>
+<div id="galDone"><div class="box">
+<div class="step" id="gdStep"></div><h3 id="gdTitle"></h3>
+<canvas id="gdPv" width="900" height="330"></canvas>
+<p id="gdText"></p>
+<button class="next" id="gdGo">Travel to next galaxy</button>
 </div></div>
 <div id="tut"><div class="box">
 <div class="step" id="tutStep"></div><h3 id="tutTitle"></h3>
@@ -1149,6 +1163,7 @@ function onTap(x,y){
   if(lbBtn&&x>=lbBtn[0]-8&&x<=lbBtn[2]+8&&y>=lbBtn[1]-8&&y<=lbBtn[3]+6){openLb();return}
   if(achBtn&&x>=achBtn[0]-8&&x<=achBtn[2]+8&&y>=achBtn[1]-6&&y<=achBtn[3]+6){openAch();return}
   if(shopBtn&&x>=shopBtn[0]-8&&x<=shopBtn[2]+8&&y>=shopBtn[1]-6&&y<=shopBtn[3]+8){openShop();return}
+  if(won&&!isTest(level)&&(level+1)%PER_GALAXY==0&&level<LEVELS.length-1){openGalaxyDone();return}
   if(won){if(isTest(level))load(level<ALL.length-1?level+1:MAIN);else load(level<LEVELS.length-1?level+1:0);return}
   let best=gap*0.6,bd=-1;
   for(let d=0;d<4;d++){const [nr,ns]=stepCell(pr,ps,d);if(nr<1||nr>R)continue;
@@ -1642,7 +1657,20 @@ function drawCustomPreviews(){
   document.querySelectorAll('#customTrails canvas.pv,#customHeads canvas.pv').forEach(drawPv);
   drawBigPreview(document.getElementById('customPv'),equippedTrail(),equippedHead())}
 // large animated comet preview: themed particles streaming past, the orbit arc, then the comet
-function drawBigPreview(c,trailId,headId){const saved=g;g=c.getContext('2d');g.setTransform(3,0,0,3,0,0);
+// ---- galaxy complete: a celebration card, then the comet flies off to the next galaxy
+const gdEl=document.getElementById('galDone');let gdFly=null,gdNext=0;
+function openGalaxyDone(){const gal=Math.floor(level/PER_GALAXY);gdNext=level+1;gdFly=null;
+  document.getElementById('gdStep').textContent='GALAXY '+roman(gal+1)+' COMPLETE';
+  document.getElementById('gdTitle').textContent='Galaxia '+roman(gal+1)+' completa';
+  document.getElementById('gdText').textContent='Every stage of '+T.name+' is charted. Next stop: Galaxy '+roman(gal+2)+', '+THEMES[(gal+1)%THEMES.length].name+'.';
+  const go=document.getElementById('gdGo');go.disabled=false;go.textContent='Travel to next galaxy';
+  gdEl.style.display='flex';
+  const lp=()=>{if(gdEl.style.display!='flex')return;const f=gdFly?Math.min(1,(performance.now()-gdFly)/900):0;
+    drawBigPreview(document.getElementById('gdPv'),equippedTrail(),equippedHead(),f);requestAnimationFrame(lp)};requestAnimationFrame(lp)}
+document.getElementById('gdGo').onclick=()=>{if(gdFly)return;gdFly=performance.now();const go=document.getElementById('gdGo');go.disabled=true;go.textContent='Travelling…';
+  // fly-out takes 0.9 s, then a 1 s pause before the next galaxy opens
+  setTimeout(()=>{gdEl.style.display='none';load(gdNext)},1900)};
+function drawBigPreview(c,trailId,headId,fly){const saved=g;g=c.getContext('2d');g.setTransform(3,0,0,3,0,0);
   {const lg=g.createLinearGradient(0,0,0,110);lg.addColorStop(0,T.bgTop);lg.addColorStop(1,T.bg);g.fillStyle=lg;g.fillRect(0,0,300,110)}
   // particles streaming past, in the current galaxy's colours: the comet looks like it's flying
   const tm=setting('trailAnim')?performance.now()/1000:0;
@@ -1654,7 +1682,8 @@ function drawBigPreview(c,trailId,headId){const saved=g;g=c.getContext('2d');g.s
   g.globalAlpha=1;
   // the orbit arc the comet rides along, drawn over the particles
   g.strokeStyle=DIM;g.lineWidth=1;g.beginPath();g.arc(150,420,370,Math.PI*1.25,Math.PI*1.75);g.stroke();
-  drawCometAt(225,55,-1,0,22,trailId,headId);g=saved}
+  if(fly){const e=fly*fly;g.globalAlpha=Math.max(0,1-fly*0.9);drawCometAt(225+e*230,55-e*30,-1,0,22*(1-0.45*fly),trailId,headId);g.globalAlpha=1}
+  else drawCometAt(225,55,-1,0,22,trailId,headId);g=saved}
 customEl.querySelector('.close').onclick=()=>hide(customEl);
 customEl.addEventListener('click',e=>{if(e.target==customEl)hide(customEl)});
 function openSettings(){renderSettings();settingsEl.style.display='flex'}
