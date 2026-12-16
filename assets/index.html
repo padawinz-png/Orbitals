@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="140">
+<meta name="content-version" content="141">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -2993,7 +2993,7 @@ const trailShards=id=>trailLv(id)>=TRAIL_MAX_LV?0:shardAt(id,trailLv(id)+1); // 
 // neutral shards: from gifts when no trail can use the rolled level; each has a level and can be put on any trail for that level
 const neutralAt=L=>store.get('neutralShard.'+L,0);
 const neutralHeld=()=>{let n=0;for(let L=2;L<=TRAIL_MAX_LV;L++)n+=neutralAt(L);return n};
-const shardsHeld=id=>{let n=0;for(let L=2;L<=TRAIL_MAX_LV;L++)n+=shardAt(id,L);return n};
+const shardsHeld=id=>{let n=0;for(let L=1;L<=TRAIL_MAX_LV;L++)n+=shardAt(id,L);return n};
 const shardsNeed=lv=>2*lv+1; // shards to go from lv to lv+1: 3, 5, 7, 9, 11
 const shardPrice=t=>t.price||20;
 const trailUpgradable=t=>!t.special&&!t.retired;
@@ -3690,23 +3690,27 @@ function openGift(){giftSpin=null;renderGift();giftEl.style.display='flex';const
 function renderGift(tickOnly){if(!tickOnly)document.getElementById('giftLv').innerHTML=giftLvHtml();const ready=giftReady(),go=document.getElementById('giftGo'),res=document.getElementById('giftRes');
   if(giftSpin&&!giftSpin.done){go.disabled=true;go.textContent='Spinning…';res.innerHTML='<div class="nm"><span>Five shards for your trails</span></div>';return}
   if(giftSpin){
-    res.innerHTML=giftSpin.res.map(x=>{const R=RARITY[x.r];return '<div class="nm"><b'+(R.col?' style="color:'+R.col+'"':'')+'>+1 '+(x.neutral?'Neutral':TRAILS.find(t=>t.id==x.id).name)+' · '+R.name+' shard</b> <span>· '+(x.neutral?'any trail, ':'')+'for Lv '+R.L+'</span></div>'}).join('')+
+    res.innerHTML=giftSpin.res.map(x=>{const R=RARITY[x.r];if(x.L==1)return '<div class="nm"><b>+1 '+TRAILS.find(t=>t.id==x.id).name+' · Unlock shard</b> <span>· '+(x.unlocked?'</span><b style="color:var(--uL)">trail unlocked!</b>':x.prog+' / '+UNLOCK_SHARDS+' to unlock</span>')+'</div>';return '<div class="nm"><b'+(R.col?' style="color:'+R.col+'"':'')+'>+1 '+(x.neutral?'Neutral':TRAILS.find(t=>t.id==x.id).name)+' · '+R.name+' shard</b> <span>· '+(x.neutral?'any trail, ':'')+'for Lv '+R.L+'</span></div>'}).join('')+
       '<div class="nm"><span>+'+giftSpin.total+' XP'+(giftSpin.up?' · Gift level '+giftSpin.up+'!':'')+'</span></div>';
     go.disabled=false;go.textContent='Collect';return}
   if(tickOnly&&ready)return;
-  res.innerHTML='<div class="nm"><span>'+(ready?'Spin for 5 random shards for your trails':'Next gift in '+fmtWait(store.get('giftNext',0)-Date.now()))+'</span></div>';
+  res.innerHTML='<div class="nm"><span>'+(ready?'Spin for 5 random shards. 3 Shimmer shards for a trail you don\'t own unlock it':'Next gift in '+fmtWait(store.get('giftNext',0)-Date.now()))+'</span></div>';
   go.disabled=!ready;go.textContent=ready?'Open gift':'Come back later'}
-function startGift(){if(!giftReady()||giftSpin)return;const pool=giftPool(),L0=giftLevel().l,pick=()=>({id:pool[Math.floor(Math.random()*pool.length)].id,r:rollRarity(L0)});
+const UNLOCK_SHARDS=3; // Shimmer (common) shards that unlock a trail you don't own
+function startGift(){if(!giftReady()||giftSpin)return;const pool=upTrails(),L0=giftLevel().l,pick=()=>({id:pool[Math.floor(Math.random()*pool.length)].id,r:rollRarity(L0)});
   // the odds always apply. A pull is a shard for a trail that hasn't reached that level and still needs shards for it;
   // if no trail can use that level, it becomes a neutral shard of the same level
-  const got={},has=(id,L)=>shardAt(id,L)+(got[id+'.'+L]||0),wants=(t,L)=>trailLv(t.id)<L&&has(t.id,L)<2*L-1;
+  // Any trail can come up, owned or not. A common pull for a trail you don't own is an unlock shard (slot 1) until it has 3.
+  const got={},has=(id,L)=>shardAt(id,L)+(got[id+'.'+L]||0),wants=(t,L)=>trailLv(t.id)<L&&has(t.id,L)<2*L-1,
+    slot=(t,L)=>L==2&&!trailOwned(t.id)&&has(t.id,1)<UNLOCK_SHARDS?1:wants(t,L)?L:0;
   const res=[],reels=[];for(let i=0;i<GIFT_N;i++){const strip=[];for(let j=0;j<GR.TILES;j++)strip.push(pick());
-    const r=rollRarity(L0),L=RARITY[r].L,c=pool.filter(t=>wants(t,L));let x;
-    if(c.length){const id=c[Math.floor(Math.random()*c.length)].id;got[id+'.'+L]=(got[id+'.'+L]||0)+1;x={id,r}}else x={id:pool[0].id,r,neutral:true};
+    const r=rollRarity(L0),L=RARITY[r].L,c=pool.filter(t=>slot(t,L));let x;
+    if(c.length){const t=c[Math.floor(Math.random()*c.length)],sl=slot(t,L);got[t.id+'.'+sl]=(got[t.id+'.'+sl]||0)+1;x={id:t.id,r,L:sl}}else x={id:pool[0].id,r,L,neutral:true};
     for(let j=0;j<GR.TILES;j++)if(j!=GR.HIT&&Math.random()<0.12)strip[j]={...strip[j],neutral:true};
     strip[GR.HIT]=x;res.push(x);reels.push({strip,jit:(Math.random()-0.5)*GR.TW*0.6,last:-1})}
   // shards are given now, so closing early can't lose them; each shard is 1 gift XP
-  let total=0;for(const x of res){total++;const L=RARITY[x.r].L;if(x.neutral)store.set('neutralShard.'+L,neutralAt(L)+1);else addShard(x.id,L,1)}
+  let total=0;for(const x of res){total++;const L=x.L;if(x.neutral){store.set('neutralShard.'+L,neutralAt(L)+1);continue}addShard(x.id,L,1);
+    if(L==1){x.prog=shardAt(x.id,1);if(x.prog>=UNLOCK_SHARDS&&!trailOwned(x.id)){addShard(x.id,1,-UNLOCK_SHARDS);store.set('trail.'+x.id,1);store.set('trailNew.'+x.id,1);x.unlocked=true}}}
   store.set('giftXp',store.get('giftXp',0)+total);const L1=giftLevel().l;
   store.set('giftNext',Date.now()+GIFT_COOLDOWN);giftSpin={t0:performance.now(),res,reels,done:false,total,up:L1>L0?L1:0};renderGift();checkAchievements();draw()}
 function drawGift(){const saved=g;g=giftCv.getContext('2d');g.setTransform(3,0,0,3,0,0);const W=300,H=262;g.clearRect(0,0,W,H);
@@ -3727,7 +3731,7 @@ function drawGift(){const saved=g;g=giftCv.getContext('2d');g.setTransform(3,0,0
         g.globalAlpha=0.45;g.fillStyle=NAVY;g.beginPath();g.moveTo(cx2,cy2-sz);g.lineTo(cx2+sz*0.62,cy2);g.lineTo(cx2,cy2);g.closePath();g.fill();g.globalAlpha=1;
         g.fillStyle=RC||CREAM;g.font='8px Georgia,serif';g.textAlign='right';g.fillText('Any',x+GR.TW-7,y+GR.TH-6)}
       else drawCometAt(x+GR.TW*0.72,y+GR.TH*0.36,-0.85,0.53,9,id,'classic',1);g.restore();
-      g.fillStyle=RC||CREAM;g.font='bold 8px Georgia,serif';g.textAlign='left';g.fillText('Lv '+RARITY[cell.r].L,x+6,y+GR.TH-6)}
+      g.fillStyle=RC||CREAM;g.font='bold 8px Georgia,serif';g.textAlign='left';g.fillText(cell.L==1?'Unlock':'Lv '+RARITY[cell.r].L,x+6,y+GR.TH-6)}
     g.restore();
     // fade the edges and mark the centre
     const fl=g.createLinearGradient(0,0,W,0);fl.addColorStop(0,'rgba(5,10,22,.85)');fl.addColorStop(0.22,'rgba(5,10,22,0)');fl.addColorStop(0.78,'rgba(5,10,22,0)');fl.addColorStop(1,'rgba(5,10,22,.85)');g.fillStyle=fl;g.fillRect(0,y,W,GR.TH)}
