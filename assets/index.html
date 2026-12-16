@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="4">
+<meta name="content-version" content="5">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -27,6 +27,7 @@ canvas{display:block;width:100vw;height:100vh}
 <canvas id="c"></canvas>
 <div id="dbg"><div class="box">
 <h3>Debug menu</h3><div class="sub" id="dbgInfo"></div>
+<button data-a="checkupd">Check for update now</button>
 <button data-a="complete">Complete this chart</button>
 <button data-a="autosolve">Auto-solve (watch the solution)</button>
 <button data-a="givehint">Give back this chart's hint</button>
@@ -281,7 +282,8 @@ function openDbg(){
   dbg.style.display='flex'}
 function closeDbg(){dbg.style.display='none'}
 dbg.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(e.target==dbg){closeDbg();return}if(!a)return;closeDbg();
-  if(a=='complete')completeNow();
+  if(a=='checkupd')checkUpdateNow();
+  else if(a=='complete')completeNow();
   else if(a=='autosolve'){load(level);autoSolve()}
   else if(a=='unlock'){unlocked=LEVELS.length-1;store.set('unlocked',unlocked);draw();showToast('All charts unlocked')}
   else if(a=='givehint'){store.set('hint'+level,0);draw();showToast('Hint is available again')}
@@ -295,6 +297,20 @@ function updShow(kind){
   b.onclick=()=>{if(!window.Android)return;kind=='apk'?Android.openApkDownload():Android.reload()};
   upd.style.display='flex'}
 window.onUpdateReady=()=>updShow('page');
+// Debug: look for a newer page on GitHub right away. If there is one, ask the
+// app to reload, which makes it download the page and show the banner.
+const PAGE_URL='https://raw.githubusercontent.com/padawinz-png/orbitals/main/assets/index.html';
+async function checkUpdateNow(){
+  const mine=+document.querySelector('meta[name=content-version]').content;
+  showToast('Checking for an update…',8000);
+  let remote=0;
+  try{const t=await (await fetch(PAGE_URL+'?t='+Date.now(),{cache:'no-store'})).text();
+      const m=t.match(/name="content-version"\s+content="(\d+)"/);remote=m?+m[1]:0}
+  catch(e){showToast('Could not reach GitHub. Are you online?',3000);return}
+  if(remote<=mine){showToast('No update: you have the newest version (v'+mine+')',3000);return}
+  if(window.Android){showToast('Update v'+remote+' found',1500);setTimeout(()=>Android.reload(),600)}
+  else{toast=null;draw();updShow('page')}
+}
 window.onApkUpdate=()=>updShow('apk');
 
 addEventListener('resize',resize);
