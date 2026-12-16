@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="6">
+<meta name="content-version" content="7">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -296,23 +296,30 @@ function updShow(kind){
   const b=document.getElementById('updBtn');b.textContent=kind=='apk'?'Download':'Update';
   b.onclick=()=>{if(!window.Android)return;kind=='apk'?Android.openApkDownload():Android.reload()};
   upd.style.display='flex'}
-window.onUpdateReady=()=>updShow('page');
-// Debug: look for a newer page on GitHub right away. If there is one, ask the
-// app to reload, which makes it download the page and show the banner.
-const PAGE_URL='https://raw.githubusercontent.com/padawinz-png/orbitals/main/assets/index.html';
-async function checkUpdateNow(){
-  const mine=+document.querySelector('meta[name=content-version]').content;
+window.onUpdateReady=()=>{toast=null;draw();updShow('page')};
+window.onApkUpdate=()=>{toast=null;draw();updShow('apk')};
+// Debug: look for a newer page on GitHub right away.
+// The GitHub API is used because raw.githubusercontent.com caches files for minutes.
+const API_PAGE='https://api.github.com/repos/padawinz-png/orbitals/contents/assets/index.html?ref=main';
+const pageVersion=()=>+document.querySelector('meta[name=content-version]').content;
+const appVer=()=>{try{return window.Android?Android.apkVersion():0}catch(e){return 0}};
+function checkUpdateNow(){
   showToast('Checking for an update…',8000);
-  let remote=0;
-  try{const t=await (await fetch(PAGE_URL+'?t='+Date.now(),{cache:'no-store'})).text();
-      const m=t.match(/name="content-version"\s+content="(\d+)"/);remote=m?+m[1]:0}
-  catch(e){showToast('Could not reach GitHub. Are you online?',3000);return}
-  if(remote<=mine){showToast('No update: you have the newest version (v'+mine+')',3000);return}
-  if(window.Android){showToast('Update v'+remote+' found',1500);setTimeout(()=>Android.reload(),600)}
-  else{toast=null;draw();updShow('page')}
+  if(window.Android&&Android.checkNow){Android.checkNow();return} // app v3+: the app checks and downloads
+  fetch(API_PAGE,{cache:'no-store',headers:{Accept:'application/vnd.github.raw'}})
+    .then(r=>{if(!r.ok)throw 0;return r.text()})
+    .then(t=>{const m=t.match(/name="content-version"\s+content="(\d+)"/);onUpdateResult('found-js',m?+m[1]:0)})
+    .catch(()=>onUpdateResult('error',0));
 }
-window.onApkUpdate=()=>updShow('apk');
-
+window.onUpdateResult=(status,v)=>{
+  if(status=='error'){showToast('Could not reach GitHub. Are you online?',3000);return}
+  if(v<=pageVersion()){showToast('No update: you have the newest version (v'+pageVersion()+')',3000);return}
+  toast=null;draw();
+  if(window.Android&&!Android.checkNow)updShow('apk'); // older app can't fetch it reliably
+  else updShow('page');
+};
+// App v2 fetched updates from a slow cache; nudge it to install the newer app once.
+if(window.Android&&appVer()<3)setTimeout(()=>updShow('apk'),800);
 // ---- moving space background (its own canvas, behind the chart)
 const bgc=document.getElementById('bg'), bg=bgc.getContext('2d');
 const layers=[];{const r=rnd(11);

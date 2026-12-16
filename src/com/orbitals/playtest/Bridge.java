@@ -16,8 +16,16 @@ public class Bridge {
 
     /** Opens the newest APK in the browser, for updates that need a new app. */
     @JavascriptInterface public void openApkDownload() {
-        activity.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(MainActivity.APK_URL)));
+        new Thread(new Runnable() { public void run() {
+            final String url = activity.latestApkUrl();
+            activity.runOnUiThread(new Runnable() { public void run() {
+                activity.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+            } });
+        } }).start();
     }
+
+    /** Checks for a newer page now; the answer comes back as onUpdateResult(status, version). */
+    @JavascriptInterface public void checkNow() { activity.checkForUpdate(true); }
 
     @JavascriptInterface public int apkVersion() { return activity.appVersion(); }
 }

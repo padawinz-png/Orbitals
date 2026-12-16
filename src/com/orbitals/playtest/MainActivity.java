@@ -23,8 +23,13 @@ import java.util.regex.Pattern;
  * the highest version available (bundled or downloaded) is shown.
  */
 public class MainActivity extends Activity {
+    // The GitHub API serves the newest file right away. raw.githubusercontent.com is a
+    // cache that can lag several minutes, so it is only the fallback.
+    static final String API_URL =
+        "https://api.github.com/repos/padawinz-png/orbitals/contents/assets/index.html?ref=main";
     static final String CONTENT_URL =
         "https://raw.githubusercontent.com/padawinz-png/orbitals/main/assets/index.html";
+    static final String SHA_URL = "https://api.github.com/repos/padawinz-png/orbitals/commits/main";
     static final String APK_URL =
         "https://github.com/padawinz-png/orbitals/raw/main/Orbitals.apk";
     static final String BASE_URL = "file:///android_asset/";
@@ -64,12 +69,18 @@ public class MainActivity extends Activity {
         runOnUiThread(new Runnable() { public void run() { web.evaluateJavascript(code, null); } });
     }
 
-    private void checkForUpdate() {
+    private void checkForUpdate() { checkForUpdate(false); }
+
+    /** Looks for a newer page. With report, tells the page the result via onUpdateResult. */
+    void checkForUpdate(final boolean report) {
         new Thread(new Runnable() { public void run() {
             try {
-                String remote = download(CONTENT_URL + "?t=" + System.currentTimeMillis());
+                String remote = fetchPage();
                 int v = version(remote);
-                if (v <= shownVersion || !remote.contains("</html>")) return;
+                if (v <= shownVersion || !remote.contains("</html>")) {
+                    if (report) js("window.onUpdateResult&&onUpdateResult('none'," + v + ")");
+                    return;
+                }
                 if (minApp(remote) > appVersion()) { js("window.onApkUpdate&&onApkUpdate()"); return; }
                 String cached = readFile(cacheFile);
                 if (cached == null || version(cached) < v) {
@@ -77,10 +88,29 @@ public class MainActivity extends Activity {
                     try { out.write(remote.getBytes("UTF-8")); } finally { out.close(); }
                 }
                 js("window.onUpdateReady&&onUpdateReady()");
-            } catch (Exception ignored) {
+            } catch (Exception e) {
                 // Offline or GitHub unreachable: keep showing what we have.
+                if (report) js("window.onUpdateResult&&onUpdateResult('error',0)");
             }
         }}).start();
+    }
+
+    private static String fetchPage() throws Exception {
+        try {
+            return download(API_URL, "application/vnd.github.raw");
+        } catch (Exception e) {
+            return download(CONTENT_URL + "?t=" + System.currentTimeMillis(), null);
+        }
+    }
+
+    /** Link to the APK in the newest commit, so the browser can't hand out a stale cached copy. */
+    String latestApkUrl() {
+        try {
+            String sha = download(SHA_URL, "application/vnd.github.sha").trim();
+            if (sha.matches("[0-9a-f]{40}"))
+                return "https://github.com/padawinz-png/orbitals/raw/" + sha + "/Orbitals.apk";
+        } catch (Exception ignored) { }
+        return APK_URL;
     }
 
     int appVersion() {
@@ -106,8 +136,10 @@ public class MainActivity extends Activity {
         try { return readAll(new FileInputStream(f)); } catch (Exception e) { return null; }
     }
 
-    private static String download(String url) throws Exception {
+    private static String download(String url, String accept) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+        if (accept != null) c.setRequestProperty("Accept", accept);
+        c.setRequestProperty("User-Agent", "orbitals-app");
         c.setConnectTimeout(8000);
         c.setReadTimeout(15000);
         c.setUseCaches(false);
