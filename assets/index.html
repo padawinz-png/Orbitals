@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="105">
+<meta name="content-version" content="106">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -2049,7 +2049,8 @@ let lastTrailFrame=0;
   if(document.hidden||now-lastTrailFrame<50)return;lastTrailFrame=now;
   if(!setting('trailAnim'))return;
   if(shopEl.style.display=='flex'){drawTrailPreviews();return}
-  if(customEl.style.display=='flex'){drawCustomPreviews();return}
+  // Comet screen: only the big preview animates; the grid items stay still (drawn once in renderCustom)
+  if(customEl.style.display=='flex'){drawBigPreview(document.getElementById('customPv'),equippedTrail(),equippedHead());return}
   if(pcEl.style.display=='flex'){drawPlayerCard();return}
   if(popupOpen()||anim||spinAnim||solving)return;
   draw()})(0);
