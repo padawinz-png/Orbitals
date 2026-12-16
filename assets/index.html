@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="24">
+<meta name="content-version" content="25">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -80,6 +80,20 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 #shop .buy{flex:none;display:flex;align-items:center;gap:6px;padding:8px 12px;font:bold 14px Georgia,serif;background:#d9b56a;color:#101b33;border:0;border-radius:16px}
 #shop .buy .coin{box-shadow:inset 0 0 0 2.5px #101b33,inset 0 0 0 3.5px #d9b56a;background:#101b33}
 #shop .buy:disabled{background:rgba(217,181,106,.25);color:rgba(239,227,194,.5)}
+#premium .p{position:relative;overflow:hidden;margin-bottom:14px;padding:16px 14px 14px;border-radius:14px;color:#fff;
+  background:linear-gradient(135deg,#6a2bd9 0%,#c0398f 55%,#f0a34a 100%);box-shadow:0 0 0 1.5px #ffe6a8,0 6px 22px rgba(240,120,160,.45)}
+#premium .p:before{content:'';position:absolute;top:-60%;left:-40%;width:40%;height:220%;transform:rotate(25deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%{left:-40%}60%,100%{left:130%}}
+#premium .tag{display:inline-block;font:bold 10px/1 Georgia,serif;letter-spacing:.12em;background:#ffe6a8;color:#5a1a6e;padding:4px 8px;border-radius:10px}
+#premium .h{font-size:21px;margin:8px 0 2px;text-shadow:0 1px 6px rgba(0,0,0,.3)}#premium .s{font-size:13px;opacity:.95}
+#premium .row{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+#premium .price{font:bold 20px Georgia,serif}#premium .price small{font-weight:normal;font-size:11px;opacity:.8;margin-left:4px}
+#premium .pbuy{padding:10px 18px;font:bold 15px Georgia,serif;background:#fff;color:#7a1f7a;border:0;border-radius:20px;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+#premium .owned{margin-top:12px;font:bold 15px Georgia,serif}
+#premium .sheet{margin-top:12px;padding:12px;border-radius:10px;background:rgba(20,8,40,.55);font-size:13px}
+#premium .sheet button{margin:10px 6px 0 0;padding:8px 14px;font:bold 14px Georgia,serif;border:0;border-radius:16px}
+#premium .sheet .ok{background:#fff;color:#7a1f7a}#premium .sheet .no{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.6)}
 #shop .close{display:block;width:100%;margin-top:6px;padding:10px;font:14px Georgia,serif;background:#d9b56a;color:#101b33;border:0;border-radius:6px}
 </style>
 </head>
@@ -94,6 +108,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <button data-a="givehint">Refill this chart's hint and undos</button>
 <button data-a="unlock">Unlock all charts</button>
 <button data-a="reset">Reset all progress</button>
+<button data-a="unpremium">Remove unlimited undos (test)</button>
 <div class="jump"><select id="dbgGal"></select><select id="dbgStage"></select><button id="dbgGo">Go</button></div>
 <button data-a="close" class="close">Close</button>
 </div></div>
@@ -113,6 +128,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 </div></div>
 <div id="shop"><div class="box">
 <h3>Shop</h3><div class="bal"><span class="coin"></span><span id="shopBal"></span></div>
+<div id="premium"></div>
 <div id="shopList"></div>
 <button class="close" id="shopClose">Close</button>
 </div></div>
@@ -297,7 +313,9 @@ function showToast(msg,ms){toast={msg,until:performance.now()+(ms||2500)};draw()
 const hintUsed=i=>store.get('hint'+i,0)==1;
 // Three undos per chart, with the same rules as the hint.
 const UNDOS=3;
-const undosLeft=i=>Math.max(0,UNDOS-store.get('undo'+i,0));
+// Unlimited undos: a premium purchase (mock for now). Kept per device, not per player.
+const premiumUndo=()=>LS.get('orbitals.premiumUndo')=='1';
+const undosLeft=i=>premiumUndo()?Infinity:Math.max(0,UNDOS-store.get('undo'+i,0));
 const resetAids=i=>{store.set('hint'+i,0);store.set('undo'+i,0)};
 // Placeholder until ads exist: an empty Hint or Undo shows an ad badge.
 // Mock reward-ad pop-up. Real ads come later; this plays a 5-second stand-in.
@@ -450,7 +468,7 @@ function draw(){
     g.fillStyle='rgba(239,227,194,0.95)';rrect(cx-tw/2,ty,tw,32,16);g.fill();g.fillStyle=NAVY;g.fillText(toast.msg,cx,ty+21)}
   // buttons
   const uLeft=undosLeft(level),hUsed=hintUsed(level);
-  const labels=['‹ Prev','Undo '+uLeft,hUsed?'Hint 0':'Hint 1','Restart','Next ›'],NB=labels.length,bw=(W-36)/NB,by=H-74;btns=[];
+  const labels=['‹ Prev','Undo '+(uLeft==Infinity?'∞':uLeft),hUsed?'Hint 0':'Hint 1','Restart','Next ›'],NB=labels.length,bw=(W-36)/NB,by=H-74;btns=[];
   g.textAlign='center';g.font=(W<380?13:15)+'px Georgia,serif';
   for(let i=0;i<NB;i++){const x0=18+i*bw+3,x1=18+(i+1)*bw-3;btns.push([x0,by,x1,by+46]);
     const en=i==0?level>0:i==4?level<Math.min(unlocked,LEVELS.length-1):i==1?(uLeft==0||undo.length>0):i==2?(hUsed||!won):true;
@@ -548,7 +566,7 @@ function onTap(x,y){
 function button(i){
   if(i==0&&level>0)load(level-1);
   else if(i==1){if(undosLeft(level)==0){adOffer('undo');return}
-    if(undo.length){stopSolve();restore(undo.pop());store.set('undo'+level,store.get('undo'+level,0)+1);draw()}}
+    if(undo.length){stopSolve();restore(undo.pop());if(!premiumUndo())store.set('undo'+level,store.get('undo'+level,0)+1);draw()}}
   else if(i==2)doHint();
   else if(i==3)load(level);
   else if(i==4&&level<Math.min(unlocked,LEVELS.length-1))load(level+1)}
@@ -575,6 +593,7 @@ dbg.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if
   else if(a=='autosolve'){load(level);autoSolve()}
   else if(a=='unlock'){unlocked=LEVELS.length-1;store.set('unlocked',unlocked);draw();showToast('All charts unlocked')}
   else if(a=='givehint'){resetAids(level);draw();showToast('Hint and undos refilled')}
+  else if(a=='unpremium'){LS.set('orbitals.premiumUndo','0');draw();showToast('Unlimited undos removed')}
   else if(a=='reset'){unlocked=0;store.set('unlocked',0);LEVELS.forEach((L,i)=>{resetAids(i);store.set('solved'+i,0)});store.set('totalMoves',0);store.set('coins',0);LEVELS.forEach((L,i)=>store.set('perfect'+i,0));ACHIEVEMENTS.forEach(a=>store.set('ach.'+a.id,0));load(0);showToast('Progress reset')}});
 
 // ---- updates (called by the app)
@@ -732,10 +751,24 @@ const SHOP=[
   {id:'hint',icon:'✦',name:'Hint refill',desc:()=>'Get this chart\'s hint back.',price:5,
    can:()=>hintUsed(level),why:'Hint still available',buy:()=>store.set('hint'+level,0)},
   {id:'undo',icon:'↶',name:'Undo refill',desc:()=>'Back to 3 undos on this chart.',price:3,
-   can:()=>undosLeft(level)<UNDOS,why:'Undos already full',buy:()=>store.set('undo'+level,0)},
+   can:()=>!premiumUndo()&&undosLeft(level)<UNDOS,get why(){return premiumUndo()?'You have unlimited undos':'Undos already full'},buy:()=>store.set('undo'+level,0)},
   {id:'trail',icon:'☄',name:'Comet trails',desc:()=>'New tail styles for your comet.',price:0,soon:true},
 ];
+// Premium offer (real money later). Mock checkout: nothing is charged.
+const PREMIUM_PRICE='$1.99';
+function renderPremium(step){
+  const el=document.getElementById('premium');
+  if(premiumUndo()){el.innerHTML='<div class="p"><span class="tag">PREMIUM</span><div class="h">∞ Unlimited undos</div><div class="s">Undo as much as you like, on every chart.</div><div class="owned">✓ Owned</div></div>';return}
+  el.innerHTML='<div class="p"><span class="tag">PREMIUM · BEST VALUE</span><div class="h">∞ Unlimited undos</div>'+
+    '<div class="s">Never run out. Undo as much as you like, on every chart, forever.</div>'+
+    (step=='confirm'?'<div class="sheet"><b>Test purchase</b><br>Real payment isn\'t set up yet. Nothing will be charged.<br><button class="ok" id="pOk">Confirm '+PREMIUM_PRICE+'</button><button class="no" id="pNo">Cancel</button></div>'
+      :'<div class="row"><div class="price">'+PREMIUM_PRICE+'<small>one-time</small></div><button class="pbuy" id="pBuy">Buy</button></div>')+'</div>';
+  if(step=='confirm'){document.getElementById('pOk').onclick=()=>{LS.set('orbitals.premiumUndo','1');renderPremium();draw();showToast('Unlimited undos unlocked!',2500)};
+    document.getElementById('pNo').onclick=()=>renderPremium()}
+  else document.getElementById('pBuy').onclick=()=>renderPremium('confirm');
+}
 function renderShop(){
+  renderPremium();
   document.getElementById('shopBal').textContent=coins()+' coins';
   document.getElementById('shopList').innerHTML=SHOP.map(it=>{
     const ok=!it.soon&&it.can()&&coins()>=it.price;
