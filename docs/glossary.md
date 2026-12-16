@@ -62,7 +62,7 @@ Every term the game uses, with a one-line meaning.
   - The Lunar Phases set is the 8 moon-phase comets.
 - **Comet trails**: Classic is free.
   - 40 coins: Stardust and Comet Dust. 50 coins: Planet Parade. 60 coins: Ribbon and Ink & Quill. 70 coins: Halo Wake.
-  - 80 coins: Meteor Shower. 90 coins: Sparkler. 100 coins: Ember Wake. 110 coins: Twin Tails. 120 coins: Lightning.
+  - 80 coins: Meteor Shower. 100 coins: Ember Wake. 110 coins: Twin Tails. 120 coins: Lightning.
   - 150 coins: Aurora and Nebula. 170 coins: Prism. 200 coins: Constellation.
 - **Unlimited undos (Premium)**: a one-time real-money purchase, $1.99 placeholder, and a mock checkout for now.
 

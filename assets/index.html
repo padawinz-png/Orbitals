@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="78">
+<meta name="content-version" content="79">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -825,12 +825,9 @@ const NEW_TRAILS={
      const ax=x+tx*a+px*o*t,ay=y+ty*a+py*o*t,bx=x+tx*b+px*o*t,by=y+ty*b+py*o*t,gr=g.createLinearGradient(ax,ay,bx,by);
      gr.addColorStop(0,rgbaHex(CREAM,fade));gr.addColorStop(1,rgbaHex(CREAM,0));g.strokeStyle=gr;g.lineWidth=1.4;g.lineCap='round';g.beginPath();g.moveTo(ax,ay);g.lineTo(bx,by);g.stroke();
      g.globalAlpha=fade;g.fillStyle=CREAM;g.beginPath();g.arc(ax,ay,k*0.09,0,7);g.fill();g.globalAlpha=1}}},
- sparkler:{name:'Sparkler',price:90,desc:'A crackling spray of gold sparks.',draw(x,y,tx,ty,k,tm){
-   const px=-ty,py=tx,r=rnd(1+Math.floor(tm*9)%50);g.lineCap='round';
-   for(let i=0;i<16;i++){const sp=(r()-0.5)*1.4,d=k*(0.8+r()*2.2),ex=tx+px*sp,ey=ty+py*sp,s=k*0.4+r()*k*0.6;
-     g.strokeStyle=i%3?'#ffd27a':'#fff4d6';g.globalAlpha=0.5+r()*0.5;g.lineWidth=i%4?0.8:1.3;g.beginPath();g.moveTo(x+ex*s,y+ey*s);g.lineTo(x+ex*d,y+ey*d);g.stroke();
-     if(i%3==0){g.fillStyle='#fff4d6';g.beginPath();g.arc(x+ex*d,y+ey*d,0.9,0,7);g.fill()}}
-   g.globalAlpha=1;g.lineCap='butt'}},
+ // Sparkler was removed in 1.0.79. The slot stays so saved equip indices of later trails keep pointing at the right trail;
+ // a retired trail is never listed, owned or drawn (anyone wearing it falls back to Classic).
+ sparkler:{name:'Sparkler',price:0,desc:'',retired:true},
  ion:{name:'Twin Tails',price:110,desc:'A real comet’s pair: a straight blue ion tail and a curved dust tail.',draw(x,y,tx,ty,k,tm){
    const px=-ty,py=tx,L=k*3.5;
    {const c=0.9+0.1*Math.sin(tm*2.5),gr=g.createLinearGradient(x,y,x+tx*L,y+ty*L);gr.addColorStop(0,rgbaHex(CREAM,0.85));gr.addColorStop(1,rgbaHex(CREAM,0));
@@ -903,13 +900,13 @@ TRAILS.push(...Object.entries(NEW_TRAILS).map(([id,t])=>({id,...t})));
 HEADS.push(...Object.entries(NEW_HEADS).map(([id,h])=>({id,...h})));
 const headOwned=id=>id=='classic'||store.get('head.'+id,0)==1;
 const headFor=pid=>{const st=storeFor(pid),h=HEADS[st.get('headEq',0)];return h&&(h.id=='classic'||st.get('head.'+h.id,0)==1)?h.id:'classic'};
-const trailFor=pid=>{const st=storeFor(pid),t=TRAILS[st.get('trailEq',0)];return t&&(t.id=='classic'||st.get('trail.'+t.id,0)==1)?t.id:'classic'};
+const trailFor=pid=>{const st=storeFor(pid),t=TRAILS[st.get('trailEq',0)];return t&&!t.retired&&(t.id=='classic'||st.get('trail.'+t.id,0)==1)?t.id:'classic'};
 const equippedHead=()=>{const h=HEADS[store.get('headEq',0)];return h&&headOwned(h.id)?h.id:'classic'};
 const headIsNew=id=>store.get('headNew.'+id,0)==1&&headOwned(id);
 const anyNewHead=()=>HEADS.some(h=>headIsNew(h.id));
 // display order: cheapest first (Classic, free, leads); keeps each item's original index for saving
-const byPrice=arr=>arr.map((x,i)=>[x,i]).sort((a,b)=>a[0].price-b[0].price||a[1]-b[1]);
-const trailOwned=id=>id=='classic'||store.get('trail.'+id,0)==1;
+const byPrice=arr=>arr.map((x,i)=>[x,i]).filter(([x])=>!x.retired).sort((a,b)=>a[0].price-b[0].price||a[1]-b[1]);
+const trailOwned=id=>id=='classic'||store.get('trail.'+id,0)==1&&!TRAILS.find(t=>t.id==id)?.retired;
 const equippedTrail=()=>{const id=TRAILS[store.get('trailEq',0)]?TRAILS[store.get('trailEq',0)].id:'classic';return trailOwned(id)?id:'classic'};
 // a soft pale star (the theme's light tint) with a dark edge, so it reads apart from the rings in any theme
 function brightStar(x,y,k){g.beginPath();for(let i=0;i<8;i++){const a=-Math.PI/2+i*Math.PI/4,rr=i%2?k*0.3:k;
