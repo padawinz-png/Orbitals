@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="99">
+<meta name="content-version" content="100">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -77,6 +77,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 #galDone .step{font-size:11px;letter-spacing:.12em;color:rgba(217,181,106,.7)}
 #galDone h3{margin:4px 0 10px;color:#d9b56a;font-weight:normal;font-size:22px}
 #galDone canvas{position:static;display:block;width:100%;height:auto;aspect-ratio:300/110;border:1px solid rgba(217,181,106,.25);border-radius:10px;margin-bottom:12px}
+#galDone #gdRes{font-size:12px;font-style:italic;color:rgba(239,227,194,.75);margin:-4px 0 10px}
 #galDone p{margin:0 0 14px;line-height:1.45}
 #galDone .next{width:100%;padding:11px;font:15px Georgia,serif;border-radius:6px;border:0;background:#d9b56a;color:#101b33}
 #galDone .next:disabled{opacity:.55}
@@ -263,7 +264,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <button class="close">Close</button>
 </div></div>
 <div id="galDone"><div class="box">
-<div class="step" id="gdStep"></div><h3 id="gdTitle"></h3>
+<div class="step" id="gdStep"></div><h3 id="gdTitle"></h3><div id="gdRes"></div>
 <canvas id="gdPv" width="900" height="330"></canvas>
 <p id="gdText"></p>
 <button class="next" id="gdGo">Travel to next galaxy</button>
@@ -478,7 +479,7 @@ const rnd=seed=>()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
 const stars=[];{const r=rnd(7);for(let i=0;i<90;i++)stars.push([r(),r(),0.2+r()*0.6])}
 
 function load(i){
-  level=i; applyTheme(isTest(i)?0:Math.floor(i/PER_GALAXY)); const L=ALL[i].rings; R=L.length; S=L[0].length;
+  clearTimeout(gdAuto);level=i; applyTheme(isTest(i)?0:Math.floor(i/PER_GALAXY)); const L=ALL[i].rings; R=L.length; S=L[0].length;
   const mk=()=>Array.from({length:R+1},()=>Array(S).fill(false));
   wall=mk();target=mk();moon=mk();mkind=Array.from({length:R+1},()=>Array(S).fill(0));mcol=Array.from({length:R+1},()=>Array(S).fill(-1));let nc=0;
   for(let r=1;r<=R;r++)for(let s=0;s<S;s++){const ch=L[r-1][s];
@@ -680,7 +681,10 @@ function checkWin(){
   // Solving a chart yourself gives its hint back (debug solves don't count).
   if(!cheated)resetAids(level);
   if(level+1>unlocked){unlocked=Math.min(level+1,LEVELS.length-1);store.set('unlocked',unlocked)}
+  // a galaxy's last stage skips the win banner: the celebration card opens on its own once the last move lands
+  if(galEndStage(level)){clearTimeout(gdAuto);gdAuto=setTimeout(()=>{if(won&&galEndStage(level))openGalaxyDone()},ANIM_MS+650)}
 }
+const galEndStage=i=>!isTest(i)&&(i+1)%PER_GALAXY==0&&i<LEVELS.length-1;let gdAuto=null;
 // A stage can be picked once the stage before it is solved (the first one always can).
 // Jumping ahead through the debug menu no longer opens the skipped stages; debug "Unlock all" still does.
 const stageOpen=i=>i==0||store.get('solved'+(i-1),0)==1||store.get('solved'+i,0)==1||store.get('unlockAll',0)==1;
@@ -803,7 +807,7 @@ function draw(){
     if((i==1&&uLeft==0)||(i==2&&hUsed))drawAdBadge(x1,by);
     else if(i==1)drawCountBadge(x1,by,uLeft==Infinity?'∞':uLeft);else if(i==2)drawCountBadge(x1,by,1);
     if(i==0&&(anyNewTrail()||anyNewHead())){g.fillStyle=CREAM;g.beginPath();g.arc(x1-5,by+5,3.5,0,7);g.fill()}}
-  if(won&&t>=1){const test=isTest(level),bh=146,last=!test&&level==LEVELS.length-1,galEnd=!test&&(level+1)%PER_GALAXY==0;
+  if(won&&t>=1&&!galEndStage(level)){const test=isTest(level),bh=146,last=!test&&level==LEVELS.length-1,galEnd=!test&&(level+1)%PER_GALAXY==0;
     g.fillStyle='rgba(16,27,51,0.88)';g.fillRect(30,cy-bh/2,W-60,bh);
     g.strokeStyle=GOLD;g.lineWidth=1.4;g.strokeRect(30,cy-bh/2,W-60,bh);
     g.fillStyle=GOLD;g.font='24px Georgia,serif';g.fillText(last?'Opus completum':galEnd?'Galaxia '+roman(level/PER_GALAXY+1|0)+' completa':'Tabula completa',cx,cy-32);
@@ -1766,31 +1770,48 @@ function drawCustomPreviews(){
   drawBigPreview(document.getElementById('customPv'),equippedTrail(),equippedHead())}
 // large animated comet preview: themed particles streaming past, the orbit arc, then the comet
 // ---- galaxy complete: a celebration card, then the comet flies off to the next galaxy
-const gdEl=document.getElementById('galDone');let gdFly=null,gdNext=0;
+const gdEl=document.getElementById('galDone');let gdFly=null,gdNext=0;const gdA=document.createElement('canvas'),gdB=document.createElement('canvas');gdA.width=gdB.width=900;gdA.height=gdB.height=330;
+// travel timeline (seconds after the button): the comet eases away while the stars stretch into warp streaks (0–2.6),
+// the view crossfades into the next galaxy (2.0–3.4), the comet arrives there from the left (3.0–4.4), then a 1 s pause
+const GD={out:2.6,mixA:2.0,mixB:3.4,inA:3.0,inB:4.4,hold:1.0};
+const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+function withTheme(gal,fn){const sv=[T,NAVY,GOLD,CREAM,DIM,SHADE];T=THEMES[gal%THEMES.length];NAVY=T.bg;GOLD=T.line;CREAM=T.light;DIM=T.dim;SHADE=T.shade;try{fn()}finally{[T,NAVY,GOLD,CREAM,DIM,SHADE]=sv}}
 function openGalaxyDone(){const gal=Math.floor(level/PER_GALAXY);gdNext=level+1;gdFly=null;
   document.getElementById('gdStep').textContent='GALAXY '+roman(gal+1)+' COMPLETE';
   document.getElementById('gdTitle').textContent='Galaxia '+roman(gal+1)+' completa';
+  const best=SOLUTIONS[level];document.getElementById('gdRes').textContent=moves+' moves, '+pushes+' pushes'+(best&&(!cheated||autoSolved)?(moves<=best.length?'  ✦ perfect':'  (best '+best.length+')'):'');
   document.getElementById('gdText').textContent='Every stage of '+T.name+' is charted. Next stop: Galaxy '+roman(gal+2)+', '+THEMES[(gal+1)%THEMES.length].name+'.';
   const go=document.getElementById('gdGo');go.disabled=false;go.textContent='Travel to next galaxy';
-  gdEl.style.display='flex';
-  const lp=()=>{if(gdEl.style.display!='flex')return;const f=gdFly?Math.min(1,(performance.now()-gdFly)/900):0;
-    drawBigPreview(document.getElementById('gdPv'),equippedTrail(),equippedHead(),f);requestAnimationFrame(lp)};requestAnimationFrame(lp)}
+  gdEl.style.display='flex';const pv=document.getElementById('gdPv'),ng=gal+1;let arrived=false;
+  const lp=()=>{if(gdEl.style.display!='flex')return;const tr=equippedTrail(),hd=equippedHead();
+    if(!gdFly){drawBigPreview(pv,tr,hd);requestAnimationFrame(lp);return}
+    const u=(performance.now()-gdFly)/1000,p=Math.min(1,u/GD.out),e=Math.pow(p,2.4),mix=smooth((u-GD.mixA)/(GD.mixB-GD.mixA));
+    // old galaxy: comet slowly gathers speed, drifts up and away and shrinks into the distance
+    if(mix<1)drawBigPreview(gdA,tr,hd,0,{extra:7*Math.pow(p,3.2),warp:smooth(p*1.3),comet:[225+e*250,55-e*28,22*(1-0.6*e),1-smooth((p-0.7)/0.3)]});
+    // new galaxy: the warp streaks slow back down and the comet glides in from the left
+    const q=Math.max(0,Math.min(1,(u-GD.inA)/(GD.inB-GD.inA))),ea=1-Math.pow(1-q,3);
+    if(mix>0)withTheme(ng,()=>drawBigPreview(gdB,tr,hd,0,{extra:-5*Math.pow(1-mix,2),warp:1-smooth((u-GD.mixA)/(GD.inB-GD.mixA)),comet:u<GD.inA?null:[-30+ea*255,85-ea*30,22*(0.5+0.5*ea),smooth(q*3)]}));
+    const c=pv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;
+    if(mix<1)c.drawImage(gdA,0,0);if(mix>0){c.globalAlpha=mix;c.drawImage(gdB,0,0);c.globalAlpha=1}
+    if(!arrived&&u>=GD.inA){arrived=true;const th=THEMES[ng%THEMES.length];document.getElementById('gdStep').textContent='ARRIVING';document.getElementById('gdTitle').textContent='Galaxia '+roman(ng+1);
+      document.getElementById('gdRes').textContent=th.name;document.getElementById('gdText').textContent='Galaxy '+roman(ng+1)+' is uncharted. Five new stages are waiting.';document.getElementById('gdGo').textContent='Arriving…'}
+    requestAnimationFrame(lp)};requestAnimationFrame(lp)}
 document.getElementById('gdGo').onclick=()=>{if(gdFly)return;gdFly=performance.now();const go=document.getElementById('gdGo');go.disabled=true;go.textContent='Travelling…';
-  // fly-out takes 0.9 s, then a 1 s pause before the next galaxy opens
-  setTimeout(()=>{gdEl.style.display='none';load(gdNext)},1900)};
-function drawBigPreview(c,trailId,headId,fly){const saved=g;g=c.getContext('2d');g.setTransform(3,0,0,3,0,0);
+  setTimeout(()=>{gdEl.style.display='none';load(gdNext)},(GD.inB+GD.hold)*1000)};
+function drawBigPreview(c,trailId,headId,fly,opt){opt=opt||{};const saved=g;g=c.getContext('2d');g.setTransform(3,0,0,3,0,0);
   {const lg=g.createLinearGradient(0,0,0,110);lg.addColorStop(0,T.bgTop);lg.addColorStop(1,T.bg);g.fillStyle=lg;g.fillRect(0,0,300,110)}
   // particles streaming past, in the current galaxy's colours: the comet looks like it's flying
-  const tm=setting('trailAnim')?performance.now()/1000:0;
+  const tm=setting('trailAnim')?performance.now()/1000:0,dist=tm+(opt.extra||0),warp=opt.warp||0;
   for(const [n,sp,sz,al] of [[26,14,0.8,0.45],[14,34,1.3,0.7],[6,70,2,0.9]]){const r=rnd(31+n);
-    for(let i=0;i<n;i++){const x=((r()*300-tm*sp)%300+300)%300,y=r()*110,tw=0.6+0.4*Math.sin(tm*2+i*1.7);
+    for(let i=0;i<n;i++){const x=((r()*300-dist*sp)%300+300)%300,y=r()*110,tw=0.6+0.4*Math.sin(tm*2+i*1.7),len=(sz>1.5?sz*4:0)+warp*sp*0.9;
       g.globalAlpha=al*tw;g.fillStyle=i%3?T.pcolor:CREAM;
-      if(sz>1.5){g.strokeStyle=T.pcolor;g.lineWidth=1;g.beginPath();g.moveTo(x,y);g.lineTo(x+sz*4,y);g.stroke()}
+      if(len>0.5){g.strokeStyle=T.pcolor;g.lineWidth=Math.min(sz,1.2);g.beginPath();g.moveTo(x,y);g.lineTo(x+len,y);g.stroke()}
       g.beginPath();g.arc(x,y,sz,0,7);g.fill()}}
   g.globalAlpha=1;
   // the orbit arc the comet rides along, drawn over the particles
   g.strokeStyle=DIM;g.lineWidth=1;g.beginPath();g.arc(150,420,370,Math.PI*1.25,Math.PI*1.75);g.stroke();
-  if(fly){const e=fly*fly;g.globalAlpha=Math.max(0,1-fly*0.9);drawCometAt(225+e*230,55-e*30,-1,0,22*(1-0.45*fly),trailId,headId);g.globalAlpha=1}
+  if(opt.comet!==undefined){if(opt.comet&&opt.comet[3]>0){g.globalAlpha=opt.comet[3];drawCometAt(opt.comet[0],opt.comet[1],-1,0,opt.comet[2],trailId,headId);g.globalAlpha=1}}
+  else if(fly){const e=fly*fly;g.globalAlpha=Math.max(0,1-fly*0.9);drawCometAt(225+e*230,55-e*30,-1,0,22*(1-0.45*fly),trailId,headId);g.globalAlpha=1}
   else drawCometAt(225,55,-1,0,22,trailId,headId);g=saved}
 customEl.querySelector('.close').onclick=()=>hide(customEl);
 customEl.addEventListener('click',e=>{if(e.target==customEl)hide(customEl)});
