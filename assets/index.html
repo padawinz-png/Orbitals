@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="91">
+<meta name="content-version" content="92">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -196,6 +196,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <button data-a="complete">Complete this stage</button>
 <button data-a="autosolve">Auto-solve (watch the solution)</button>
 <button data-a="givehint">Refill this stage's hint and undos</button>
+<button data-a="resettut">Show new-mechanic popups again</button>
 <button data-a="unlock">Unlock all stages</button>
 <button data-a="reset">Reset all progress</button>
 <button data-a="unpremium">Remove unlimited undos (test)</button>
@@ -468,9 +469,10 @@ function load(i){
   store.set('level',i);
   spin=ALL[i].spin||null;spinR=spin?(spin.rings||[[spin.ring,1]]):[];spinAnim=null;spinTurns=0;if(spinTimer){clearInterval(spinTimer);spinTimer=null}
   const A=ALL[i];MECH=(A.worm||A.lanes||/[TH]/.test(A.rings.join('')))?mechOf(A):null;
-  if(A.intro)setTimeout(()=>{if(level==i)showToast(A.intro,6000)},300);
+  const fresh=ALL[i].tutorial?[]:stageTuts(i).filter(([f])=>!store.get(f,0));
   if(ALL[i].tutorial)setTimeout(()=>openTutorial(),250);
-  else if(spin&&spin.mode=='move'&&!isTest(i)&&!store.get('seenCarousel',0)){store.set('seenCarousel',1);setTimeout(()=>openTutorial(CAROUSEL_TUT,'NEW'),250)}
+  else if(fresh.length){fresh.forEach(([f])=>store.set(f,1));setTimeout(()=>{if(level==i)openTutorial([].concat(...fresh.map(x=>x[1])),'NEW')},250)}
+  else if(A.intro)setTimeout(()=>{if(level==i)showToast(A.intro,6000)},300);
   if(spin&&spin.mode=='time')spinTimer=setInterval(()=>{if(won||level!=i)return;spinStep(0)},SPIN_EVERY);
   draw();
 }
@@ -757,12 +759,7 @@ function draw(){
     let mr=r,ms=s+spinLag(r),sc=1; const m=anim&&anim.moon,m2=anim&&anim.moon2,A=m&&m.r==r&&m.s==s?m:m2&&m2.r==r&&m2.s==s?m2:null;
     if(t<1&&A){if(A.warp)sc=Math.max(0.15,t);else{mr=A.fr+(r-A.fr)*t;ms=lerpS(A.fs,s+spinLag(r),t)}}
     const kd=mkind?mkind[r][s]:0,x=sx(mr,ms),y=sy(mr,ms);
-    if(kd==2){g.strokeStyle=GOLD;g.lineWidth=2.4;g.beginPath();g.arc(x,y,k*1.08*sc,0,7);g.stroke()}
-    drawMoon(x,y,k*sc,target[r][s]);
-    // twin: a small companion moonlet on a dotted halo; heavy: a second, thin outer ring
-    if(kd==1){g.strokeStyle=CREAM;g.lineWidth=1;g.setLineDash([2,2.5]);g.beginPath();g.arc(x,y,k*1.3*sc,0,7);g.stroke();g.setLineDash([]);
-      g.fillStyle=CREAM;g.beginPath();g.arc(x+k*0.92*sc,y-k*0.92*sc,k*0.22*sc,0,7);g.fill();g.strokeStyle=GOLD;g.stroke()}
-    if(kd==2){g.strokeStyle=GOLD;g.lineWidth=1;g.beginPath();g.arc(x,y,k*1.35*sc,0,7);g.stroke()}}
+    drawMoonKind(x,y,k*sc,kd,target[r][s])}
   let crr=pr,css=ps+spinLag(pr); if(t<1){crr=anim.fr+(pr-anim.fr)*t;css=lerpS(anim.fs,ps+spinLag(pr),t)}
   drawComet(crr,css,k);
   if(hint){const x=sx(hint.r,hint.s),y=sy(hint.r,hint.s),ph=((performance.now()-hint.t0)/700)%1;
@@ -837,20 +834,31 @@ function drawAsteroid(x,y,k,seed){const r=rnd(seed*7919);const n=7,rot=r()*6.28;
   g.save();g.clip(poly);g.strokeStyle=GOLD;g.lineWidth=1;
   for(let o=-2*k;o<2*k;o+=3.5){g.beginPath();g.moveTo(x+o-k,y+k);g.lineTo(x+o+k,y-k);g.stroke()}
   g.restore();g.lineWidth=1.4;g.strokeStyle=GOLD;g.stroke(poly)}
+function drawSwirl(x,y,k,flip){g.strokeStyle=GOLD;g.lineWidth=1.3;
+  for(let a=0;a<3;a++){g.beginPath();for(let j=0;j<=24;j++){const u=j/24,ang=a*2.094+u*4.2*(flip?-1:1),rr=k*(0.12+u*0.95);
+    j?g.lineTo(x+rr*Math.cos(ang),y+rr*Math.sin(ang)):g.moveTo(x+rr*Math.cos(ang),y+rr*Math.sin(ang))}g.stroke()}
+  g.fillStyle=GOLD;g.beginPath();g.arc(x,y,k*0.14,0,7);g.fill()}
+// a moon of a given kind (0 plain, 1 twin, 2 heavy)
+function drawMoonKind(x,y,k,kd,on){
+  if(kd==2){g.strokeStyle=GOLD;g.lineWidth=2.4;g.beginPath();g.arc(x,y,k*1.08,0,7);g.stroke()}
+  drawMoon(x,y,k,on);
+  // twin: a small companion moonlet on a dotted halo; heavy: a second, thin outer ring
+  if(kd==1){g.strokeStyle=CREAM;g.lineWidth=1;g.setLineDash([2,2.5]);g.beginPath();g.arc(x,y,k*1.3,0,7);g.stroke();g.setLineDash([]);
+    g.fillStyle=CREAM;g.beginPath();g.arc(x+k*0.92,y-k*0.92,k*0.22,0,7);g.fill();g.strokeStyle=GOLD;g.stroke()}
+  if(kd==2){g.strokeStyle=GOLD;g.lineWidth=1;g.beginPath();g.arc(x,y,k*1.35,0,7);g.stroke()}}
+function drawLaneBars(x,y,horiz,w,shut,gp){g.strokeStyle=shut?GOLD:DIM;g.lineWidth=shut?2.2:1;if(!shut)g.setLineDash([2,3]);
+  for(const o of [-gp,gp]){g.beginPath();if(horiz){g.moveTo(x-w,y+o);g.lineTo(x+w,y+o)}else{g.moveTo(x+o,y-w);g.lineTo(x+o,y+w)}g.stroke()}g.setLineDash([])}
+function drawKeyGlyph(x,y,k){g.strokeStyle=GOLD;g.lineWidth=1.3;g.beginPath();g.arc(x,y,k*0.3,0,7);g.stroke();g.beginPath();g.moveTo(x,y+k*0.3);g.lineTo(x,y+k*0.95);g.moveTo(x,y+k*0.65);g.lineTo(x+k*0.25,y+k*0.65);g.moveTo(x,y+k*0.85);g.lineTo(x+k*0.2,y+k*0.85);g.stroke()}
 // playtest mechanics: wormhole swirls, the key target and the lane bars
 function drawMechBoard(){const k=gap*0.32,M=MECH,rs=c=>[Math.floor(c/S)+1,c%S];
-  if(M.worm)M.worm.forEach((c,i)=>{const [r,s]=rs(c),x=sx(r,s),y=sy(r,s);g.strokeStyle=GOLD;g.lineWidth=1.3;
-    for(let a=0;a<3;a++){g.beginPath();for(let j=0;j<=24;j++){const u=j/24,ang=a*2.094+u*4.2*(i?-1:1),rr=k*(0.12+u*0.95);
-      j?g.lineTo(x+rr*Math.cos(ang),y+rr*Math.sin(ang)):g.moveTo(x+rr*Math.cos(ang),y+rr*Math.sin(ang))}g.stroke()}
-    g.fillStyle=GOLD;g.beginPath();g.arc(x,y,k*0.14,0,7);g.fill()});
+  if(M.worm)M.worm.forEach((c,i)=>{const [r,s]=rs(c);drawSwirl(sx(r,s),sy(r,s),k,i)});
   if(M.lanes){const shut=mechLocked(M,mechState().ms);
     for(const c of M.lanes){const [r,s]=rs(c),a=angle(s),rr=radius(r+0.5),px=-Math.sin(a),py=Math.cos(a),x=cx+rr*Math.cos(a),y=cy+rr*Math.sin(a),w=k*0.95;
       g.strokeStyle=shut?GOLD:DIM;g.lineWidth=shut?2.2:1;if(!shut)g.setLineDash([2,3]);
       for(const o of [-0.16,0.16]){const ox=Math.cos(a)*o*gap,oy=Math.sin(a)*o*gap;g.beginPath();g.moveTo(x+ox-px*w,y+oy-py*w);g.lineTo(x+ox+px*w,y+oy+py*w);g.stroke()}
       g.setLineDash([])}
     // the key target: a small key beside it
-    const [r,s]=rs(M.key),x=sx(r,s)+k*1.25,y=sy(r,s)-k*1.05;g.strokeStyle=GOLD;g.lineWidth=1.3;
-    g.beginPath();g.arc(x,y,k*0.3,0,7);g.stroke();g.beginPath();g.moveTo(x,y+k*0.3);g.lineTo(x,y+k*0.95);g.moveTo(x,y+k*0.65);g.lineTo(x+k*0.25,y+k*0.65);g.moveTo(x,y+k*0.85);g.lineTo(x+k*0.2,y+k*0.85);g.stroke()}
+    const [r,s]=rs(M.key);drawKeyGlyph(sx(r,s)+k*1.25,sy(r,s)-k*1.05,k)}
 }
 function drawStar(x,y,k){g.beginPath();for(let i=0;i<8;i++){const a=-Math.PI/2+i*Math.PI/4,rr=i%2?k*0.28:k;
   i?g.lineTo(x+rr*Math.cos(a),y+rr*Math.sin(a)):g.moveTo(x+rr*Math.cos(a),y+rr*Math.sin(a))}g.closePath();g.fillStyle=GOLD;g.fill()}
@@ -1170,6 +1178,7 @@ dbg.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if
   else if(a=='complete')completeNow();
   else if(a=='autosolve'){load(level);autoSolve()}
   else if(a=='unlock'){unlocked=LEVELS.length-1;store.set('unlocked',unlocked);store.set('unlockAll',1);draw();showToast('All stages unlocked')}
+  else if(a=='resettut'){TUT_FLAGS.forEach(f=>store.set(f,0));closeDbg();load(level)}
   else if(a=='givehint'){resetAids(level);draw();showToast('Hint and undos refilled')}
   else if(a=='unowntrails'){TRAILS.forEach(t=>{store.set('trail.'+t.id,0);store.set('trailNew.'+t.id,0)});store.set('trailEq',0);store.set('ach.'+SPECIAL,0);HEADS.forEach(h=>{store.set('head.'+h.id,0);store.set('headNew.'+h.id,0)});store.set('headEq',0);draw();showToast('All trails and comets removed. Classic equipped.')}
   else if(a=='infcoins'){LS.set('orbitals.infCoins',infCoins()?'0':'1');coinPop=performance.now();draw();showToast(infCoins()?'Unlimited coins on':'Unlimited coins off')}
@@ -1506,9 +1515,27 @@ const TUT=[
 ];
 // The first time a player meets a turning ring (the final stage of Galaxy II onward) it gets its own short intro.
 const CAROUSEL_TUT=[
-  {t:'A turning ring',p:'The ring drawn with a double line turns one sector clockwise after every move you make. Everything on it turns with it: moons, your comet and ✦ targets.',pic:'turn'},
+  {t:'A turning ring',p:'The ring drawn with a double line turns one sector after every move you make. Everything on it turns with it: moons, your comet and ✦ targets.',pic:'turn'},
   {t:'A moving target',p:'A ✦ on the turning ring travels around as you play. Push a moon onto it and the moon rides along, staying on target. Time your pushes with the turn.',pic:'ride'},
 ];
+// first-time popups for the newer mechanics (one card each, shown the first time a stage has the mechanic)
+const MECH_TUT={
+  timeSpin:{t:'A ring that turns by itself',p:'The ring drawn with a double line turns one sector every moment, whether you move or not. Everything on it rides along: moons, your comet and ✦ targets.',pic:'turnT'},
+  worm:{t:'Wormholes',p:'Two swirls are linked. Push a moon into one and it pops out of the other. Your comet just flies over them.',pic:'worm'},
+  twin:{t:'Twin moons',p:'Twin moons wear a small companion. Push one twin and the other moves the same way, if it has room. If it is blocked, it stays put.',pic:'twin'},
+  lanes:{t:'Locked lanes',p:'Barred lanes between two rings block your comet and moons. Put a moon on the ✦ marked with a key and every barred lane opens. Move it off and they shut again.',pic:'lanes'},
+  heavy:{t:'Heavy moons',p:'Heavy moons have a second outer ring. You can roll them along their ring, but you can\'t push them in or out to another ring.',pic:'heavy'},
+};
+// the popup cards a stage introduces, and the flag that marks each as seen
+function stageTuts(i){const A=ALL[i],out=[],sp=A.spin,j=A.rings.join('');
+  if(sp&&sp.mode=='move')out.push(['seenCarousel',CAROUSEL_TUT]);
+  if(sp&&sp.mode=='time')out.push(['seenTimeSpin',[MECH_TUT.timeSpin]]);
+  if(A.worm)out.push(['seenWorm',[MECH_TUT.worm]]);
+  if(j.includes('T'))out.push(['seenTwin',[MECH_TUT.twin]]);
+  if(A.lanes)out.push(['seenLanes',[MECH_TUT.lanes]]);
+  if(j.includes('H'))out.push(['seenHeavy',[MECH_TUT.heavy]]);
+  return out}
+const TUT_FLAGS=['seenCarousel','seenTimeSpin','seenWorm','seenTwin','seenLanes','seenHeavy'];
 let tutI=0,tutCards=TUT,tutLabel='TUTORIAL';const tutEl=document.getElementById('tut');
 function openTutorial(cards,label){tutCards=cards||TUT;tutLabel=label||'TUTORIAL';tutI=0;renderTut();tutEl.style.display='flex'}
 function closeTutorial(){tutEl.style.display='none';draw()}
@@ -1517,9 +1544,9 @@ function renderTut(){const TUT=tutCards,c=TUT[tutI];
   document.getElementById('tutTitle').textContent=c.t;document.getElementById('tutText').textContent=c.p;
   document.getElementById('tutDots').innerHTML=TUT.map((_,i)=>'<i'+(i==tutI?' class="on"':'')+'></i>').join('');
   document.getElementById('tutBack').disabled=tutI==0;
-  document.getElementById('tutNext').textContent=tutI==TUT.length-1?(TUT==CAROUSEL_TUT?'Got it':'Start'):'Next';
+  document.getElementById('tutNext').textContent=tutI==TUT.length-1?(tutLabel=='NEW'?'Got it':'Start'):'Next';
   drawTutPic(c.pic);
-  if(c.pic=='turn'||c.pic=='ride'){const me=tutI,cards=tutCards;const lp=()=>{if(tutEl.style.display=='flex'&&tutI==me&&tutCards==cards){drawTutPic(c.pic);requestAnimationFrame(lp)}};requestAnimationFrame(lp)}}
+  if(c.pic=='turn'||c.pic=='turnT'||c.pic=='ride'||c.pic=='worm'||c.pic=='twin'){const me=tutI,cards=tutCards;const lp=()=>{if(tutEl.style.display=='flex'&&tutI==me&&tutCards==cards){drawTutPic(c.pic);requestAnimationFrame(lp)}};requestAnimationFrame(lp)}}
 document.getElementById('tutNext').onclick=()=>{if(tutI<tutCards.length-1){tutI++;renderTut()}else closeTutorial()};
 document.getElementById('tutBack').onclick=()=>{if(tutI>0){tutI--;renderTut()}};
 document.getElementById('tutSkip').onclick=closeTutorial;
@@ -1549,7 +1576,7 @@ function drawTutPic(kind){
     drawAsteroid(cell(5),mid,k,3)}
   else if(kind=='aids'){const lab=['Undo','Hint','Restart'];g.font='15px Georgia,serif';g.textAlign='center';
     lab.forEach((l,i)=>{const x=18+i*88;g.strokeStyle=GOLD;g.lineWidth=1.2;rrect(x,mid-20,76,40,6);g.stroke();g.fillStyle=GOLD;g.fillText(l,x+38,mid+5);if(i<2){drawCountBadge(x+76,mid-20,i?1:3);g.font='15px Georgia,serif';g.textAlign='center'}})}
-  else if(kind=='turn'||kind=='ride'){ // a turning ring: double line, ticks, and a curved arrow showing the turn
+  else if(kind=='turn'||kind=='turnT'||kind=='ride'){const timed=kind=='turnT';if(timed)kind='turn'; // a turning ring: double line, ticks, and a curved arrow showing the turn
     const ty=mid+8;g.strokeStyle=GOLD;g.lineWidth=0.8;for(const o of [-4,4]){g.beginPath();g.moveTo(0,ty+o);g.lineTo(w,ty+o);g.stroke()}
     g.strokeStyle=DIM;g.setLineDash([3,4]);for(let x=22;x<w;x+=44){g.beginPath();g.moveTo(x,ty-18);g.lineTo(x,ty+18);g.stroke()}g.setLineDash([]);
     const t=(performance.now()/1000)%2.4,sh=Math.min(1,Math.max(0,(t-1)/0.5)),e=sh*sh*(3-2*sh),off=e*44;
@@ -1557,7 +1584,27 @@ function drawTutPic(kind){
     else{drawMoon(cell(1)+off,ty,k,true);drawTarget(cell(4)+off,ty,k)}
     g.strokeStyle=CREAM;g.lineWidth=1.3;g.beginPath();g.arc(w/2,ty+60,96,-Math.PI/2-0.55,-Math.PI/2+0.45);g.stroke();
     const a=-Math.PI/2+0.45,ax=w/2+96*Math.cos(a),ay=ty+60+96*Math.sin(a);g.fillStyle=CREAM;g.beginPath();g.moveTo(ax+5,ay+2);g.lineTo(ax-4,ay-5);g.lineTo(ax-3,ay+6);g.closePath();g.fill();
-    g.fillStyle=CREAM;g.font='11px Georgia,serif';g.textAlign='center';g.fillText(kind=='turn'?'after every move: one sector clockwise':'a moon on a moving ✦ stays on target',w/2,14)}
+    g.fillStyle=CREAM;g.font='11px Georgia,serif';g.textAlign='center';g.fillText(kind=='turn'?(timed?'every moment: one sector along':'after every move: one sector along'):'a moon on a moving ✦ stays on target',w/2,14)}
+  else if(kind=='worm'||kind=='twin'){ // two rings; a short loop: push, then the result
+    const t=(performance.now()/1000)%2.6,ph=Math.min(1,Math.max(0,(t-0.9)/0.45)),e=ph*ph*(3-2*ph),y1=36,y2=90;track(y1,0,w);track(y2,0,w);
+    if(kind=='worm'){drawSwirl(cell(3),y1,k,0);drawSwirl(cell(1),y2,k,1);
+      drawCometAt(cell(1)+e*44,y1,-1,0,k,'classic','classic');
+      if(e<0.5){drawMoon(cell(2)+e*88,y1,k*(1-e*1.6),false)}else{drawMoon(cell(1),y2,k*Math.min(1,(e-0.5)*2+0.2),false)}
+      g.strokeStyle=CREAM;g.lineWidth=1;g.setLineDash([3,3]);g.beginPath();g.moveTo(cell(3)-6,y1+16);g.quadraticCurveTo(cell(2)+10,mid+6,cell(1)+14,y2-14);g.stroke();g.setLineDash([]);
+      g.fillStyle=CREAM;g.font='11px Georgia,serif';g.textAlign='left';g.fillText('in here…',cell(3)+22,y1-14);g.fillText('…out here',cell(1)+24,y2+26)}
+    else{drawCometAt(cell(1)+e*44,y1,-1,0,k,'classic','classic');drawMoonKind(cell(2)+e*44,y1,k,1,false);drawMoonKind(cell(3)+e*44,y2,k,1,false);
+      g.strokeStyle=CREAM;g.globalAlpha=0.5;g.setLineDash([3,4]);g.beginPath();g.moveTo(cell(2)+e*44,y1);g.lineTo(cell(3)+e*44,y2);g.stroke();g.setLineDash([]);g.globalAlpha=1;
+      if(e<0.05){arrow(cell(2)+22,y1-20,cell(3)+4,y1-20);arrow(cell(3)+22,y2+22,cell(4)+4,y2+22)}}}
+  else if(kind=='lanes'){const y1=34,y2=94;track(y1,0,w);track(y2,0,w);
+    // left: key ✦ empty, lane barred; right: moon on the key ✦, lane open
+    drawTarget(cell(0)+10,y1,k);drawKeyGlyph(cell(0)+10+k*1.3,y1-k*1.1,k);g.strokeStyle=DIM;g.lineWidth=1;g.beginPath();g.moveTo(cell(1)+10,y1);g.lineTo(cell(1)+10,y2);g.moveTo(cell(5),y1);g.lineTo(cell(5),y2);g.stroke();
+    drawLaneBars(cell(1)+10,mid+4,true,k,true,5);cross(cell(1)+32,mid+4);
+    g.strokeStyle=GOLD;g.lineWidth=0.8;g.beginPath();g.moveTo(w/2,8);g.lineTo(w/2,h-8);g.stroke();
+    drawTarget(cell(3)+10,y1,k);drawMoon(cell(3)+10,y1,k,true);drawKeyGlyph(cell(3)+10+k*1.3,y1-k*1.1,k);drawLaneBars(cell(5),mid+4,true,k,false,5);
+    drawCometAt(cell(5),y1,0,-1,k,'classic','classic');arrow(cell(5)+18,y1+8,cell(5)+18,y2-8)}
+  else if(kind=='heavy'){track(mid-14,0,w);track(mid+40,0,w);drawCometAt(cell(1),mid-14,-1,0,k,'classic','classic');drawMoonKind(cell(2),mid-14,k,2,false);
+    arrow(cell(2)+22,mid-14,cell(3)+2,mid-14);drawCometAt(cell(4),mid-38,0,-1,k*0.85,'classic','classic');drawMoonKind(cell(4),mid-14,k,2,false);
+    g.strokeStyle=DIM;g.lineWidth=1.2;g.setLineDash([3,3]);g.beginPath();g.moveTo(cell(4),mid+4);g.lineTo(cell(4),mid+28);g.stroke();g.setLineDash([]);cross(cell(4)+20,mid+18)}
   else if(kind=='win'){track(mid,0,w);drawMoon(cell(2),mid,k,true);drawMoon(cell(4),mid,k,true);drawCometAt(cell(5),mid,1,0,k,'classic','classic');
     g.fillStyle=GOLD;g.font='16px Georgia,serif';g.textAlign='center';g.fillText('Tabula completa ✦',w/2,22)}
   g=saved;[cx,cy,sunR]=sv}
