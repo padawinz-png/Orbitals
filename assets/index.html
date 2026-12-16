@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="7">
+<meta name="content-version" content="8">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -342,6 +342,8 @@ function drawBg(now){
     const gr=bg.createRadialGradient(x,y,0,x,y,R0);
     gr.addColorStop(0,d.hue==1?'rgba(120,90,160,0.10)':'rgba(217,181,106,0.07)');gr.addColorStop(1,'rgba(16,27,51,0)');
     bg.fillStyle=gr;bg.fillRect(0,0,W,H)}
+  // keep stars off the golden double border: clip out the band it sits in
+  bg.save();bg.beginPath();bg.rect(0,0,W,H);bg.rect(3,3,W-6,H-6);bg.rect(13,13,W-26,H-26);bg.clip('evenodd');
   // star layers drifting diagonally, twinkling
   bg.strokeStyle=CREAM;bg.lineWidth=0.8;
   for(const L of layers){const k=L.size;
@@ -358,7 +360,7 @@ function drawBg(now){
       const gr=bg.createLinearGradient(x,y,x-shooting.vx*len,y-shooting.vy*len);
       gr.addColorStop(0,'rgba(239,227,194,'+(1-p)+')');gr.addColorStop(1,'rgba(239,227,194,0)');
       bg.globalAlpha=1;bg.strokeStyle=gr;bg.lineWidth=1.6;bg.beginPath();bg.moveTo(x,y);bg.lineTo(x-shooting.vx*len,y-shooting.vy*len);bg.stroke()}}
-  bg.globalAlpha=1;
+  bg.globalAlpha=1;bg.restore();
 }
 requestAnimationFrame(drawBg);
 addEventListener('resize',resize);
