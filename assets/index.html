@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="88">
+<meta name="content-version" content="89">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -342,6 +342,19 @@ const TEST_LEVELS=[
   {name:"Gemini Gears", rings:[".#.#@#.#", "$$..o..$", ".....o..", "..#.o.#."], spin:{rings:[[2,1],[3,-1]],mode:'move'}, sol:"202123133202233200301321112000"}, // 30 moves
   // the long one: two opposite turning rings (ring 2 clockwise, ring 4 counter-clockwise)
   {name:"Ouroboros", rings:["#####.###.##", "......$$$$..", "#.#.#...###.", "....o..o....", "#.######.##.", "...o+####..."], spin:{rings:[[2,1],[4,-1]],mode:'move'}, sol:"101010101011111331133000001111132000000111230000020010101300000111113222101032111330000011200130000011111322211231113300000203000221113211102200001111331133000001111132221123111330000020200010112200013311"}, // 204 moves
+  // ---- mechanic playtests (see the mechanics block below). T = twin moon, H = heavy moon.
+  // Wormholes: a moon pushed into one swirl pops out of the other.
+  {name:"Wormholes", rings:["$..o#.$.", ".$..#o.@", "..#o...."], worm:[[2,2],[1,7]], sol:"11300020031100021111130000",
+    intro:"Wormholes: push a moon into one swirl and it pops out of the other."}, // 26 moves
+  // Twin moons: pushing one twin moves its partner the same way, when the partner has room.
+  {name:"Twin moons", rings:[".....@T.", "o......#", ".o..T#..", ".##.##.."], sol:"000002003102211111213003311111112",
+    intro:"Twin moons: push one twin and its partner moves the same way, if it has room."}, // 33 moves
+  // Locked lanes: the marked lanes between rings 3 and 4 stay shut until a moon sits on the key target.
+  {name:"Locked lanes", rings:[".$..o#@.", "........", "$....o.$", "##..o#.."], key:[1,4], lanes:[[3,2],[3,3],[3,4],[3,6],[3,7]], sol:"000002000220300003020033020211",
+    intro:"Locked lanes: the barred lanes open while a moon sits on the key target."}, // 30 moves
+  // Heavy moons: they only roll along their own ring, never in or out.
+  {name:"Heavy moons", rings:["H.o.....", "$.#.@...", "o#.H....", "...o#.##"], sol:"0002020030000033002111113122",
+    intro:"Heavy moons: they roll along their ring but can't be pushed in or out."}, // 28 moves
   // tutorial: a nearly empty practice chart; the step-by-step guide opens when it loads
   {name:"Primer",   rings:["...#....", "@.$..o.."], tutorial:true},
   // Shelved for now (see docs/design-notes.md). Uncomment to bring it back:
@@ -350,6 +363,51 @@ const TEST_LEVELS=[
 const MAIN=LEVELS.length, ALL=LEVELS.concat(TEST_LEVELS), isTest=i=>i>=MAIN;
 // test charts may carry their shortest solution (sol) for hints and the ✦ perfect check
 TEST_LEVELS.forEach((L,k)=>{if(L.sol)SOLUTIONS[MAIN+k]=L.sol});
+// ---- playtest mechanics (test galaxy): wormholes, twin moons, locked lanes, heavy moons.
+// Cells are numbered (ring-1)*S+sector. M describes one stage; a state is the comet cell p, the moon
+// cells ms and their kinds ks (0 plain, 1 twin, 2 heavy; ks stays fixed, ms may be reordered within a kind).
+function mechOf(L){
+  const R=L.rings.length,S=L.rings[0].length,id=(r,s)=>(r-1)*S+s,wall=[],target=[],ms=[],ks=[];let p=-1;
+  for(let r=1;r<=R;r++)for(let s=0;s<S;s++){const ch=L.rings[r-1][s],c=id(r,s);
+    wall[c]=ch=='#';target[c]='o*+'.includes(ch);if(ch=='@'||ch=='+')p=c;
+    if('$*TH'.includes(ch)){ms.push(c);ks.push(ch=='T'?1:ch=='H'?2:0)}}
+  return {R,S,wall,target,p0:p,ms0:ms,ks,
+    worm:L.worm?L.worm.map(([r,s])=>id(r,s)):null,
+    lanes:L.lanes?new Set(L.lanes.map(([r,s])=>id(r,s))):null, key:L.key?id(L.key[0],L.key[1]):-1};
+}
+// the lanes stay shut until a moon sits on the key target
+const mechLocked=(M,ms)=>!!M.lanes&&!ms.includes(M.key);
+function mechNb(M,c,d,locked){const S=M.S,r=Math.floor(c/S)+1,s=c%S;
+  const a=d==2?r+1:d==3?r-1:r,b=d==0?(s+1)%S:d==1?(s+S-1)%S:s;if(a<1||a>M.R)return -1;
+  const n=(a-1)*S+b;if(M.wall[n])return -1;
+  if(locked&&d>=2&&M.lanes.has(d==2?c:n))return -1;return n}
+const mechWarp=(M,t)=>!M.worm||t<0?t:t==M.worm[0]?M.worm[1]:t==M.worm[1]?M.worm[0]:t;
+// one move: returns {p,ms,hit,to,warp,twin,twinTo} or null when the move is blocked
+function mechStep(M,p,ms,ks,d){
+  const locked=mechLocked(M,ms),n=mechNb(M,p,d,locked);if(n<0)return null;
+  const h=ms.indexOf(n);if(h<0)return {p:n,ms,hit:-1};
+  if(ks[h]==2&&d>=2)return null;               // heavy moons only roll along their own ring
+  const t0=mechNb(M,n,d,locked);if(t0<0)return null;
+  const t=mechWarp(M,t0);if(t==n||ms.includes(t))return null;
+  const m2=ms.slice();m2[h]=t;let twin=-1,twinTo=-1,twinWarp=false;
+  if(ks[h]==1)for(let j=0;j<ms.length;j++)if(j!=h&&ks[j]==1){ // its twin moves the same way if it can
+    const u0=mechNb(M,ms[j],d,locked),u=mechWarp(M,u0);if(u>=0&&u!=n&&!m2.includes(u)){m2[j]=u;twin=j;twinTo=u;twinWarp=u!=u0}}
+  return {p:n,ms:m2,hit:h,to:t,warp:t!=t0,twin,twinTo,twinWarp};
+}
+const mechWon=(M,ms)=>ms.every(c=>M.target[c]);
+function mechKey(M,p,ms){let parts=[p];for(let k=0;k<3;k++){const g=[];for(let i=0;i<ms.length;i++)if(M.ks[i]==k)g.push(ms[i]);g.sort((a,b)=>a-b);parts.push(g.join(','))}return parts.join('|')}
+// breadth-first search for the shortest solution; null = unsolvable, undefined = too big
+function mechSolve(M,p,ms,limit){
+  if(mechWon(M,ms))return [];
+  const seen=new Map([[mechKey(M,p,ms),-1]]),Q=[[p,ms]],par=[-1],dir=[-1];
+  for(let h=0;h<Q.length;h++){const [cp,cm]=Q[h];
+    for(let d=0;d<4;d++){const st=mechStep(M,cp,cm,M.ks,d);if(!st)continue;const k=mechKey(M,st.p,st.ms);if(seen.has(k))continue;
+      seen.set(k,Q.length);Q.push([st.p,st.ms]);par.push(h);dir.push(d);
+      if(mechWon(M,st.ms)){const path=[];let c=Q.length-1;while(par[c]>=0){path.push(dir[c]);c=par[c]}return path.reverse()}
+      if(Q.length>limit)return undefined}}
+  return null;
+}
+let MECH=null, mkind=null;
 const SPIN_EVERY=1600, SPIN_MS=380;
 // Temporary: set to false to hide the debug menu before a real release.
 const DEBUG=true;
@@ -399,13 +457,15 @@ const stars=[];{const r=rnd(7);for(let i=0;i<90;i++)stars.push([r(),r(),0.2+r()*
 function load(i){
   level=i; applyTheme(isTest(i)?0:Math.floor(i/PER_GALAXY)); const L=ALL[i].rings; R=L.length; S=L[0].length;
   const mk=()=>Array.from({length:R+1},()=>Array(S).fill(false));
-  wall=mk();target=mk();moon=mk();
+  wall=mk();target=mk();moon=mk();mkind=Array.from({length:R+1},()=>Array(S).fill(0));
   for(let r=1;r<=R;r++)for(let s=0;s<S;s++){const ch=L[r-1][s];
-    wall[r][s]=ch=='#'; target[r][s]='o*+'.includes(ch); moon[r][s]='$*'.includes(ch);
+    wall[r][s]=ch=='#'; target[r][s]='o*+'.includes(ch); moon[r][s]='$*TH'.includes(ch);mkind[r][s]=ch=='T'?1:ch=='H'?2:0;
     if(ch=='@'||ch=='+'){pr=r;ps=s}}
   moves=pushes=0;won=false;undo=[];anim=null;lastDir=0;hint=null;stopSolve();cheated=false;autoSolved=false;usedUndo=false;usedHint=false;
   store.set('level',i);
   spin=ALL[i].spin||null;spinR=spin?(spin.rings||[[spin.ring,1]]):[];spinAnim=null;spinTurns=0;if(spinTimer){clearInterval(spinTimer);spinTimer=null}
+  const A=ALL[i];MECH=(A.worm||A.lanes||/[TH]/.test(A.rings.join('')))?mechOf(A):null;
+  if(A.intro)setTimeout(()=>{if(level==i)showToast(A.intro,6000)},300);
   if(ALL[i].tutorial)setTimeout(()=>openTutorial(),250);
   else if(spin&&spin.mode=='move'&&!isTest(i)&&!store.get('seenCarousel',0)){store.set('seenCarousel',1);setTimeout(()=>openTutorial(CAROUSEL_TUT,'NEW'),250)}
   if(spin&&spin.mode=='time')spinTimer=setInterval(()=>{if(won||level!=i)return;spinStep(0)},SPIN_EVERY);
@@ -424,13 +484,14 @@ function spinStep(delay){
 }
 // how far (in sectors) something on ring r is still drawn behind its real spot while the ring turns
 const spinLag=r=>{const d=spinDir(r);if(!spinAnim||!d)return 0;const t=(performance.now()-spinAnim.t0)/SPIN_MS;return t>=1?0:-(1-Math.max(0,t))*d};
-const snap=()=>({pr,ps,moves,pushes,lastDir,moon:moon.map(a=>a.slice()),target:target.map(a=>a.slice())});
-function restore(st){({pr,ps,moves,pushes,lastDir}=st);moon=st.moon;target=st.target;won=false;anim=null;hint=null}
+const snap=()=>({pr,ps,moves,pushes,lastDir,moon:moon.map(a=>a.slice()),target:target.map(a=>a.slice()),mkind:mkind.map(a=>a.slice())});
+function restore(st){({pr,ps,moves,pushes,lastDir}=st);moon=st.moon;target=st.target;mkind=st.mkind;won=false;anim=null;hint=null}
 // dir: 0 = +sector (clockwise on screen), 1 = -sector, 2 = outward, 3 = inward
 function stepCell(r,s,d){return d==0?[r,(s+1)%S]:d==1?[r,(s+S-1)%S]:d==2?[r+1,s]:[r-1,s]}
 const free=(r,s)=>r>=1&&r<=R&&!wall[r][s];
 function tryMove(d){
   if(won)return;
+  if(MECH)return mechMove(d);
   const [nr,ns]=stepCell(pr,ps,d); if(!free(nr,ns))return;
   const before=snap(); let mv=null;
   if(moon[nr][ns]){const [mr,ms]=stepCell(nr,ns,d);
@@ -443,8 +504,28 @@ function tryMove(d){
   if(spin&&spin.mode=='move')spinStep(ANIM_MS);
   checkWin(); tick();
 }
+// a move on a mechanic playtest stage: the same rules as the solver (mechStep)
+function mechState(){const ms=[],ks=[];for(let r=1;r<=R;r++)for(let s=0;s<S;s++)if(moon[r][s]){ms.push((r-1)*S+s);ks.push(mkind[r][s])}return {ms,ks}}
+function mechMove(d){
+  const {ms,ks}=mechState(),st=mechStep(MECH,(pr-1)*S+ps,ms,ks,d);if(!st)return;
+  const before=snap(),rs=c=>[Math.floor(c/S)+1,c%S];let mv=null,mv2=null;
+  if(st.hit>=0){const moved=[[st.hit,st.to]];if(st.twin>=0)moved.push([st.twin,st.twinTo]);
+    for(const [j] of moved){const [a,b]=rs(ms[j]);moon[a][b]=false;mkind[a][b]=0}
+    for(const [j,c] of moved){const [a,b]=rs(c),[fa,fb]=rs(ms[j]);moon[a][b]=true;mkind[a][b]=ks[j];
+      const m={r:a,s:b,fr:fa,fs:fb,warp:j==st.hit?st.warp:st.twinWarp};if(j==st.hit)mv=m;else mv2=m}
+    pushes++;store.set('totalPushes',store.get('totalPushes',0)+1)}
+  undo.push(before);hint=null;ANIM_MS=setting('moveAnim')?110:0;
+  const [nr,ns]=rs(st.p);anim={t0:performance.now(),fr:pr,fs:ps,moon:mv,moon2:mv2,tr:nr,ts:ns};
+  pr=nr;ps=ns;moves++;lastDir=d;store.set('totalMoves',store.get('totalMoves',0)+1);
+  checkWin();tick();
+}
 // ---- solver: breadth-first search for the shortest solution from the current position
 function solve(limit,useRoute){
+  if(MECH){const {ms}=mechState(),SOL=SOLUTIONS[level];
+    // follow the stored shortest route while the player is still on it, otherwise search from here
+    if(useRoute&&SOL){let p=MECH.p0,m=MECH.ms0;const key=(p,m)=>mechKey(MECH,p,m),now=key((pr-1)*S+ps,ms);
+      for(let j=0;j<=SOL.length;j++){if(key(p,m)==now)return SOL.slice(j).split('').map(Number);if(j==SOL.length)break;const st=mechStep(MECH,p,m,MECH.ks,+SOL[j]);p=st.p;m=st.ms}}
+    return mechSolve(MECH,(pr-1)*S+ps,ms,limit)}
   const N=R*S, idx=(r,s)=>(r-1)*S+s;
   const blocked=new Uint8Array(N), goal=[];
   for(let r=1;r<=R;r++)for(let s=0;s<S;s++){if(wall[r][s])blocked[idx(r,s)]=1;if(target[r][s])goal.push(idx(r,s))}
@@ -555,7 +636,7 @@ function autoSolve(){
 }
 function completeNow(){
   cheated=true;
-  for(let r=1;r<=R;r++)for(let s=0;s<S;s++)moon[r][s]=target[r][s];
+  for(let r=1;r<=R;r++)for(let s=0;s<S;s++){moon[r][s]=target[r][s];mkind[r][s]=0}
   anim=null;checkWin();draw();
 }
 function checkWin(){
@@ -659,16 +740,26 @@ function draw(){
   for(let s=0;s<S;s++){const a=angle(s+0.5),r0=sunR+gap*0.5,r1=radius(R+0.5);
     g.beginPath();g.moveTo(cx+r0*Math.cos(a),cy+r0*Math.sin(a));g.lineTo(cx+r1*Math.cos(a),cy+r1*Math.sin(a));g.stroke()}
   g.setLineDash([]);
+  if(MECH)drawMechBoard();
   drawSun();
   const t=anim&&ANIM_MS?Math.min(1,(performance.now()-anim.t0)/ANIM_MS):1;
   const k=gap*0.32;
   for(let r=1;r<=R;r++)for(let s=0;s<S;s++){
     if(wall[r][s])drawAsteroid(sx(r,s),sy(r,s),k,r*31+s+1);
     if(target[r][s]){const ts=s+spinLag(r);drawTarget(sx(r,ts),sy(r,ts),k)}}
+  // twin moons: a faint dashed tether between the pair
+  if(MECH){const tw=[];for(let r=1;r<=R;r++)for(let s=0;s<S;s++)if(moon[r][s]&&mkind[r][s]==1)tw.push([r,s]);
+    if(tw.length==2){g.strokeStyle=CREAM;g.globalAlpha=0.5;g.lineWidth=1;g.setLineDash([3,4]);g.beginPath();g.moveTo(sx(...tw[0]),sy(...tw[0]));g.lineTo(sx(...tw[1]),sy(...tw[1]));g.stroke();g.setLineDash([]);g.globalAlpha=1}}
   for(let r=1;r<=R;r++)for(let s=0;s<S;s++){if(!moon[r][s])continue;
-    let mr=r,ms=s+spinLag(r); const m=anim&&anim.moon;
-    if(t<1&&m&&m.r==r&&m.s==s){mr=m.fr+(r-m.fr)*t;ms=lerpS(m.fs,s+spinLag(r),t)}
-    drawMoon(sx(mr,ms),sy(mr,ms),k,target[r][s]);}
+    let mr=r,ms=s+spinLag(r),sc=1; const m=anim&&anim.moon,m2=anim&&anim.moon2,A=m&&m.r==r&&m.s==s?m:m2&&m2.r==r&&m2.s==s?m2:null;
+    if(t<1&&A){if(A.warp)sc=Math.max(0.15,t);else{mr=A.fr+(r-A.fr)*t;ms=lerpS(A.fs,s+spinLag(r),t)}}
+    const kd=mkind?mkind[r][s]:0,x=sx(mr,ms),y=sy(mr,ms);
+    if(kd==2){g.strokeStyle=GOLD;g.lineWidth=2.4;g.beginPath();g.arc(x,y,k*1.08*sc,0,7);g.stroke()}
+    drawMoon(x,y,k*sc,target[r][s]);
+    // twin: a small companion moonlet on a dotted halo; heavy: a second, thin outer ring
+    if(kd==1){g.strokeStyle=CREAM;g.lineWidth=1;g.setLineDash([2,2.5]);g.beginPath();g.arc(x,y,k*1.3*sc,0,7);g.stroke();g.setLineDash([]);
+      g.fillStyle=CREAM;g.beginPath();g.arc(x+k*0.92*sc,y-k*0.92*sc,k*0.22*sc,0,7);g.fill();g.strokeStyle=GOLD;g.stroke()}
+    if(kd==2){g.strokeStyle=GOLD;g.lineWidth=1;g.beginPath();g.arc(x,y,k*1.35*sc,0,7);g.stroke()}}
   let crr=pr,css=ps+spinLag(pr); if(t<1){crr=anim.fr+(pr-anim.fr)*t;css=lerpS(anim.fs,ps+spinLag(pr),t)}
   drawComet(crr,css,k);
   if(hint){const x=sx(hint.r,hint.s),y=sy(hint.r,hint.s),ph=((performance.now()-hint.t0)/700)%1;
@@ -678,8 +769,9 @@ function draw(){
     g.setLineDash([5,4]);g.beginPath();g.moveTo(ax,ay);g.lineTo(bx,by2);g.stroke();g.setLineDash([]);
     g.fillStyle=CREAM;g.beginPath();g.moveTo(bx+ux*7,by2+uy*7);g.lineTo(bx-uy*5,by2+ux*5);g.lineTo(bx+uy*5,by2-ux*5);g.closePath();g.fill()}
   if(toast&&!won&&performance.now()<toast.until){g.font='14px Georgia,serif';g.textAlign='center';
-    const tw=g.measureText(toast.msg).width+28,ty=H-124;
-    g.fillStyle='rgba(239,227,194,0.95)';rrect(cx-tw/2,ty,tw,32,16);g.fill();g.fillStyle=NAVY;g.fillText(toast.msg,cx,ty+21)}
+    const lines=[];let cur='';for(const wd of toast.msg.split(' ')){const tst=cur?cur+' '+wd:wd;if(cur&&g.measureText(tst).width>W-76){lines.push(cur);cur=wd}else cur=tst}lines.push(cur);
+    const tw=Math.max(...lines.map(l=>g.measureText(l).width))+28,th=14+18*lines.length,ty=H-92-th;
+    g.fillStyle='rgba(239,227,194,0.95)';rrect(cx-tw/2,ty,tw,th,16);g.fill();g.fillStyle=NAVY;lines.forEach((l,i)=>g.fillText(l,cx,ty+21+18*i))}
   // buttons
   const uLeft=undosLeft(level),hUsed=hintUsed(level);
   const labels=['Comet','Undo','Hint','Restart','Stages'],NB=labels.length,bw=(W-36)/NB,by=H-74;btns=[];
@@ -742,6 +834,21 @@ function drawAsteroid(x,y,k,seed){const r=rnd(seed*7919);const n=7,rot=r()*6.28;
   g.save();g.clip(poly);g.strokeStyle=GOLD;g.lineWidth=1;
   for(let o=-2*k;o<2*k;o+=3.5){g.beginPath();g.moveTo(x+o-k,y+k);g.lineTo(x+o+k,y-k);g.stroke()}
   g.restore();g.lineWidth=1.4;g.strokeStyle=GOLD;g.stroke(poly)}
+// playtest mechanics: wormhole swirls, the key target and the lane bars
+function drawMechBoard(){const k=gap*0.32,M=MECH,rs=c=>[Math.floor(c/S)+1,c%S];
+  if(M.worm)M.worm.forEach((c,i)=>{const [r,s]=rs(c),x=sx(r,s),y=sy(r,s);g.strokeStyle=GOLD;g.lineWidth=1.3;
+    for(let a=0;a<3;a++){g.beginPath();for(let j=0;j<=24;j++){const u=j/24,ang=a*2.094+u*4.2*(i?-1:1),rr=k*(0.12+u*0.95);
+      j?g.lineTo(x+rr*Math.cos(ang),y+rr*Math.sin(ang)):g.moveTo(x+rr*Math.cos(ang),y+rr*Math.sin(ang))}g.stroke()}
+    g.fillStyle=GOLD;g.beginPath();g.arc(x,y,k*0.14,0,7);g.fill()});
+  if(M.lanes){const shut=mechLocked(M,mechState().ms);
+    for(const c of M.lanes){const [r,s]=rs(c),a=angle(s),rr=radius(r+0.5),px=-Math.sin(a),py=Math.cos(a),x=cx+rr*Math.cos(a),y=cy+rr*Math.sin(a),w=k*0.95;
+      g.strokeStyle=shut?GOLD:DIM;g.lineWidth=shut?2.2:1;if(!shut)g.setLineDash([2,3]);
+      for(const o of [-0.16,0.16]){const ox=Math.cos(a)*o*gap,oy=Math.sin(a)*o*gap;g.beginPath();g.moveTo(x+ox-px*w,y+oy-py*w);g.lineTo(x+ox+px*w,y+oy+py*w);g.stroke()}
+      g.setLineDash([])}
+    // the key target: a small key beside it
+    const [r,s]=rs(M.key),x=sx(r,s)+k*1.25,y=sy(r,s)-k*1.05;g.strokeStyle=GOLD;g.lineWidth=1.3;
+    g.beginPath();g.arc(x,y,k*0.3,0,7);g.stroke();g.beginPath();g.moveTo(x,y+k*0.3);g.lineTo(x,y+k*0.95);g.moveTo(x,y+k*0.65);g.lineTo(x+k*0.25,y+k*0.65);g.moveTo(x,y+k*0.85);g.lineTo(x+k*0.2,y+k*0.85);g.stroke()}
+}
 function drawStar(x,y,k){g.beginPath();for(let i=0;i<8;i++){const a=-Math.PI/2+i*Math.PI/4,rr=i%2?k*0.28:k;
   i?g.lineTo(x+rr*Math.cos(a),y+rr*Math.sin(a)):g.moveTo(x+rr*Math.cos(a),y+rr*Math.sin(a))}g.closePath();g.fillStyle=GOLD;g.fill()}
 function drawTarget(x,y,k){g.strokeStyle=GOLD;g.lineWidth=1.1;g.setLineDash([2.5,2.5]);g.beginPath();g.arc(x,y,k*1.05,0,7);g.stroke();g.setLineDash([]);drawStar(x,y,k*0.55)}

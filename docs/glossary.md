@@ -33,6 +33,10 @@ Every term the game uses, with a one-line meaning.
   - Vortex: the ring turns on its own.
   - Gemini Gears: two turning rings going opposite ways (ring 2 clockwise, ring 3 counter-clockwise), each carrying a target.
   - Ouroboros: a very long stage (over 200 moves) with two turning rings going opposite ways (ring 2 clockwise, ring 4 counter-clockwise).
+  - Wormholes: two linked swirls. A moon pushed into one pops out of the other. The comet walks over them normally.
+  - Twin moons: two moons with a small companion and a dotted tether. Pushing one twin moves the other the same way, if it has room; if not, the other stays put.
+  - Locked lanes: barred lanes between two rings. They open while a moon sits on the key target (marked with a small key) and shut again if it leaves.
+  - Heavy moons: moons with a second outer ring. They roll along their own ring but can't be pushed in or out.
   - Maelstrom: shelved.
 - **Unlocked**: the stages you can play. Solving a stage opens the next one.
 
