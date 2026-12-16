@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="74">
+<meta name="content-version" content="75">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -1040,7 +1040,10 @@ function openPlayerCard(pid){const p=players.find(x=>x.id==pid);if(!p)return;pcI
   document.getElementById('pcStats').innerHTML=cell('TAB. '+roman(r.highest),'highest chart')+cell(r.solved+' / '+LEVELS.length,'charts solved')+
     cell(r.totalMoves.toLocaleString(),'total moves')+cell(perfect,'perfect charts')+cell(st.get('coins',0).toLocaleString(),'coins')+cell(st.get('totalPushes',0).toLocaleString(),'moons pushed');
   pcEl.style.display='flex';drawPlayerCard()}
-function drawPlayerCard(){if(pcId!=null)drawBigPreview(document.getElementById('pcPv'),trailFor(pcId),headFor(pcId))}
+// drawn in the theme of the galaxy that player is on (their current chart), then the viewer's theme is put back
+function drawPlayerCard(){if(pcId==null)return;const lv=storeFor(pcId).get('level',0),th=THEMES[(isTest(lv)?0:Math.floor(lv/PER_GALAXY))%THEMES.length];
+  const sv=[T,NAVY,GOLD,CREAM,DIM,SHADE];T=th;NAVY=th.bg;GOLD=th.line;CREAM=th.light;DIM=th.dim;SHADE=th.shade;
+  try{drawBigPreview(document.getElementById('pcPv'),trailFor(pcId),headFor(pcId))}finally{[T,NAVY,GOLD,CREAM,DIM,SHADE]=sv}}
 pcEl.querySelector('.xbtn').onclick=e=>{e.stopPropagation();pcEl.style.display='none';pcId=null};
 pcEl.addEventListener('click',e=>{if(e.target==pcEl){pcEl.style.display='none';pcId=null}});
 function openLb(){renderLb();lbEl.style.display='flex'}
