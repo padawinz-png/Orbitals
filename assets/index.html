@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="85">
+<meta name="content-version" content="86">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -684,12 +684,14 @@ function draw(){
     if((i==1&&uLeft==0)||(i==2&&hUsed))drawAdBadge(x1,by);
     else if(i==1)drawCountBadge(x1,by,uLeft==Infinity?'∞':uLeft);else if(i==2)drawCountBadge(x1,by,1);
     if(i==0&&(anyNewTrail()||anyNewHead())){g.fillStyle=CREAM;g.beginPath();g.arc(x1-5,by+5,3.5,0,7);g.fill()}}
-  if(won&&t>=1){const test=isTest(level),bh=130,last=!test&&level==LEVELS.length-1,galEnd=!test&&(level+1)%PER_GALAXY==0;
+  if(won&&t>=1){const test=isTest(level),bh=146,last=!test&&level==LEVELS.length-1,galEnd=!test&&(level+1)%PER_GALAXY==0;
     g.fillStyle='rgba(16,27,51,0.88)';g.fillRect(30,cy-bh/2,W-60,bh);
     g.strokeStyle=GOLD;g.lineWidth=1.4;g.strokeRect(30,cy-bh/2,W-60,bh);
-    g.fillStyle=GOLD;g.font='24px Georgia,serif';g.fillText(last?'Opus completum':galEnd?'Galaxia '+roman(level/PER_GALAXY+1|0)+' completa':'Tabula completa',cx,cy-18);
-    g.fillStyle=CREAM;g.font='14px Georgia,serif';g.fillText(moves+' moves, '+pushes+' pushes'+(SOLUTIONS[level]&&(!cheated||autoSolved)?(moves<=SOLUTIONS[level].length?'  ✦ perfect':'  (best '+SOLUTIONS[level].length+')'):''),cx,cy+10);
-    g.fillText(test?(level<ALL.length-1?'Tap for the next test stage':'Tap to replay the test galaxy'):last?'All stages solved. Tap to replay.':galEnd?'Tap to fly to Galaxy '+roman(level/PER_GALAXY+2|0):'Tap for the next stage',cx,cy+38);}
+    g.fillStyle=GOLD;g.font='24px Georgia,serif';g.fillText(last?'Opus completum':galEnd?'Galaxia '+roman(level/PER_GALAXY+1|0)+' completa':'Tabula completa',cx,cy-32);
+    // a small English line under the Latin
+    g.fillStyle=SHADE;g.font='italic 12px Georgia,serif';g.fillText(last?'All stages complete':galEnd?'Galaxy '+roman(level/PER_GALAXY+1|0)+' complete':'Stage complete',cx,cy-12);
+    g.fillStyle=CREAM;g.font='14px Georgia,serif';g.fillText(moves+' moves, '+pushes+' pushes'+(SOLUTIONS[level]&&(!cheated||autoSolved)?(moves<=SOLUTIONS[level].length?'  ✦ perfect':'  (best '+SOLUTIONS[level].length+')'):''),cx,cy+16);
+    g.fillText(test?(level<ALL.length-1?'Tap for the next test stage':'Tap to replay the test galaxy'):last?'All stages solved. Tap to replay.':galEnd?'Tap to fly to Galaxy '+roman(level/PER_GALAXY+2|0):'Tap for the next stage',cx,cy+44);}
 }
 function drawCountBadge(xr,yt,n){ // small round count on the button's top-right corner, styled like the AD tag
   const r=8.5,x=xr-3,y=yt;g.fillStyle=CREAM;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.strokeStyle=GOLD;g.lineWidth=1;g.stroke();
