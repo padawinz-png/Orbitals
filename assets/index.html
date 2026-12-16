@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="42">
+<meta name="content-version" content="43">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -211,6 +211,9 @@ const SOLUTIONS = ["2111311211111", "311131120020300000003000121213", "311123000
 const TEST_LEVELS=[
   {name:"Gyra",   rings:["#....o..", "##$o.#@$", "........", "###o$.#."], spin:{ring:3,mode:'move'}},
   {name:"Vortex", rings:[".o..$.##", "#.#o#.$.", "........", "....#..@"], spin:{ring:3,mode:'time'}},
+  // a ✦ target rides on the turning ring; a moon parked on it turns with it and stays on target
+  {name:"Carousel", rings:[".##.....", ".$...##$", ".o......", "#.@...o."], spin:{ring:3,mode:'move'}},
+  {name:"Maelstrom",rings:[".#...@.#", "..$.##.$", ".o......", "....o..."], spin:{ring:3,mode:'time'}},
 ];
 const MAIN=LEVELS.length, ALL=LEVELS.concat(TEST_LEVELS), isTest=i=>i>=MAIN;
 const SPIN_EVERY=1600, SPIN_MS=380;
@@ -272,7 +275,7 @@ function load(i){
 // Turn the spinning ring one sector clockwise, carrying its moons and the comet.
 // delay: start the animation after the move animation finishes.
 function spinStep(delay){
-  const r=spin.ring,row=moon[r].slice();for(let s=0;s<S;s++)moon[r][(s+1)%S]=row[s];
+  const r=spin.ring,row=moon[r].slice(),trow=target[r].slice();for(let s=0;s<S;s++){moon[r][(s+1)%S]=row[s];target[r][(s+1)%S]=trow[s]}
   if(pr==r)ps=(ps+1)%S;
   if(anim&&anim.moon&&anim.moon.r==r)anim.moon.s=(anim.moon.s+1)%S;
   if(hint&&hint.r==r)hint=null;
@@ -280,8 +283,8 @@ function spinStep(delay){
 }
 // how far (in sectors) something on ring r is still drawn behind its real spot while the ring turns
 const spinLag=r=>{if(!spinAnim||!spin||r!=spin.ring)return 0;const t=(performance.now()-spinAnim.t0)/SPIN_MS;return t>=1?0:-(1-Math.max(0,t))};
-const snap=()=>({pr,ps,moves,pushes,lastDir,moon:moon.map(a=>a.slice())});
-function restore(st){({pr,ps,moves,pushes,lastDir}=st);moon=st.moon;won=false;anim=null;hint=null}
+const snap=()=>({pr,ps,moves,pushes,lastDir,moon:moon.map(a=>a.slice()),target:target.map(a=>a.slice())});
+function restore(st){({pr,ps,moves,pushes,lastDir}=st);moon=st.moon;target=st.target;won=false;anim=null;hint=null}
 // dir: 0 = +sector (clockwise on screen), 1 = -sector, 2 = outward, 3 = inward
 function stepCell(r,s,d){return d==0?[r,(s+1)%S]:d==1?[r,(s+S-1)%S]:d==2?[r+1,s]:[r-1,s]}
 const free=(r,s)=>r>=1&&r<=R&&!wall[r][s];
@@ -311,9 +314,12 @@ function solve(limit,useRoute){
   const SR=spin&&spin.mode=='move'?spin.ring:0, rot=c=>SR&&Math.floor(c/S)+1==SR?(SR-1)*S+(c%S+1)%S:c;
   // state = player + sorted moons, packed as base-128 digits in one number
   const pack=(p,m)=>{let k=0;for(let i=K-1;i>=0;i--)k=k*B+m[i];return k*B+p};
-  const goalM=goal.sort((a,b)=>a-b); let goalK=0;for(let i=K-1;i>=0;i--)goalK=goalK*B+goalM[i];
+  // targets on the turning ring move too, so the state also keeps how many turns have passed (phase)
+  const PH=SR&&goal.some(c=>Math.floor(c/S)+1==SR)?S:1, goalKs=[];
+  for(let ph=0;ph<PH;ph++){const gm=goal.map(c=>{for(let j=0;j<ph;j++)c=rot(c);return c}).sort((a,b)=>a-b);let gk=0;for(let i=K-1;i>=0;i--)gk=gk*B+gm[i];goalKs.push(gk)}
+  const goalK=goalKs[0];
   const m0=[];for(let r=1;r<=R;r++)for(let s=0;s<S;s++)if(moon[r][s])m0.push(idx(r,s));m0.sort((a,b)=>a-b);
-  const start=pack(idx(pr,ps),m0); if(Math.floor(start/B)==goalK)return [];
+  const start=pack(idx(pr,ps),m0)*PH; if(Math.floor(start/PH/B)==goalK)return [];
   // states along the stored route from the chart's start → index of the next route move
   let route=null;
   if(useRoute&&SOLUTIONS[level]&&!SR){route=new Map();const L=LEVELS[level].rings;let p0=-1;const ms=[];
@@ -325,18 +331,18 @@ function solve(limit,useRoute){
   const seen=new Map([[start,-1]]); const keys=[start], par=[-1], dir=[-1];
   const m=new Array(K), mm=new Array(K);
   for(let h=0;h<keys.length;h++){
-    let k=keys[h];const p=k%B;k=Math.floor(k/B);for(let i=0;i<K;i++){m[i]=k%B;k=Math.floor(k/B)}
+    let k=keys[h];const ph=k%PH,nph=(ph+1)%PH;k=Math.floor(k/PH);const p=k%B;k=Math.floor(k/B);for(let i=0;i<K;i++){m[i]=k%B;k=Math.floor(k/B)}
     for(let d=0;d<4;d++){const n=nb[p*4+d];if(n<0)continue;
       let hit=-1;for(let i=0;i<K;i++)if(m[i]==n){hit=i;break}
       let key;
       if(hit>=0){const n2=nb[n*4+d];if(n2<0)continue;let bad=false;for(let i=0;i<K;i++)if(m[i]==n2){bad=true;break}if(bad)continue;
-        for(let i=0;i<K;i++)mm[i]=rot(i==hit?n2:m[i]);mm.sort((a,b)=>a-b);key=pack(rot(n),mm)}
-      else if(SR){for(let i=0;i<K;i++)mm[i]=rot(m[i]);mm.sort((a,b)=>a-b);key=pack(rot(n),mm)}
+        for(let i=0;i<K;i++)mm[i]=rot(i==hit?n2:m[i]);mm.sort((a,b)=>a-b);key=pack(rot(n),mm)*PH+nph}
+      else if(SR){for(let i=0;i<K;i++)mm[i]=rot(m[i]);mm.sort((a,b)=>a-b);key=pack(rot(n),mm)*PH+nph}
       else key=pack(n,m);
       if(seen.has(key))continue;
       seen.set(key,keys.length);keys.push(key);par.push(h);dir.push(d);
       const onRoute=route&&route.has(key);
-      if(onRoute||Math.floor(key/B)==goalK){const path=[];let c=keys.length-1;while(par[c]>=0){path.push(dir[c]);c=par[c]}path.reverse();
+      if(onRoute||Math.floor(Math.floor(key/PH)/B)==goalKs[SR?nph:0]){const path=[];let c=keys.length-1;while(par[c]>=0){path.push(dir[c]);c=par[c]}path.reverse();
         return onRoute?path.concat(SOLUTIONS[level].slice(route.get(key)).split('').map(Number)):path}
       if(keys.length>limit)return undefined}}
   return null; // no solution from here
@@ -499,7 +505,7 @@ function draw(){
   const k=gap*0.32;
   for(let r=1;r<=R;r++)for(let s=0;s<S;s++){
     if(wall[r][s])drawAsteroid(sx(r,s),sy(r,s),k,r*31+s+1);
-    if(target[r][s])drawTarget(sx(r,s),sy(r,s),k);}
+    if(target[r][s]){const ts=s+spinLag(r);drawTarget(sx(r,ts),sy(r,ts),k)}}
   for(let r=1;r<=R;r++)for(let s=0;s<S;s++){if(!moon[r][s])continue;
     let mr=r,ms=s+spinLag(r); const m=anim&&anim.moon;
     if(t<1&&m&&m.r==r&&m.s==s){mr=m.fr+(r-m.fr)*t;ms=lerpS(m.fs,s+spinLag(r),t)}
