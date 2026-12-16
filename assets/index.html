@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="68">
+<meta name="content-version" content="69">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -358,7 +358,7 @@ const infCoins=()=>LS.get('orbitals.infCoins')=='1';
 const coins=()=>infCoins()?Infinity:store.get('coins',0);
 const coinText=()=>infCoins()?'∞':String(coins());
 function addCoins(n){if(infCoins()){if(n>0)store.set('coins',store.get('coins',0)+n);return}store.set('coins',coins()+n)}
-let cx,cy,sunR,gap; let btns=[], settingsBtn=null, dbgBtn=null, lbBtn=null, achBtn=null, shopBtn=null;
+let cx,cy,sunR,gap; let btns=[], updBtn=null, settingsBtn=null, dbgBtn=null, lbBtn=null, achBtn=null, shopBtn=null;
 // ---- player profiles (local). Player 0 keeps the original save keys.
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let players=JSON.parse(LS.get('orbitals.players')||'null')||[{id:0,name:'Player 1'}];
@@ -581,6 +581,10 @@ function draw(){
     // DEBUG pill sits under the right-hand icon column
     const px0=W-38-tw/2,py0=242;dbgBtn=[px0,py0,px0+tw,py0+18];g.strokeStyle=DIM;g.lineWidth=1;rrect(px0,py0,tw,18,9);g.stroke();g.fillStyle=GOLD;g.textAlign='center';g.fillText('DEBUG',W-38,py0+13)}
 
+  // check-for-update icon: a small circular arrow under the move counter (where DEBUG used to sit)
+  {const ux=W-32,uy=62,ur=9;updBtn=[ux-ur,uy-ur,ux+ur,uy+ur];g.strokeStyle=GOLD;g.lineWidth=1.3;
+    g.beginPath();g.arc(ux,uy,ur*0.62,-Math.PI*0.35,Math.PI*1.45);g.stroke();
+    const a=-Math.PI*0.35,hx=ux+ur*0.62*Math.cos(a),hy=uy+ur*0.62*Math.sin(a);g.fillStyle=GOLD;g.beginPath();g.moveTo(hx+3.4,hy-0.2);g.lineTo(hx-1.2,hy-3.6);g.lineTo(hx-1.6,hy+2.2);g.closePath();g.fill()}
   drawGalaxyBar();
   // leaderboard icon: a small podium in a ring, right side under DEBUG and the progress bar
   {const ix=W-38,iy=130,ir=15;lbBtn=[ix-ir,iy-ir,ix+ir,iy+ir];
@@ -836,6 +840,7 @@ function onTap(x,y){
   for(let i=0;i<btns.length;i++){const b=btns[i];if(b&&x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3]){button(i);return}}
   for(const [nx,ny,i,open] of galaxyNodes)if(Math.hypot(x-nx,y-ny)<16){if(open&&i!=level)load(i);return}
   if(dbgBtn&&x>=dbgBtn[0]-4&&x<=dbgBtn[2]+8&&y>=dbgBtn[1]-10&&y<=dbgBtn[3]+10){openDbg();return}
+  if(updBtn&&x>=updBtn[0]-8&&x<=updBtn[2]+8&&y>=updBtn[1]-6&&y<=updBtn[3]+6){checkUpdateNow();return}
   if(settingsBtn&&x>=settingsBtn[0]-8&&x<=settingsBtn[2]+8&&y>=settingsBtn[1]-8&&y<=settingsBtn[3]+8){openSettings();return}
   if(lbBtn&&x>=lbBtn[0]-8&&x<=lbBtn[2]+8&&y>=lbBtn[1]-8&&y<=lbBtn[3]+6){openLb();return}
   if(achBtn&&x>=achBtn[0]-8&&x<=achBtn[2]+8&&y>=achBtn[1]-6&&y<=achBtn[3]+6){openAch();return}
