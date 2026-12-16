@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="84">
+<meta name="content-version" content="85">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -274,64 +274,65 @@ const LEVELS = [
   {name:"Tertia",  rings:["..#.#..o", "@$...$##", ".##....o"]},
   {name:"Quarta",  rings:["....o#.#..", "#$@$.o.$.#", "..#.#.#.o."]},
   {name:"Quinta",  rings:["...#.@#o$.##", "#..$.......o", ".$.#....###.", "....#...o.##"]},
+  // From Galaxy II on, each galaxy's last stage has a Carousel ring: it turns one sector after every move.
   // Galaxy II: one step harder than Galaxy I (stage 1 here ≈ stage 2 there)
   {name:"Sexta",   rings:["#.....o.", "$.#$#..o", "#.#@...."]},
   {name:"Septima", rings:[".$o.#....", "#.#.#$..#", "o@#......"]},
   {name:"Octava",  rings:["##..$....o", ".$.o#@#...", "$##...#...", "......o.##"]},
   {name:"Nona",    rings:["o@..#..$..", ".#.$....o#", "#..$..##.#", "..#.#..o.."]},
-  {name:"Decima",  rings:["...#..#@.o", "..$$..##$.", "..o..#....", "..#...o###"]},
+  {name:"Decima", rings:[".oo..#...#", "#....#$..#", "o.......@.", ".##.$.$...", "..###.#.#."], spin:{ring:3,mode:'move'}}, // 55 moves · Carousel
   // Galaxy III
   {name:"Aquila", rings:["...$@###.o", ".#..#...#$", "o.$o#....."]}, // 45 moves
   {name:"Lyra", rings:["##@..####.", ".#...$.$.$", "o......o.o"]}, // 49 moves
   {name:"Draco", rings:["o.o....#..", "##..#o$$$.", "..........", ".@###.#.#."]}, // 55 moves
   {name:"Hydra", rings:["#..#..#...", "$.#.o$...$", ".oo...###.", "...#.#@..."]}, // 58 moves
-  {name:"Orion", rings:["###.$@o#.#", ".$...#.#.$", ".........#", "....#..o.o"]}, // 64 moves
+  {name:"Orion", rings:[".##...##.#", "$.#o#.$.$.", ".......o@.", "...o...##."], spin:{ring:3,mode:'move'}}, // 67 moves · Carousel
   // Galaxy IV
   {name:"Cygnus", rings:["....o#o...", ".......o.#", "...$.#.$.$", "@..####.##"]}, // 50 moves
   {name:"Lepus", rings:["....#.+#..", "$......#.$", "##.#$.o...", "###....o.."]}, // 55 moves
   {name:"Corvus", rings:[".##@.##o.#..", ".#.#.o#..#..", "$$.##$......", "......o....."]}, // 57 moves
   {name:"Crater", rings:["#.#..#@..##.", ".$....##.$.$", "...#...#....", "o..o...##..o"]}, // 63 moves
-  {name:"Ara", rings:[".o.....o#...", ".......#.o..", ".$.$.$.##...", "####.##@...#"]}, // 71 moves
+  {name:"Ara", rings:["ooo..####...", "#.##$.##...#", "...@$$..$.o.", "#..#.#.#..##"], spin:{ring:3,mode:'move'}}, // 71 moves · Carousel
   // Galaxy V
   {name:"Pavo", rings:["#.#..#......", "o.+#.####.##", "..#.$.$.$...", "......o....."]}, // 55 moves
   {name:"Grus", rings:[".####.#@....", ".#.#..#....o", "$$.....$o...", ".#..#.#...o."]}, // 58 moves
   {name:"Indus", rings:[".#...#o.#.#.", ".........#o.", ".$.#.....$.$", "###o..#..@#."]}, // 65 moves
   {name:"Tucana", rings:[".........###", "....o.o$#.#.", "..o..$.$..#@", "..#.###....#"]}, // 72 moves
-  {name:"Musca", rings:[".#....##..o.", ".#..$.#@....", "$...$.#o....", "#.#...#.o.##"]}, // 79 moves
+  {name:"Musca", rings:["#.#...#....#", ".....o..$.@.", ".#.#.$$#.##.", "o..#.#....o."], spin:{ring:2,mode:'move'}}, // 79 moves · Carousel
   // Galaxy VI
   {name:"Volans", rings:["o#......#.", "o.....o...", ".###.#....", "...$.$.$.#", "...@##.###"]}, // 57 moves
   {name:"Norma", rings:["##.#..#..#", "#.$..$$...", ".......##.", "...o..#oo.", "...###@..."]}, // 65 moves
   {name:"Pyxis", rings:[".o.......#", "##o..#..##", "#.o.......", "#.$.$.$...", "@.##.##..."]}, // 72 moves
   {name:"Fornax", rings:["#....#...#", "o.##$o....", ".....#..o#", "....@$.#.$", "#...#.#.#."]}, // 79 moves
-  {name:"Caelum", rings:["....#.o#..", "....#.o.$.", "...#@$.$..", "...#.#.###", "#...o.##.."]}, // 88 moves
+  {name:"Caelum", rings:[".######...oo", "..#.#.$$###.", "..$..$...o..", "#@##o...##.."], spin:{ring:3,mode:'move'}}, // 88 moves · Carousel
   // Galaxy VII
   {name:"Dorado", rings:["..o....#.#.#", "..#....o....", "..$.$.$.#...", ".###.#.#...#", "..#.#...#.+."]}, // 65 moves
   {name:"Mensa", rings:["##..#.o#o..#", "o...$.$...$.", "#.#...$##..#", "##...#@..o#."]}, // 73 moves
   {name:"Octans", rings:["..#...o#o...", "..#$##....o.", "......$.#.#.", ".....$#.#..#", "#....@#..#.#"]}, // 81 moves
   {name:"Pictor", rings:["....#@#...o.", "#....$$.##..", "...##.$.##..", "...#...##.o.", "..#......#o."]}, // 87 moves
-  {name:"Sagitta", rings:[".o..##...#o$", "$....##.$$..", "..###.#o.#.#", "..#@..o..##."]}, // 98 moves
+  {name:"Sagitta", rings:["o....#..#.##", "o###.$.#...#", "$$o$........", "@###.#o....#"], spin:{ring:3,mode:'move'}}, // 98 moves · Carousel
   // Galaxy VIII
   {name:"Scutum", rings:[".#...#.....#", "..$..@#ooo$$", "..$..####...", "##..##.#..#o"]}, // 73 moves
   {name:"Vela", rings:["#.#..#.##o..", "#..#.##.$.$.", "#..$...o....", "....##$o##.#", "#..o@#..#..."]}, // 80 moves
   {name:"Carina", rings:["....o.oo#.o.", "..###.##.$.#", "$.#..#.$..$.", ".##.#@.#...#"]}, // 89 moves
   {name:"Puppis", rings:["##o..##.####", "..$.##...#.$", "$.$......#.@", "#..#....o..#", "##.#o....o.."]}, // 96 moves
-  {name:"Antlia", rings:[".@##...##...", "#$$.$..#o.##", "$.....##..o.", "o#.##..#..o."]}, // 106 moves
+  {name:"Antlia", rings:[".o...#..o#..", ".###$$$#.#$#", "o..........@", ".###..o#.#.#"], spin:{ring:3,mode:'move'}}, // 106 moves · Carousel
   // Galaxy IX
   {name:"Columba", rings:["##.###o#o.###.", "....@$$.......", ".$###$....o##.", "...#........o#"]}, // 81 moves
   {name:"Lupus", rings:["##.#....#...o#", ".$..$$..o..oo#", ".#$#.@#.##....", ".....###..#.#."]}, // 89 moves
   {name:"Cetus", rings:["#.#oo##.#.o..#", "##......#...$.", "..$...#..##$..", ".##.......$+##"]}, // 97 moves
   {name:"Aries", rings:["##.@#..###..", ".#o##...#.#.", ".#.#o#....$$", ".....#..$#$.", "...oo#.#...."]}, // 107 moves
-  {name:"Taurus", rings:["...o.###...#..", "..##...$.$#.#.", "..#.#$.#...$o.", ".###@...##.oo."]}, // 117 moves
+  {name:"Taurus", rings:["........##.#", "....o....@..", "#$$.$.##.#.#", "..#.##.o...o"], spin:{ring:2,mode:'move'}}, // 117 moves · Carousel
   // Galaxy X
   {name:"Gemini", rings:["...##@.o.o....", "#....###.##.#.", "....oo..$.....", ".#..#$#$.#$##.", ".#.##.......##"]}, // 87 moves
   {name:"Cancer", rings:[".#..###..##.#.", "..o..o..#.$...", "#o...o#.$..$$#", "..##..#..##@.."]}, // 96 moves
   {name:"Leo", rings:["#..#.#....o.##", "#o...o...####@", "$.$..#$.#...$.", "#.##.....o...#"]}, // 107 moves
   {name:"Virgo", rings:["...#......##..", "o$.$o$.#..#o##", ".##@.##..o....", "...$#..#.#....", "#...###....##."]}, // 119 moves
-  {name:"Libra", rings:[".#..o..#...#..", "##.o.o.@####..", "....#.$$#..###", "...##....$.$.#", "......#.##...o"]}, // 131 moves
+  {name:"Libra", rings:["o.#..#####+o..", "#$#$..##.##.#.", ".......$o$....", "#..#.#....#.#."], spin:{ring:3,mode:'move'}}, // 131 moves · Carousel
 ];
 // Shortest solution of each chart from its start (0 cw, 1 ccw, 2 out, 3 in). Lets Hint
 // answer fast on big charts: it only has to find its way back onto this route.
-const SOLUTIONS = ["2111311211111", "311131120020300000003000121213", "311123000221113111100002000303102002000", "30021311111220003211133000002000020000300011131112", "200000020030000011111220313000302120030000131212120", "00331111211211113200003003000020", "11111113311221111331200200033002200000133000", "21131111000022111313000302233000001200000112200000", "02200111211111131300013000122311112111211100030300000", "0000021112111211331111311230002200200030003200030021200", "110221111113112000003312020033112211131120000", "0022003111312021111131111131202111311111113120211", "1133312021111330212111112133130001112110211111112133130", "0000003003000300211113120211113111111312121121130311111211", "0220020033000300121200200311111131202111330000200331202111312021", "00330021112133031111022000203130000020000020331300", "1222130000330230021131200000002032020031103300213122021", "020200000020320000001111311133021211111213211113111112133", "002200003000302202111113113000003022021111311111300000003022021", "00030030021113112203130000203002111113112203130003000000221111132111213", "1121112113000002032000030000000302120000011300000000203", "0222130000203000000000030302120000000003312021111111121311", "11311131111112111112130311111102111111131112111111213031213112021", "000003002111112131300000020020031111111121313000030000231122002003111111", "0000200030300210221311111111000000330020211111113112203000003302021111111312330", "111333000022111213313000000022111112133311102211111112133", "00000030033302021131202111111000330020033122021111113311113122021", "033000020020303111111200002030311002200303200003002213031111100030311111", "1111331122000203031121303111112211121313330002211121303111312120121111213031213", "2211131313111200002030220033003312020000200331111100002022003300320000203021200133311111", "00330330022111112130311111102111111131112111130312211113122130311", "0003311131200000000030202213031111112132211133111111113122311121121303111", "111131313111121111112133031111211131112202203111213031213031111112132111112130311", "211113111111211111312000023002122113030311112111312200033000022203303111113111002202111", "00003330200300231120300200311112001111112203130000300210221331111312202103300000300211113012111312", "1110221311111330212000311110000200203033112103002121110311110020000311111", "11330000000330022111111112113302120300000221303302000331202111031121111211300000", "03002003322113303000000000111111111212203032113030000000011112211131300000011111121202033", "121111113112130000000200300000331202000020003003020033120200030230220033000203200020033122020111", "1111220000003030021211111112113302120003000000331202111111121133021203330000202003112111112130330000202111", "111111111112131111111111131200000022031300000022130300302203000000000002001322000", "12111113111311113112000000020320030000000000020002003211330000000000200002000032113300000", "1111113111111311002000000200000030013312311200302020000203031000202000330312200000032203322000000", "12221133121110000221111311330200020000020311111131122000000011133312111112030002000111211313000030221200033", "003311311111221211300200331202113111133021200000300300020022130300302120000200331200330002000030212000003300012211021", "000000221111111111121332003311111112222003211130311111111213320033111110221111110022113", "000030000300200300000003021200111211113130000003020000200300220313000000021131111111200203130000", "21121111132113131120030002211320003311110000220000030000030002211320000030000000030003000112212001111313011", "03300000220000033002131221200200311111131112200321133001133111121113122120020031111110000003031110003002103002222003031", "11111211221111311110000200000000033300212130311131222303002221113112111131111313111222000330020002003111111331131122221100000330331"];
+const SOLUTIONS = ["2111311211111", "311131120020300000003000121213", "311123000221113111100002000303102002000", "30021311111220003211133000002000020000300011131112", "200000020030000011111220313000302120030000131212120", "00331111211211113200003003000020", "11111113311221111331200200033002200000133000", "21131111000022111313000302233000001200000112200000", "02200111211111131300013000122311112111211100030300000", "0000031312200001111200002033020133112233122000002033323", "110221111113112000003312020033112211131120000", "0022003111312021111131111131202111311111113120211", "1133312021111330212111112133130001112110211111112133130", "0000003003000300211113120211113111111312121121130311111211", "0000233120003300202013111200033002020031111120003300201221113000200", "00330021112133031111022000203130000020000020331300", "1222130000330230021131200000002032020031103300213122021", "020200000020320000001111311133021211111213211113111112133", "002200003000302202111113113000003022021111311111300000003022021", "10101011111111210332033000202030231300002221300003112233203200030231300", "1121112113000002032000030000000302120000011300000000203", "0222130000203000000000030302120000000003312021111111121311", "11311131111112111112130311111102111111131112111111213031213112021", "000003002111112131300000020020031111111121313000030000231122002003111111", "0000000000011221133000013220302211331302311223312000020200000330000230000202000", "111333000022111213313000000022111112133311102211111112133", "00000030033302021131202111111000330020033122021111113311113122021", "033000020020303111111200002030311002200303200003002213031111100030311111", "1111331122000203031121303111112211121313330002211121303111312120121111213031213", "3001010101111111131311112200001112330200112333111112120030200021100301111203331022000003", "00330330022111112130311111102111111131112111130312211113122130311", "0003311131200000000030202213031111112132211133111111113122311121121303111", "111131313111121111112133031111211131112202203111213031213031111112132111112130311", "211113111111211111312000023002122113030311112111312200033000022203303111113111002202111", "30101010111111111320001133111122000032000011312000330000202000111111123000013203200003221110030123", "1110221311111330212000311110000200203033112103002121110311110020000311111", "11330000000330022111111112113302120300000221303302000331202111031121111211300000", "03002003322113303000000000111111111212203032113030000000011112211131300000011111121202033", "121111113112130000000200300000331202000020003003020033120200030230220033000203200020033122020111", "0000000001230331122000002300033112300000020201010112300230331121201230000320003200320033002200320000020303", "111111111112131111111111131200000022031300000022130300302203000000000002001322000", "12111113111311113112000000020320030000000000020002003211330000000000200002000032113300000", "1111113111111311002000000200000030013312311200302020000203031000202000330312200000032203322000000", "12221133121110000221111311330200020000020311111131122000000011133312111112030002000111211313000030221200033", "000001132022000331322103000220003300001111111113200003202302211111330000211100030011320000322200000330000230002302200", "000000221111111111121332003311111112222003211130311111111213320033111110221111110022113", "000030000300200300000003021200111211113130000003020000200300220313000000021131111111200203130000", "21121111132113131120030002211320003311110000220000030000030002211320000030000000030003000112212001111313011", "03300000220000033002131221200200311111131112200321133001133111121113122120020031111110000003031110003002103002222003031", "00000101010101010220001112300111230000111230013200001230330022000011123011123000002303200000230011133112200033120020230123000002303"];
 // ---- Test galaxy (debug only, kept apart from the main charts: no coins, unlocks or achievements).
 // spin: one ring turns clockwise, carrying whatever is on it. mode 'move' = one sector after each
 // move (solver and hints follow it); mode 'time' = one sector every SPIN_EVERY ms on its own.
@@ -403,6 +404,7 @@ function load(i){
   store.set('level',i);
   spin=ALL[i].spin||null;spinAnim=null;spinTurns=0;if(spinTimer){clearInterval(spinTimer);spinTimer=null}
   if(ALL[i].tutorial)setTimeout(()=>openTutorial(),250);
+  else if(spin&&spin.mode=='move'&&!isTest(i)&&!store.get('seenCarousel',0)){store.set('seenCarousel',1);setTimeout(()=>openTutorial(CAROUSEL_TUT,'NEW'),250)}
   if(spin&&spin.mode=='time')spinTimer=setInterval(()=>{if(won||level!=i)return;spinStep(0)},SPIN_EVERY);
   draw();
 }
@@ -456,12 +458,16 @@ function solve(limit,useRoute){
   const start=pack(idx(pr,ps),m0)*PH; if(Math.floor(start/PH/B)==goalK)return [];
   // states along the stored route from the chart's start → index of the next route move
   let route=null;
-  if(useRoute&&SOLUTIONS[level]&&!SR){route=new Map();const L=LEVELS[level].rings;let p0=-1;const ms=[];
+  // On a turning ring the route's states also carry the phase (turns since the stage began, mod S), so the
+  // search's own phase (counted from now) is shifted by A, the turns already made, read off the targets.
+  let A=0;const toAbs=k=>PH>1?Math.floor(k/PH)*PH+(A+k%PH)%PH:k;
+  if(useRoute&&SOLUTIONS[level]&&!isTest(level)){route=new Map();const L=LEVELS[level].rings;let p0=-1;let ms=[];
     for(let r=1;r<=R;r++)for(let s=0;s<S;s++){const ch=L[r-1][s];if(ch=='@'||ch=='+')p0=idx(r,s);if(ch=='$'||ch=='*')ms.push(idx(r,s))}
+    if(PH>1){const t0=L[SR-1].split('').map(ch=>'o*+'.includes(ch));for(A=0;A<S;A++)if(t0.every((v,s)=>v==target[SR][(s+A)%S]))break;if(A==S)route=null}
     const sol=SOLUTIONS[level];
-    for(let j=0;j<=sol.length;j++){ms.sort((a,b)=>a-b);route.set(pack(p0,ms),j);if(j==sol.length)break;
-      const d=+sol[j],n=nb[p0*4+d],hi=ms.indexOf(n);if(hi>=0)ms[hi]=nb[n*4+d];p0=n}
-    if(route.has(start))return SOLUTIONS[level].slice(route.get(start)).split('').map(Number)}
+    for(let j=0;route&&j<=sol.length;j++){ms.sort((a,b)=>a-b);route.set(pack(p0,ms)*PH+j%PH,j);if(j==sol.length)break;
+      const d=+sol[j],n=nb[p0*4+d],hi=ms.indexOf(n);if(hi>=0)ms[hi]=nb[n*4+d];p0=n;if(SR){p0=rot(p0);ms=ms.map(rot)}}
+    if(route&&route.has(toAbs(start)))return SOLUTIONS[level].slice(route.get(toAbs(start))).split('').map(Number)}
   const seen=new Map([[start,-1]]); const keys=[start], par=[-1], dir=[-1];
   const m=new Array(K), mm=new Array(K);
   for(let h=0;h<keys.length;h++){
@@ -475,9 +481,9 @@ function solve(limit,useRoute){
       else key=pack(n,m);
       if(seen.has(key))continue;
       seen.set(key,keys.length);keys.push(key);par.push(h);dir.push(d);
-      const onRoute=route&&route.has(key);
+      const onRoute=route&&route.has(toAbs(key));
       if(onRoute||Math.floor(Math.floor(key/PH)/B)==goalKs[SR?nph:0]){const path=[];let c=keys.length-1;while(par[c]>=0){path.push(dir[c]);c=par[c]}path.reverse();
-        return onRoute?path.concat(SOLUTIONS[level].slice(route.get(key)).split('').map(Number)):path}
+        return onRoute?path.concat(SOLUTIONS[level].slice(route.get(toAbs(key))).split('').map(Number)):path}
       if(keys.length>limit)return undefined}}
   return null; // no solution from here
 }
@@ -524,7 +530,7 @@ function doHint(){
   if(won||solving)return;
   if(spin&&spin.mode=='time'){showToast('No hints here: this ring turns on its own.',3000);return}
   if(hintUsed(level)){adOffer('hint');return}
-  const path=solve(1500000,true);
+  const path=solve(spin?3000000:1500000,true);
   if(path===undefined){showToast('Too many positions to search. Try Undo.');return}
   if(path===null){showToast('Stuck: no solution from here. Undo or Restart.',3500);return}
   if(!path.length)return;
@@ -536,7 +542,7 @@ function doHint(){
 function stopSolve(){if(solving){clearTimeout(solving);solving=null}}
 function autoSolve(){
   if(spin&&spin.mode=='time'){showToast('Auto-solve can\'t time a ring that turns on its own.',3000);return}
-  const path=solve(1500000,true); if(!path){showToast('No solution from here. Restart first.');return}
+  const path=solve(spin?3000000:1500000,true); if(!path){showToast('No solution from here. Restart first.');return}
   cheated=true; autoSolved=true; let i=0; const stepF=()=>{if(i>=path.length||won){solving=null;return}tryMove(path[i++]);solving=setTimeout(stepF,170)};
   solving=setTimeout(stepF,150);
 }
@@ -1385,17 +1391,23 @@ const TUT=[
   {t:'Undo, Hint and Restart',p:'Undo takes back a move (3 per stage). Hint shows the next correct move (1 per stage). Both refill when you solve the stage. Restart starts over.',pic:'aids'},
   {t:'Clearing a stage',p:'When every ✦ holds a moon, the stage is solved. Use the fewest moves possible for a ✦ perfect. Try it on this stage.',pic:'win'},
 ];
-let tutI=0;const tutEl=document.getElementById('tut');
-function openTutorial(){tutI=0;renderTut();tutEl.style.display='flex'}
+// The first time a player meets a turning ring (the final stage of Galaxy II onward) it gets its own short intro.
+const CAROUSEL_TUT=[
+  {t:'A turning ring',p:'The ring drawn with a double line turns one sector clockwise after every move you make. Everything on it turns with it: moons, your comet and ✦ targets.',pic:'turn'},
+  {t:'A moving target',p:'A ✦ on the turning ring travels around as you play. Push a moon onto it and the moon rides along, staying on target. Time your pushes with the turn.',pic:'ride'},
+];
+let tutI=0,tutCards=TUT,tutLabel='TUTORIAL';const tutEl=document.getElementById('tut');
+function openTutorial(cards,label){tutCards=cards||TUT;tutLabel=label||'TUTORIAL';tutI=0;renderTut();tutEl.style.display='flex'}
 function closeTutorial(){tutEl.style.display='none';draw()}
-function renderTut(){const c=TUT[tutI];
-  document.getElementById('tutStep').textContent='TUTORIAL · '+(tutI+1)+' / '+TUT.length;
+function renderTut(){const TUT=tutCards,c=TUT[tutI];
+  document.getElementById('tutStep').textContent=tutLabel+' · '+(tutI+1)+' / '+TUT.length;
   document.getElementById('tutTitle').textContent=c.t;document.getElementById('tutText').textContent=c.p;
   document.getElementById('tutDots').innerHTML=TUT.map((_,i)=>'<i'+(i==tutI?' class="on"':'')+'></i>').join('');
   document.getElementById('tutBack').disabled=tutI==0;
-  document.getElementById('tutNext').textContent=tutI==TUT.length-1?'Start':'Next';
-  drawTutPic(c.pic)}
-document.getElementById('tutNext').onclick=()=>{if(tutI<TUT.length-1){tutI++;renderTut()}else closeTutorial()};
+  document.getElementById('tutNext').textContent=tutI==TUT.length-1?(TUT==CAROUSEL_TUT?'Got it':'Start'):'Next';
+  drawTutPic(c.pic);
+  if(c.pic=='turn'||c.pic=='ride'){const me=tutI,cards=tutCards;const lp=()=>{if(tutEl.style.display=='flex'&&tutI==me&&tutCards==cards){drawTutPic(c.pic);requestAnimationFrame(lp)}};requestAnimationFrame(lp)}}
+document.getElementById('tutNext').onclick=()=>{if(tutI<tutCards.length-1){tutI++;renderTut()}else closeTutorial()};
 document.getElementById('tutBack').onclick=()=>{if(tutI>0){tutI--;renderTut()}};
 document.getElementById('tutSkip').onclick=closeTutorial;
 function drawTutPic(kind){
@@ -1424,6 +1436,15 @@ function drawTutPic(kind){
     drawAsteroid(cell(5),mid,k,3)}
   else if(kind=='aids'){const lab=['Undo','Hint','Restart'];g.font='15px Georgia,serif';g.textAlign='center';
     lab.forEach((l,i)=>{const x=18+i*88;g.strokeStyle=GOLD;g.lineWidth=1.2;rrect(x,mid-20,76,40,6);g.stroke();g.fillStyle=GOLD;g.fillText(l,x+38,mid+5);if(i<2){drawCountBadge(x+76,mid-20,i?1:3);g.font='15px Georgia,serif';g.textAlign='center'}})}
+  else if(kind=='turn'||kind=='ride'){ // a turning ring: double line, ticks, and a curved arrow showing the turn
+    const ty=mid+8;g.strokeStyle=GOLD;g.lineWidth=0.8;for(const o of [-4,4]){g.beginPath();g.moveTo(0,ty+o);g.lineTo(w,ty+o);g.stroke()}
+    g.strokeStyle=DIM;g.setLineDash([3,4]);for(let x=22;x<w;x+=44){g.beginPath();g.moveTo(x,ty-18);g.lineTo(x,ty+18);g.stroke()}g.setLineDash([]);
+    const t=(performance.now()/1000)%2.4,sh=Math.min(1,Math.max(0,(t-1)/0.5)),e=sh*sh*(3-2*sh),off=e*44;
+    if(kind=='turn'){drawTarget(cell(1)+off,ty,k);drawMoon(cell(2)+off,ty,k,false);drawCometAt(cell(4)+off,ty,-1,0,k,'classic','classic')}
+    else{drawMoon(cell(1)+off,ty,k,true);drawTarget(cell(4)+off,ty,k)}
+    g.strokeStyle=CREAM;g.lineWidth=1.3;g.beginPath();g.arc(w/2,ty+60,96,-Math.PI/2-0.55,-Math.PI/2+0.45);g.stroke();
+    const a=-Math.PI/2+0.45,ax=w/2+96*Math.cos(a),ay=ty+60+96*Math.sin(a);g.fillStyle=CREAM;g.beginPath();g.moveTo(ax+5,ay+2);g.lineTo(ax-4,ay-5);g.lineTo(ax-3,ay+6);g.closePath();g.fill();
+    g.fillStyle=CREAM;g.font='11px Georgia,serif';g.textAlign='center';g.fillText(kind=='turn'?'after every move: one sector clockwise':'a moon on a moving ✦ stays on target',w/2,14)}
   else if(kind=='win'){track(mid,0,w);drawMoon(cell(2),mid,k,true);drawMoon(cell(4),mid,k,true);drawCometAt(cell(5),mid,1,0,k,'classic','classic');
     g.fillStyle=GOLD;g.font='16px Georgia,serif';g.textAlign='center';g.fillText('Tabula completa ✦',w/2,22)}
   g=saved;[cx,cy,sunR]=sv}

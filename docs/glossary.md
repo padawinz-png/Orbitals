@@ -16,6 +16,7 @@ Every term the game uses, with a one-line meaning.
 - **Clockwise / counter-clockwise**: moving along a ring.
 - **Outward / inward**: moving to the next ring out or in, within the same sector.
 - **Turning ring**: a ring drawn with a double line and ticks. It carries along everything on it: moons, the comet and targets.
+- **Carousel stage**: a stage with a turning ring that carries a ✦ target. From Galaxy II on, the last stage of every galaxy is one. The first time a player meets one, a short two-card intro explains it.
 - **Turns per move**: a turning ring that steps one sector after each of your moves.
 - **Turns on its own**: a turning ring that steps one sector every 1.6 seconds.
 
