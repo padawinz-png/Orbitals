@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="143">
+<meta name="content-version" content="144">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -2996,7 +2996,6 @@ const neutralAt=L=>store.get('neutralShard.'+L,0);
 const neutralHeld=()=>{let n=0;for(let L=2;L<=TRAIL_MAX_LV;L++)n+=neutralAt(L);return n};
 const shardsHeld=id=>{let n=0;for(let L=1;L<=TRAIL_MAX_LV;L++)n+=shardAt(id,L);return n};
 const shardsNeed=lv=>2*lv+1; // shards to go from lv to lv+1: 3, 5, 7, 9, 11
-const shardPrice=t=>t.price||20;
 const trailUpgradable=t=>!t.special&&!t.retired;
 function upSparkle(x,y,s,col){g.fillStyle=col||CREAM;g.beginPath();g.moveTo(x,y-s);g.lineTo(x+s*0.25,y-s*0.25);g.lineTo(x+s,y);g.lineTo(x+s*0.25,y+s*0.25);g.lineTo(x,y+s);g.lineTo(x-s*0.25,y+s*0.25);g.lineTo(x-s,y);g.lineTo(x-s*0.25,y-s*0.25);g.closePath();g.fill()}
 // drawn in a frame where the tail points along -x from the comet at 0,0; back = under the trail, else over it
@@ -3283,7 +3282,7 @@ const ACHIEVEMENTS=[
   {id:'trailblazer',icon:'≋',name:'Trailblazer',desc:'Every 10 comet trails you own.',step:10,
    tiers:Math.floor(TRAILS.filter(t=>t.price&&!t.retired).length/10),reward:15,progress:()=>TRAILS.filter(t=>t.price&&trailOwned(t.id)).length},
   // trail upgrades: worked out from the trails' levels and spare shards, so nothing extra is stored
-  {id:'shards',icon:'◇',name:'Shard Collector',desc:'Collect trail shards, bought or from gifts.',thresholds:[10,25,50,100,250,500,1000,TRAIL_SHARDS_MAX],tiers:8,reward:10,progress:shardsBought},
+  {id:'shards',icon:'◇',name:'Shard Collector',desc:'Collect trail shards from gifts.',thresholds:[10,25,50,100,250,500,1000,TRAIL_SHARDS_MAX],tiers:8,reward:10,progress:shardsBought},
   {id:'upgrades',icon:'△',name:'Trail Smith',desc:'Upgrade trails, one level at a time.',thresholds:[1,5,10,25,50,100,150,200,TRAIL_UPS_MAX],tiers:9,reward:10,progress:upgradesMade},
   ...TRAIL_LV_NAMES.slice(1,-1).map((nm,j)=>({id:'trailLv'+(j+2),icon:'✶',name:nm+' Collection',desc:'Trails at level '+(j+2)+' or higher.',thresholds:oneThenFive(upTrails().length),tiers:oneThenFive(upTrails().length).length,reward:10+5*j,progress:()=>trailsAtLv(j+2)})),
   {id:'ascended',icon:'✷',name:'Fully Ascended',desc:'Trails upgraded to the top level ('+TRAIL_MAX_LV+').',thresholds:oneThenFive(upTrails().length),tiers:oneThenFive(upTrails().length).length,reward:30,progress:()=>trailsAtLv(TRAIL_MAX_LV)},
@@ -3749,7 +3748,7 @@ giftEl.addEventListener('click',e=>{if(e.target==giftEl)hide(giftEl)});
 const tuEl=document.getElementById('trUp');let tuLoop=0,tuIdx=0;
 function openTrailUp(i){tuIdx=i;renderTrailUp();tuEl.style.display='flex';const me=++tuLoop;
   const lp=()=>{if(tuEl.style.display!='flex'||me!=tuLoop)return;tuEl.querySelectorAll('canvas').forEach(c=>drawBigPreview(c,TRAILS[tuIdx].id,equippedHead(),0,{lv:+c.dataset.lv}));requestAnimationFrame(lp)};lp()}
-function renderTrailUp(){const t=TRAILS[tuIdx],lv=trailLv(t.id),sh=trailShards(t.id),max=lv>=TRAIL_MAX_LV,need=max?0:shardsNeed(lv),pr=shardPrice(t);
+function renderTrailUp(){const t=TRAILS[tuIdx],lv=trailLv(t.id),sh=trailShards(t.id),max=lv>=TRAIL_MAX_LV,need=max?0:shardsNeed(lv)
   document.getElementById('tuTitle').textContent=t.name;
   const pv=(l,lab)=>'<canvas width="900" height="330" data-lv="'+l+'"></canvas><div class="nm"><b>'+lab+' · Lv '+l+'</b> <span>· '+TRAIL_LV_NAMES[l-1]+'</span></div>';
   document.getElementById('tuBody').innerHTML=max?pv(lv,'Max level')+'<div class="nm"><span>Fully upgraded</span></div>':pv(lv,'Now')+pv(lv+1,'Next')+
@@ -3757,9 +3756,10 @@ function renderTrailUp(){const t=TRAILS[tuIdx],lv=trailLv(t.id),sh=trailShards(t
     (()=>{const o=[];for(let L=lv+2;L<=TRAIL_MAX_LV;L++){const n=shardAt(t.id,L);if(n)o.push(n+' '+TRAIL_LV_NAMES[L-1]+' (Lv '+L+')')}return o.length?'<div class="nm"><span>Saved for later: '+o.join(', ')+'</span></div>':''})();
   const nb=document.getElementById('tuNeu'),nn=max?0:neutralAt(lv+1);nb.style.display=nn&&sh<need?'':'none';if(nn)nb.textContent='Use neutral '+TRAIL_LV_NAMES[lv]+' shard ('+nn+' held)';
   const bb=document.getElementById('tuBuy'),ub=document.getElementById('tuUp');
-  bb.textContent=(max?'':'Buy '+TRAIL_LV_NAMES[lv]+' shard · ')+pr+' coins';bb.disabled=coins()<pr||sh>=need;bb.style.display=max?'none':'';
+  // shards can't be bought: this sends you to the gift instead
+  bb.textContent='Get shards from the gift';bb.disabled=false;bb.style.display=max||sh>=need?'none':'';
   ub.style.display=max?'none':'';ub.textContent='Upgrade to Lv '+(lv+1);ub.disabled=sh<need}
-document.getElementById('tuBuy').onclick=()=>{const t=TRAILS[tuIdx],pr=shardPrice(t);if(coins()<pr)return;const lv=trailLv(t.id);if(lv>=TRAIL_MAX_LV||trailShards(t.id)>=shardsNeed(lv))return;addCoins(-pr);addShard(t.id,lv+1,1);coinPop=performance.now();renderTrailUp();draw();showToast(t.name+' '+TRAIL_LV_NAMES[lv]+' shard bought',1500);checkAchievements()};
+document.getElementById('tuBuy').onclick=()=>{hide(tuEl);customEl.style.display='none';openGift()};
 document.getElementById('tuUp').onclick=()=>{const t=TRAILS[tuIdx],lv=trailLv(t.id),need=shardsNeed(lv);if(lv>=TRAIL_MAX_LV||trailShards(t.id)<need)return;
   addShard(t.id,lv+1,-need);store.set('trailLv.'+t.id,lv+1);store.set('trailUse.'+t.id,0);renderTrailUp();renderCustom();draw();showToast(t.name+' is now Lv '+(lv+1)+' · '+TRAIL_LV_NAMES[lv],2200);checkAchievements()};
 document.getElementById('tuNeu').onclick=()=>{const t=TRAILS[tuIdx],lv=trailLv(t.id),L=lv+1;if(lv>=TRAIL_MAX_LV||!neutralAt(L)||trailShards(t.id)>=shardsNeed(lv))return;
