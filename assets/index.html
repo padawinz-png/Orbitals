@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="21">
+<meta name="content-version" content="22">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -192,7 +192,9 @@ applyTheme(0);
 const cv=document.getElementById('c'), g=cv.getContext('2d');
 let W=0,H=0,DPR=1;
 let level=0,R,S,wall,target,moon,pr,ps,moves,pushes,won,lastDir=0,undo=[];
-let anim=null; const ANIM_MS=110; let hint=null, toast=null, solving=null, cheated=false, autoSolved=false, perfectNow=false;
+let anim=null; const ANIM_MS=110; let hint=null, toast=null, solving=null, cheated=false, autoSolved=false, perfectNow=false, coinPop=0;
+const coins=()=>store.get('coins',0);
+function addCoins(n){store.set('coins',coins()+n)}
 let cx,cy,sunR,gap; let btns=[], dbgBtn=null, lbBtn=null, achBtn=null;
 // ---- player profiles (local). Player 0 keeps the original save keys.
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -335,6 +337,8 @@ function completeNow(){
 function checkWin(){
   for(let r=1;r<=R;r++)for(let s=0;s<S;s++)if(moon[r][s]&&!target[r][s])return;
   won=true;
+  // 1 coin the first time each chart is solved (replays don't pay again)
+  if(!store.get('solved'+level,0)){addCoins(1);coinPop=performance.now()}
   store.set('solved'+level,1);
   // a perfect orbit: solved in the fewest moves possible (debug auto-solve counts, Complete doesn't)
   perfectNow=false;
@@ -363,8 +367,17 @@ function draw(){
   g.globalAlpha=1;g.strokeStyle=GOLD;g.lineWidth=1.2;g.strokeRect(6,6,W-12,H-12);g.lineWidth=0.6;g.strokeRect(10,10,W-20,H-20);
   // header
   g.fillStyle=GOLD;g.textBaseline='alphabetic';
-  g.font='17px Georgia,serif';g.textAlign='left';g.fillText('TAB. '+roman(level+1)+'  ·  '+LEVELS[level].name,22,40);
-  g.font='14px Georgia,serif';g.textAlign='right';g.fillText('moves '+moves+'   pushes '+pushes,W-22,40);
+  // title shrinks to leave room for the coin and move counters on the right
+  {g.font='14px Georgia,serif';const rightW=g.measureText('moves '+moves+'   pushes '+pushes).width+g.measureText(String(coins())).width+16+10+7+14;
+   const title='TAB. '+roman(level+1)+'  ·  '+LEVELS[level].name;let fs=17;g.font=fs+'px Georgia,serif';
+   while(fs>11&&g.measureText(title).width>W-44-rightW){fs--;g.font=fs+'px Georgia,serif'}
+   g.textAlign='left';g.fillText(title,22,40)}
+  g.font='14px Georgia,serif';g.textAlign='right';const mt='moves '+moves+'   pushes '+pushes;g.fillText(mt,W-22,40);
+  // coin counter, just before the moves counter
+  {const ct=String(coins()),cw=g.measureText(ct).width,xr=W-22-g.measureText(mt).width-16;
+    g.fillText(ct,xr,40);const cx0=xr-cw-10,cy0=35,pop=coinPop&&performance.now()-coinPop<600?1+0.35*Math.sin((performance.now()-coinPop)/600*Math.PI):1;
+    g.fillStyle=GOLD;g.beginPath();g.arc(cx0,cy0,6.5*pop,0,7);g.fill();g.strokeStyle=NAVY;g.lineWidth=1;g.beginPath();g.arc(cx0,cy0,4.4*pop,0,7);g.stroke();
+    if(pop>1)requestAnimationFrame(draw)}
   g.font='11px Georgia,serif';g.textAlign='left';g.fillStyle=DIM;
   g.fillText('Swipe or tap. Moons onto ✦.',22,62);
   dbgBtn=null;let pillR=W-22;g.font='11px Georgia,serif';g.textAlign='right';
@@ -534,7 +547,7 @@ dbg.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if
   else if(a=='autosolve'){load(level);autoSolve()}
   else if(a=='unlock'){unlocked=LEVELS.length-1;store.set('unlocked',unlocked);draw();showToast('All charts unlocked')}
   else if(a=='givehint'){resetAids(level);draw();showToast('Hint and undos refilled')}
-  else if(a=='reset'){unlocked=0;store.set('unlocked',0);LEVELS.forEach((L,i)=>{resetAids(i);store.set('solved'+i,0)});store.set('totalMoves',0);LEVELS.forEach((L,i)=>store.set('perfect'+i,0));ACHIEVEMENTS.forEach(a=>store.set('ach.'+a.id,0));load(0);showToast('Progress reset')}});
+  else if(a=='reset'){unlocked=0;store.set('unlocked',0);LEVELS.forEach((L,i)=>{resetAids(i);store.set('solved'+i,0)});store.set('totalMoves',0);store.set('coins',0);LEVELS.forEach((L,i)=>store.set('perfect'+i,0));ACHIEVEMENTS.forEach(a=>store.set('ach.'+a.id,0));load(0);showToast('Progress reset')}});
 
 // ---- updates (called by the app)
 const upd=document.getElementById('upd');
@@ -652,7 +665,7 @@ document.getElementById('lbAdd').onclick=()=>{const inp=document.getElementById(
   const id=Math.max(...players.map(p=>p.id))+1;players.push({id,name});inp.value='';switchPlayer(id)};
 // ---- achievements (per player). Add more entries here later.
 const ACHIEVEMENTS=[
-  {id:'perfect10',icon:'✦',name:'Perfect Orbits',desc:'Solve 10 charts in the fewest moves possible.',goal:10,
+  {id:'perfect10',icon:'✦',name:'Perfect Orbits',desc:'Solve 10 charts in the fewest moves possible.',goal:10,reward:20,
    progress:()=>{let n=0;for(let i=0;i<LEVELS.length;i++)if(store.get('perfect'+i,0))n++;return n}},
 ];
 const achEl=document.getElementById('ach');
@@ -666,7 +679,7 @@ function renderAch(){
   const me=players.find(p=>p.id==playerId).name;let done=0;
   document.getElementById('achList').innerHTML=ACHIEVEMENTS.map(a=>{const n=Math.min(a.progress(),a.goal),st=store.get('ach.'+a.id,0);if(st==2)done++;
     const foot=st==2?'<div class="n">Claimed ✓</div>':st==1?'<div class="n">Reached!</div><button class="claim" data-id="'+a.id+'">Claim</button>':'<div class="n">'+n+' / '+a.goal+'</div>';
-    return '<div class="a'+(st==2?' done':'')+'" id="a_'+a.id+'"><div class="medal">'+a.icon+'</div><div style="flex:1"><div class="t">'+a.name+'</div><div class="d">'+a.desc+'</div>'+
+    return '<div class="a'+(st==2?' done':'')+'" id="a_'+a.id+'"><div class="medal">'+a.icon+'</div><div style="flex:1"><div class="t">'+a.name+'</div><div class="d">'+a.desc+(a.reward?'<br><span style="color:#d9b56a">Reward: '+a.reward+' coins</span>':'')+'</div>'+
       '<div class="bar"><i style="width:'+(100*n/a.goal)+'%"></i></div>'+foot+'</div></div>'}).join('');
   const comp=ACHIEVEMENTS.filter(a=>store.get('ach.'+a.id,0)>=1).length,tot=ACHIEVEMENTS.length;
   document.getElementById('achSub').textContent=me;
@@ -675,7 +688,9 @@ function renderAch(){
   document.querySelectorAll('#ach .claim').forEach(b=>b.onclick=()=>claimAch(b.dataset.id));
 }
 function claimAch(id){
-  store.set('ach.'+id,2);renderAch();draw();
+  if(store.get('ach.'+id,0)!=1)return;
+  const a=ACHIEVEMENTS.find(x=>x.id==id);addCoins(a.reward||0);coinPop=performance.now();
+  store.set('ach.'+id,2);renderAch();draw();showToast('+'+(a.reward||0)+' coins',2500);
   const card=document.getElementById('a_'+id);
   for(let i=0;i<14;i++){const sp=document.createElement('span');sp.className='spark';sp.textContent=i%2?'✦':'✧';
     const a=i/14*6.283,r=50+Math.random()*30;sp.style.setProperty('--dx',Math.cos(a)*r+'px');sp.style.setProperty('--dy',Math.sin(a)*r+'px');
