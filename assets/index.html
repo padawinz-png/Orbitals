@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="58">
+<meta name="content-version" content="59">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -563,11 +563,11 @@ function draw(){
   dbgBtn=null;let pillR=W-22;g.font='11px Georgia,serif';g.textAlign='right';
   if(DEBUG){const tw=g.measureText('DEBUG').width+16;
     // DEBUG pill sits under the right-hand icon column
-    const px0=W-38-tw/2,py0=190;dbgBtn=[px0,py0,px0+tw,py0+18];g.strokeStyle=DIM;g.lineWidth=1;rrect(px0,py0,tw,18,9);g.stroke();g.fillStyle=GOLD;g.textAlign='center';g.fillText('DEBUG',W-38,py0+13)}
+    const px0=W-38-tw/2,py0=242;dbgBtn=[px0,py0,px0+tw,py0+18];g.strokeStyle=DIM;g.lineWidth=1;rrect(px0,py0,tw,18,9);g.stroke();g.fillStyle=GOLD;g.textAlign='center';g.fillText('DEBUG',W-38,py0+13)}
 
   drawGalaxyBar();
   // leaderboard icon: a small podium in a ring, right side under DEBUG and the progress bar
-  {const ix=W-38,iy=78,ir=15;lbBtn=[ix-ir,iy-ir,ix+ir,iy+ir];
+  {const ix=W-38,iy=130,ir=15;lbBtn=[ix-ir,iy-ir,ix+ir,iy+ir];
     g.strokeStyle=GOLD;g.lineWidth=1.2;g.beginPath();g.arc(ix,iy,ir,0,7);g.stroke();
     g.fillStyle=GOLD;const bw=5.5,base=iy+7;
     g.fillRect(ix-bw*1.5-1,base-7,bw,7);g.fillRect(ix-bw/2,base-12,bw,12);g.fillRect(ix+bw/2+1,base-4.5,bw,4.5);
@@ -584,7 +584,7 @@ function draw(){
       g.beginPath();g.arc(ix,sy2-3,3.5,Math.PI,0);g.stroke();
       g.fillStyle=GOLD;g.beginPath();g.arc(ix,sy2+2.6,2.4,0,7);g.fill()}
     // settings icon: a small gear on the left side, mirroring the icons on the right
-    {const gx=38,gy=78;settingsBtn=[gx-ir,gy-ir,gx+ir,gy+ir];g.strokeStyle=GOLD;g.lineWidth=1.2;g.beginPath();g.arc(gx,gy,ir,0,7);g.stroke();
+    {const gx=38,gy=130;settingsBtn=[gx-ir,gy-ir,gx+ir,gy+ir];g.strokeStyle=GOLD;g.lineWidth=1.2;g.beginPath();g.arc(gx,gy,ir,0,7);g.stroke();
       g.beginPath();for(let i=0;i<16;i++){const a=i*Math.PI/8+Math.PI/16,rr=i%2?6.2:8.6;const a2=a+Math.PI/8;
         if(i==0)g.moveTo(gx+rr*Math.cos(a),gy+rr*Math.sin(a));else g.lineTo(gx+rr*Math.cos(a),gy+rr*Math.sin(a));g.lineTo(gx+rr*Math.cos(a2),gy+rr*Math.sin(a2))}
       g.closePath();g.stroke();g.beginPath();g.arc(gx,gy,2.6,0,7);g.stroke()}
@@ -653,11 +653,11 @@ function drawAdBadge(xr,yt){ // small "▶ AD" tag on the button's top-right cor
 let galaxyNodes=[];
 function drawGalaxyBar(){
   const test=isTest(level),gal=Math.floor(level/PER_GALAXY),base=test?MAIN:gal*PER_GALAXY,n=test?TEST_LEVELS.length:Math.min(PER_GALAXY,LEVELS.length-base);
-  const y=82,x0=Math.max(W*0.22,80),x1=W-x0,step=(x1-x0)/(n-1);
+  const y=72,x0=Math.max(W*0.22,80),x1=W-x0,step=(x1-x0)/(n-1);
   g.font='11px Georgia,serif';g.textAlign='center';g.fillStyle=DIM;
   let solvedN=0;for(let i=0;i<n;i++)if(store.get('solved'+(base+i),0))solvedN++;
-  // galaxy name and progress, centred above the bar
-  g.fillText((test?'TEST GALAXY':'GALAXY '+roman(gal+1))+'  ·  '+solvedN+'/'+n,W/2,y-17);
+  // galaxy name and progress, centred under the bar
+  g.fillText((test?'TEST GALAXY':'GALAXY '+roman(gal+1))+'  ·  '+solvedN+'/'+n,W/2,y+25);
   galaxyNodes=[];
   for(let i=0;i<n-1;i++){const reached=test||base+i+1<=unlocked;
     g.strokeStyle=reached?GOLD:DIM;g.lineWidth=reached?2:1.2;
