@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="83">
+<meta name="content-version" content="84">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -562,6 +562,9 @@ function checkWin(){
   if(!cheated)resetAids(level);
   if(level+1>unlocked){unlocked=Math.min(level+1,LEVELS.length-1);store.set('unlocked',unlocked)}
 }
+// A stage can be picked once the stage before it is solved (the first one always can).
+// Jumping ahead through the debug menu no longer opens the skipped stages; debug "Unlock all" still does.
+const stageOpen=i=>i==0||store.get('solved'+(i-1),0)==1||store.get('solved'+i,0)==1||store.get('unlockAll',0)==1;
 // geometry
 const radius=r=>sunR+gap*r, angle=s=>-Math.PI/2+s*2*Math.PI/S;
 const sx=(r,s)=>cx+radius(r)*Math.cos(angle(s)), sy=(r,s)=>cy+radius(r)*Math.sin(angle(s));
@@ -700,10 +703,10 @@ function drawGalaxyBar(){
   // galaxy name and progress, centred under the bar
   g.fillText((test?'TEST GALAXY':'GALAXY '+roman(gal+1))+'  ·  '+T.name,W/2,y+25);
   galaxyNodes=[];
-  for(let i=0;i<n-1;i++){const reached=test||base+i+1<=unlocked;
+  for(let i=0;i<n-1;i++){const reached=test||stageOpen(base+i+1);
     g.strokeStyle=reached?GOLD:DIM;g.lineWidth=reached?2:1.2;
     g.beginPath();g.moveTo(x0+i*step+7,y);g.lineTo(x0+(i+1)*step-7,y);g.stroke()}
-  for(let j=0;j<n;j++){const i=base+j,x=x0+j*step,solved=store.get('solved'+i,0)==1,cur=i==level,open=test||i<=unlocked;
+  for(let j=0;j<n;j++){const i=base+j,x=x0+j*step,solved=store.get('solved'+i,0)==1,cur=i==level,open=test||stageOpen(i);
     galaxyNodes.push([x,y,i,open]);
     if(cur){g.strokeStyle=CREAM;g.lineWidth=1.2;g.beginPath();g.arc(x,y,10,0,7);g.stroke()}
     g.beginPath();g.arc(x,y,5.5,0,7);
@@ -1047,12 +1050,12 @@ dbg.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if
   if(a=='checkupd')checkUpdateNow();
   else if(a=='complete')completeNow();
   else if(a=='autosolve'){load(level);autoSolve()}
-  else if(a=='unlock'){unlocked=LEVELS.length-1;store.set('unlocked',unlocked);draw();showToast('All stages unlocked')}
+  else if(a=='unlock'){unlocked=LEVELS.length-1;store.set('unlocked',unlocked);store.set('unlockAll',1);draw();showToast('All stages unlocked')}
   else if(a=='givehint'){resetAids(level);draw();showToast('Hint and undos refilled')}
   else if(a=='unowntrails'){TRAILS.forEach(t=>{store.set('trail.'+t.id,0);store.set('trailNew.'+t.id,0)});store.set('trailEq',0);store.set('ach.'+SPECIAL,0);HEADS.forEach(h=>{store.set('head.'+h.id,0);store.set('headNew.'+h.id,0)});store.set('headEq',0);draw();showToast('All trails and comets removed. Classic equipped.')}
   else if(a=='infcoins'){LS.set('orbitals.infCoins',infCoins()?'0':'1');coinPop=performance.now();draw();showToast(infCoins()?'Unlimited coins on':'Unlimited coins off')}
   else if(a=='unpremium'){LS.set('orbitals.premiumUndo','0');draw();showToast('Unlimited undos removed')}
-  else if(a=='reset'){unlocked=0;store.set('unlocked',0);LEVELS.forEach((L,i)=>{resetAids(i);store.set('solved'+i,0)});store.set('totalMoves',0);store.set('coins',0);LEVELS.forEach((L,i)=>{store.set('perfect'+i,0);store.set('steady'+i,0);store.set('nohint'+i,0)});store.set('totalPushes',0);store.set('trailEq',0);TRAILS.forEach(t=>{store.set('trail.'+t.id,0);store.set('trailNew.'+t.id,0)});store.set('headEq',0);store.set('ach.'+SPECIAL,0);HEADS.forEach(h=>{store.set('head.'+h.id,0);store.set('headNew.'+h.id,0)});ACHIEVEMENTS.forEach(a=>{store.set('ach.'+a.id,0);store.set('ach.'+a.id+'.claimed',0);store.set('ach.'+a.id+'.seen',0)});load(0);showToast('Progress reset')}});
+  else if(a=='reset'){unlocked=0;store.set('unlocked',0);store.set('unlockAll',0);LEVELS.forEach((L,i)=>{resetAids(i);store.set('solved'+i,0)});store.set('totalMoves',0);store.set('coins',0);LEVELS.forEach((L,i)=>{store.set('perfect'+i,0);store.set('steady'+i,0);store.set('nohint'+i,0)});store.set('totalPushes',0);store.set('trailEq',0);TRAILS.forEach(t=>{store.set('trail.'+t.id,0);store.set('trailNew.'+t.id,0)});store.set('headEq',0);store.set('ach.'+SPECIAL,0);HEADS.forEach(h=>{store.set('head.'+h.id,0);store.set('headNew.'+h.id,0)});ACHIEVEMENTS.forEach(a=>{store.set('ach.'+a.id,0);store.set('ach.'+a.id+'.claimed',0);store.set('ach.'+a.id+'.seen',0)});load(0);showToast('Progress reset')}});
 
 // ---- updates (called by the app)
 const upd=document.getElementById('upd');
@@ -1487,7 +1490,7 @@ function openStages(){
   for(let gi=0;gi<nG;gi++){const base=gi*PER_GALAXY;if(base>unlocked&&gi>0&&base-1>unlocked){}
     let done=0;for(let k=0;k<PER_GALAXY;k++)if(store.get('solved'+(base+k),0))done++;solvedN+=done;
     h+='<h4>GALAXY '+roman(gi+1)+'<small>'+THEMES[gi%THEMES.length].name+' · '+done+'/'+PER_GALAXY+'</small></h4><div class="grid">';
-    for(let k=0;k<PER_GALAXY&&base+k<LEVELS.length;k++){const i=base+k,open=i<=unlocked,sol=store.get('solved'+i,0),per=store.get('perfect'+i,0);
+    for(let k=0;k<PER_GALAXY&&base+k<LEVELS.length;k++){const i=base+k,open=stageOpen(i),sol=store.get('solved'+i,0),per=store.get('perfect'+i,0);
       const cls=['st',!open?'locked':per?'perfect':sol?'solved':'',i==level?'cur':''].join(' ');
       h+='<button class="'+cls+'" data-i="'+i+'" title="'+LEVELS[i].name+'"'+(open?'':' disabled')+'>'+(open?i+1:'·')+'</button>'}
     h+='</div>'}
