@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="137">
+<meta name="content-version" content="138">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -3668,6 +3668,9 @@ function giftLvHtml(){const L=giftLevel(),o=GIFT_ODDS[L.l-1];
   return '<div class="nm" style="margin:0"><b>Gift level '+L.l+'</b> <span>· '+(L.need?L.xp+' / '+L.need+' XP':'max level')+'</span></div><div class="bar"><i style="width:'+(L.need?L.xp/L.need*100:100)+'%"></i></div>'+
     '<div class="odds">'+RARITY.map((r,i)=>'<b style="color:'+(r.col||'inherit')+'">'+r.name+(r.n>1?' ×'+r.n:'')+'</b> '+o[i]+'%').join(' · ')+'</div>'}
 function giftPool(){const own=TRAILS.filter(t=>trailUpgradable(t)&&trailOwned(t.id));const p=own.filter(t=>trailLv(t.id)<TRAIL_MAX_LV);return p.length?p:own}
+// shards a trail can still use: what's left to reach Lv 6 (3+5+...+11 from its level) minus shards already held
+const shardsToMax=id=>Math.max(0,TRAIL_MAX_LV*TRAIL_MAX_LV-trailLv(id)*trailLv(id)-trailShards(id));
+const giftNeedPool=()=>TRAILS.filter(t=>trailUpgradable(t)&&trailOwned(t.id)&&shardsToMax(t.id)>0);
 function fmtWait(ms){const m=Math.ceil(ms/60000),h=Math.floor(m/60);return h?h+'h '+(m%60)+'m':m+'m'}
 const GR={TW:66,TH:44,RH:52,top:8,DUR:2.4,STAG:0.45,TILES:46,HIT:40};
 function openGift(){giftSpin=null;renderGift();giftEl.style.display='flex';const me=++giftLoop;
@@ -3677,16 +3680,23 @@ function openGift(){giftSpin=null;renderGift();giftEl.style.display='flex';const
 function renderGift(tickOnly){if(!tickOnly)document.getElementById('giftLv').innerHTML=giftLvHtml();const ready=giftReady(),go=document.getElementById('giftGo'),res=document.getElementById('giftRes');
   if(giftSpin&&!giftSpin.done){go.disabled=true;go.textContent='Spinning…';res.innerHTML='<div class="nm"><span>Five shards for your trails</span></div>';return}
   if(giftSpin){
-    res.innerHTML=giftSpin.res.map(x=>{const R=RARITY[x.r],n=R.n;return '<div class="nm"><b'+(R.col?' style="color:'+R.col+'"':'')+'>+'+n+' '+TRAILS.find(t=>t.id==x.id).name+' shard'+(n>1?'s':'')+'</b>'+(x.r?' <span>· '+R.name+'</span>':'')+'</div>'}).join('')+
+    res.innerHTML=giftSpin.res.filter(x=>!x.none).map(x=>{const R=RARITY[x.r],n=R.n;return '<div class="nm"><b'+(R.col?' style="color:'+R.col+'"':'')+'>+'+n+' '+TRAILS.find(t=>t.id==x.id).name+' shard'+(n>1?'s':'')+'</b>'+(x.r?' <span>· '+R.name+'</span>':'')+'</div>'}).join('')+
       '<div class="nm"><span>+'+giftSpin.total+' XP'+(giftSpin.up?' · Gift level '+giftSpin.up+'!':'')+'</span></div>';
     go.disabled=false;go.textContent='Collect';return}
+  if(!giftNeedPool().length){res.innerHTML='<div class="nm"><span>Every trail you own has all the shards it needs. Get a new trail to open gifts again.</span></div>';go.disabled=true;go.textContent='Nothing to win';return}
   if(tickOnly&&ready)return;
   res.innerHTML='<div class="nm"><span>'+(ready?'Spin for 5 random shards for your trails':'Next gift in '+fmtWait(store.get('giftNext',0)-Date.now()))+'</span></div>';
   go.disabled=!ready;go.textContent=ready?'Open gift':'Come back later'}
-function startGift(){if(!giftReady()||giftSpin)return;const pool=giftPool(),L0=giftLevel().l,pick=()=>({id:pool[Math.floor(Math.random()*pool.length)].id,r:rollRarity(L0)});
-  const res=[],reels=[];for(let i=0;i<GIFT_N;i++){const strip=[];for(let j=0;j<GR.TILES;j++)strip.push(pick());res.push(strip[GR.HIT]);reels.push({strip,jit:(Math.random()-0.5)*GR.TW*0.6,last:-1})}
+function startGift(){if(!giftReady()||giftSpin||!giftNeedPool().length)return;const pool=giftNeedPool(),L0=giftLevel().l,pick=()=>({id:pool[Math.floor(Math.random()*pool.length)].id,r:rollRarity(L0)});
+  // a pull only goes to a trail that still needs shards for a level it hasn't reached, and never more than it can use
+  const left={};for(const t of pool)left[t.id]=shardsToMax(t.id);
+  const res=[],reels=[];for(let i=0;i<GIFT_N;i++){const strip=[];for(let j=0;j<GR.TILES;j++)strip.push(pick());
+    const open=pool.filter(t=>left[t.id]>0);let x;
+    if(open.length){const id=open[Math.floor(Math.random()*open.length)].id;let r=rollRarity(L0);while(r>0&&RARITY[r].n>left[id])r--;left[id]-=RARITY[r].n;x={id,r}}
+    else x={id:pool[0].id,r:0,none:true}; // every trail is covered: this reel gives nothing
+    strip[GR.HIT]=x;res.push(x);reels.push({strip,jit:(Math.random()-0.5)*GR.TW*0.6,last:-1})}
   // shards are given now, so closing early can't lose them; each shard is 1 gift XP
-  let total=0;for(const x of res){const n=RARITY[x.r].n;total+=n;store.set('trailShard.'+x.id,trailShards(x.id)+n)}
+  let total=0;for(const x of res){if(x.none)continue;const n=RARITY[x.r].n;total+=n;store.set('trailShard.'+x.id,trailShards(x.id)+n)}
   store.set('giftXp',store.get('giftXp',0)+total);const L1=giftLevel().l;
   store.set('giftNext',Date.now()+GIFT_COOLDOWN);giftSpin={t0:performance.now(),res,reels,done:false,total,up:L1>L0?L1:0};renderGift();checkAchievements();draw()}
 function drawGift(){const saved=g;g=giftCv.getContext('2d');g.setTransform(3,0,0,3,0,0);const W=300,H=262;g.clearRect(0,0,W,H);
