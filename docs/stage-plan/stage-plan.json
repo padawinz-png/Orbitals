@@ -1,0 +1,11028 @@
+{
+ "reading": "Difficulty = fewest moves possible (the shortest solution), averaged over a galaxy's 5 stages.",
+ "cap": 150,
+ "g100Target": 146,
+ "withinGalaxyShape": [
+  0.81,
+  0.9,
+  0.99,
+  1.09,
+  1.21
+ ],
+ "eras": [
+  {
+   "first": 1,
+   "last": 1,
+   "name": "Kept as is",
+   "rings": "2-4",
+   "sectors": "8-12",
+   "moons": "1-3",
+   "walls": "light",
+   "focus": "Tutorial galaxy, unchanged"
+  },
+  {
+   "first": 2,
+   "last": 10,
+   "name": "Foundations",
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "focus": "Current curve; spinning-ring finale from II"
+  },
+  {
+   "first": 11,
+   "last": 20,
+   "name": "Wider orbits",
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "focus": "Longer walks between pushes"
+  },
+  {
+   "first": 21,
+   "last": 30,
+   "name": "Crowded skies",
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "focus": "Moons block each other; order matters"
+  },
+  {
+   "first": 31,
+   "last": 40,
+   "name": "Long carries",
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "focus": "Moons carried far around a ring"
+  },
+  {
+   "first": 41,
+   "last": 50,
+   "name": "Tight lanes",
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "focus": "Narrow gaps, few safe pushes"
+  },
+  {
+   "first": 51,
+   "last": 60,
+   "name": "Deep rings",
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "focus": "Inward/outward chains across 6 rings"
+  },
+  {
+   "first": 61,
+   "last": 70,
+   "name": "Tangled orbits",
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "focus": "Targets split across inner and outer rings"
+  },
+  {
+   "first": 71,
+   "last": 80,
+   "name": "Clockwork",
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "focus": "Timing around the spinning ring"
+  },
+  {
+   "first": 81,
+   "last": 90,
+   "name": "Gauntlet",
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "focus": "Mixed tricks from earlier eras"
+  },
+  {
+   "first": 91,
+   "last": 100,
+   "name": "Grand finale",
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "focus": "Hardest boards, plateau near 146"
+  }
+ ],
+ "galaxies": [
+  {
+   "galaxy": 1,
+   "era": "Kept as is",
+   "avgTarget": 36.6,
+   "avgWindow": [
+    32.6,
+    40.6
+   ]
+  },
+  {
+   "galaxy": 2,
+   "era": "Foundations",
+   "avgTarget": 46.8,
+   "avgWindow": [
+    42.8,
+    50.8
+   ]
+  },
+  {
+   "galaxy": 3,
+   "era": "Foundations",
+   "avgTarget": 54.8,
+   "avgWindow": [
+    50.8,
+    58.8
+   ]
+  },
+  {
+   "galaxy": 4,
+   "era": "Foundations",
+   "avgTarget": 59.2,
+   "avgWindow": [
+    55.2,
+    63.2
+   ]
+  },
+  {
+   "galaxy": 5,
+   "era": "Foundations",
+   "avgTarget": 65.8,
+   "avgWindow": [
+    61.8,
+    69.8
+   ]
+  },
+  {
+   "galaxy": 6,
+   "era": "Foundations",
+   "avgTarget": 72.2,
+   "avgWindow": [
+    68.2,
+    76.2
+   ]
+  },
+  {
+   "galaxy": 7,
+   "era": "Foundations",
+   "avgTarget": 80.8,
+   "avgWindow": [
+    76.8,
+    84.8
+   ]
+  },
+  {
+   "galaxy": 8,
+   "era": "Foundations",
+   "avgTarget": 88.8,
+   "avgWindow": [
+    84.8,
+    92.8
+   ]
+  },
+  {
+   "galaxy": 9,
+   "era": "Foundations",
+   "avgTarget": 98.2,
+   "avgWindow": [
+    94.2,
+    102.2
+   ]
+  },
+  {
+   "galaxy": 10,
+   "era": "Foundations",
+   "avgTarget": 108.0,
+   "avgWindow": [
+    104.0,
+    112.0
+   ]
+  },
+  {
+   "galaxy": 11,
+   "era": "Wider orbits",
+   "avgTarget": 109.6,
+   "avgWindow": [
+    105.6,
+    113.6
+   ]
+  },
+  {
+   "galaxy": 12,
+   "era": "Wider orbits",
+   "avgTarget": 111.0,
+   "avgWindow": [
+    107.0,
+    115.0
+   ]
+  },
+  {
+   "galaxy": 13,
+   "era": "Wider orbits",
+   "avgTarget": 112.2,
+   "avgWindow": [
+    108.2,
+    116.2
+   ]
+  },
+  {
+   "galaxy": 14,
+   "era": "Wider orbits",
+   "avgTarget": 113.4,
+   "avgWindow": [
+    109.4,
+    117.4
+   ]
+  },
+  {
+   "galaxy": 15,
+   "era": "Wider orbits",
+   "avgTarget": 114.8,
+   "avgWindow": [
+    110.8,
+    118.8
+   ]
+  },
+  {
+   "galaxy": 16,
+   "era": "Wider orbits",
+   "avgTarget": 115.8,
+   "avgWindow": [
+    111.8,
+    119.8
+   ]
+  },
+  {
+   "galaxy": 17,
+   "era": "Wider orbits",
+   "avgTarget": 116.8,
+   "avgWindow": [
+    112.8,
+    120.8
+   ]
+  },
+  {
+   "galaxy": 18,
+   "era": "Wider orbits",
+   "avgTarget": 117.6,
+   "avgWindow": [
+    113.6,
+    121.6
+   ]
+  },
+  {
+   "galaxy": 19,
+   "era": "Wider orbits",
+   "avgTarget": 118.4,
+   "avgWindow": [
+    114.4,
+    122.4
+   ]
+  },
+  {
+   "galaxy": 20,
+   "era": "Wider orbits",
+   "avgTarget": 119.4,
+   "avgWindow": [
+    115.4,
+    123.4
+   ]
+  },
+  {
+   "galaxy": 21,
+   "era": "Crowded skies",
+   "avgTarget": 120.0,
+   "avgWindow": [
+    116.0,
+    124.0
+   ]
+  },
+  {
+   "galaxy": 22,
+   "era": "Crowded skies",
+   "avgTarget": 121.0,
+   "avgWindow": [
+    117.0,
+    125.0
+   ]
+  },
+  {
+   "galaxy": 23,
+   "era": "Crowded skies",
+   "avgTarget": 122.0,
+   "avgWindow": [
+    118.0,
+    126.0
+   ]
+  },
+  {
+   "galaxy": 24,
+   "era": "Crowded skies",
+   "avgTarget": 122.2,
+   "avgWindow": [
+    118.2,
+    126.2
+   ]
+  },
+  {
+   "galaxy": 25,
+   "era": "Crowded skies",
+   "avgTarget": 123.2,
+   "avgWindow": [
+    119.2,
+    127.2
+   ]
+  },
+  {
+   "galaxy": 26,
+   "era": "Crowded skies",
+   "avgTarget": 123.8,
+   "avgWindow": [
+    119.8,
+    127.8
+   ]
+  },
+  {
+   "galaxy": 27,
+   "era": "Crowded skies",
+   "avgTarget": 124.6,
+   "avgWindow": [
+    120.6,
+    128.6
+   ]
+  },
+  {
+   "galaxy": 28,
+   "era": "Crowded skies",
+   "avgTarget": 124.8,
+   "avgWindow": [
+    120.8,
+    128.8
+   ]
+  },
+  {
+   "galaxy": 29,
+   "era": "Crowded skies",
+   "avgTarget": 125.6,
+   "avgWindow": [
+    121.6,
+    129.6
+   ]
+  },
+  {
+   "galaxy": 30,
+   "era": "Crowded skies",
+   "avgTarget": 126.2,
+   "avgWindow": [
+    122.2,
+    130.2
+   ]
+  },
+  {
+   "galaxy": 31,
+   "era": "Long carries",
+   "avgTarget": 126.6,
+   "avgWindow": [
+    122.6,
+    130.6
+   ]
+  },
+  {
+   "galaxy": 32,
+   "era": "Long carries",
+   "avgTarget": 127.2,
+   "avgWindow": [
+    123.2,
+    131.2
+   ]
+  },
+  {
+   "galaxy": 33,
+   "era": "Long carries",
+   "avgTarget": 127.6,
+   "avgWindow": [
+    123.6,
+    131.6
+   ]
+  },
+  {
+   "galaxy": 34,
+   "era": "Long carries",
+   "avgTarget": 128.2,
+   "avgWindow": [
+    124.2,
+    132.2
+   ]
+  },
+  {
+   "galaxy": 35,
+   "era": "Long carries",
+   "avgTarget": 128.6,
+   "avgWindow": [
+    124.6,
+    132.6
+   ]
+  },
+  {
+   "galaxy": 36,
+   "era": "Long carries",
+   "avgTarget": 129.2,
+   "avgWindow": [
+    125.2,
+    133.2
+   ]
+  },
+  {
+   "galaxy": 37,
+   "era": "Long carries",
+   "avgTarget": 129.6,
+   "avgWindow": [
+    125.6,
+    133.6
+   ]
+  },
+  {
+   "galaxy": 38,
+   "era": "Long carries",
+   "avgTarget": 130.0,
+   "avgWindow": [
+    126.0,
+    134.0
+   ]
+  },
+  {
+   "galaxy": 39,
+   "era": "Long carries",
+   "avgTarget": 130.4,
+   "avgWindow": [
+    126.4,
+    134.4
+   ]
+  },
+  {
+   "galaxy": 40,
+   "era": "Long carries",
+   "avgTarget": 131.0,
+   "avgWindow": [
+    127.0,
+    135.0
+   ]
+  },
+  {
+   "galaxy": 41,
+   "era": "Tight lanes",
+   "avgTarget": 131.2,
+   "avgWindow": [
+    127.2,
+    135.2
+   ]
+  },
+  {
+   "galaxy": 42,
+   "era": "Tight lanes",
+   "avgTarget": 131.8,
+   "avgWindow": [
+    127.8,
+    135.8
+   ]
+  },
+  {
+   "galaxy": 43,
+   "era": "Tight lanes",
+   "avgTarget": 132.2,
+   "avgWindow": [
+    128.2,
+    136.2
+   ]
+  },
+  {
+   "galaxy": 44,
+   "era": "Tight lanes",
+   "avgTarget": 132.2,
+   "avgWindow": [
+    128.2,
+    136.2
+   ]
+  },
+  {
+   "galaxy": 45,
+   "era": "Tight lanes",
+   "avgTarget": 133.0,
+   "avgWindow": [
+    129.0,
+    137.0
+   ]
+  },
+  {
+   "galaxy": 46,
+   "era": "Tight lanes",
+   "avgTarget": 133.2,
+   "avgWindow": [
+    129.2,
+    137.2
+   ]
+  },
+  {
+   "galaxy": 47,
+   "era": "Tight lanes",
+   "avgTarget": 133.6,
+   "avgWindow": [
+    129.6,
+    137.6
+   ]
+  },
+  {
+   "galaxy": 48,
+   "era": "Tight lanes",
+   "avgTarget": 133.8,
+   "avgWindow": [
+    129.8,
+    137.8
+   ]
+  },
+  {
+   "galaxy": 49,
+   "era": "Tight lanes",
+   "avgTarget": 134.2,
+   "avgWindow": [
+    130.2,
+    138.2
+   ]
+  },
+  {
+   "galaxy": 50,
+   "era": "Tight lanes",
+   "avgTarget": 134.6,
+   "avgWindow": [
+    130.6,
+    138.6
+   ]
+  },
+  {
+   "galaxy": 51,
+   "era": "Deep rings",
+   "avgTarget": 134.8,
+   "avgWindow": [
+    130.8,
+    138.8
+   ]
+  },
+  {
+   "galaxy": 52,
+   "era": "Deep rings",
+   "avgTarget": 135.4,
+   "avgWindow": [
+    131.4,
+    139.4
+   ]
+  },
+  {
+   "galaxy": 53,
+   "era": "Deep rings",
+   "avgTarget": 135.6,
+   "avgWindow": [
+    131.6,
+    139.6
+   ]
+  },
+  {
+   "galaxy": 54,
+   "era": "Deep rings",
+   "avgTarget": 135.6,
+   "avgWindow": [
+    131.6,
+    139.6
+   ]
+  },
+  {
+   "galaxy": 55,
+   "era": "Deep rings",
+   "avgTarget": 136.2,
+   "avgWindow": [
+    132.2,
+    140.2
+   ]
+  },
+  {
+   "galaxy": 56,
+   "era": "Deep rings",
+   "avgTarget": 136.6,
+   "avgWindow": [
+    132.6,
+    140.6
+   ]
+  },
+  {
+   "galaxy": 57,
+   "era": "Deep rings",
+   "avgTarget": 136.6,
+   "avgWindow": [
+    132.6,
+    140.6
+   ]
+  },
+  {
+   "galaxy": 58,
+   "era": "Deep rings",
+   "avgTarget": 137.0,
+   "avgWindow": [
+    133.0,
+    141.0
+   ]
+  },
+  {
+   "galaxy": 59,
+   "era": "Deep rings",
+   "avgTarget": 137.4,
+   "avgWindow": [
+    133.4,
+    141.4
+   ]
+  },
+  {
+   "galaxy": 60,
+   "era": "Deep rings",
+   "avgTarget": 137.4,
+   "avgWindow": [
+    133.4,
+    141.4
+   ]
+  },
+  {
+   "galaxy": 61,
+   "era": "Tangled orbits",
+   "avgTarget": 137.8,
+   "avgWindow": [
+    133.8,
+    141.8
+   ]
+  },
+  {
+   "galaxy": 62,
+   "era": "Tangled orbits",
+   "avgTarget": 138.2,
+   "avgWindow": [
+    134.2,
+    142.2
+   ]
+  },
+  {
+   "galaxy": 63,
+   "era": "Tangled orbits",
+   "avgTarget": 138.4,
+   "avgWindow": [
+    134.4,
+    142.4
+   ]
+  },
+  {
+   "galaxy": 64,
+   "era": "Tangled orbits",
+   "avgTarget": 138.6,
+   "avgWindow": [
+    134.6,
+    142.6
+   ]
+  },
+  {
+   "galaxy": 65,
+   "era": "Tangled orbits",
+   "avgTarget": 139.0,
+   "avgWindow": [
+    135.0,
+    143.0
+   ]
+  },
+  {
+   "galaxy": 66,
+   "era": "Tangled orbits",
+   "avgTarget": 139.2,
+   "avgWindow": [
+    135.2,
+    143.2
+   ]
+  },
+  {
+   "galaxy": 67,
+   "era": "Tangled orbits",
+   "avgTarget": 139.4,
+   "avgWindow": [
+    135.4,
+    143.4
+   ]
+  },
+  {
+   "galaxy": 68,
+   "era": "Tangled orbits",
+   "avgTarget": 139.6,
+   "avgWindow": [
+    135.6,
+    143.6
+   ]
+  },
+  {
+   "galaxy": 69,
+   "era": "Tangled orbits",
+   "avgTarget": 139.6,
+   "avgWindow": [
+    135.6,
+    143.6
+   ]
+  },
+  {
+   "galaxy": 70,
+   "era": "Tangled orbits",
+   "avgTarget": 140.2,
+   "avgWindow": [
+    136.2,
+    144.2
+   ]
+  },
+  {
+   "galaxy": 71,
+   "era": "Clockwork",
+   "avgTarget": 140.4,
+   "avgWindow": [
+    136.4,
+    144.4
+   ]
+  },
+  {
+   "galaxy": 72,
+   "era": "Clockwork",
+   "avgTarget": 140.6,
+   "avgWindow": [
+    136.6,
+    144.6
+   ]
+  },
+  {
+   "galaxy": 73,
+   "era": "Clockwork",
+   "avgTarget": 140.6,
+   "avgWindow": [
+    136.6,
+    144.6
+   ]
+  },
+  {
+   "galaxy": 74,
+   "era": "Clockwork",
+   "avgTarget": 141.2,
+   "avgWindow": [
+    137.2,
+    145.2
+   ]
+  },
+  {
+   "galaxy": 75,
+   "era": "Clockwork",
+   "avgTarget": 141.2,
+   "avgWindow": [
+    137.2,
+    145.2
+   ]
+  },
+  {
+   "galaxy": 76,
+   "era": "Clockwork",
+   "avgTarget": 141.4,
+   "avgWindow": [
+    137.4,
+    145.4
+   ]
+  },
+  {
+   "galaxy": 77,
+   "era": "Clockwork",
+   "avgTarget": 141.6,
+   "avgWindow": [
+    137.6,
+    145.6
+   ]
+  },
+  {
+   "galaxy": 78,
+   "era": "Clockwork",
+   "avgTarget": 142.0,
+   "avgWindow": [
+    138.0,
+    146.0
+   ]
+  },
+  {
+   "galaxy": 79,
+   "era": "Clockwork",
+   "avgTarget": 142.2,
+   "avgWindow": [
+    138.2,
+    146.2
+   ]
+  },
+  {
+   "galaxy": 80,
+   "era": "Clockwork",
+   "avgTarget": 142.2,
+   "avgWindow": [
+    138.2,
+    146.2
+   ]
+  },
+  {
+   "galaxy": 81,
+   "era": "Gauntlet",
+   "avgTarget": 142.2,
+   "avgWindow": [
+    138.2,
+    146.2
+   ]
+  },
+  {
+   "galaxy": 82,
+   "era": "Gauntlet",
+   "avgTarget": 142.8,
+   "avgWindow": [
+    138.8,
+    146.8
+   ]
+  },
+  {
+   "galaxy": 83,
+   "era": "Gauntlet",
+   "avgTarget": 143.0,
+   "avgWindow": [
+    139.0,
+    147.0
+   ]
+  },
+  {
+   "galaxy": 84,
+   "era": "Gauntlet",
+   "avgTarget": 143.2,
+   "avgWindow": [
+    139.2,
+    147.2
+   ]
+  },
+  {
+   "galaxy": 85,
+   "era": "Gauntlet",
+   "avgTarget": 143.2,
+   "avgWindow": [
+    139.2,
+    147.2
+   ]
+  },
+  {
+   "galaxy": 86,
+   "era": "Gauntlet",
+   "avgTarget": 143.4,
+   "avgWindow": [
+    139.4,
+    147.4
+   ]
+  },
+  {
+   "galaxy": 87,
+   "era": "Gauntlet",
+   "avgTarget": 143.6,
+   "avgWindow": [
+    139.6,
+    147.6
+   ]
+  },
+  {
+   "galaxy": 88,
+   "era": "Gauntlet",
+   "avgTarget": 144.0,
+   "avgWindow": [
+    140.0,
+    148.0
+   ]
+  },
+  {
+   "galaxy": 89,
+   "era": "Gauntlet",
+   "avgTarget": 144.2,
+   "avgWindow": [
+    140.2,
+    148.2
+   ]
+  },
+  {
+   "galaxy": 90,
+   "era": "Gauntlet",
+   "avgTarget": 144.4,
+   "avgWindow": [
+    140.4,
+    148.4
+   ]
+  },
+  {
+   "galaxy": 91,
+   "era": "Grand finale",
+   "avgTarget": 144.4,
+   "avgWindow": [
+    140.4,
+    148.4
+   ]
+  },
+  {
+   "galaxy": 92,
+   "era": "Grand finale",
+   "avgTarget": 144.6,
+   "avgWindow": [
+    140.6,
+    148.6
+   ]
+  },
+  {
+   "galaxy": 93,
+   "era": "Grand finale",
+   "avgTarget": 144.6,
+   "avgWindow": [
+    140.6,
+    148.6
+   ]
+  },
+  {
+   "galaxy": 94,
+   "era": "Grand finale",
+   "avgTarget": 144.8,
+   "avgWindow": [
+    140.8,
+    148.8
+   ]
+  },
+  {
+   "galaxy": 95,
+   "era": "Grand finale",
+   "avgTarget": 145.4,
+   "avgWindow": [
+    141.4,
+    149.4
+   ]
+  },
+  {
+   "galaxy": 96,
+   "era": "Grand finale",
+   "avgTarget": 145.4,
+   "avgWindow": [
+    141.4,
+    149.4
+   ]
+  },
+  {
+   "galaxy": 97,
+   "era": "Grand finale",
+   "avgTarget": 145.6,
+   "avgWindow": [
+    141.6,
+    149.6
+   ]
+  },
+  {
+   "galaxy": 98,
+   "era": "Grand finale",
+   "avgTarget": 145.6,
+   "avgWindow": [
+    141.6,
+    149.6
+   ]
+  },
+  {
+   "galaxy": 99,
+   "era": "Grand finale",
+   "avgTarget": 145.6,
+   "avgWindow": [
+    141.6,
+    149.6
+   ]
+  },
+  {
+   "galaxy": 100,
+   "era": "Grand finale",
+   "avgTarget": 146.0,
+   "avgWindow": [
+    142.0,
+    150.0
+   ]
+  }
+ ],
+ "stages": [
+  {
+   "stage": 1,
+   "galaxy": 1,
+   "pos": 1,
+   "targetMoves": 13,
+   "band": [
+    13,
+    13
+   ],
+   "targetPushes": 5,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "2-4",
+   "sectors": "8-12",
+   "moons": "1-3",
+   "walls": "light",
+   "era": "Kept as is",
+   "keep": true,
+   "existing": true
+  },
+  {
+   "stage": 2,
+   "galaxy": 1,
+   "pos": 2,
+   "targetMoves": 30,
+   "band": [
+    30,
+    30
+   ],
+   "targetPushes": 9,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "2-4",
+   "sectors": "8-12",
+   "moons": "1-3",
+   "walls": "light",
+   "era": "Kept as is",
+   "keep": true,
+   "existing": true
+  },
+  {
+   "stage": 3,
+   "galaxy": 1,
+   "pos": 3,
+   "targetMoves": 39,
+   "band": [
+    39,
+    39
+   ],
+   "targetPushes": 8,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "2-4",
+   "sectors": "8-12",
+   "moons": "1-3",
+   "walls": "light",
+   "era": "Kept as is",
+   "keep": true,
+   "existing": true
+  },
+  {
+   "stage": 4,
+   "galaxy": 1,
+   "pos": 4,
+   "targetMoves": 50,
+   "band": [
+    50,
+    50
+   ],
+   "targetPushes": 10,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "2-4",
+   "sectors": "8-12",
+   "moons": "1-3",
+   "walls": "light",
+   "era": "Kept as is",
+   "keep": true,
+   "existing": true
+  },
+  {
+   "stage": 5,
+   "galaxy": 1,
+   "pos": 5,
+   "targetMoves": 51,
+   "band": [
+    51,
+    51
+   ],
+   "targetPushes": 19,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "2-4",
+   "sectors": "8-12",
+   "moons": "1-3",
+   "walls": "light",
+   "era": "Kept as is",
+   "keep": true,
+   "existing": true
+  },
+  {
+   "stage": 6,
+   "galaxy": 2,
+   "pos": 1,
+   "targetMoves": 32,
+   "band": [
+    30,
+    34
+   ],
+   "targetPushes": 7,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 7,
+   "galaxy": 2,
+   "pos": 2,
+   "targetMoves": 44,
+   "band": [
+    41,
+    47
+   ],
+   "targetPushes": 8,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 8,
+   "galaxy": 2,
+   "pos": 3,
+   "targetMoves": 50,
+   "band": [
+    47,
+    53
+   ],
+   "targetPushes": 16,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 9,
+   "galaxy": 2,
+   "pos": 4,
+   "targetMoves": 53,
+   "band": [
+    50,
+    56
+   ],
+   "targetPushes": 17,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 10,
+   "galaxy": 2,
+   "pos": 5,
+   "targetMoves": 55,
+   "band": [
+    52,
+    58
+   ],
+   "targetPushes": 18,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 11,
+   "galaxy": 3,
+   "pos": 1,
+   "targetMoves": 45,
+   "band": [
+    42,
+    48
+   ],
+   "targetPushes": 25,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 12,
+   "galaxy": 3,
+   "pos": 2,
+   "targetMoves": 49,
+   "band": [
+    46,
+    52
+   ],
+   "targetPushes": 24,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 13,
+   "galaxy": 3,
+   "pos": 3,
+   "targetMoves": 55,
+   "band": [
+    52,
+    58
+   ],
+   "targetPushes": 16,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 14,
+   "galaxy": 3,
+   "pos": 4,
+   "targetMoves": 58,
+   "band": [
+    55,
+    61
+   ],
+   "targetPushes": 27,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 15,
+   "galaxy": 3,
+   "pos": 5,
+   "targetMoves": 67,
+   "band": [
+    63,
+    71
+   ],
+   "targetPushes": 16,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 16,
+   "galaxy": 4,
+   "pos": 1,
+   "targetMoves": 50,
+   "band": [
+    47,
+    53
+   ],
+   "targetPushes": 23,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 17,
+   "galaxy": 4,
+   "pos": 2,
+   "targetMoves": 55,
+   "band": [
+    52,
+    58
+   ],
+   "targetPushes": 15,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 18,
+   "galaxy": 4,
+   "pos": 3,
+   "targetMoves": 57,
+   "band": [
+    54,
+    60
+   ],
+   "targetPushes": 20,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 19,
+   "galaxy": 4,
+   "pos": 4,
+   "targetMoves": 63,
+   "band": [
+    59,
+    67
+   ],
+   "targetPushes": 31,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 20,
+   "galaxy": 4,
+   "pos": 5,
+   "targetMoves": 71,
+   "band": [
+    67,
+    75
+   ],
+   "targetPushes": 11,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 21,
+   "galaxy": 5,
+   "pos": 1,
+   "targetMoves": 55,
+   "band": [
+    52,
+    58
+   ],
+   "targetPushes": 29,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 22,
+   "galaxy": 5,
+   "pos": 2,
+   "targetMoves": 58,
+   "band": [
+    55,
+    61
+   ],
+   "targetPushes": 11,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 23,
+   "galaxy": 5,
+   "pos": 3,
+   "targetMoves": 65,
+   "band": [
+    61,
+    69
+   ],
+   "targetPushes": 30,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 24,
+   "galaxy": 5,
+   "pos": 4,
+   "targetMoves": 72,
+   "band": [
+    68,
+    76
+   ],
+   "targetPushes": 30,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 25,
+   "galaxy": 5,
+   "pos": 5,
+   "targetMoves": 79,
+   "band": [
+    74,
+    84
+   ],
+   "targetPushes": 13,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 26,
+   "galaxy": 6,
+   "pos": 1,
+   "targetMoves": 57,
+   "band": [
+    54,
+    60
+   ],
+   "targetPushes": 26,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 27,
+   "galaxy": 6,
+   "pos": 2,
+   "targetMoves": 65,
+   "band": [
+    61,
+    69
+   ],
+   "targetPushes": 25,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 28,
+   "galaxy": 6,
+   "pos": 3,
+   "targetMoves": 72,
+   "band": [
+    68,
+    76
+   ],
+   "targetPushes": 31,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 29,
+   "galaxy": 6,
+   "pos": 4,
+   "targetMoves": 79,
+   "band": [
+    74,
+    84
+   ],
+   "targetPushes": 28,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 30,
+   "galaxy": 6,
+   "pos": 5,
+   "targetMoves": 88,
+   "band": [
+    83,
+    93
+   ],
+   "targetPushes": 10,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 31,
+   "galaxy": 7,
+   "pos": 1,
+   "targetMoves": 65,
+   "band": [
+    61,
+    69
+   ],
+   "targetPushes": 26,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 32,
+   "galaxy": 7,
+   "pos": 2,
+   "targetMoves": 73,
+   "band": [
+    69,
+    77
+   ],
+   "targetPushes": 28,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 33,
+   "galaxy": 7,
+   "pos": 3,
+   "targetMoves": 81,
+   "band": [
+    76,
+    86
+   ],
+   "targetPushes": 33,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 34,
+   "galaxy": 7,
+   "pos": 4,
+   "targetMoves": 87,
+   "band": [
+    82,
+    92
+   ],
+   "targetPushes": 36,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 35,
+   "galaxy": 7,
+   "pos": 5,
+   "targetMoves": 98,
+   "band": [
+    92,
+    104
+   ],
+   "targetPushes": 8,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 36,
+   "galaxy": 8,
+   "pos": 1,
+   "targetMoves": 73,
+   "band": [
+    69,
+    77
+   ],
+   "targetPushes": 29,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 37,
+   "galaxy": 8,
+   "pos": 2,
+   "targetMoves": 80,
+   "band": [
+    75,
+    85
+   ],
+   "targetPushes": 35,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 38,
+   "galaxy": 8,
+   "pos": 3,
+   "targetMoves": 89,
+   "band": [
+    84,
+    94
+   ],
+   "targetPushes": 36,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 39,
+   "galaxy": 8,
+   "pos": 4,
+   "targetMoves": 96,
+   "band": [
+    90,
+    102
+   ],
+   "targetPushes": 35,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 40,
+   "galaxy": 8,
+   "pos": 5,
+   "targetMoves": 106,
+   "band": [
+    100,
+    112
+   ],
+   "targetPushes": 11,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 41,
+   "galaxy": 9,
+   "pos": 1,
+   "targetMoves": 81,
+   "band": [
+    76,
+    86
+   ],
+   "targetPushes": 24,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 42,
+   "galaxy": 9,
+   "pos": 2,
+   "targetMoves": 89,
+   "band": [
+    84,
+    94
+   ],
+   "targetPushes": 35,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 43,
+   "galaxy": 9,
+   "pos": 3,
+   "targetMoves": 97,
+   "band": [
+    91,
+    103
+   ],
+   "targetPushes": 36,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 44,
+   "galaxy": 9,
+   "pos": 4,
+   "targetMoves": 107,
+   "band": [
+    101,
+    113
+   ],
+   "targetPushes": 39,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 45,
+   "galaxy": 9,
+   "pos": 5,
+   "targetMoves": 117,
+   "band": [
+    110,
+    124
+   ],
+   "targetPushes": 15,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 46,
+   "galaxy": 10,
+   "pos": 1,
+   "targetMoves": 87,
+   "band": [
+    82,
+    92
+   ],
+   "targetPushes": 20,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 47,
+   "galaxy": 10,
+   "pos": 2,
+   "targetMoves": 96,
+   "band": [
+    90,
+    102
+   ],
+   "targetPushes": 35,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 48,
+   "galaxy": 10,
+   "pos": 3,
+   "targetMoves": 107,
+   "band": [
+    101,
+    113
+   ],
+   "targetPushes": 32,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 49,
+   "galaxy": 10,
+   "pos": 4,
+   "targetMoves": 119,
+   "band": [
+    112,
+    126
+   ],
+   "targetPushes": 31,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 50,
+   "galaxy": 10,
+   "pos": 5,
+   "targetMoves": 131,
+   "band": [
+    123,
+    139
+   ],
+   "targetPushes": 10,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "3-5",
+   "sectors": "8-14",
+   "moons": "2-4",
+   "walls": "light-med",
+   "era": "Foundations",
+   "keep": false,
+   "existing": true
+  },
+  {
+   "stage": 51,
+   "galaxy": 11,
+   "pos": 1,
+   "targetMoves": 89,
+   "band": [
+    84,
+    94
+   ],
+   "targetPushes": 34,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 52,
+   "galaxy": 11,
+   "pos": 2,
+   "targetMoves": 99,
+   "band": [
+    93,
+    105
+   ],
+   "targetPushes": 38,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 53,
+   "galaxy": 11,
+   "pos": 3,
+   "targetMoves": 108,
+   "band": [
+    102,
+    114
+   ],
+   "targetPushes": 41,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 54,
+   "galaxy": 11,
+   "pos": 4,
+   "targetMoves": 119,
+   "band": [
+    112,
+    126
+   ],
+   "targetPushes": 45,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 55,
+   "galaxy": 11,
+   "pos": 5,
+   "targetMoves": 133,
+   "band": [
+    125,
+    141
+   ],
+   "targetPushes": 20,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 56,
+   "galaxy": 12,
+   "pos": 1,
+   "targetMoves": 90,
+   "band": [
+    85,
+    95
+   ],
+   "targetPushes": 34,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 57,
+   "galaxy": 12,
+   "pos": 2,
+   "targetMoves": 100,
+   "band": [
+    94,
+    106
+   ],
+   "targetPushes": 38,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 58,
+   "galaxy": 12,
+   "pos": 3,
+   "targetMoves": 110,
+   "band": [
+    103,
+    117
+   ],
+   "targetPushes": 42,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 59,
+   "galaxy": 12,
+   "pos": 4,
+   "targetMoves": 121,
+   "band": [
+    114,
+    128
+   ],
+   "targetPushes": 46,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 60,
+   "galaxy": 12,
+   "pos": 5,
+   "targetMoves": 134,
+   "band": [
+    126,
+    142
+   ],
+   "targetPushes": 20,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 61,
+   "galaxy": 13,
+   "pos": 1,
+   "targetMoves": 91,
+   "band": [
+    86,
+    96
+   ],
+   "targetPushes": 35,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 62,
+   "galaxy": 13,
+   "pos": 2,
+   "targetMoves": 101,
+   "band": [
+    95,
+    107
+   ],
+   "targetPushes": 38,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 63,
+   "galaxy": 13,
+   "pos": 3,
+   "targetMoves": 111,
+   "band": [
+    104,
+    118
+   ],
+   "targetPushes": 42,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 64,
+   "galaxy": 13,
+   "pos": 4,
+   "targetMoves": 122,
+   "band": [
+    115,
+    129
+   ],
+   "targetPushes": 46,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 65,
+   "galaxy": 13,
+   "pos": 5,
+   "targetMoves": 136,
+   "band": [
+    128,
+    144
+   ],
+   "targetPushes": 20,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 66,
+   "galaxy": 14,
+   "pos": 1,
+   "targetMoves": 92,
+   "band": [
+    86,
+    98
+   ],
+   "targetPushes": 35,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 67,
+   "galaxy": 14,
+   "pos": 2,
+   "targetMoves": 102,
+   "band": [
+    96,
+    108
+   ],
+   "targetPushes": 39,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 68,
+   "galaxy": 14,
+   "pos": 3,
+   "targetMoves": 112,
+   "band": [
+    105,
+    119
+   ],
+   "targetPushes": 43,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 69,
+   "galaxy": 14,
+   "pos": 4,
+   "targetMoves": 124,
+   "band": [
+    117,
+    131
+   ],
+   "targetPushes": 47,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 70,
+   "galaxy": 14,
+   "pos": 5,
+   "targetMoves": 137,
+   "band": [
+    129,
+    145
+   ],
+   "targetPushes": 21,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 71,
+   "galaxy": 15,
+   "pos": 1,
+   "targetMoves": 93,
+   "band": [
+    87,
+    99
+   ],
+   "targetPushes": 35,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 72,
+   "galaxy": 15,
+   "pos": 2,
+   "targetMoves": 103,
+   "band": [
+    97,
+    109
+   ],
+   "targetPushes": 39,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 73,
+   "galaxy": 15,
+   "pos": 3,
+   "targetMoves": 114,
+   "band": [
+    107,
+    121
+   ],
+   "targetPushes": 43,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 74,
+   "galaxy": 15,
+   "pos": 4,
+   "targetMoves": 125,
+   "band": [
+    118,
+    132
+   ],
+   "targetPushes": 48,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 75,
+   "galaxy": 15,
+   "pos": 5,
+   "targetMoves": 139,
+   "band": [
+    131,
+    147
+   ],
+   "targetPushes": 21,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 76,
+   "galaxy": 16,
+   "pos": 1,
+   "targetMoves": 94,
+   "band": [
+    88,
+    100
+   ],
+   "targetPushes": 36,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 77,
+   "galaxy": 16,
+   "pos": 2,
+   "targetMoves": 104,
+   "band": [
+    98,
+    110
+   ],
+   "targetPushes": 40,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 78,
+   "galaxy": 16,
+   "pos": 3,
+   "targetMoves": 115,
+   "band": [
+    108,
+    122
+   ],
+   "targetPushes": 44,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 79,
+   "galaxy": 16,
+   "pos": 4,
+   "targetMoves": 126,
+   "band": [
+    118,
+    134
+   ],
+   "targetPushes": 48,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 80,
+   "galaxy": 16,
+   "pos": 5,
+   "targetMoves": 140,
+   "band": [
+    132,
+    148
+   ],
+   "targetPushes": 21,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 81,
+   "galaxy": 17,
+   "pos": 1,
+   "targetMoves": 95,
+   "band": [
+    89,
+    101
+   ],
+   "targetPushes": 36,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 82,
+   "galaxy": 17,
+   "pos": 2,
+   "targetMoves": 105,
+   "band": [
+    99,
+    111
+   ],
+   "targetPushes": 40,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 83,
+   "galaxy": 17,
+   "pos": 3,
+   "targetMoves": 116,
+   "band": [
+    109,
+    123
+   ],
+   "targetPushes": 44,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 84,
+   "galaxy": 17,
+   "pos": 4,
+   "targetMoves": 127,
+   "band": [
+    119,
+    135
+   ],
+   "targetPushes": 48,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 85,
+   "galaxy": 17,
+   "pos": 5,
+   "targetMoves": 141,
+   "band": [
+    133,
+    149
+   ],
+   "targetPushes": 21,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 86,
+   "galaxy": 18,
+   "pos": 1,
+   "targetMoves": 95,
+   "band": [
+    89,
+    101
+   ],
+   "targetPushes": 36,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 87,
+   "galaxy": 18,
+   "pos": 2,
+   "targetMoves": 106,
+   "band": [
+    100,
+    112
+   ],
+   "targetPushes": 40,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 88,
+   "galaxy": 18,
+   "pos": 3,
+   "targetMoves": 117,
+   "band": [
+    110,
+    124
+   ],
+   "targetPushes": 44,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 89,
+   "galaxy": 18,
+   "pos": 4,
+   "targetMoves": 128,
+   "band": [
+    120,
+    136
+   ],
+   "targetPushes": 49,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 90,
+   "galaxy": 18,
+   "pos": 5,
+   "targetMoves": 142,
+   "band": [
+    133,
+    151
+   ],
+   "targetPushes": 21,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 91,
+   "galaxy": 19,
+   "pos": 1,
+   "targetMoves": 96,
+   "band": [
+    90,
+    102
+   ],
+   "targetPushes": 36,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 92,
+   "galaxy": 19,
+   "pos": 2,
+   "targetMoves": 107,
+   "band": [
+    101,
+    113
+   ],
+   "targetPushes": 41,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 93,
+   "galaxy": 19,
+   "pos": 3,
+   "targetMoves": 117,
+   "band": [
+    110,
+    124
+   ],
+   "targetPushes": 44,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 94,
+   "galaxy": 19,
+   "pos": 4,
+   "targetMoves": 129,
+   "band": [
+    121,
+    137
+   ],
+   "targetPushes": 49,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 95,
+   "galaxy": 19,
+   "pos": 5,
+   "targetMoves": 143,
+   "band": [
+    134,
+    152
+   ],
+   "targetPushes": 21,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 96,
+   "galaxy": 20,
+   "pos": 1,
+   "targetMoves": 97,
+   "band": [
+    91,
+    103
+   ],
+   "targetPushes": 37,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 97,
+   "galaxy": 20,
+   "pos": 2,
+   "targetMoves": 107,
+   "band": [
+    101,
+    113
+   ],
+   "targetPushes": 41,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 98,
+   "galaxy": 20,
+   "pos": 3,
+   "targetMoves": 118,
+   "band": [
+    111,
+    125
+   ],
+   "targetPushes": 45,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 99,
+   "galaxy": 20,
+   "pos": 4,
+   "targetMoves": 130,
+   "band": [
+    122,
+    138
+   ],
+   "targetPushes": 49,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 100,
+   "galaxy": 20,
+   "pos": 5,
+   "targetMoves": 145,
+   "band": [
+    136,
+    154
+   ],
+   "targetPushes": 22,
+   "spinFinale": true,
+   "spinRings": 2,
+   "rings": "4-5",
+   "sectors": "12-14",
+   "moons": "4",
+   "walls": "medium",
+   "era": "Wider orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 101,
+   "galaxy": 21,
+   "pos": 1,
+   "targetMoves": 97,
+   "band": [
+    91,
+    103
+   ],
+   "targetPushes": 37,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 102,
+   "galaxy": 21,
+   "pos": 2,
+   "targetMoves": 108,
+   "band": [
+    102,
+    114
+   ],
+   "targetPushes": 41,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 103,
+   "galaxy": 21,
+   "pos": 3,
+   "targetMoves": 119,
+   "band": [
+    112,
+    126
+   ],
+   "targetPushes": 45,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 104,
+   "galaxy": 21,
+   "pos": 4,
+   "targetMoves": 131,
+   "band": [
+    123,
+    139
+   ],
+   "targetPushes": 50,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 105,
+   "galaxy": 21,
+   "pos": 5,
+   "targetMoves": 145,
+   "band": [
+    136,
+    154
+   ],
+   "targetPushes": 22,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 106,
+   "galaxy": 22,
+   "pos": 1,
+   "targetMoves": 98,
+   "band": [
+    92,
+    104
+   ],
+   "targetPushes": 37,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 107,
+   "galaxy": 22,
+   "pos": 2,
+   "targetMoves": 109,
+   "band": [
+    102,
+    116
+   ],
+   "targetPushes": 41,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 108,
+   "galaxy": 22,
+   "pos": 3,
+   "targetMoves": 120,
+   "band": [
+    113,
+    127
+   ],
+   "targetPushes": 46,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 109,
+   "galaxy": 22,
+   "pos": 4,
+   "targetMoves": 132,
+   "band": [
+    124,
+    140
+   ],
+   "targetPushes": 50,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 110,
+   "galaxy": 22,
+   "pos": 5,
+   "targetMoves": 146,
+   "band": [
+    137,
+    155
+   ],
+   "targetPushes": 22,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 111,
+   "galaxy": 23,
+   "pos": 1,
+   "targetMoves": 99,
+   "band": [
+    93,
+    105
+   ],
+   "targetPushes": 38,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 112,
+   "galaxy": 23,
+   "pos": 2,
+   "targetMoves": 110,
+   "band": [
+    103,
+    117
+   ],
+   "targetPushes": 42,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 113,
+   "galaxy": 23,
+   "pos": 3,
+   "targetMoves": 121,
+   "band": [
+    114,
+    128
+   ],
+   "targetPushes": 46,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 114,
+   "galaxy": 23,
+   "pos": 4,
+   "targetMoves": 133,
+   "band": [
+    125,
+    141
+   ],
+   "targetPushes": 51,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 115,
+   "galaxy": 23,
+   "pos": 5,
+   "targetMoves": 147,
+   "band": [
+    138,
+    156
+   ],
+   "targetPushes": 22,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 116,
+   "galaxy": 24,
+   "pos": 1,
+   "targetMoves": 99,
+   "band": [
+    93,
+    105
+   ],
+   "targetPushes": 38,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 117,
+   "galaxy": 24,
+   "pos": 2,
+   "targetMoves": 110,
+   "band": [
+    103,
+    117
+   ],
+   "targetPushes": 42,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 118,
+   "galaxy": 24,
+   "pos": 3,
+   "targetMoves": 121,
+   "band": [
+    114,
+    128
+   ],
+   "targetPushes": 46,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 119,
+   "galaxy": 24,
+   "pos": 4,
+   "targetMoves": 133,
+   "band": [
+    125,
+    141
+   ],
+   "targetPushes": 51,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 120,
+   "galaxy": 24,
+   "pos": 5,
+   "targetMoves": 148,
+   "band": [
+    139,
+    157
+   ],
+   "targetPushes": 22,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 121,
+   "galaxy": 25,
+   "pos": 1,
+   "targetMoves": 100,
+   "band": [
+    94,
+    106
+   ],
+   "targetPushes": 38,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 122,
+   "galaxy": 25,
+   "pos": 2,
+   "targetMoves": 111,
+   "band": [
+    104,
+    118
+   ],
+   "targetPushes": 42,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 123,
+   "galaxy": 25,
+   "pos": 3,
+   "targetMoves": 122,
+   "band": [
+    115,
+    129
+   ],
+   "targetPushes": 46,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 124,
+   "galaxy": 25,
+   "pos": 4,
+   "targetMoves": 134,
+   "band": [
+    126,
+    142
+   ],
+   "targetPushes": 51,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 125,
+   "galaxy": 25,
+   "pos": 5,
+   "targetMoves": 149,
+   "band": [
+    140,
+    158
+   ],
+   "targetPushes": 22,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 126,
+   "galaxy": 26,
+   "pos": 1,
+   "targetMoves": 100,
+   "band": [
+    94,
+    106
+   ],
+   "targetPushes": 38,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 127,
+   "galaxy": 26,
+   "pos": 2,
+   "targetMoves": 111,
+   "band": [
+    104,
+    118
+   ],
+   "targetPushes": 42,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 128,
+   "galaxy": 26,
+   "pos": 3,
+   "targetMoves": 123,
+   "band": [
+    116,
+    130
+   ],
+   "targetPushes": 47,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 129,
+   "galaxy": 26,
+   "pos": 4,
+   "targetMoves": 135,
+   "band": [
+    127,
+    143
+   ],
+   "targetPushes": 51,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 130,
+   "galaxy": 26,
+   "pos": 5,
+   "targetMoves": 150,
+   "band": [
+    141,
+    159
+   ],
+   "targetPushes": 22,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 131,
+   "galaxy": 27,
+   "pos": 1,
+   "targetMoves": 101,
+   "band": [
+    95,
+    107
+   ],
+   "targetPushes": 38,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 132,
+   "galaxy": 27,
+   "pos": 2,
+   "targetMoves": 112,
+   "band": [
+    105,
+    119
+   ],
+   "targetPushes": 43,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 133,
+   "galaxy": 27,
+   "pos": 3,
+   "targetMoves": 123,
+   "band": [
+    116,
+    130
+   ],
+   "targetPushes": 47,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 134,
+   "galaxy": 27,
+   "pos": 4,
+   "targetMoves": 136,
+   "band": [
+    128,
+    144
+   ],
+   "targetPushes": 52,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 135,
+   "galaxy": 27,
+   "pos": 5,
+   "targetMoves": 151,
+   "band": [
+    142,
+    160
+   ],
+   "targetPushes": 23,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 136,
+   "galaxy": 28,
+   "pos": 1,
+   "targetMoves": 101,
+   "band": [
+    95,
+    107
+   ],
+   "targetPushes": 38,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 137,
+   "galaxy": 28,
+   "pos": 2,
+   "targetMoves": 112,
+   "band": [
+    105,
+    119
+   ],
+   "targetPushes": 43,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 138,
+   "galaxy": 28,
+   "pos": 3,
+   "targetMoves": 124,
+   "band": [
+    117,
+    131
+   ],
+   "targetPushes": 47,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 139,
+   "galaxy": 28,
+   "pos": 4,
+   "targetMoves": 136,
+   "band": [
+    128,
+    144
+   ],
+   "targetPushes": 52,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 140,
+   "galaxy": 28,
+   "pos": 5,
+   "targetMoves": 151,
+   "band": [
+    142,
+    160
+   ],
+   "targetPushes": 23,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 141,
+   "galaxy": 29,
+   "pos": 1,
+   "targetMoves": 102,
+   "band": [
+    96,
+    108
+   ],
+   "targetPushes": 39,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 142,
+   "galaxy": 29,
+   "pos": 2,
+   "targetMoves": 113,
+   "band": [
+    106,
+    120
+   ],
+   "targetPushes": 43,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 143,
+   "galaxy": 29,
+   "pos": 3,
+   "targetMoves": 124,
+   "band": [
+    117,
+    131
+   ],
+   "targetPushes": 47,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 144,
+   "galaxy": 29,
+   "pos": 4,
+   "targetMoves": 137,
+   "band": [
+    129,
+    145
+   ],
+   "targetPushes": 52,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 145,
+   "galaxy": 29,
+   "pos": 5,
+   "targetMoves": 152,
+   "band": [
+    143,
+    161
+   ],
+   "targetPushes": 23,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 146,
+   "galaxy": 30,
+   "pos": 1,
+   "targetMoves": 102,
+   "band": [
+    96,
+    108
+   ],
+   "targetPushes": 39,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 147,
+   "galaxy": 30,
+   "pos": 2,
+   "targetMoves": 114,
+   "band": [
+    107,
+    121
+   ],
+   "targetPushes": 43,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 148,
+   "galaxy": 30,
+   "pos": 3,
+   "targetMoves": 125,
+   "band": [
+    118,
+    132
+   ],
+   "targetPushes": 48,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 149,
+   "galaxy": 30,
+   "pos": 4,
+   "targetMoves": 137,
+   "band": [
+    129,
+    145
+   ],
+   "targetPushes": 52,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 150,
+   "galaxy": 30,
+   "pos": 5,
+   "targetMoves": 153,
+   "band": [
+    144,
+    162
+   ],
+   "targetPushes": 23,
+   "spinFinale": true,
+   "spinRings": 2,
+   "rings": "5",
+   "sectors": "12-14",
+   "moons": "4-5",
+   "walls": "medium",
+   "era": "Crowded skies",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 151,
+   "galaxy": 31,
+   "pos": 1,
+   "targetMoves": 103,
+   "band": [
+    97,
+    109
+   ],
+   "targetPushes": 39,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 152,
+   "galaxy": 31,
+   "pos": 2,
+   "targetMoves": 114,
+   "band": [
+    107,
+    121
+   ],
+   "targetPushes": 43,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 153,
+   "galaxy": 31,
+   "pos": 3,
+   "targetMoves": 125,
+   "band": [
+    118,
+    132
+   ],
+   "targetPushes": 48,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 154,
+   "galaxy": 31,
+   "pos": 4,
+   "targetMoves": 138,
+   "band": [
+    130,
+    146
+   ],
+   "targetPushes": 52,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 155,
+   "galaxy": 31,
+   "pos": 5,
+   "targetMoves": 153,
+   "band": [
+    144,
+    162
+   ],
+   "targetPushes": 23,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 156,
+   "galaxy": 32,
+   "pos": 1,
+   "targetMoves": 103,
+   "band": [
+    97,
+    109
+   ],
+   "targetPushes": 39,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 157,
+   "galaxy": 32,
+   "pos": 2,
+   "targetMoves": 114,
+   "band": [
+    107,
+    121
+   ],
+   "targetPushes": 43,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 158,
+   "galaxy": 32,
+   "pos": 3,
+   "targetMoves": 126,
+   "band": [
+    118,
+    134
+   ],
+   "targetPushes": 48,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 159,
+   "galaxy": 32,
+   "pos": 4,
+   "targetMoves": 139,
+   "band": [
+    131,
+    147
+   ],
+   "targetPushes": 53,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 160,
+   "galaxy": 32,
+   "pos": 5,
+   "targetMoves": 154,
+   "band": [
+    145,
+    163
+   ],
+   "targetPushes": 23,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 161,
+   "galaxy": 33,
+   "pos": 1,
+   "targetMoves": 103,
+   "band": [
+    97,
+    109
+   ],
+   "targetPushes": 39,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 162,
+   "galaxy": 33,
+   "pos": 2,
+   "targetMoves": 115,
+   "band": [
+    108,
+    122
+   ],
+   "targetPushes": 44,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 163,
+   "galaxy": 33,
+   "pos": 3,
+   "targetMoves": 126,
+   "band": [
+    118,
+    134
+   ],
+   "targetPushes": 48,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 164,
+   "galaxy": 33,
+   "pos": 4,
+   "targetMoves": 139,
+   "band": [
+    131,
+    147
+   ],
+   "targetPushes": 53,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 165,
+   "galaxy": 33,
+   "pos": 5,
+   "targetMoves": 155,
+   "band": [
+    146,
+    164
+   ],
+   "targetPushes": 23,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 166,
+   "galaxy": 34,
+   "pos": 1,
+   "targetMoves": 104,
+   "band": [
+    98,
+    110
+   ],
+   "targetPushes": 40,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 167,
+   "galaxy": 34,
+   "pos": 2,
+   "targetMoves": 115,
+   "band": [
+    108,
+    122
+   ],
+   "targetPushes": 44,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 168,
+   "galaxy": 34,
+   "pos": 3,
+   "targetMoves": 127,
+   "band": [
+    119,
+    135
+   ],
+   "targetPushes": 48,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 169,
+   "galaxy": 34,
+   "pos": 4,
+   "targetMoves": 140,
+   "band": [
+    132,
+    148
+   ],
+   "targetPushes": 53,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 170,
+   "galaxy": 34,
+   "pos": 5,
+   "targetMoves": 155,
+   "band": [
+    146,
+    164
+   ],
+   "targetPushes": 23,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 171,
+   "galaxy": 35,
+   "pos": 1,
+   "targetMoves": 104,
+   "band": [
+    98,
+    110
+   ],
+   "targetPushes": 40,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 172,
+   "galaxy": 35,
+   "pos": 2,
+   "targetMoves": 116,
+   "band": [
+    109,
+    123
+   ],
+   "targetPushes": 44,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 173,
+   "galaxy": 35,
+   "pos": 3,
+   "targetMoves": 127,
+   "band": [
+    119,
+    135
+   ],
+   "targetPushes": 48,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 174,
+   "galaxy": 35,
+   "pos": 4,
+   "targetMoves": 140,
+   "band": [
+    132,
+    148
+   ],
+   "targetPushes": 53,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 175,
+   "galaxy": 35,
+   "pos": 5,
+   "targetMoves": 156,
+   "band": [
+    147,
+    165
+   ],
+   "targetPushes": 23,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 176,
+   "galaxy": 36,
+   "pos": 1,
+   "targetMoves": 105,
+   "band": [
+    99,
+    111
+   ],
+   "targetPushes": 40,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 177,
+   "galaxy": 36,
+   "pos": 2,
+   "targetMoves": 116,
+   "band": [
+    109,
+    123
+   ],
+   "targetPushes": 44,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 178,
+   "galaxy": 36,
+   "pos": 3,
+   "targetMoves": 128,
+   "band": [
+    120,
+    136
+   ],
+   "targetPushes": 49,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 179,
+   "galaxy": 36,
+   "pos": 4,
+   "targetMoves": 141,
+   "band": [
+    133,
+    149
+   ],
+   "targetPushes": 54,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 180,
+   "galaxy": 36,
+   "pos": 5,
+   "targetMoves": 156,
+   "band": [
+    147,
+    165
+   ],
+   "targetPushes": 23,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 181,
+   "galaxy": 37,
+   "pos": 1,
+   "targetMoves": 105,
+   "band": [
+    99,
+    111
+   ],
+   "targetPushes": 40,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 182,
+   "galaxy": 37,
+   "pos": 2,
+   "targetMoves": 117,
+   "band": [
+    110,
+    124
+   ],
+   "targetPushes": 44,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 183,
+   "galaxy": 37,
+   "pos": 3,
+   "targetMoves": 128,
+   "band": [
+    120,
+    136
+   ],
+   "targetPushes": 49,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 184,
+   "galaxy": 37,
+   "pos": 4,
+   "targetMoves": 141,
+   "band": [
+    133,
+    149
+   ],
+   "targetPushes": 54,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 185,
+   "galaxy": 37,
+   "pos": 5,
+   "targetMoves": 157,
+   "band": [
+    148,
+    166
+   ],
+   "targetPushes": 24,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 186,
+   "galaxy": 38,
+   "pos": 1,
+   "targetMoves": 105,
+   "band": [
+    99,
+    111
+   ],
+   "targetPushes": 40,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 187,
+   "galaxy": 38,
+   "pos": 2,
+   "targetMoves": 117,
+   "band": [
+    110,
+    124
+   ],
+   "targetPushes": 44,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 188,
+   "galaxy": 38,
+   "pos": 3,
+   "targetMoves": 129,
+   "band": [
+    121,
+    137
+   ],
+   "targetPushes": 49,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 189,
+   "galaxy": 38,
+   "pos": 4,
+   "targetMoves": 142,
+   "band": [
+    133,
+    151
+   ],
+   "targetPushes": 54,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 190,
+   "galaxy": 38,
+   "pos": 5,
+   "targetMoves": 157,
+   "band": [
+    148,
+    166
+   ],
+   "targetPushes": 24,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 191,
+   "galaxy": 39,
+   "pos": 1,
+   "targetMoves": 106,
+   "band": [
+    100,
+    112
+   ],
+   "targetPushes": 40,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 192,
+   "galaxy": 39,
+   "pos": 2,
+   "targetMoves": 117,
+   "band": [
+    110,
+    124
+   ],
+   "targetPushes": 44,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 193,
+   "galaxy": 39,
+   "pos": 3,
+   "targetMoves": 129,
+   "band": [
+    121,
+    137
+   ],
+   "targetPushes": 49,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 194,
+   "galaxy": 39,
+   "pos": 4,
+   "targetMoves": 142,
+   "band": [
+    133,
+    151
+   ],
+   "targetPushes": 54,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 195,
+   "galaxy": 39,
+   "pos": 5,
+   "targetMoves": 158,
+   "band": [
+    149,
+    167
+   ],
+   "targetPushes": 24,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 196,
+   "galaxy": 40,
+   "pos": 1,
+   "targetMoves": 106,
+   "band": [
+    100,
+    112
+   ],
+   "targetPushes": 40,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 197,
+   "galaxy": 40,
+   "pos": 2,
+   "targetMoves": 118,
+   "band": [
+    111,
+    125
+   ],
+   "targetPushes": 45,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 198,
+   "galaxy": 40,
+   "pos": 3,
+   "targetMoves": 130,
+   "band": [
+    122,
+    138
+   ],
+   "targetPushes": 49,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 199,
+   "galaxy": 40,
+   "pos": 4,
+   "targetMoves": 143,
+   "band": [
+    134,
+    152
+   ],
+   "targetPushes": 54,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 200,
+   "galaxy": 40,
+   "pos": 5,
+   "targetMoves": 158,
+   "band": [
+    149,
+    167
+   ],
+   "targetPushes": 24,
+   "spinFinale": true,
+   "spinRings": 2,
+   "rings": "5",
+   "sectors": "14-16",
+   "moons": "4-5",
+   "walls": "light",
+   "era": "Long carries",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 201,
+   "galaxy": 41,
+   "pos": 1,
+   "targetMoves": 106,
+   "band": [
+    100,
+    112
+   ],
+   "targetPushes": 40,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 202,
+   "galaxy": 41,
+   "pos": 2,
+   "targetMoves": 118,
+   "band": [
+    111,
+    125
+   ],
+   "targetPushes": 45,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 203,
+   "galaxy": 41,
+   "pos": 3,
+   "targetMoves": 130,
+   "band": [
+    122,
+    138
+   ],
+   "targetPushes": 49,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 204,
+   "galaxy": 41,
+   "pos": 4,
+   "targetMoves": 143,
+   "band": [
+    134,
+    152
+   ],
+   "targetPushes": 54,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 205,
+   "galaxy": 41,
+   "pos": 5,
+   "targetMoves": 159,
+   "band": [
+    149,
+    169
+   ],
+   "targetPushes": 24,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 206,
+   "galaxy": 42,
+   "pos": 1,
+   "targetMoves": 107,
+   "band": [
+    101,
+    113
+   ],
+   "targetPushes": 41,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 207,
+   "galaxy": 42,
+   "pos": 2,
+   "targetMoves": 119,
+   "band": [
+    112,
+    126
+   ],
+   "targetPushes": 45,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 208,
+   "galaxy": 42,
+   "pos": 3,
+   "targetMoves": 130,
+   "band": [
+    122,
+    138
+   ],
+   "targetPushes": 49,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 209,
+   "galaxy": 42,
+   "pos": 4,
+   "targetMoves": 144,
+   "band": [
+    135,
+    153
+   ],
+   "targetPushes": 55,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 210,
+   "galaxy": 42,
+   "pos": 5,
+   "targetMoves": 159,
+   "band": [
+    149,
+    169
+   ],
+   "targetPushes": 24,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 211,
+   "galaxy": 43,
+   "pos": 1,
+   "targetMoves": 107,
+   "band": [
+    101,
+    113
+   ],
+   "targetPushes": 41,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 212,
+   "galaxy": 43,
+   "pos": 2,
+   "targetMoves": 119,
+   "band": [
+    112,
+    126
+   ],
+   "targetPushes": 45,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 213,
+   "galaxy": 43,
+   "pos": 3,
+   "targetMoves": 131,
+   "band": [
+    123,
+    139
+   ],
+   "targetPushes": 50,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 214,
+   "galaxy": 43,
+   "pos": 4,
+   "targetMoves": 144,
+   "band": [
+    135,
+    153
+   ],
+   "targetPushes": 55,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 215,
+   "galaxy": 43,
+   "pos": 5,
+   "targetMoves": 160,
+   "band": [
+    150,
+    170
+   ],
+   "targetPushes": 24,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 216,
+   "galaxy": 44,
+   "pos": 1,
+   "targetMoves": 107,
+   "band": [
+    101,
+    113
+   ],
+   "targetPushes": 41,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 217,
+   "galaxy": 44,
+   "pos": 2,
+   "targetMoves": 119,
+   "band": [
+    112,
+    126
+   ],
+   "targetPushes": 45,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 218,
+   "galaxy": 44,
+   "pos": 3,
+   "targetMoves": 131,
+   "band": [
+    123,
+    139
+   ],
+   "targetPushes": 50,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 219,
+   "galaxy": 44,
+   "pos": 4,
+   "targetMoves": 144,
+   "band": [
+    135,
+    153
+   ],
+   "targetPushes": 55,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 220,
+   "galaxy": 44,
+   "pos": 5,
+   "targetMoves": 160,
+   "band": [
+    150,
+    170
+   ],
+   "targetPushes": 24,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 221,
+   "galaxy": 45,
+   "pos": 1,
+   "targetMoves": 108,
+   "band": [
+    102,
+    114
+   ],
+   "targetPushes": 41,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 222,
+   "galaxy": 45,
+   "pos": 2,
+   "targetMoves": 120,
+   "band": [
+    113,
+    127
+   ],
+   "targetPushes": 46,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 223,
+   "galaxy": 45,
+   "pos": 3,
+   "targetMoves": 131,
+   "band": [
+    123,
+    139
+   ],
+   "targetPushes": 50,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 224,
+   "galaxy": 45,
+   "pos": 4,
+   "targetMoves": 145,
+   "band": [
+    136,
+    154
+   ],
+   "targetPushes": 55,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 225,
+   "galaxy": 45,
+   "pos": 5,
+   "targetMoves": 161,
+   "band": [
+    151,
+    171
+   ],
+   "targetPushes": 24,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 226,
+   "galaxy": 46,
+   "pos": 1,
+   "targetMoves": 108,
+   "band": [
+    102,
+    114
+   ],
+   "targetPushes": 41,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 227,
+   "galaxy": 46,
+   "pos": 2,
+   "targetMoves": 120,
+   "band": [
+    113,
+    127
+   ],
+   "targetPushes": 46,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 228,
+   "galaxy": 46,
+   "pos": 3,
+   "targetMoves": 132,
+   "band": [
+    124,
+    140
+   ],
+   "targetPushes": 50,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 229,
+   "galaxy": 46,
+   "pos": 4,
+   "targetMoves": 145,
+   "band": [
+    136,
+    154
+   ],
+   "targetPushes": 55,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 230,
+   "galaxy": 46,
+   "pos": 5,
+   "targetMoves": 161,
+   "band": [
+    151,
+    171
+   ],
+   "targetPushes": 24,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 231,
+   "galaxy": 47,
+   "pos": 1,
+   "targetMoves": 108,
+   "band": [
+    102,
+    114
+   ],
+   "targetPushes": 41,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 232,
+   "galaxy": 47,
+   "pos": 2,
+   "targetMoves": 120,
+   "band": [
+    113,
+    127
+   ],
+   "targetPushes": 46,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 233,
+   "galaxy": 47,
+   "pos": 3,
+   "targetMoves": 132,
+   "band": [
+    124,
+    140
+   ],
+   "targetPushes": 50,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 234,
+   "galaxy": 47,
+   "pos": 4,
+   "targetMoves": 146,
+   "band": [
+    137,
+    155
+   ],
+   "targetPushes": 55,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 235,
+   "galaxy": 47,
+   "pos": 5,
+   "targetMoves": 162,
+   "band": [
+    152,
+    172
+   ],
+   "targetPushes": 24,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 236,
+   "galaxy": 48,
+   "pos": 1,
+   "targetMoves": 108,
+   "band": [
+    102,
+    114
+   ],
+   "targetPushes": 41,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 237,
+   "galaxy": 48,
+   "pos": 2,
+   "targetMoves": 120,
+   "band": [
+    113,
+    127
+   ],
+   "targetPushes": 46,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 238,
+   "galaxy": 48,
+   "pos": 3,
+   "targetMoves": 133,
+   "band": [
+    125,
+    141
+   ],
+   "targetPushes": 51,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 239,
+   "galaxy": 48,
+   "pos": 4,
+   "targetMoves": 146,
+   "band": [
+    137,
+    155
+   ],
+   "targetPushes": 55,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 240,
+   "galaxy": 48,
+   "pos": 5,
+   "targetMoves": 162,
+   "band": [
+    152,
+    172
+   ],
+   "targetPushes": 24,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 241,
+   "galaxy": 49,
+   "pos": 1,
+   "targetMoves": 109,
+   "band": [
+    102,
+    116
+   ],
+   "targetPushes": 41,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 242,
+   "galaxy": 49,
+   "pos": 2,
+   "targetMoves": 121,
+   "band": [
+    114,
+    128
+   ],
+   "targetPushes": 46,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 243,
+   "galaxy": 49,
+   "pos": 3,
+   "targetMoves": 133,
+   "band": [
+    125,
+    141
+   ],
+   "targetPushes": 51,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 244,
+   "galaxy": 49,
+   "pos": 4,
+   "targetMoves": 146,
+   "band": [
+    137,
+    155
+   ],
+   "targetPushes": 55,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 245,
+   "galaxy": 49,
+   "pos": 5,
+   "targetMoves": 162,
+   "band": [
+    152,
+    172
+   ],
+   "targetPushes": 24,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 246,
+   "galaxy": 50,
+   "pos": 1,
+   "targetMoves": 109,
+   "band": [
+    102,
+    116
+   ],
+   "targetPushes": 41,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 247,
+   "galaxy": 50,
+   "pos": 2,
+   "targetMoves": 121,
+   "band": [
+    114,
+    128
+   ],
+   "targetPushes": 46,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 248,
+   "galaxy": 50,
+   "pos": 3,
+   "targetMoves": 133,
+   "band": [
+    125,
+    141
+   ],
+   "targetPushes": 51,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 249,
+   "galaxy": 50,
+   "pos": 4,
+   "targetMoves": 147,
+   "band": [
+    138,
+    156
+   ],
+   "targetPushes": 56,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 250,
+   "galaxy": 50,
+   "pos": 5,
+   "targetMoves": 163,
+   "band": [
+    153,
+    173
+   ],
+   "targetPushes": 24,
+   "spinFinale": true,
+   "spinRings": 2,
+   "rings": "5-6",
+   "sectors": "12-14",
+   "moons": "5",
+   "walls": "heavy",
+   "era": "Tight lanes",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 251,
+   "galaxy": 51,
+   "pos": 1,
+   "targetMoves": 109,
+   "band": [
+    102,
+    116
+   ],
+   "targetPushes": 41,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 252,
+   "galaxy": 51,
+   "pos": 2,
+   "targetMoves": 121,
+   "band": [
+    114,
+    128
+   ],
+   "targetPushes": 46,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 253,
+   "galaxy": 51,
+   "pos": 3,
+   "targetMoves": 134,
+   "band": [
+    126,
+    142
+   ],
+   "targetPushes": 51,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 254,
+   "galaxy": 51,
+   "pos": 4,
+   "targetMoves": 147,
+   "band": [
+    138,
+    156
+   ],
+   "targetPushes": 56,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 255,
+   "galaxy": 51,
+   "pos": 5,
+   "targetMoves": 163,
+   "band": [
+    153,
+    173
+   ],
+   "targetPushes": 24,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 256,
+   "galaxy": 52,
+   "pos": 1,
+   "targetMoves": 110,
+   "band": [
+    103,
+    117
+   ],
+   "targetPushes": 42,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 257,
+   "galaxy": 52,
+   "pos": 2,
+   "targetMoves": 122,
+   "band": [
+    115,
+    129
+   ],
+   "targetPushes": 46,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 258,
+   "galaxy": 52,
+   "pos": 3,
+   "targetMoves": 134,
+   "band": [
+    126,
+    142
+   ],
+   "targetPushes": 51,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 259,
+   "galaxy": 52,
+   "pos": 4,
+   "targetMoves": 147,
+   "band": [
+    138,
+    156
+   ],
+   "targetPushes": 56,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 260,
+   "galaxy": 52,
+   "pos": 5,
+   "targetMoves": 164,
+   "band": [
+    154,
+    174
+   ],
+   "targetPushes": 25,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 261,
+   "galaxy": 53,
+   "pos": 1,
+   "targetMoves": 110,
+   "band": [
+    103,
+    117
+   ],
+   "targetPushes": 42,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 262,
+   "galaxy": 53,
+   "pos": 2,
+   "targetMoves": 122,
+   "band": [
+    115,
+    129
+   ],
+   "targetPushes": 46,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 263,
+   "galaxy": 53,
+   "pos": 3,
+   "targetMoves": 134,
+   "band": [
+    126,
+    142
+   ],
+   "targetPushes": 51,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 264,
+   "galaxy": 53,
+   "pos": 4,
+   "targetMoves": 148,
+   "band": [
+    139,
+    157
+   ],
+   "targetPushes": 56,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 265,
+   "galaxy": 53,
+   "pos": 5,
+   "targetMoves": 164,
+   "band": [
+    154,
+    174
+   ],
+   "targetPushes": 25,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 266,
+   "galaxy": 54,
+   "pos": 1,
+   "targetMoves": 110,
+   "band": [
+    103,
+    117
+   ],
+   "targetPushes": 42,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 267,
+   "galaxy": 54,
+   "pos": 2,
+   "targetMoves": 122,
+   "band": [
+    115,
+    129
+   ],
+   "targetPushes": 46,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 268,
+   "galaxy": 54,
+   "pos": 3,
+   "targetMoves": 134,
+   "band": [
+    126,
+    142
+   ],
+   "targetPushes": 51,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 269,
+   "galaxy": 54,
+   "pos": 4,
+   "targetMoves": 148,
+   "band": [
+    139,
+    157
+   ],
+   "targetPushes": 56,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 270,
+   "galaxy": 54,
+   "pos": 5,
+   "targetMoves": 164,
+   "band": [
+    154,
+    174
+   ],
+   "targetPushes": 25,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 271,
+   "galaxy": 55,
+   "pos": 1,
+   "targetMoves": 110,
+   "band": [
+    103,
+    117
+   ],
+   "targetPushes": 42,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 272,
+   "galaxy": 55,
+   "pos": 2,
+   "targetMoves": 123,
+   "band": [
+    116,
+    130
+   ],
+   "targetPushes": 47,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 273,
+   "galaxy": 55,
+   "pos": 3,
+   "targetMoves": 135,
+   "band": [
+    127,
+    143
+   ],
+   "targetPushes": 51,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 274,
+   "galaxy": 55,
+   "pos": 4,
+   "targetMoves": 148,
+   "band": [
+    139,
+    157
+   ],
+   "targetPushes": 56,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 275,
+   "galaxy": 55,
+   "pos": 5,
+   "targetMoves": 165,
+   "band": [
+    155,
+    175
+   ],
+   "targetPushes": 25,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 276,
+   "galaxy": 56,
+   "pos": 1,
+   "targetMoves": 111,
+   "band": [
+    104,
+    118
+   ],
+   "targetPushes": 42,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 277,
+   "galaxy": 56,
+   "pos": 2,
+   "targetMoves": 123,
+   "band": [
+    116,
+    130
+   ],
+   "targetPushes": 47,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 278,
+   "galaxy": 56,
+   "pos": 3,
+   "targetMoves": 135,
+   "band": [
+    127,
+    143
+   ],
+   "targetPushes": 51,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 279,
+   "galaxy": 56,
+   "pos": 4,
+   "targetMoves": 149,
+   "band": [
+    140,
+    158
+   ],
+   "targetPushes": 57,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 280,
+   "galaxy": 56,
+   "pos": 5,
+   "targetMoves": 165,
+   "band": [
+    155,
+    175
+   ],
+   "targetPushes": 25,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 281,
+   "galaxy": 57,
+   "pos": 1,
+   "targetMoves": 111,
+   "band": [
+    104,
+    118
+   ],
+   "targetPushes": 42,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 282,
+   "galaxy": 57,
+   "pos": 2,
+   "targetMoves": 123,
+   "band": [
+    116,
+    130
+   ],
+   "targetPushes": 47,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 283,
+   "galaxy": 57,
+   "pos": 3,
+   "targetMoves": 135,
+   "band": [
+    127,
+    143
+   ],
+   "targetPushes": 51,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 284,
+   "galaxy": 57,
+   "pos": 4,
+   "targetMoves": 149,
+   "band": [
+    140,
+    158
+   ],
+   "targetPushes": 57,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 285,
+   "galaxy": 57,
+   "pos": 5,
+   "targetMoves": 165,
+   "band": [
+    155,
+    175
+   ],
+   "targetPushes": 25,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 286,
+   "galaxy": 58,
+   "pos": 1,
+   "targetMoves": 111,
+   "band": [
+    104,
+    118
+   ],
+   "targetPushes": 42,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 287,
+   "galaxy": 58,
+   "pos": 2,
+   "targetMoves": 123,
+   "band": [
+    116,
+    130
+   ],
+   "targetPushes": 47,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 288,
+   "galaxy": 58,
+   "pos": 3,
+   "targetMoves": 136,
+   "band": [
+    128,
+    144
+   ],
+   "targetPushes": 52,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 289,
+   "galaxy": 58,
+   "pos": 4,
+   "targetMoves": 149,
+   "band": [
+    140,
+    158
+   ],
+   "targetPushes": 57,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 290,
+   "galaxy": 58,
+   "pos": 5,
+   "targetMoves": 166,
+   "band": [
+    156,
+    176
+   ],
+   "targetPushes": 25,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 291,
+   "galaxy": 59,
+   "pos": 1,
+   "targetMoves": 111,
+   "band": [
+    104,
+    118
+   ],
+   "targetPushes": 42,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 292,
+   "galaxy": 59,
+   "pos": 2,
+   "targetMoves": 124,
+   "band": [
+    117,
+    131
+   ],
+   "targetPushes": 47,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 293,
+   "galaxy": 59,
+   "pos": 3,
+   "targetMoves": 136,
+   "band": [
+    128,
+    144
+   ],
+   "targetPushes": 52,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 294,
+   "galaxy": 59,
+   "pos": 4,
+   "targetMoves": 150,
+   "band": [
+    141,
+    159
+   ],
+   "targetPushes": 57,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 295,
+   "galaxy": 59,
+   "pos": 5,
+   "targetMoves": 166,
+   "band": [
+    156,
+    176
+   ],
+   "targetPushes": 25,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 296,
+   "galaxy": 60,
+   "pos": 1,
+   "targetMoves": 111,
+   "band": [
+    104,
+    118
+   ],
+   "targetPushes": 42,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 297,
+   "galaxy": 60,
+   "pos": 2,
+   "targetMoves": 124,
+   "band": [
+    117,
+    131
+   ],
+   "targetPushes": 47,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 298,
+   "galaxy": 60,
+   "pos": 3,
+   "targetMoves": 136,
+   "band": [
+    128,
+    144
+   ],
+   "targetPushes": 52,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 299,
+   "galaxy": 60,
+   "pos": 4,
+   "targetMoves": 150,
+   "band": [
+    141,
+    159
+   ],
+   "targetPushes": 57,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 300,
+   "galaxy": 60,
+   "pos": 5,
+   "targetMoves": 166,
+   "band": [
+    156,
+    176
+   ],
+   "targetPushes": 25,
+   "spinFinale": true,
+   "spinRings": 2,
+   "rings": "6",
+   "sectors": "12-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Deep rings",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 301,
+   "galaxy": 61,
+   "pos": 1,
+   "targetMoves": 112,
+   "band": [
+    105,
+    119
+   ],
+   "targetPushes": 43,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 302,
+   "galaxy": 61,
+   "pos": 2,
+   "targetMoves": 124,
+   "band": [
+    117,
+    131
+   ],
+   "targetPushes": 47,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 303,
+   "galaxy": 61,
+   "pos": 3,
+   "targetMoves": 136,
+   "band": [
+    128,
+    144
+   ],
+   "targetPushes": 52,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 304,
+   "galaxy": 61,
+   "pos": 4,
+   "targetMoves": 150,
+   "band": [
+    141,
+    159
+   ],
+   "targetPushes": 57,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 305,
+   "galaxy": 61,
+   "pos": 5,
+   "targetMoves": 167,
+   "band": [
+    157,
+    177
+   ],
+   "targetPushes": 25,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 306,
+   "galaxy": 62,
+   "pos": 1,
+   "targetMoves": 112,
+   "band": [
+    105,
+    119
+   ],
+   "targetPushes": 43,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 307,
+   "galaxy": 62,
+   "pos": 2,
+   "targetMoves": 124,
+   "band": [
+    117,
+    131
+   ],
+   "targetPushes": 47,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 308,
+   "galaxy": 62,
+   "pos": 3,
+   "targetMoves": 137,
+   "band": [
+    129,
+    145
+   ],
+   "targetPushes": 52,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 309,
+   "galaxy": 62,
+   "pos": 4,
+   "targetMoves": 151,
+   "band": [
+    142,
+    160
+   ],
+   "targetPushes": 57,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 310,
+   "galaxy": 62,
+   "pos": 5,
+   "targetMoves": 167,
+   "band": [
+    157,
+    177
+   ],
+   "targetPushes": 25,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 311,
+   "galaxy": 63,
+   "pos": 1,
+   "targetMoves": 112,
+   "band": [
+    105,
+    119
+   ],
+   "targetPushes": 43,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 312,
+   "galaxy": 63,
+   "pos": 2,
+   "targetMoves": 125,
+   "band": [
+    118,
+    132
+   ],
+   "targetPushes": 48,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 313,
+   "galaxy": 63,
+   "pos": 3,
+   "targetMoves": 137,
+   "band": [
+    129,
+    145
+   ],
+   "targetPushes": 52,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 314,
+   "galaxy": 63,
+   "pos": 4,
+   "targetMoves": 151,
+   "band": [
+    142,
+    160
+   ],
+   "targetPushes": 57,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 315,
+   "galaxy": 63,
+   "pos": 5,
+   "targetMoves": 167,
+   "band": [
+    157,
+    177
+   ],
+   "targetPushes": 25,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 316,
+   "galaxy": 64,
+   "pos": 1,
+   "targetMoves": 112,
+   "band": [
+    105,
+    119
+   ],
+   "targetPushes": 43,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 317,
+   "galaxy": 64,
+   "pos": 2,
+   "targetMoves": 125,
+   "band": [
+    118,
+    132
+   ],
+   "targetPushes": 48,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 318,
+   "galaxy": 64,
+   "pos": 3,
+   "targetMoves": 137,
+   "band": [
+    129,
+    145
+   ],
+   "targetPushes": 52,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 319,
+   "galaxy": 64,
+   "pos": 4,
+   "targetMoves": 151,
+   "band": [
+    142,
+    160
+   ],
+   "targetPushes": 57,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 320,
+   "galaxy": 64,
+   "pos": 5,
+   "targetMoves": 168,
+   "band": [
+    158,
+    178
+   ],
+   "targetPushes": 25,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 321,
+   "galaxy": 65,
+   "pos": 1,
+   "targetMoves": 113,
+   "band": [
+    106,
+    120
+   ],
+   "targetPushes": 43,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 322,
+   "galaxy": 65,
+   "pos": 2,
+   "targetMoves": 125,
+   "band": [
+    118,
+    132
+   ],
+   "targetPushes": 48,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 323,
+   "galaxy": 65,
+   "pos": 3,
+   "targetMoves": 138,
+   "band": [
+    130,
+    146
+   ],
+   "targetPushes": 52,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 324,
+   "galaxy": 65,
+   "pos": 4,
+   "targetMoves": 151,
+   "band": [
+    142,
+    160
+   ],
+   "targetPushes": 57,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 325,
+   "galaxy": 65,
+   "pos": 5,
+   "targetMoves": 168,
+   "band": [
+    158,
+    178
+   ],
+   "targetPushes": 25,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 326,
+   "galaxy": 66,
+   "pos": 1,
+   "targetMoves": 113,
+   "band": [
+    106,
+    120
+   ],
+   "targetPushes": 43,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 327,
+   "galaxy": 66,
+   "pos": 2,
+   "targetMoves": 125,
+   "band": [
+    118,
+    132
+   ],
+   "targetPushes": 48,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 328,
+   "galaxy": 66,
+   "pos": 3,
+   "targetMoves": 138,
+   "band": [
+    130,
+    146
+   ],
+   "targetPushes": 52,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 329,
+   "galaxy": 66,
+   "pos": 4,
+   "targetMoves": 152,
+   "band": [
+    143,
+    161
+   ],
+   "targetPushes": 58,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 330,
+   "galaxy": 66,
+   "pos": 5,
+   "targetMoves": 168,
+   "band": [
+    158,
+    178
+   ],
+   "targetPushes": 25,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 331,
+   "galaxy": 67,
+   "pos": 1,
+   "targetMoves": 113,
+   "band": [
+    106,
+    120
+   ],
+   "targetPushes": 43,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 332,
+   "galaxy": 67,
+   "pos": 2,
+   "targetMoves": 125,
+   "band": [
+    118,
+    132
+   ],
+   "targetPushes": 48,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 333,
+   "galaxy": 67,
+   "pos": 3,
+   "targetMoves": 138,
+   "band": [
+    130,
+    146
+   ],
+   "targetPushes": 52,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 334,
+   "galaxy": 67,
+   "pos": 4,
+   "targetMoves": 152,
+   "band": [
+    143,
+    161
+   ],
+   "targetPushes": 58,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 335,
+   "galaxy": 67,
+   "pos": 5,
+   "targetMoves": 169,
+   "band": [
+    159,
+    179
+   ],
+   "targetPushes": 25,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 336,
+   "galaxy": 68,
+   "pos": 1,
+   "targetMoves": 113,
+   "band": [
+    106,
+    120
+   ],
+   "targetPushes": 43,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 337,
+   "galaxy": 68,
+   "pos": 2,
+   "targetMoves": 126,
+   "band": [
+    118,
+    134
+   ],
+   "targetPushes": 48,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 338,
+   "galaxy": 68,
+   "pos": 3,
+   "targetMoves": 138,
+   "band": [
+    130,
+    146
+   ],
+   "targetPushes": 52,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 339,
+   "galaxy": 68,
+   "pos": 4,
+   "targetMoves": 152,
+   "band": [
+    143,
+    161
+   ],
+   "targetPushes": 58,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 340,
+   "galaxy": 68,
+   "pos": 5,
+   "targetMoves": 169,
+   "band": [
+    159,
+    179
+   ],
+   "targetPushes": 25,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 341,
+   "galaxy": 69,
+   "pos": 1,
+   "targetMoves": 113,
+   "band": [
+    106,
+    120
+   ],
+   "targetPushes": 43,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 342,
+   "galaxy": 69,
+   "pos": 2,
+   "targetMoves": 126,
+   "band": [
+    118,
+    134
+   ],
+   "targetPushes": 48,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 343,
+   "galaxy": 69,
+   "pos": 3,
+   "targetMoves": 138,
+   "band": [
+    130,
+    146
+   ],
+   "targetPushes": 52,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 344,
+   "galaxy": 69,
+   "pos": 4,
+   "targetMoves": 152,
+   "band": [
+    143,
+    161
+   ],
+   "targetPushes": 58,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 345,
+   "galaxy": 69,
+   "pos": 5,
+   "targetMoves": 169,
+   "band": [
+    159,
+    179
+   ],
+   "targetPushes": 25,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 346,
+   "galaxy": 70,
+   "pos": 1,
+   "targetMoves": 113,
+   "band": [
+    106,
+    120
+   ],
+   "targetPushes": 43,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 347,
+   "galaxy": 70,
+   "pos": 2,
+   "targetMoves": 126,
+   "band": [
+    118,
+    134
+   ],
+   "targetPushes": 48,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 348,
+   "galaxy": 70,
+   "pos": 3,
+   "targetMoves": 139,
+   "band": [
+    131,
+    147
+   ],
+   "targetPushes": 53,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 349,
+   "galaxy": 70,
+   "pos": 4,
+   "targetMoves": 153,
+   "band": [
+    144,
+    162
+   ],
+   "targetPushes": 58,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 350,
+   "galaxy": 70,
+   "pos": 5,
+   "targetMoves": 170,
+   "band": [
+    160,
+    180
+   ],
+   "targetPushes": 26,
+   "spinFinale": true,
+   "spinRings": 2,
+   "rings": "5-6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium-heavy",
+   "era": "Tangled orbits",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 351,
+   "galaxy": 71,
+   "pos": 1,
+   "targetMoves": 114,
+   "band": [
+    107,
+    121
+   ],
+   "targetPushes": 43,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 352,
+   "galaxy": 71,
+   "pos": 2,
+   "targetMoves": 126,
+   "band": [
+    118,
+    134
+   ],
+   "targetPushes": 48,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 353,
+   "galaxy": 71,
+   "pos": 3,
+   "targetMoves": 139,
+   "band": [
+    131,
+    147
+   ],
+   "targetPushes": 53,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 354,
+   "galaxy": 71,
+   "pos": 4,
+   "targetMoves": 153,
+   "band": [
+    144,
+    162
+   ],
+   "targetPushes": 58,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 355,
+   "galaxy": 71,
+   "pos": 5,
+   "targetMoves": 170,
+   "band": [
+    160,
+    180
+   ],
+   "targetPushes": 26,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 356,
+   "galaxy": 72,
+   "pos": 1,
+   "targetMoves": 114,
+   "band": [
+    107,
+    121
+   ],
+   "targetPushes": 43,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 357,
+   "galaxy": 72,
+   "pos": 2,
+   "targetMoves": 127,
+   "band": [
+    119,
+    135
+   ],
+   "targetPushes": 48,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 358,
+   "galaxy": 72,
+   "pos": 3,
+   "targetMoves": 139,
+   "band": [
+    131,
+    147
+   ],
+   "targetPushes": 53,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 359,
+   "galaxy": 72,
+   "pos": 4,
+   "targetMoves": 153,
+   "band": [
+    144,
+    162
+   ],
+   "targetPushes": 58,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 360,
+   "galaxy": 72,
+   "pos": 5,
+   "targetMoves": 170,
+   "band": [
+    160,
+    180
+   ],
+   "targetPushes": 26,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 361,
+   "galaxy": 73,
+   "pos": 1,
+   "targetMoves": 114,
+   "band": [
+    107,
+    121
+   ],
+   "targetPushes": 43,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 362,
+   "galaxy": 73,
+   "pos": 2,
+   "targetMoves": 127,
+   "band": [
+    119,
+    135
+   ],
+   "targetPushes": 48,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 363,
+   "galaxy": 73,
+   "pos": 3,
+   "targetMoves": 139,
+   "band": [
+    131,
+    147
+   ],
+   "targetPushes": 53,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 364,
+   "galaxy": 73,
+   "pos": 4,
+   "targetMoves": 153,
+   "band": [
+    144,
+    162
+   ],
+   "targetPushes": 58,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 365,
+   "galaxy": 73,
+   "pos": 5,
+   "targetMoves": 170,
+   "band": [
+    160,
+    180
+   ],
+   "targetPushes": 26,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 366,
+   "galaxy": 74,
+   "pos": 1,
+   "targetMoves": 114,
+   "band": [
+    107,
+    121
+   ],
+   "targetPushes": 43,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 367,
+   "galaxy": 74,
+   "pos": 2,
+   "targetMoves": 127,
+   "band": [
+    119,
+    135
+   ],
+   "targetPushes": 48,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 368,
+   "galaxy": 74,
+   "pos": 3,
+   "targetMoves": 140,
+   "band": [
+    132,
+    148
+   ],
+   "targetPushes": 53,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 369,
+   "galaxy": 74,
+   "pos": 4,
+   "targetMoves": 154,
+   "band": [
+    145,
+    163
+   ],
+   "targetPushes": 59,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 370,
+   "galaxy": 74,
+   "pos": 5,
+   "targetMoves": 171,
+   "band": [
+    161,
+    181
+   ],
+   "targetPushes": 26,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 371,
+   "galaxy": 75,
+   "pos": 1,
+   "targetMoves": 114,
+   "band": [
+    107,
+    121
+   ],
+   "targetPushes": 43,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 372,
+   "galaxy": 75,
+   "pos": 2,
+   "targetMoves": 127,
+   "band": [
+    119,
+    135
+   ],
+   "targetPushes": 48,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 373,
+   "galaxy": 75,
+   "pos": 3,
+   "targetMoves": 140,
+   "band": [
+    132,
+    148
+   ],
+   "targetPushes": 53,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 374,
+   "galaxy": 75,
+   "pos": 4,
+   "targetMoves": 154,
+   "band": [
+    145,
+    163
+   ],
+   "targetPushes": 59,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 375,
+   "galaxy": 75,
+   "pos": 5,
+   "targetMoves": 171,
+   "band": [
+    161,
+    181
+   ],
+   "targetPushes": 26,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 376,
+   "galaxy": 76,
+   "pos": 1,
+   "targetMoves": 115,
+   "band": [
+    108,
+    122
+   ],
+   "targetPushes": 44,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 377,
+   "galaxy": 76,
+   "pos": 2,
+   "targetMoves": 127,
+   "band": [
+    119,
+    135
+   ],
+   "targetPushes": 48,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 378,
+   "galaxy": 76,
+   "pos": 3,
+   "targetMoves": 140,
+   "band": [
+    132,
+    148
+   ],
+   "targetPushes": 53,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 379,
+   "galaxy": 76,
+   "pos": 4,
+   "targetMoves": 154,
+   "band": [
+    145,
+    163
+   ],
+   "targetPushes": 59,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 380,
+   "galaxy": 76,
+   "pos": 5,
+   "targetMoves": 171,
+   "band": [
+    161,
+    181
+   ],
+   "targetPushes": 26,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 381,
+   "galaxy": 77,
+   "pos": 1,
+   "targetMoves": 115,
+   "band": [
+    108,
+    122
+   ],
+   "targetPushes": 44,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 382,
+   "galaxy": 77,
+   "pos": 2,
+   "targetMoves": 128,
+   "band": [
+    120,
+    136
+   ],
+   "targetPushes": 49,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 383,
+   "galaxy": 77,
+   "pos": 3,
+   "targetMoves": 140,
+   "band": [
+    132,
+    148
+   ],
+   "targetPushes": 53,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 384,
+   "galaxy": 77,
+   "pos": 4,
+   "targetMoves": 154,
+   "band": [
+    145,
+    163
+   ],
+   "targetPushes": 59,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 385,
+   "galaxy": 77,
+   "pos": 5,
+   "targetMoves": 171,
+   "band": [
+    161,
+    181
+   ],
+   "targetPushes": 26,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 386,
+   "galaxy": 78,
+   "pos": 1,
+   "targetMoves": 115,
+   "band": [
+    108,
+    122
+   ],
+   "targetPushes": 44,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 387,
+   "galaxy": 78,
+   "pos": 2,
+   "targetMoves": 128,
+   "band": [
+    120,
+    136
+   ],
+   "targetPushes": 49,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 388,
+   "galaxy": 78,
+   "pos": 3,
+   "targetMoves": 140,
+   "band": [
+    132,
+    148
+   ],
+   "targetPushes": 53,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 389,
+   "galaxy": 78,
+   "pos": 4,
+   "targetMoves": 155,
+   "band": [
+    146,
+    164
+   ],
+   "targetPushes": 59,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 390,
+   "galaxy": 78,
+   "pos": 5,
+   "targetMoves": 172,
+   "band": [
+    162,
+    182
+   ],
+   "targetPushes": 26,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 391,
+   "galaxy": 79,
+   "pos": 1,
+   "targetMoves": 115,
+   "band": [
+    108,
+    122
+   ],
+   "targetPushes": 44,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 392,
+   "galaxy": 79,
+   "pos": 2,
+   "targetMoves": 128,
+   "band": [
+    120,
+    136
+   ],
+   "targetPushes": 49,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 393,
+   "galaxy": 79,
+   "pos": 3,
+   "targetMoves": 141,
+   "band": [
+    133,
+    149
+   ],
+   "targetPushes": 54,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 394,
+   "galaxy": 79,
+   "pos": 4,
+   "targetMoves": 155,
+   "band": [
+    146,
+    164
+   ],
+   "targetPushes": 59,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 395,
+   "galaxy": 79,
+   "pos": 5,
+   "targetMoves": 172,
+   "band": [
+    162,
+    182
+   ],
+   "targetPushes": 26,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 396,
+   "galaxy": 80,
+   "pos": 1,
+   "targetMoves": 115,
+   "band": [
+    108,
+    122
+   ],
+   "targetPushes": 44,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 397,
+   "galaxy": 80,
+   "pos": 2,
+   "targetMoves": 128,
+   "band": [
+    120,
+    136
+   ],
+   "targetPushes": 49,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 398,
+   "galaxy": 80,
+   "pos": 3,
+   "targetMoves": 141,
+   "band": [
+    133,
+    149
+   ],
+   "targetPushes": 54,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 399,
+   "galaxy": 80,
+   "pos": 4,
+   "targetMoves": 155,
+   "band": [
+    146,
+    164
+   ],
+   "targetPushes": 59,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 400,
+   "galaxy": 80,
+   "pos": 5,
+   "targetMoves": 172,
+   "band": [
+    162,
+    182
+   ],
+   "targetPushes": 26,
+   "spinFinale": true,
+   "spinRings": 2,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5",
+   "walls": "medium",
+   "era": "Clockwork",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 401,
+   "galaxy": 81,
+   "pos": 1,
+   "targetMoves": 115,
+   "band": [
+    108,
+    122
+   ],
+   "targetPushes": 44,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 402,
+   "galaxy": 81,
+   "pos": 2,
+   "targetMoves": 128,
+   "band": [
+    120,
+    136
+   ],
+   "targetPushes": 49,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 403,
+   "galaxy": 81,
+   "pos": 3,
+   "targetMoves": 141,
+   "band": [
+    133,
+    149
+   ],
+   "targetPushes": 54,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 404,
+   "galaxy": 81,
+   "pos": 4,
+   "targetMoves": 155,
+   "band": [
+    146,
+    164
+   ],
+   "targetPushes": 59,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 405,
+   "galaxy": 81,
+   "pos": 5,
+   "targetMoves": 172,
+   "band": [
+    162,
+    182
+   ],
+   "targetPushes": 26,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 406,
+   "galaxy": 82,
+   "pos": 1,
+   "targetMoves": 116,
+   "band": [
+    109,
+    123
+   ],
+   "targetPushes": 44,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 407,
+   "galaxy": 82,
+   "pos": 2,
+   "targetMoves": 128,
+   "band": [
+    120,
+    136
+   ],
+   "targetPushes": 49,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 408,
+   "galaxy": 82,
+   "pos": 3,
+   "targetMoves": 141,
+   "band": [
+    133,
+    149
+   ],
+   "targetPushes": 54,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 409,
+   "galaxy": 82,
+   "pos": 4,
+   "targetMoves": 156,
+   "band": [
+    147,
+    165
+   ],
+   "targetPushes": 59,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 410,
+   "galaxy": 82,
+   "pos": 5,
+   "targetMoves": 173,
+   "band": [
+    163,
+    183
+   ],
+   "targetPushes": 26,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 411,
+   "galaxy": 83,
+   "pos": 1,
+   "targetMoves": 116,
+   "band": [
+    109,
+    123
+   ],
+   "targetPushes": 44,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 412,
+   "galaxy": 83,
+   "pos": 2,
+   "targetMoves": 129,
+   "band": [
+    121,
+    137
+   ],
+   "targetPushes": 49,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 413,
+   "galaxy": 83,
+   "pos": 3,
+   "targetMoves": 141,
+   "band": [
+    133,
+    149
+   ],
+   "targetPushes": 54,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 414,
+   "galaxy": 83,
+   "pos": 4,
+   "targetMoves": 156,
+   "band": [
+    147,
+    165
+   ],
+   "targetPushes": 59,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 415,
+   "galaxy": 83,
+   "pos": 5,
+   "targetMoves": 173,
+   "band": [
+    163,
+    183
+   ],
+   "targetPushes": 26,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 416,
+   "galaxy": 84,
+   "pos": 1,
+   "targetMoves": 116,
+   "band": [
+    109,
+    123
+   ],
+   "targetPushes": 44,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 417,
+   "galaxy": 84,
+   "pos": 2,
+   "targetMoves": 129,
+   "band": [
+    121,
+    137
+   ],
+   "targetPushes": 49,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 418,
+   "galaxy": 84,
+   "pos": 3,
+   "targetMoves": 142,
+   "band": [
+    133,
+    151
+   ],
+   "targetPushes": 54,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 419,
+   "galaxy": 84,
+   "pos": 4,
+   "targetMoves": 156,
+   "band": [
+    147,
+    165
+   ],
+   "targetPushes": 59,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 420,
+   "galaxy": 84,
+   "pos": 5,
+   "targetMoves": 173,
+   "band": [
+    163,
+    183
+   ],
+   "targetPushes": 26,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 421,
+   "galaxy": 85,
+   "pos": 1,
+   "targetMoves": 116,
+   "band": [
+    109,
+    123
+   ],
+   "targetPushes": 44,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 422,
+   "galaxy": 85,
+   "pos": 2,
+   "targetMoves": 129,
+   "band": [
+    121,
+    137
+   ],
+   "targetPushes": 49,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 423,
+   "galaxy": 85,
+   "pos": 3,
+   "targetMoves": 142,
+   "band": [
+    133,
+    151
+   ],
+   "targetPushes": 54,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 424,
+   "galaxy": 85,
+   "pos": 4,
+   "targetMoves": 156,
+   "band": [
+    147,
+    165
+   ],
+   "targetPushes": 59,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 425,
+   "galaxy": 85,
+   "pos": 5,
+   "targetMoves": 173,
+   "band": [
+    163,
+    183
+   ],
+   "targetPushes": 26,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 426,
+   "galaxy": 86,
+   "pos": 1,
+   "targetMoves": 116,
+   "band": [
+    109,
+    123
+   ],
+   "targetPushes": 44,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 427,
+   "galaxy": 86,
+   "pos": 2,
+   "targetMoves": 129,
+   "band": [
+    121,
+    137
+   ],
+   "targetPushes": 49,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 428,
+   "galaxy": 86,
+   "pos": 3,
+   "targetMoves": 142,
+   "band": [
+    133,
+    151
+   ],
+   "targetPushes": 54,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 429,
+   "galaxy": 86,
+   "pos": 4,
+   "targetMoves": 156,
+   "band": [
+    147,
+    165
+   ],
+   "targetPushes": 59,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 430,
+   "galaxy": 86,
+   "pos": 5,
+   "targetMoves": 174,
+   "band": [
+    164,
+    184
+   ],
+   "targetPushes": 26,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 431,
+   "galaxy": 87,
+   "pos": 1,
+   "targetMoves": 116,
+   "band": [
+    109,
+    123
+   ],
+   "targetPushes": 44,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 432,
+   "galaxy": 87,
+   "pos": 2,
+   "targetMoves": 129,
+   "band": [
+    121,
+    137
+   ],
+   "targetPushes": 49,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 433,
+   "galaxy": 87,
+   "pos": 3,
+   "targetMoves": 142,
+   "band": [
+    133,
+    151
+   ],
+   "targetPushes": 54,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 434,
+   "galaxy": 87,
+   "pos": 4,
+   "targetMoves": 157,
+   "band": [
+    148,
+    166
+   ],
+   "targetPushes": 60,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 435,
+   "galaxy": 87,
+   "pos": 5,
+   "targetMoves": 174,
+   "band": [
+    164,
+    184
+   ],
+   "targetPushes": 26,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 436,
+   "galaxy": 88,
+   "pos": 1,
+   "targetMoves": 117,
+   "band": [
+    110,
+    124
+   ],
+   "targetPushes": 44,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 437,
+   "galaxy": 88,
+   "pos": 2,
+   "targetMoves": 130,
+   "band": [
+    122,
+    138
+   ],
+   "targetPushes": 49,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 438,
+   "galaxy": 88,
+   "pos": 3,
+   "targetMoves": 142,
+   "band": [
+    133,
+    151
+   ],
+   "targetPushes": 54,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 439,
+   "galaxy": 88,
+   "pos": 4,
+   "targetMoves": 157,
+   "band": [
+    148,
+    166
+   ],
+   "targetPushes": 60,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 440,
+   "galaxy": 88,
+   "pos": 5,
+   "targetMoves": 174,
+   "band": [
+    164,
+    184
+   ],
+   "targetPushes": 26,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 441,
+   "galaxy": 89,
+   "pos": 1,
+   "targetMoves": 117,
+   "band": [
+    110,
+    124
+   ],
+   "targetPushes": 44,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 442,
+   "galaxy": 89,
+   "pos": 2,
+   "targetMoves": 130,
+   "band": [
+    122,
+    138
+   ],
+   "targetPushes": 49,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 443,
+   "galaxy": 89,
+   "pos": 3,
+   "targetMoves": 143,
+   "band": [
+    134,
+    152
+   ],
+   "targetPushes": 54,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 444,
+   "galaxy": 89,
+   "pos": 4,
+   "targetMoves": 157,
+   "band": [
+    148,
+    166
+   ],
+   "targetPushes": 60,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 445,
+   "galaxy": 89,
+   "pos": 5,
+   "targetMoves": 174,
+   "band": [
+    164,
+    184
+   ],
+   "targetPushes": 26,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 446,
+   "galaxy": 90,
+   "pos": 1,
+   "targetMoves": 117,
+   "band": [
+    110,
+    124
+   ],
+   "targetPushes": 44,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 447,
+   "galaxy": 90,
+   "pos": 2,
+   "targetMoves": 130,
+   "band": [
+    122,
+    138
+   ],
+   "targetPushes": 49,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 448,
+   "galaxy": 90,
+   "pos": 3,
+   "targetMoves": 143,
+   "band": [
+    134,
+    152
+   ],
+   "targetPushes": 54,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 449,
+   "galaxy": 90,
+   "pos": 4,
+   "targetMoves": 157,
+   "band": [
+    148,
+    166
+   ],
+   "targetPushes": 60,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 450,
+   "galaxy": 90,
+   "pos": 5,
+   "targetMoves": 175,
+   "band": [
+    164,
+    186
+   ],
+   "targetPushes": 26,
+   "spinFinale": true,
+   "spinRings": 2,
+   "rings": "6",
+   "sectors": "14-16",
+   "moons": "5-6",
+   "walls": "heavy",
+   "era": "Gauntlet",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 451,
+   "galaxy": 91,
+   "pos": 1,
+   "targetMoves": 117,
+   "band": [
+    110,
+    124
+   ],
+   "targetPushes": 44,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 452,
+   "galaxy": 91,
+   "pos": 2,
+   "targetMoves": 130,
+   "band": [
+    122,
+    138
+   ],
+   "targetPushes": 49,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 453,
+   "galaxy": 91,
+   "pos": 3,
+   "targetMoves": 143,
+   "band": [
+    134,
+    152
+   ],
+   "targetPushes": 54,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 454,
+   "galaxy": 91,
+   "pos": 4,
+   "targetMoves": 157,
+   "band": [
+    148,
+    166
+   ],
+   "targetPushes": 60,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 455,
+   "galaxy": 91,
+   "pos": 5,
+   "targetMoves": 175,
+   "band": [
+    164,
+    186
+   ],
+   "targetPushes": 26,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 456,
+   "galaxy": 92,
+   "pos": 1,
+   "targetMoves": 117,
+   "band": [
+    110,
+    124
+   ],
+   "targetPushes": 44,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 457,
+   "galaxy": 92,
+   "pos": 2,
+   "targetMoves": 130,
+   "band": [
+    122,
+    138
+   ],
+   "targetPushes": 49,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 458,
+   "galaxy": 92,
+   "pos": 3,
+   "targetMoves": 143,
+   "band": [
+    134,
+    152
+   ],
+   "targetPushes": 54,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 459,
+   "galaxy": 92,
+   "pos": 4,
+   "targetMoves": 158,
+   "band": [
+    149,
+    167
+   ],
+   "targetPushes": 60,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 460,
+   "galaxy": 92,
+   "pos": 5,
+   "targetMoves": 175,
+   "band": [
+    164,
+    186
+   ],
+   "targetPushes": 26,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 461,
+   "galaxy": 93,
+   "pos": 1,
+   "targetMoves": 117,
+   "band": [
+    110,
+    124
+   ],
+   "targetPushes": 44,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 462,
+   "galaxy": 93,
+   "pos": 2,
+   "targetMoves": 130,
+   "band": [
+    122,
+    138
+   ],
+   "targetPushes": 49,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 463,
+   "galaxy": 93,
+   "pos": 3,
+   "targetMoves": 143,
+   "band": [
+    134,
+    152
+   ],
+   "targetPushes": 54,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 464,
+   "galaxy": 93,
+   "pos": 4,
+   "targetMoves": 158,
+   "band": [
+    149,
+    167
+   ],
+   "targetPushes": 60,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 465,
+   "galaxy": 93,
+   "pos": 5,
+   "targetMoves": 175,
+   "band": [
+    164,
+    186
+   ],
+   "targetPushes": 26,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 466,
+   "galaxy": 94,
+   "pos": 1,
+   "targetMoves": 117,
+   "band": [
+    110,
+    124
+   ],
+   "targetPushes": 44,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 467,
+   "galaxy": 94,
+   "pos": 2,
+   "targetMoves": 130,
+   "band": [
+    122,
+    138
+   ],
+   "targetPushes": 49,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 468,
+   "galaxy": 94,
+   "pos": 3,
+   "targetMoves": 144,
+   "band": [
+    135,
+    153
+   ],
+   "targetPushes": 55,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 469,
+   "galaxy": 94,
+   "pos": 4,
+   "targetMoves": 158,
+   "band": [
+    149,
+    167
+   ],
+   "targetPushes": 60,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 470,
+   "galaxy": 94,
+   "pos": 5,
+   "targetMoves": 175,
+   "band": [
+    164,
+    186
+   ],
+   "targetPushes": 26,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 471,
+   "galaxy": 95,
+   "pos": 1,
+   "targetMoves": 118,
+   "band": [
+    111,
+    125
+   ],
+   "targetPushes": 45,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 472,
+   "galaxy": 95,
+   "pos": 2,
+   "targetMoves": 131,
+   "band": [
+    123,
+    139
+   ],
+   "targetPushes": 50,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 473,
+   "galaxy": 95,
+   "pos": 3,
+   "targetMoves": 144,
+   "band": [
+    135,
+    153
+   ],
+   "targetPushes": 55,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 474,
+   "galaxy": 95,
+   "pos": 4,
+   "targetMoves": 158,
+   "band": [
+    149,
+    167
+   ],
+   "targetPushes": 60,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 475,
+   "galaxy": 95,
+   "pos": 5,
+   "targetMoves": 176,
+   "band": [
+    165,
+    187
+   ],
+   "targetPushes": 26,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 476,
+   "galaxy": 96,
+   "pos": 1,
+   "targetMoves": 118,
+   "band": [
+    111,
+    125
+   ],
+   "targetPushes": 45,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 477,
+   "galaxy": 96,
+   "pos": 2,
+   "targetMoves": 131,
+   "band": [
+    123,
+    139
+   ],
+   "targetPushes": 50,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 478,
+   "galaxy": 96,
+   "pos": 3,
+   "targetMoves": 144,
+   "band": [
+    135,
+    153
+   ],
+   "targetPushes": 55,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 479,
+   "galaxy": 96,
+   "pos": 4,
+   "targetMoves": 158,
+   "band": [
+    149,
+    167
+   ],
+   "targetPushes": 60,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 480,
+   "galaxy": 96,
+   "pos": 5,
+   "targetMoves": 176,
+   "band": [
+    165,
+    187
+   ],
+   "targetPushes": 26,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 481,
+   "galaxy": 97,
+   "pos": 1,
+   "targetMoves": 118,
+   "band": [
+    111,
+    125
+   ],
+   "targetPushes": 45,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 482,
+   "galaxy": 97,
+   "pos": 2,
+   "targetMoves": 131,
+   "band": [
+    123,
+    139
+   ],
+   "targetPushes": 50,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 483,
+   "galaxy": 97,
+   "pos": 3,
+   "targetMoves": 144,
+   "band": [
+    135,
+    153
+   ],
+   "targetPushes": 55,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 484,
+   "galaxy": 97,
+   "pos": 4,
+   "targetMoves": 159,
+   "band": [
+    149,
+    169
+   ],
+   "targetPushes": 60,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 485,
+   "galaxy": 97,
+   "pos": 5,
+   "targetMoves": 176,
+   "band": [
+    165,
+    187
+   ],
+   "targetPushes": 26,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 486,
+   "galaxy": 98,
+   "pos": 1,
+   "targetMoves": 118,
+   "band": [
+    111,
+    125
+   ],
+   "targetPushes": 45,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 487,
+   "galaxy": 98,
+   "pos": 2,
+   "targetMoves": 131,
+   "band": [
+    123,
+    139
+   ],
+   "targetPushes": 50,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 488,
+   "galaxy": 98,
+   "pos": 3,
+   "targetMoves": 144,
+   "band": [
+    135,
+    153
+   ],
+   "targetPushes": 55,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 489,
+   "galaxy": 98,
+   "pos": 4,
+   "targetMoves": 159,
+   "band": [
+    149,
+    169
+   ],
+   "targetPushes": 60,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 490,
+   "galaxy": 98,
+   "pos": 5,
+   "targetMoves": 176,
+   "band": [
+    165,
+    187
+   ],
+   "targetPushes": 26,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 491,
+   "galaxy": 99,
+   "pos": 1,
+   "targetMoves": 118,
+   "band": [
+    111,
+    125
+   ],
+   "targetPushes": 45,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 492,
+   "galaxy": 99,
+   "pos": 2,
+   "targetMoves": 131,
+   "band": [
+    123,
+    139
+   ],
+   "targetPushes": 50,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 493,
+   "galaxy": 99,
+   "pos": 3,
+   "targetMoves": 144,
+   "band": [
+    135,
+    153
+   ],
+   "targetPushes": 55,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 494,
+   "galaxy": 99,
+   "pos": 4,
+   "targetMoves": 159,
+   "band": [
+    149,
+    169
+   ],
+   "targetPushes": 60,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 495,
+   "galaxy": 99,
+   "pos": 5,
+   "targetMoves": 176,
+   "band": [
+    165,
+    187
+   ],
+   "targetPushes": 26,
+   "spinFinale": true,
+   "spinRings": 1,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 496,
+   "galaxy": 100,
+   "pos": 1,
+   "targetMoves": 118,
+   "band": [
+    111,
+    125
+   ],
+   "targetPushes": 45,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 497,
+   "galaxy": 100,
+   "pos": 2,
+   "targetMoves": 131,
+   "band": [
+    123,
+    139
+   ],
+   "targetPushes": 50,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 498,
+   "galaxy": 100,
+   "pos": 3,
+   "targetMoves": 145,
+   "band": [
+    136,
+    154
+   ],
+   "targetPushes": 55,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 499,
+   "galaxy": 100,
+   "pos": 4,
+   "targetMoves": 159,
+   "band": [
+    149,
+    169
+   ],
+   "targetPushes": 60,
+   "spinFinale": false,
+   "spinRings": 0,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  },
+  {
+   "stage": 500,
+   "galaxy": 100,
+   "pos": 5,
+   "targetMoves": 177,
+   "band": [
+    166,
+    188
+   ],
+   "targetPushes": 27,
+   "spinFinale": true,
+   "spinRings": 2,
+   "rings": "6",
+   "sectors": "16",
+   "moons": "5-6",
+   "walls": "medium-heavy",
+   "era": "Grand finale",
+   "keep": false,
+   "existing": false
+  }
+ ]
+}
