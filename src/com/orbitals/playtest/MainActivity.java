@@ -56,6 +56,12 @@ public class MainActivity extends Activity {
         showBest();
     }
 
+    /** Light haptic tick, ignoring the system 'touch feedback' switch only where Android allows it. */
+    void tick() {
+        web.performHapticFeedback(android.view.HapticFeedbackConstants.KEYBOARD_TAP,
+            android.view.HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
+    }
+
     /** Loads whichever page is newest: the one in the APK or the downloaded one. */
     void showBest() {
         String html = readAsset();

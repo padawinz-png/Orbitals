@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="121">
+<meta name="content-version" content="122">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -266,6 +266,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <div class="row"><div>Moving background<div class="d">Drifting stars, nebulae and shooting stars</div></div><button class="tg" data-s="bg"></button></div>
 <div class="row"><div>Animated trail<div class="d">Idle animation on your comet's trail</div></div><button class="tg" data-s="trailAnim"></button></div>
 <div class="row"><div>Move animation<div class="d">Slide pieces between cells instead of jumping</div></div><button class="tg" data-s="moveAnim"></button></div>
+<div class="row"><div>Vibration<div class="d">A light tap you can feel on every move</div></div><button class="tg" data-s="haptics"></button></div>
 <div class="ver" id="setVer"></div>
 <button class="close">Close</button>
 </div></div>
@@ -1757,7 +1758,7 @@ function tryMove(d){
     moon[nr][ns]=false;moon[mr][ms]=true;mv={r:mr,s:ms,fr:nr,fs:ns};pushes++;store.set('totalPushes',store.get('totalPushes',0)+1)}
   undo.push(before);hint=null;ANIM_MS=setting('moveAnim')?110:0;
   anim={t0:performance.now(),fr:pr,fs:ps,moon:mv};
-  pr=nr;ps=ns;moves++;lastDir=d;store.set('totalMoves',store.get('totalMoves',0)+1);
+  pr=nr;ps=ns;moves++;lastDir=d;buzz();store.set('totalMoves',store.get('totalMoves',0)+1);
   anim.tr=nr;anim.ts=ns;
   if(spin&&spin.mode=='move')spinStep(ANIM_MS);
   checkWin(); tick();
@@ -1775,7 +1776,7 @@ function mechMove(d){
     pushes++;store.set('totalPushes',store.get('totalPushes',0)+1)}
   undo.push(before);hint=null;ANIM_MS=setting('moveAnim')?110:0;
   const [nr,ns]=rs(st.p);anim={t0:performance.now(),fr:pr,fs:ps,moon:mv,moon2:mv2,tr:nr,ts:ns};
-  pr=nr;ps=ns;moves++;lastDir=d;store.set('totalMoves',store.get('totalMoves',0)+1);
+  pr=nr;ps=ns;moves++;lastDir=d;buzz();store.set('totalMoves',store.get('totalMoves',0)+1);
   checkWin();tick();
 }
 // ---- solver: breadth-first search for the shortest solution from the current position
@@ -3167,6 +3168,8 @@ const stagesEl=document.getElementById('stages'),customEl=document.getElementByI
 const hide=el=>{el.style.display='none';draw()};
 // ---- settings (device-wide). Default on.
 const setting=k=>LS.get('orbitals.set.'+k)!='0';
+// finger feedback: a tiny vibration on each move that goes through (app v4+ uses Android's haptic tick)
+function buzz(){if(!setting('haptics'))return;try{if(window.Android&&Android.haptic){Android.haptic();return}if(navigator.vibrate)navigator.vibrate(8)}catch(e){}}
 function openCustom(){renderCustom();customEl.style.display='flex'}
 function renderCustom(){
   const eq=equippedTrail(),el=document.getElementById('customTrails');

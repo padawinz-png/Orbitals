@@ -28,4 +28,9 @@ public class Bridge {
     @JavascriptInterface public void checkNow() { activity.checkForUpdate(true); }
 
     @JavascriptInterface public int apkVersion() { return activity.appVersion(); }
+
+    /** A short, light tap of the vibration motor (finger feedback for a move). Needs no permission. */
+    @JavascriptInterface public void haptic() {
+        activity.runOnUiThread(new Runnable() { public void run() { activity.tick(); } });
+    }
 }
