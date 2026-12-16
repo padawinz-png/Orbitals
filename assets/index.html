@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="71">
+<meta name="content-version" content="72">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -103,8 +103,6 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 #custom .ctabs button.on{background:#d9b56a;color:#101b33;border-color:#d9b56a}
 #custom .ctabs .newdot{position:absolute;top:5px;right:7px;margin:0}
 #custom .ctabs button.on .newdot{background:#101b33}
-/* temporary list/grid toggle */
-#custom .vt{display:block;margin:0 auto 8px;padding:4px 12px;font:12px Georgia,serif;background:transparent;color:#d9b56a;border:1px dashed rgba(217,181,106,.6);border-radius:12px}
 #custom .gridv{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 #custom .gridv .it{flex-direction:column;gap:4px;margin:0;padding:7px 4px;text-align:center;position:relative}
 #custom .gridv canvas.pv{width:100%;height:auto;aspect-ratio:64/40}
@@ -150,6 +148,13 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 #shop canvas.pv{position:static;display:block;flex:none;width:64px;height:40px;border-radius:8px;border:1px solid rgba(217,181,106,.3)}
 #shop .eq{flex:none;padding:8px 12px;font:14px Georgia,serif;background:transparent;color:#d9b56a;border:1px solid #d9b56a;border-radius:16px}
 #shop .d a{color:#d9b56a}
+/* shop comets and trails: grid of tiles */
+#headList,#trailList{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+#headList .it,#trailList .it{flex-direction:column;gap:4px;margin:0;padding:7px 4px;text-align:center}
+#headList canvas.pv,#trailList canvas.pv{width:100%;height:auto;aspect-ratio:64/40}
+#headList .t,#trailList .t{font-size:12px;line-height:1.2}#headList .d,#trailList .d{display:none}
+#shop #headList .buy,#shop #trailList .buy{padding:4px 10px;font-size:12px;align-self:center}
+#headList .done,#trailList .done{grid-column:1/-1;margin:0}
 #shop .done{padding:12px;border:1px dashed rgba(217,181,106,.35);border-radius:10px;text-align:center;color:rgba(239,227,194,.7);font-size:13px;margin-bottom:8px}
 #shop .eq:disabled{border-color:rgba(217,181,106,.35);color:rgba(239,227,194,.6)}
 #shop .buy:disabled{background:rgba(217,181,106,.25);color:rgba(239,227,194,.5)}
@@ -211,7 +216,6 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 </div></div>
 <div id="custom"><div class="box"><button class="xbtn" aria-label="Close">×</button>
 <h3>Your comet</h3><div class="sub">Customize how your comet looks</div>
-<button id="viewTgl" class="vt"></button>
 <canvas class="big" id="customPv" width="900" height="330"></canvas>
 <div class="ctabs"><button data-ct="heads">Comet</button><button data-ct="trails">Trails</button></div>
 <div id="customHeads"></div><div id="customTrails"></div>
@@ -1254,9 +1258,7 @@ function renderCustom(){
       (own?'<button class="eq" data-h="'+i+'"'+(on?' disabled':'')+'>'+(on?'✓':'Equip')+'</button>':'<button class="eq shopgoh">Shop</button>')+'</div>'}).join('');
   hl.querySelectorAll('.eq[data-h]').forEach(b=>b.onclick=()=>{const i=+b.dataset.h;store.set('headEq',i);store.set('headNew.'+HEADS[i].id,0);draw();renderCustom();showToast(HEADS[i].name+' equipped',1800)});
   hl.querySelectorAll('.shopgoh').forEach(b=>b.onclick=()=>{customEl.style.display='none';openShop();setTimeout(()=>document.getElementById('headList').scrollIntoView({block:'start'}),30)});
-  const grid=LS.get('orbitals.customView')=='grid';
-  hl.classList.toggle('gridv',grid);el.classList.toggle('gridv',grid);
-  document.getElementById('viewTgl').textContent=grid?'☰ Show as list':'▦ Show as grid';
+  hl.classList.add('gridv');el.classList.add('gridv'); // grid is the only view
   // Comet / Trails tabs: show one list at a time; a dot marks a tab with something newly bought
   const tab=customTab;hl.style.display=tab=='heads'?'':'none';el.style.display=tab=='trails'?'':'none';
   document.querySelectorAll('#custom .ctabs button').forEach(b=>{const t=b.dataset.ct;b.classList.toggle('on',t==tab);
@@ -1264,7 +1266,6 @@ function renderCustom(){
   drawCustomPreviews()}
 let customTab='heads';
 document.querySelectorAll('#custom .ctabs button').forEach(b=>b.onclick=()=>{customTab=b.dataset.ct;renderCustom()});
-document.getElementById('viewTgl').onclick=()=>{LS.set('orbitals.customView',LS.get('orbitals.customView')=='grid'?'list':'grid');renderCustom()};
 function drawCustomPreviews(){
   document.querySelectorAll('#customTrails canvas.pv,#customHeads canvas.pv').forEach(drawPv);
   const c=document.getElementById('customPv'),saved=g;g=c.getContext('2d');g.setTransform(3,0,0,3,0,0);
