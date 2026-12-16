@@ -45,6 +45,7 @@ Every term the game uses, with a one-line meaning.
 ## Scoring and results
 - **Moves / pushes**: the counters at the top. A push is a move that shifts a moon.
 - **Perfect (✦ perfect)**: solved in the fewest possible moves. Otherwise the win screen shows "(best N)".
+- **Fewest pushes (◆)**: solved with the fewest pushes possible (walking is free). The win screen shows "◆ fewest pushes" or "fewest pushes possible: N". Perfect still counts moves.
 - **Tabula completa**: stage solved.
 - **Galaxia X completa**: galaxy finished.
 - **Opus completum**: the last stage solved.
@@ -96,6 +97,7 @@ Every term the game uses, with a one-line meaning.
 - **Rank**: a level within an achievement, such as Cartographer I, II, III. Each rank pays coins when you claim it.
 - **Claim**: the button that collects the coins for a reached rank.
 - **Perfect Orbits**: every 5 perfect stages. 20 coins per rank.
+- **Light Touch**: every 5 stages solved in the fewest pushes possible. 20 coins per rank.
 - **Cartographer**: every 10 stages completed. 5 coins per rank.
 - **Steady Hand**: every 5 stages solved without using undo. 10 coins per rank.
 - **Lone Navigator**: every galaxy finished without using a hint. 15 coins per rank.

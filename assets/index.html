@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="111">
+<meta name="content-version" content="112">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -386,6 +386,11 @@ const TEST_LEVELS=[
 // repeat the existing stages in order (XI copies I, XII copies II, ...). 26 galaxies = Galaxy I + 25 approved themes.
 const REAL_STAGES=LEVELS.length,GALAXY_COUNT=41;
 for(let i=REAL_STAGES;i<GALAXY_COUNT*PER_GALAXY;i++){const src=i%REAL_STAGES;LEVELS.push({...JSON.parse(JSON.stringify(LEVELS[src])),placeholder:true});SOLUTIONS[i]=SOLUTIONS[src]}
+// fewest pushes possible for each real stage (found offline by a search that counts only pushes; walking is free).
+// Placeholder stages copy a real stage, so they use its number. Light Touch counts stages solved this way.
+const MIN_PUSHES=[5,9,8,10,19,7,8,16,17,18,25,24,16,27,16,23,15,20,31,11,29,11,30,30,13,26,25,31,28,10,26,28,33,36,8,29,35,36,35,11,24,35,36,39,15,20,35,32,31,10];
+const minPushes=i=>i<GALAXY_COUNT*PER_GALAXY?MIN_PUSHES[i%REAL_STAGES]:null;
+const pushNote=()=>{const mp=minPushes(level);if(mp==null||(cheated&&!autoSolved))return '';return pushes<=mp?'◆ fewest pushes':'fewest pushes possible: '+mp};
 const MAIN=LEVELS.length, ALL=LEVELS.concat(TEST_LEVELS), isTest=i=>i>=MAIN;
 // test stages are split into test galaxies (tg, default 1); each one's stages sit next to each other
 const testGal=i=>ALL[i].tg||1, testIdx=t=>ALL.map((_,i)=>i).filter(i=>isTest(i)&&testGal(i)==t), NTG=Math.max(...TEST_LEVELS.map(L=>L.tg||1));
@@ -1108,6 +1113,7 @@ function checkWin(){
   // a perfect orbit: solved in the fewest moves possible (debug auto-solve counts, Complete doesn't)
   perfectNow=false;
   if(!cheated||autoSolved){if(!usedUndo)store.set('steady'+level,1);if(!usedHint)store.set('nohint'+level,1)}
+  if((!cheated||autoSolved)&&minPushes(level)!=null&&pushes<=minPushes(level)){store.set('gentle'+level,1);checkAchievements()}
   if((!cheated||autoSolved)&&SOLUTIONS[level]&&moves<=SOLUTIONS[level].length){perfectNow=!store.get('perfect'+level,0);store.set('perfect'+level,1);checkAchievements()}
   // Solving a chart yourself gives its hint back (debug solves don't count).
   if(!cheated)resetAids(level);
@@ -1251,8 +1257,9 @@ function draw(){
     g.fillStyle=GOLD;g.font='24px Georgia,serif';g.fillText(last?'Opus completum':galEnd?'Galaxia '+roman(level/PER_GALAXY+1|0)+' completa':'Tabula completa',cx,cy-32);
     // a small English line under the Latin
     g.fillStyle=SHADE;g.font='italic 12px Georgia,serif';g.fillText(last?'All stages complete':galEnd?'Galaxy '+roman(level/PER_GALAXY+1|0)+' complete':'Stage complete',cx,cy-12);
-    g.fillStyle=CREAM;g.font='14px Georgia,serif';g.fillText(moves+' moves, '+pushes+' pushes'+(SOLUTIONS[level]&&(!cheated||autoSolved)?(moves<=SOLUTIONS[level].length?'  ✦ perfect':'  (best '+SOLUTIONS[level].length+')'):''),cx,cy+16);
-    g.fillText(test?(level<ALL.length-1?'Tap for the next test stage':'Tap to replay the test galaxy'):last?'All stages solved. Tap to replay.':galEnd?'Tap to fly to Galaxy '+roman(level/PER_GALAXY+2|0):'Tap for the next stage',cx,cy+44);}
+    g.fillStyle=CREAM;g.font='14px Georgia,serif';g.fillText(moves+' moves, '+pushes+' pushes'+(SOLUTIONS[level]&&(!cheated||autoSolved)?(moves<=SOLUTIONS[level].length?'  ✦ perfect':'  (best '+SOLUTIONS[level].length+')'):''),cx,cy+12);
+    if(pushNote()){g.fillStyle=SHADE;g.font='italic 12px Georgia,serif';g.fillText(pushNote(),cx,cy+30);g.fillStyle=CREAM;g.font='14px Georgia,serif'}
+    g.fillText(test?(level<ALL.length-1?'Tap for the next test stage':'Tap to replay the test galaxy'):last?'All stages solved. Tap to replay.':galEnd?'Tap to fly to Galaxy '+roman(level/PER_GALAXY+2|0):'Tap for the next stage',cx,cy+52);}
   setPal(T)}
 function drawCountBadge(xr,yt,n){ // small round count on the button's top-right corner, styled like the AD tag
   const r=8.5,x=xr-3,y=yt;g.fillStyle=CREAM;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.strokeStyle=GOLD;g.lineWidth=1;g.stroke();
@@ -1875,7 +1882,7 @@ dbg.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if
   else if(a=='unowntrails'){TRAILS.forEach(t=>{store.set('trail.'+t.id,0);store.set('trailNew.'+t.id,0)});store.set('trailEq',0);store.set('ach.'+SPECIAL,0);HEADS.forEach(h=>{store.set('head.'+h.id,0);store.set('headNew.'+h.id,0)});store.set('headEq',0);draw();showToast('All trails and comets removed. Classic equipped.')}
   else if(a=='infcoins'){LS.set('orbitals.infCoins',infCoins()?'0':'1');coinPop=performance.now();draw();showToast(infCoins()?'Unlimited coins on':'Unlimited coins off')}
   else if(a=='unpremium'){LS.set('orbitals.premiumUndo','0');draw();showToast('Unlimited undos removed')}
-  else if(a=='reset'){unlocked=0;store.set('unlocked',0);store.set('unlockAll',0);LEVELS.forEach((L,i)=>{resetAids(i);store.set('solved'+i,0)});store.set('totalMoves',0);store.set('coins',0);LEVELS.forEach((L,i)=>{store.set('perfect'+i,0);store.set('steady'+i,0);store.set('nohint'+i,0)});store.set('totalPushes',0);store.set('trailEq',0);TRAILS.forEach(t=>{store.set('trail.'+t.id,0);store.set('trailNew.'+t.id,0)});store.set('headEq',0);store.set('ach.'+SPECIAL,0);HEADS.forEach(h=>{store.set('head.'+h.id,0);store.set('headNew.'+h.id,0)});ACHIEVEMENTS.forEach(a=>{store.set('ach.'+a.id,0);store.set('ach.'+a.id+'.claimed',0);store.set('ach.'+a.id+'.seen',0)});load(0);showToast('Progress reset')}});
+  else if(a=='reset'){unlocked=0;store.set('unlocked',0);store.set('unlockAll',0);LEVELS.forEach((L,i)=>{resetAids(i);store.set('solved'+i,0)});store.set('totalMoves',0);store.set('coins',0);LEVELS.forEach((L,i)=>{store.set('perfect'+i,0);store.set('gentle'+i,0);store.set('steady'+i,0);store.set('nohint'+i,0)});store.set('totalPushes',0);store.set('trailEq',0);TRAILS.forEach(t=>{store.set('trail.'+t.id,0);store.set('trailNew.'+t.id,0)});store.set('headEq',0);store.set('ach.'+SPECIAL,0);HEADS.forEach(h=>{store.set('head.'+h.id,0);store.set('headNew.'+h.id,0)});ACHIEVEMENTS.forEach(a=>{store.set('ach.'+a.id,0);store.set('ach.'+a.id+'.claimed',0);store.set('ach.'+a.id+'.seen',0)});load(0);showToast('Progress reset')}});
 
 // ---- updates (called by the app)
 const upd=document.getElementById('upd');
@@ -2037,6 +2044,8 @@ const STEADY_ICON='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" s
 const ACHIEVEMENTS=[
   {id:'perfect10',icon:'✦',name:'Perfect Orbits',desc:'Every 5 stages solved in the fewest moves possible.',step:5,tiers:Math.floor(LEVELS.length/5),reward:20,
    progress:()=>{let n=0;for(let i=0;i<LEVELS.length;i++)if(store.get('perfect'+i,0))n++;return n}},
+  {id:'lighttouch',icon:'◆',name:'Light Touch',desc:'Every 5 stages solved in the fewest pushes possible.',step:5,tiers:Math.floor(LEVELS.length/5),reward:20,
+   progress:()=>countFlag('gentle')},
   {id:'charts',icon:'☉',name:'Cartographer',desc:'Every 10 stages you complete.',step:10,tiers:Math.floor(LEVELS.length/10),reward:5,progress:solvedCount},
   {id:'steady',icon:STEADY_ICON,name:'Steady Hand',desc:'Every 5 stages solved without using undo.',step:5,tiers:Math.floor(LEVELS.length/5),reward:10,
    progress:()=>countFlag('steady')},
@@ -2386,7 +2395,7 @@ function withTheme(gal,fn){const sv=[T,NAVY,GOLD,CREAM,DIM,SHADE];T=THEMES[gal%T
 function openGalaxyDone(preview){const gal=isTest(level)?0:Math.floor(level/PER_GALAXY),NG=Math.ceil(LEVELS.length/PER_GALAXY);gdNext=preview?-1:level+1;gdFly=null;
   document.getElementById('gdStep').textContent='GALAXY '+roman(gal+1)+' COMPLETE';
   document.getElementById('gdTitle').textContent='Galaxia '+roman(gal+1)+' completa';
-  const best=SOLUTIONS[level];document.getElementById('gdRes').textContent=preview?'Debug preview':moves+' moves, '+pushes+' pushes'+(best&&(!cheated||autoSolved)?(moves<=best.length?'  ✦ perfect':'  (best '+best.length+')'):'');
+  const best=SOLUTIONS[level];document.getElementById('gdRes').textContent=preview?'Debug preview':moves+' moves, '+pushes+' pushes'+(best&&(!cheated||autoSolved)?(moves<=best.length?'  ✦ perfect':'  (best '+best.length+')'):'')+(preview||!pushNote()?'':'  ·  '+pushNote());
   document.getElementById('gdText').textContent='Every stage of '+T.name+' is charted. Next stop: Galaxy '+roman((gal+1)%NG+1)+', '+THEMES[(gal+1)%NG%THEMES.length].name+'.';
   const go=document.getElementById('gdGo');go.disabled=false;go.textContent='Travel to next galaxy';
   gdEl.style.display='flex';const pv=document.getElementById('gdPv'),ng=(gal+1)%NG;let arrived=false;
