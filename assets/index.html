@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="142">
+<meta name="content-version" content="143">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -95,7 +95,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 #trPick .nm{margin:0 0 10px;font-size:13px}#trPick .nm b{color:var(--uL);font-weight:normal}#trPick .nm span{color:rgba(var(--uCr),.7);font-style:italic}
 #trPick .bar{height:8px;border:1px solid rgba(var(--uLr),.5);border-radius:5px;overflow:hidden;margin:4px 0 2px}#trPick .bar i{display:block;height:100%;background:var(--uL)}
 #trPick button{width:100%;padding:11px;font:15px Georgia,serif;border-radius:6px;margin-top:6px}#trPick .next{border:0;background:var(--uL);color:var(--uB)}#trPick .close,#trPick .buy{background:transparent;border:1px solid var(--uL);color:var(--uL)}#trPick button:disabled{opacity:.4}
-#trPick .lvs{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:56vh;overflow:auto}#trPick .lvs>div{border:1px solid rgba(var(--uLr),.3);border-radius:10px;padding:4px;cursor:pointer}#trPick .lvs>div.on{border-color:var(--uL);background:rgba(var(--uLr),.1)}#trPick .lvs canvas{margin:0 0 2px;border:0}#trPick .lvs .nm{margin:0;font-size:12px}
+#trPick .lvs{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:56vh;overflow:auto}#trPick .lvs>div{border:1px solid rgba(var(--uLr),.3);border-radius:10px;padding:4px;cursor:pointer}#trPick .lvs>div.on{border-color:var(--uL);background:rgba(var(--uLr),.1)}#trPick .lvs canvas{margin:0 0 2px;border:0}#trPick .lvs .nm{margin:0;font-size:12px}#trPick .lvs .lk canvas{filter:grayscale(1);opacity:.45}#trPick .lvs .bar{height:5px;margin:3px 6px 2px}
 #custom .gridv canvas.pv[data-t]{cursor:pointer}
 #custom .gridv .lvb{color:var(--uL)}#custom .gridv .up{margin-top:2px}
 #newShop{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,10,22,.78)}
@@ -3772,10 +3772,13 @@ function openTrailPick(i){tpIdx=i;renderTrailPick();tpEl.style.display='flex';co
   const lp=()=>{if(tpEl.style.display!='flex'||me!=tpLoop)return;tpEl.querySelectorAll('canvas').forEach(c=>drawBigPreview(c,TRAILS[tpIdx].id,equippedHead(),0,{lv:+c.dataset.lv}));requestAnimationFrame(lp)};lp()}
 function renderTrailPick(){const t=TRAILS[tpIdx],lv=trailLv(t.id),cur=trailShowLv(t.id);document.getElementById('tpTitle').textContent=t.name;
   let h='';for(let l=1;l<=lv;l++)h+='<div data-l="'+l+'"'+(l==cur?' class="on"':'')+'><canvas width="900" height="330" data-lv="'+l+'"></canvas><div class="nm"><b>Lv '+l+'</b> <span>· '+TRAIL_LV_NAMES[l-1]+(l==cur?' ✓':'')+'</span></div></div>';
-  if(lv<TRAIL_MAX_LV)h+='<div data-more="1" style="display:flex;align-items:center;justify-content:center;min-height:60px"><div class="nm"><span>Lv '+(lv+1)+(lv+1<TRAIL_MAX_LV?'–'+TRAIL_MAX_LV:'')+' · tap to upgrade</span></div></div>';
+  // levels not reached yet: greyed preview with that level's shard progress; tapping opens the upgrade panel
+  for(let l=lv+1;l<=TRAIL_MAX_LV;l++){const n=shardAt(t.id,l),need=2*l-1,nn=neutralAt(l);
+    h+='<div data-more="1" class="lk"><canvas width="900" height="330" data-lv="'+l+'"></canvas><div class="nm"><b>Lv '+l+'</b> <span>· '+TRAIL_LV_NAMES[l-1]+'</span></div>'+
+      '<div class="nm"><span>'+Math.min(n,need)+' / '+need+' shards'+(nn?' · '+nn+' neutral':'')+'</span></div><div class="bar"><i style="width:'+Math.min(100,n/need*100)+'%"></i></div></div>'}
   const el=document.getElementById('tpList');el.innerHTML=h;
   el.querySelectorAll('[data-l]').forEach(d=>d.onclick=()=>{const l=+d.dataset.l;store.set('trailUse.'+t.id,l==lv?0:l);renderTrailPick();renderCustom();draw();showToast(t.name+' · Lv '+l+' '+TRAIL_LV_NAMES[l-1],1500)});
-  const m=el.querySelector('[data-more]');if(m)m.onclick=()=>{hide(tpEl);openTrailUp(tpIdx)}}
+  el.querySelectorAll('[data-more]').forEach(m=>m.onclick=()=>{hide(tpEl);openTrailUp(tpIdx)})}
 document.getElementById('tpClose').onclick=()=>hide(tpEl);
 tpEl.addEventListener('click',e=>{if(e.target==tpEl)hide(tpEl)});
 const nsEl=document.getElementById('newShop');let nsLoop=0;
