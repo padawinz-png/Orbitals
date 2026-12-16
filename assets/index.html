@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="81">
+<meta name="content-version" content="82">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -914,9 +914,12 @@ TRAILS.push({id:'quasar',name:'Quasar',price:120,desc:'A twisting double helix o
 TRAILS.push({id:'abyss',name:'Abyss',price:150,desc:'Magenta and teal spiral arms unspooling a galaxy.',draw:(x,y,tx,ty,k,tm)=>{const px=-ty,py=tx,L=k*3.4;
     for(let arm=0;arm<2;arm++){for(let i=0;i<34;i++){const t=i/34,a=arm*Math.PI+t*7-tm*2.5,o=Math.sin(a)*k*0.55*(0.3+t),qx=x+tx*L*t+px*o,qy=y+ty*L*t+py*o;
       g.globalAlpha=(1-t)*(0.5+0.5*Math.cos(a)**2);g.fillStyle=arm?'#5ff0d8':'#ff6bd0';g.beginPath();g.arc(qx,qy,1.4*(1-t)+0.4,0,7);g.fill()}}g.globalAlpha=1}});
-// ---- Dark Star: the special comet and trail. Never sold: it unlocks by itself once every buyable trail and comet is owned.
+// ---- Dark Star: the special comet and trail. Never sold: owning every buyable trail and comet completes
+// the Dark Star achievement, and claiming it grants both pieces (ach.darkstar == 2).
 const SPECIAL='darkstar';
-const ownsAllBuyable=st=>TRAILS.every(t=>!t.price||t.retired||st.get('trail.'+t.id,0)==1)&&HEADS.every(h=>!h.price||st.get('head.'+h.id,0)==1);
+const buyableCount=()=>TRAILS.filter(t=>t.price&&!t.retired).length+HEADS.filter(h=>h.price).length;
+const buyableOwned=st=>TRAILS.filter(t=>t.price&&!t.retired&&st.get('trail.'+t.id,0)==1).length+HEADS.filter(h=>h.price&&st.get('head.'+h.id,0)==1).length;
+const specialOwned=st=>st.get('ach.'+SPECIAL,0)==2;
 TRAILS.push({id:SPECIAL,name:'Dark Star',price:0,special:true,desc:'A cut-out of the night with a gold edge.',draw:(x,y,tx,ty,k,tm)=>{const px=-ty,py=tx,L=k*3.3,w=k*0.42,sh=()=>{g.beginPath();g.moveTo(x+px*w,y+py*w);
       for(let i=0;i<=20;i++){const t=i/20,ww=w*(1-t)+w*0.15*Math.sin(t*9-tm*3);g.lineTo(x+tx*L*t+px*ww,y+ty*L*t+py*ww)}
       for(let i=20;i>=0;i--){const t=i/20,ww=w*(1-t)+w*0.15*Math.sin(t*9-tm*3+2);g.lineTo(x+tx*L*t-px*ww,y+ty*L*t-py*ww)}g.closePath()};
@@ -927,18 +930,15 @@ HEADS.push({id:SPECIAL,name:'Dark Star',price:0,special:true,desc:'An engraved g
     g.strokeStyle=GOLD;g.lineWidth=1.5;g.beginPath();g.arc(x,y,r,0,7);g.stroke();g.lineWidth=0.7;g.beginPath();g.arc(x,y,r*0.78,0,7);g.stroke();
     for(let i=0;i<16;i++){const a=i*Math.PI/8+tm*0.3,l=i%2?0.12:0.22;g.beginPath();g.moveTo(x+r*Math.cos(a),y+r*Math.sin(a));g.lineTo(x+r*(1+l)*Math.cos(a),y+r*(1+l)*Math.sin(a));g.stroke()}
     for(let i=0;i<8;i++){const a=-i*Math.PI/4-tm*0.6;g.fillStyle=GOLD;g.globalAlpha=0.5+0.5*Math.sin(tm*2+i);g.beginPath();g.arc(x+r*0.6*Math.cos(a),y+r*0.6*Math.sin(a),0.7,0,7);g.fill()}g.globalAlpha=1}});
-// called after every purchase: announce the unlock once and mark both pieces as new
-function checkSpecialUnlock(){if(store.get('darkstarSeen',0)||!ownsAllBuyable(store))return;store.set('darkstarSeen',1);
-  store.set('trailNew.'+SPECIAL,1);store.set('headNew.'+SPECIAL,1);setTimeout(()=>showToast('✦ Dark Star unlocked! Equip it on the Comet screen',3200),900)}
-const headOwned=id=>id=='classic'||(id==SPECIAL?ownsAllBuyable(store):store.get('head.'+id,0)==1);
-const headFor=pid=>{const st=storeFor(pid),h=HEADS[st.get('headEq',0)];return h&&(h.id=='classic'||(h.id==SPECIAL?ownsAllBuyable(st):st.get('head.'+h.id,0)==1))?h.id:'classic'};
-const trailFor=pid=>{const st=storeFor(pid),t=TRAILS[st.get('trailEq',0)];return t&&!t.retired&&(t.id=='classic'||(t.id==SPECIAL?ownsAllBuyable(st):st.get('trail.'+t.id,0)==1))?t.id:'classic'};
+const headOwned=id=>id=='classic'||(id==SPECIAL?specialOwned(store):store.get('head.'+id,0)==1);
+const headFor=pid=>{const st=storeFor(pid),h=HEADS[st.get('headEq',0)];return h&&(h.id=='classic'||(h.id==SPECIAL?specialOwned(st):st.get('head.'+h.id,0)==1))?h.id:'classic'};
+const trailFor=pid=>{const st=storeFor(pid),t=TRAILS[st.get('trailEq',0)];return t&&!t.retired&&(t.id=='classic'||(t.id==SPECIAL?specialOwned(st):st.get('trail.'+t.id,0)==1))?t.id:'classic'};
 const equippedHead=()=>{const h=HEADS[store.get('headEq',0)];return h&&headOwned(h.id)?h.id:'classic'};
 const headIsNew=id=>store.get('headNew.'+id,0)==1&&headOwned(id);
 const anyNewHead=()=>HEADS.some(h=>headIsNew(h.id));
 // display order: cheapest first (Classic, free, leads); keeps each item's original index for saving
 const byPrice=arr=>arr.map((x,i)=>[x,i]).filter(([x])=>!x.retired).sort((a,b)=>(a[0].special?1e9:a[0].price)-(b[0].special?1e9:b[0].price)||a[1]-b[1]);
-const trailOwned=id=>id=='classic'||(id==SPECIAL?ownsAllBuyable(store):store.get('trail.'+id,0)==1&&!TRAILS.find(t=>t.id==id)?.retired);
+const trailOwned=id=>id=='classic'||(id==SPECIAL?specialOwned(store):store.get('trail.'+id,0)==1&&!TRAILS.find(t=>t.id==id)?.retired);
 const equippedTrail=()=>{const id=TRAILS[store.get('trailEq',0)]?TRAILS[store.get('trailEq',0)].id:'classic';return trailOwned(id)?id:'classic'};
 // a soft pale star (the theme's light tint) with a dark edge, so it reads apart from the rings in any theme
 function brightStar(x,y,k){g.beginPath();for(let i=0;i<8;i++){const a=-Math.PI/2+i*Math.PI/4,rr=i%2?k*0.3:k;
@@ -1049,10 +1049,10 @@ dbg.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if
   else if(a=='autosolve'){load(level);autoSolve()}
   else if(a=='unlock'){unlocked=LEVELS.length-1;store.set('unlocked',unlocked);draw();showToast('All stages unlocked')}
   else if(a=='givehint'){resetAids(level);draw();showToast('Hint and undos refilled')}
-  else if(a=='unowntrails'){TRAILS.forEach(t=>{store.set('trail.'+t.id,0);store.set('trailNew.'+t.id,0)});store.set('trailEq',0);store.set('darkstarSeen',0);HEADS.forEach(h=>{store.set('head.'+h.id,0);store.set('headNew.'+h.id,0)});store.set('headEq',0);draw();showToast('All trails and comets removed. Classic equipped.')}
+  else if(a=='unowntrails'){TRAILS.forEach(t=>{store.set('trail.'+t.id,0);store.set('trailNew.'+t.id,0)});store.set('trailEq',0);store.set('ach.'+SPECIAL,0);HEADS.forEach(h=>{store.set('head.'+h.id,0);store.set('headNew.'+h.id,0)});store.set('headEq',0);draw();showToast('All trails and comets removed. Classic equipped.')}
   else if(a=='infcoins'){LS.set('orbitals.infCoins',infCoins()?'0':'1');coinPop=performance.now();draw();showToast(infCoins()?'Unlimited coins on':'Unlimited coins off')}
   else if(a=='unpremium'){LS.set('orbitals.premiumUndo','0');draw();showToast('Unlimited undos removed')}
-  else if(a=='reset'){unlocked=0;store.set('unlocked',0);LEVELS.forEach((L,i)=>{resetAids(i);store.set('solved'+i,0)});store.set('totalMoves',0);store.set('coins',0);LEVELS.forEach((L,i)=>{store.set('perfect'+i,0);store.set('steady'+i,0);store.set('nohint'+i,0)});store.set('totalPushes',0);store.set('trailEq',0);TRAILS.forEach(t=>{store.set('trail.'+t.id,0);store.set('trailNew.'+t.id,0)});store.set('headEq',0);store.set('darkstarSeen',0);HEADS.forEach(h=>{store.set('head.'+h.id,0);store.set('headNew.'+h.id,0)});ACHIEVEMENTS.forEach(a=>{store.set('ach.'+a.id,0);store.set('ach.'+a.id+'.claimed',0);store.set('ach.'+a.id+'.seen',0)});load(0);showToast('Progress reset')}});
+  else if(a=='reset'){unlocked=0;store.set('unlocked',0);LEVELS.forEach((L,i)=>{resetAids(i);store.set('solved'+i,0)});store.set('totalMoves',0);store.set('coins',0);LEVELS.forEach((L,i)=>{store.set('perfect'+i,0);store.set('steady'+i,0);store.set('nohint'+i,0)});store.set('totalPushes',0);store.set('trailEq',0);TRAILS.forEach(t=>{store.set('trail.'+t.id,0);store.set('trailNew.'+t.id,0)});store.set('headEq',0);store.set('ach.'+SPECIAL,0);HEADS.forEach(h=>{store.set('head.'+h.id,0);store.set('headNew.'+h.id,0)});ACHIEVEMENTS.forEach(a=>{store.set('ach.'+a.id,0);store.set('ach.'+a.id+'.claimed',0);store.set('ach.'+a.id+'.seen',0)});load(0);showToast('Progress reset')}});
 
 // ---- updates (called by the app)
 const upd=document.getElementById('upd');
@@ -1225,6 +1225,9 @@ const ACHIEVEMENTS=[
    tiers:Math.floor(TRAILS.filter(t=>t.price&&!t.retired).length/10),reward:15,progress:()=>TRAILS.filter(t=>t.price&&trailOwned(t.id)).length},
   {id:'curator',icon:'❖',name:'Curator',desc:'Every 10 comets you own.',step:10,
    tiers:Math.floor(HEADS.filter(h=>h.price).length/10),reward:15,progress:()=>HEADS.filter(h=>h.price&&headOwned(h.id)).length},
+  // one-time; its reward is the Dark Star comet and trail instead of coins
+  {id:SPECIAL,icon:'◉',name:'Dark Star',desc:'Own every buyable trail and comet.',goal:buyableCount(),prize:'Dark Star comet and trail',
+   progress:()=>buyableOwned(store)},
   {id:'galaxies',icon:'✺',name:'Galaxy Voyager',desc:'Every 5 galaxies you complete.',step:5,tiers:Math.floor(Math.ceil(LEVELS.length/PER_GALAXY)/5),reward:25,progress:galaxiesDone},
 ];
 const achEl=document.getElementById('ach');
@@ -1265,7 +1268,7 @@ function renderAch(){
       foot=(r>=a.tiers?'<div class="n">'+(done?'All ranks claimed ✓':'All ranks reached')+'</div>':'<div class="n">'+progTxt+' to '+a.name+' '+roman(r+1)+'</div>')+
         (pend?'<button class="claim" data-id="'+a.id+'">Claim '+a.name+' '+roman(cl+1)+' · '+a.reward+' coins</button>'+(pend>1?'<div class="n">'+pend+' ranks ready</div>':''):'')}
     else{const n=Math.min(a.progress(),a.goal),st=store.get('ach.'+a.id,0);done=st==2;bar=100*n/a.goal;
-      head='<span style="color:#d9b56a">Reward: '+a.reward+' coins</span>';
+      head='<span style="color:#d9b56a">Reward: '+(a.prize||a.reward+' coins')+'</span>';
       foot=st==2?'<div class="n">Claimed ✓</div>':st==1?'<div class="n">Reached!</div><button class="claim" data-id="'+a.id+'">Claim</button>':'<div class="n">'+n+' / '+a.goal+'</div>'}
     const html='<div class="a'+(done?' done':'')+'" id="a_'+a.id+'"><div class="medal">'+a.icon+'</div><div style="flex:1"><div class="t">'+title+'</div><div class="d">'+a.desc+'<br>'+head+'</div>'+
       '<div class="bar"><i style="width:'+bar+'%"></i></div>'+foot+'</div></div>';
@@ -1283,7 +1286,8 @@ function claimAch(id){
   const a=ACHIEVEMENTS.find(x=>x.id==id);if(toClaim(a)<=0)return;
   if(isTiered(a))store.set('ach.'+id+'.claimed',store.get('ach.'+id+'.claimed',0)+1);else store.set('ach.'+id,2);
   const rank=isTiered(a)?' '+roman(store.get('ach.'+id+'.claimed',0)):'';
-  addCoins(a.reward||0);coinPop=performance.now();renderAch();draw();showToast(a.name+rank+': +'+(a.reward||0)+' coins',2500);
+  if(a.prize){if(id==SPECIAL){store.set('trailNew.'+SPECIAL,1);store.set('headNew.'+SPECIAL,1)}renderAch();draw();showToast('✦ '+a.prize+' unlocked! Equip it on the Comet screen',3200)}
+  else{addCoins(a.reward||0);coinPop=performance.now();renderAch();draw();showToast(a.name+rank+': +'+(a.reward||0)+' coins',2500)}
   const card=document.getElementById('a_'+id);
   for(let i=0;i<14;i++){const sp=document.createElement('span');sp.className='spark';sp.textContent=i%2?'✦':'✧';
     const ang=i/14*6.283,r=50+Math.random()*30;sp.style.setProperty('--dx',Math.cos(ang)*r+'px');sp.style.setProperty('--dy',Math.sin(ang)*r+'px');
@@ -1338,7 +1342,7 @@ const own=trailOwned(t.id),on=eq==t.id;
   if(0)el.querySelectorAll('canvas.pv').forEach(c=>{const saved=g;g=c.getContext('2d');g.setTransform(3,0,0,3,0,0);g.fillStyle=NAVY;g.fillRect(0,0,64,40);
     const k=9;drawCometAt(48,13,-0.85,0.53,k,c.dataset.t);g=saved});
   el.querySelectorAll('.tb').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,t=TRAILS[i];if(trailOwned(t.id)||coins()<t.price)return;
-    addCoins(-t.price);store.set('trail.'+t.id,1);store.set('trailNew.'+t.id,1);coinPop=performance.now();renderShop();draw();showToast(t.name+' bought',2000);checkSpecialUnlock()});
+    addCoins(-t.price);store.set('trail.'+t.id,1);store.set('trailNew.'+t.id,1);coinPop=performance.now();renderShop();draw();showToast(t.name+' bought',2000);checkAchievements()});
   renderHeads();
 }
 function renderHeads(){
@@ -1351,7 +1355,7 @@ const own=headOwned(h.id),on=eq==h.id;
   if(!el.innerHTML.trim())el.innerHTML='<div class="done">✦ All comets collected</div>';
   el.querySelectorAll('canvas.pv').forEach(drawPv);
   el.querySelectorAll('.hb').forEach(b=>b.onclick=()=>{const h=HEADS[+b.dataset.i];if(headOwned(h.id)||coins()<h.price)return;
-    addCoins(-h.price);store.set('head.'+h.id,1);store.set('headNew.'+h.id,1);coinPop=performance.now();renderShop();draw();showToast(h.name+' bought',2000);checkSpecialUnlock()});
+    addCoins(-h.price);store.set('head.'+h.id,1);store.set('headNew.'+h.id,1);coinPop=performance.now();renderShop();draw();showToast(h.name+' bought',2000);checkAchievements()});
 }
 function drawTrailPreviews(){
   document.querySelectorAll('#trailList canvas.pv,#headList canvas.pv').forEach(drawPv)}
@@ -1429,13 +1433,13 @@ function openCustom(){renderCustom();customEl.style.display='flex'}
 function renderCustom(){
   const eq=equippedTrail(),el=document.getElementById('customTrails');
   el.innerHTML=byPrice(TRAILS).map(([t,i])=>{const own=trailOwned(t.id),on=eq==t.id;
-    return '<div class="it'+(on?' on':'')+(own?'':' locked')+'"><canvas class="pv" data-t="'+t.id+'" width="192" height="120"></canvas><div style="flex:1"><div class="t">'+t.name+(trailIsNew(t.id)?' <b class="newdot"></b>':'')+'</div><div class="d">'+(own?(on?'Equipped':'Owned'):t.special?'Own every trail and comet to unlock':'In the shop · '+t.price+' coins')+'</div></div>'+
+    return '<div class="it'+(on?' on':'')+(own?'':' locked')+'"><canvas class="pv" data-t="'+t.id+'" width="192" height="120"></canvas><div style="flex:1"><div class="t">'+t.name+(trailIsNew(t.id)?' <b class="newdot"></b>':'')+'</div><div class="d">'+(own?(on?'Equipped':'Owned'):t.special?'Claim the Dark Star achievement':'In the shop · '+t.price+' coins')+'</div></div>'+
       (own?'<button class="eq" data-i="'+i+'"'+(on?' disabled':'')+'>'+(on?'✓':'Equip')+'</button>':t.special?'<button class="eq" disabled>Locked</button>':'<button class="eq shopgo">Shop</button>')+'</div>'}).join('');
   el.querySelectorAll('.eq[data-i]').forEach(b=>b.onclick=()=>{store.set('trailEq',+b.dataset.i);store.set('trailNew.'+TRAILS[+b.dataset.i].id,0);draw();renderCustom();showToast(TRAILS[+b.dataset.i].name+' equipped',1800)});
   el.querySelectorAll('.shopgo').forEach(b=>b.onclick=()=>{customEl.style.display='none';openShop();setTimeout(()=>document.getElementById('trailList').scrollIntoView({block:'start'}),30)});
   const eh=equippedHead(),hl=document.getElementById('customHeads');
   hl.innerHTML=byPrice(HEADS).map(([h,i])=>{const own=headOwned(h.id),on=eh==h.id;
-    return '<div class="it'+(on?' on':'')+(own?'':' locked')+'"><canvas class="pv" data-h="'+h.id+'" width="192" height="120"></canvas><div style="flex:1"><div class="t">'+h.name+(headIsNew(h.id)?' <b class="newdot"></b>':'')+'</div><div class="d">'+(own?(on?'Equipped':'Owned'):h.special?'Own every trail and comet to unlock':'In the shop · '+h.price+' coins')+'</div></div>'+
+    return '<div class="it'+(on?' on':'')+(own?'':' locked')+'"><canvas class="pv" data-h="'+h.id+'" width="192" height="120"></canvas><div style="flex:1"><div class="t">'+h.name+(headIsNew(h.id)?' <b class="newdot"></b>':'')+'</div><div class="d">'+(own?(on?'Equipped':'Owned'):h.special?'Claim the Dark Star achievement':'In the shop · '+h.price+' coins')+'</div></div>'+
       (own?'<button class="eq" data-h="'+i+'"'+(on?' disabled':'')+'>'+(on?'✓':'Equip')+'</button>':h.special?'<button class="eq" disabled>Locked</button>':'<button class="eq shopgoh">Shop</button>')+'</div>'}).join('');
   hl.querySelectorAll('.eq[data-h]').forEach(b=>b.onclick=()=>{const i=+b.dataset.h;store.set('headEq',i);store.set('headNew.'+HEADS[i].id,0);draw();renderCustom();showToast(HEADS[i].name+' equipped',1800)});
   hl.querySelectorAll('.shopgoh').forEach(b=>b.onclick=()=>{customEl.style.display='none';openShop();setTimeout(()=>document.getElementById('headList').scrollIntoView({block:'start'}),30)});

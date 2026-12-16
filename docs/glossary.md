@@ -81,7 +81,7 @@ Every term the game uses, with a one-line meaning.
   - 140 coins: Singularity.
   - 150 coins: Abyss, Prism.
   - 180 coins: Constellation.
-- **Dark Star**: the special comet and its matching trail. It is never sold, and it unlocks by itself once you own every buyable trail and comet.
+- **Dark Star**: the special comet and its matching trail. It is never sold. It's the reward of the Dark Star achievement.
 - **Unlimited undos (Premium)**: a one-time real-money purchase, $1.99 placeholder, and a mock checkout for now.
 
 ## Achievements
@@ -98,6 +98,7 @@ Every term the game uses, with a one-line meaning.
 - **Orbit Surveyor**: every 100 orbits charted, counting each stage's rings once. Endless ranks, 20 coins per rank.
 - **Trailblazer**: every 10 comet trails owned. Classic doesn't count. 15 coins per rank.
 - **Curator**: every 10 comets owned. Classic doesn't count. 15 coins per rank.
+- **Dark Star (achievement)**: own every buyable trail and comet. One-time; claiming it unlocks the Dark Star comet and trail instead of coins.
 - **Galaxy Voyager**: every 5 galaxies completed. 25 coins per rank.
 
 ## Players and screens
