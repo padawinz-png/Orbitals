@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="64">
+<meta name="content-version" content="65">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -168,7 +168,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <button data-a="unlock">Unlock all charts</button>
 <button data-a="reset">Reset all progress</button>
 <button data-a="unpremium">Remove unlimited undos (test)</button>
-<button data-a="unowntrails">Unown all trails</button>
+<button data-a="unowntrails">Unown all trails and comets</button>
 <button data-a="infcoins" id="dbgCoins">Unlimited coins: off</button>
 <div class="jump"><select id="dbgGal"></select><select id="dbgStage"></select><button id="dbgGo">Go</button></div>
 <button data-a="close" class="close">Close</button>
@@ -191,14 +191,15 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <button class="xbtn" aria-label="Close">×</button><h3>Shop</h3><div class="bal"><span class="coin"></span><span id="shopBal"></span></div>
 <div id="premium"></div>
 <div id="shopList"></div>
+<h4 class="sh">Comets</h4><div id="headList"></div>
 <h4 class="sh">Comet trails</h4><div id="trailList"></div>
 <button class="close" id="shopClose">Close</button>
 </div></div>
 <div id="custom"><div class="box"><button class="xbtn" aria-label="Close">×</button>
 <h3>Your comet</h3><div class="sub">Customize how your comet looks</div>
 <canvas class="big" id="customPv" width="900" height="330"></canvas>
+<h4>Comet</h4><div id="customHeads"></div>
 <h4>Trail</h4><div id="customTrails"></div>
-<h4>Comet colour</h4><div class="soon">More comet styles are coming soon.</div>
 <button class="close">Close</button>
 </div></div>
 <div id="settings"><div class="box"><button class="xbtn" aria-label="Close">×</button>
@@ -633,7 +634,7 @@ function draw(){
     g.fillText(labels[i],(x0+x1)/2,by+28);
     if((i==1&&uLeft==0)||(i==2&&hUsed))drawAdBadge(x1,by);
     else if(i==1)drawCountBadge(x1,by,uLeft==Infinity?'∞':uLeft);else if(i==2)drawCountBadge(x1,by,1);
-    if(i==0&&anyNewTrail()){g.fillStyle=CREAM;g.beginPath();g.arc(x1-5,by+5,3.5,0,7);g.fill()}}
+    if(i==0&&(anyNewTrail()||anyNewHead())){g.fillStyle=CREAM;g.beginPath();g.arc(x1-5,by+5,3.5,0,7);g.fill()}}
   if(won&&t>=1){const test=isTest(level),bh=130,last=!test&&level==LEVELS.length-1,galEnd=!test&&(level+1)%PER_GALAXY==0;
     g.fillStyle='rgba(16,27,51,0.88)';g.fillRect(30,cy-bh/2,W-60,bh);
     g.strokeStyle=GOLD;g.lineWidth=1.4;g.strokeRect(30,cy-bh/2,W-60,bh);
@@ -708,6 +709,52 @@ const TRAILS=[
 // a newly bought trail is marked with a dot until it has been equipped once
 const trailIsNew=id=>store.get('trailNew.'+id,0)==1&&trailOwned(id);
 const anyNewTrail=()=>TRAILS.some(t=>trailIsNew(t.id));
+
+// ---- comet heads (cosmetic). draw(x,y,k,tm): centre, scale, seconds for idle animation.
+function moonPhase(x,y,r,p){ // p: 0 new, .25 first quarter, .5 full, .75 last quarter
+  g.fillStyle=NAVY;g.beginPath();g.arc(x,y,r,0,7);g.fill();
+  if(p>0.001&&Math.abs(p-1)>0.001){const wax=p<=0.5,q=wax?p:1-p,c=Math.cos(2*Math.PI*q),sgn=wax?1:-1,N=40;g.beginPath();
+    for(let i=0;i<=N;i++){const t=-Math.PI/2+Math.PI*i/N;g.lineTo(x+sgn*r*Math.cos(t),y+r*Math.sin(t))}
+    for(let i=N;i>=0;i--){const t=-Math.PI/2+Math.PI*i/N;g.lineTo(x+sgn*r*Math.cos(t)*c,y+r*Math.sin(t))}
+    g.closePath();g.fillStyle=CREAM;g.fill();
+    g.save();g.clip();g.strokeStyle=SHADE;g.lineWidth=0.8;for(const [dx,dy,cr] of [[0.35,-0.3,0.16],[-0.2,0.35,0.12],[0.1,0.05,0.09],[-0.4,-0.15,0.1]]){g.beginPath();g.arc(x+dx*r,y+dy*r,cr*r,0,7);g.stroke()}g.restore()}
+  else{g.strokeStyle='rgba(239,227,194,.25)';g.lineWidth=0.8;g.beginPath();g.arc(x,y,r*0.8,0,7);g.stroke()}
+  g.strokeStyle=GOLD;g.lineWidth=1.3;g.beginPath();g.arc(x,y,r,0,7);g.stroke()}
+const HEADS=[
+ {id:'classic',name:'Classic',desc:'The original cream comet.',price:0,draw:(x,y,k)=>{g.fillStyle=CREAM;g.beginPath();g.arc(x,y,k*0.5,0,7);g.fill();g.strokeStyle=GOLD;g.lineWidth=1.4;g.stroke();g.fillStyle=GOLD;g.beginPath();g.arc(x,y,k*0.2,0,7);g.fill()}},
+ {id:'astrolabe',name:'Astrolabe',desc:'An engraved brass instrument with a turning pointer.',price:25,draw:(x,y,k,tm)=>{const r=k*0.52;
+   g.fillStyle=CREAM;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.strokeStyle=GOLD;g.lineWidth=1.4;g.stroke();
+   g.lineWidth=0.8;g.beginPath();g.arc(x,y,r*0.68,0,7);g.stroke();
+   for(let i=0;i<12;i++){const a=i*Math.PI/6;g.beginPath();g.moveTo(x+r*0.78*Math.cos(a),y+r*0.78*Math.sin(a));g.lineTo(x+r*0.95*Math.cos(a),y+r*0.95*Math.sin(a));g.stroke()}
+   const a=tm*0.7-0.6;g.lineWidth=1.4;g.beginPath();g.moveTo(x-r*0.6*Math.cos(a),y-r*0.6*Math.sin(a));g.lineTo(x+r*0.6*Math.cos(a),y+r*0.6*Math.sin(a));g.stroke();
+   g.fillStyle=GOLD;g.beginPath();g.arc(x,y,r*0.13,0,7);g.fill()}},
+ {id:'ringed',name:'Ringed',desc:'A little planet-comet wearing a tilted ring.',price:40,draw:(x,y,k)=>{const r=k*0.42;
+   g.strokeStyle=GOLD;g.lineWidth=1.6;g.beginPath();g.ellipse(x,y,r*1.9,r*0.55,-0.4,Math.PI,2*Math.PI);g.stroke();
+   g.fillStyle=CREAM;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.strokeStyle=GOLD;g.lineWidth=1.3;g.stroke();
+   g.strokeStyle=SHADE;g.lineWidth=1;g.beginPath();g.arc(x,y,r*0.62,0.3,2.6);g.stroke();
+   g.strokeStyle=GOLD;g.lineWidth=1.6;g.beginPath();g.ellipse(x,y,r*1.9,r*0.55,-0.4,0,Math.PI);g.stroke()}},
+ {id:'compass',name:'Compass Rose',desc:'An eight-point compass rose from an old sea chart.',price:45,draw:(x,y,k)=>{const r=k*0.72;
+   const pt=(n,rr,inner,fillA,fillB)=>{for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n+(n==4?Math.PI/4:0),b1=a-Math.PI/n,b2=a+Math.PI/n;
+     g.fillStyle=fillA;g.beginPath();g.moveTo(x,y);g.lineTo(x+rr*Math.cos(a),y+rr*Math.sin(a));g.lineTo(x+inner*Math.cos(b1),y+inner*Math.sin(b1));g.closePath();g.fill();
+     g.fillStyle=fillB;g.beginPath();g.moveTo(x,y);g.lineTo(x+rr*Math.cos(a),y+rr*Math.sin(a));g.lineTo(x+inner*Math.cos(b2),y+inner*Math.sin(b2));g.closePath();g.fill()}};
+   pt(4,r*0.62,r*0.18,SHADE,CREAM);pt(4,r,r*0.2,GOLD,CREAM);g.strokeStyle=GOLD;g.lineWidth=0.8;g.beginPath();g.arc(x,y,r*0.35,0,7);g.stroke()}},
+ {id:'pearl',name:'Pearl',desc:'A shimmering pearl with a rainbow sheen.',price:60,draw:(x,y,k,tm)=>{const r=k*0.5,a=tm*0.8;
+   const gr=g.createLinearGradient(x+r*Math.cos(a),y+r*Math.sin(a),x-r*Math.cos(a),y-r*Math.sin(a));
+   gr.addColorStop(0,'#fde7f1');gr.addColorStop(0.35,'#e4f2ff');gr.addColorStop(0.65,'#efe7ff');gr.addColorStop(1,'#fff6df');
+   g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.strokeStyle=GOLD;g.lineWidth=1.3;g.stroke();
+   g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.ellipse(x-r*0.32,y-r*0.38,r*0.26,r*0.13,-0.6,0,7);g.fill()}},
+ {id:'eclipse',name:'Eclipse',desc:'A dark core ringed with burning light.',price:75,draw:(x,y,k,tm)=>{const r=k*0.48;
+   g.save();g.shadowColor='#ffd27a';g.shadowBlur=10;g.strokeStyle='#ffe3a3';g.lineWidth=2.2;g.beginPath();g.arc(x,y,r,0,7);g.stroke();g.restore();
+   g.strokeStyle='rgba(255,210,122,.55)';g.lineWidth=1;for(let i=0;i<3;i++){const a=tm*0.8+i*2.1;g.beginPath();g.arc(x,y,r*1.35,a,a+0.9);g.stroke()}
+   g.fillStyle='#05070d';g.beginPath();g.arc(x,y,r*0.92,0,7);g.fill();g.fillStyle='rgba(255,227,163,.9)';g.beginPath();g.arc(x+r*0.55,y-r*0.55,r*0.16,0,7);g.fill()}},
+].concat([['newmoon','New Moon',0,35,'All shadow, a gold rim and a faint glow.'],['waxcres','Waxing Crescent',0.18,20,'The first sliver of light.'],['firstq','First Quarter',0.25,20,'Half lit, on the right.'],
+  ['waxgib','Waxing Gibbous',0.38,25,'Almost full, growing.'],['fullmoon','Full Moon',0.5,35,'Fully lit, every crater showing.'],['wangib','Waning Gibbous',0.62,25,'Just past full, shrinking.'],
+  ['lastq','Last Quarter',0.75,20,'Half lit, on the left.'],['wancres','Waning Crescent',0.82,20,'The last sliver before the new moon.']]
+  .map(([id,name,p,price,desc])=>({id,name,desc,price,set:'Lunar Phases',draw:(x,y,k)=>moonPhase(x,y,k*0.5,p)})));
+const headOwned=id=>id=='classic'||store.get('head.'+id,0)==1;
+const equippedHead=()=>{const h=HEADS[store.get('headEq',0)];return h&&headOwned(h.id)?h.id:'classic'};
+const headIsNew=id=>store.get('headNew.'+id,0)==1&&headOwned(id);
+const anyNewHead=()=>HEADS.some(h=>headIsNew(h.id));
 const trailOwned=id=>id=='classic'||store.get('trail.'+id,0)==1;
 const equippedTrail=()=>{const id=TRAILS[store.get('trailEq',0)]?TRAILS[store.get('trailEq',0)].id:'classic';return trailOwned(id)?id:'classic'};
 // a soft pale star (the theme's light tint) with a dark edge, so it reads apart from the rings in any theme
@@ -751,9 +798,11 @@ function drawTrail(x,y,tx,ty,k,id){
       g.globalAlpha=(i?0.67:1)*(0.85+0.15*Math.sin(tm*4+i*1.7));
       g.beginPath();g.moveTo(x,y);g.lineTo(x+(tx*len+ox*1.6)*sh,y+(ty*len+oy*1.6)*sh);g.stroke()}g.globalAlpha=1}
   g.lineCap='butt'}
-function drawCometAt(x,y,tx,ty,k,id){drawTrail(x,y,tx,ty,k,id);
-  g.fillStyle=CREAM;g.beginPath();g.arc(x,y,k*0.5,0,7);g.fill();
-  g.strokeStyle=GOLD;g.lineWidth=1.4;g.stroke();g.fillStyle=GOLD;g.beginPath();g.arc(x,y,k*0.2,0,7);g.fill()}
+function drawCometAt(x,y,tx,ty,k,id,hid){drawTrail(x,y,tx,ty,k,id);
+  const h=HEADS.find(h=>h.id==(hid||equippedHead()))||HEADS[0];h.draw(x,y,k,setting('trailAnim')?performance.now()/1000:0.7)}
+// small shop / Comet-screen previews: data-t = a trail (shown with the plain head), data-h = a comet head
+function drawPv(c){const saved=g;g=c.getContext('2d');g.setTransform(3,0,0,3,0,0);g.fillStyle=NAVY;g.fillRect(0,0,64,40);
+  if(c.dataset.h)drawCometAt(42,20,-1,0,14,'classic',c.dataset.h);else drawCometAt(48,13,-0.85,0.53,9,c.dataset.t,'classic');g=saved}
 
 function roman(n){let o='';for(const [v,sy] of [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']])while(n>=v){o+=sy;n-=v}return o}
 
@@ -815,10 +864,10 @@ dbg.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if
   else if(a=='autosolve'){load(level);autoSolve()}
   else if(a=='unlock'){unlocked=LEVELS.length-1;store.set('unlocked',unlocked);draw();showToast('All charts unlocked')}
   else if(a=='givehint'){resetAids(level);draw();showToast('Hint and undos refilled')}
-  else if(a=='unowntrails'){TRAILS.forEach(t=>{store.set('trail.'+t.id,0);store.set('trailNew.'+t.id,0)});store.set('trailEq',0);draw();showToast('All trails removed. Classic equipped.')}
+  else if(a=='unowntrails'){TRAILS.forEach(t=>{store.set('trail.'+t.id,0);store.set('trailNew.'+t.id,0)});store.set('trailEq',0);HEADS.forEach(h=>{store.set('head.'+h.id,0);store.set('headNew.'+h.id,0)});store.set('headEq',0);draw();showToast('All trails and comets removed. Classic equipped.')}
   else if(a=='infcoins'){LS.set('orbitals.infCoins',infCoins()?'0':'1');coinPop=performance.now();draw();showToast(infCoins()?'Unlimited coins on':'Unlimited coins off')}
   else if(a=='unpremium'){LS.set('orbitals.premiumUndo','0');draw();showToast('Unlimited undos removed')}
-  else if(a=='reset'){unlocked=0;store.set('unlocked',0);LEVELS.forEach((L,i)=>{resetAids(i);store.set('solved'+i,0)});store.set('totalMoves',0);store.set('coins',0);LEVELS.forEach((L,i)=>{store.set('perfect'+i,0);store.set('steady'+i,0);store.set('nohint'+i,0)});store.set('totalPushes',0);store.set('trailEq',0);TRAILS.forEach(t=>{store.set('trail.'+t.id,0);store.set('trailNew.'+t.id,0)});ACHIEVEMENTS.forEach(a=>{store.set('ach.'+a.id,0);store.set('ach.'+a.id+'.claimed',0);store.set('ach.'+a.id+'.seen',0)});load(0);showToast('Progress reset')}});
+  else if(a=='reset'){unlocked=0;store.set('unlocked',0);LEVELS.forEach((L,i)=>{resetAids(i);store.set('solved'+i,0)});store.set('totalMoves',0);store.set('coins',0);LEVELS.forEach((L,i)=>{store.set('perfect'+i,0);store.set('steady'+i,0);store.set('nohint'+i,0)});store.set('totalPushes',0);store.set('trailEq',0);TRAILS.forEach(t=>{store.set('trail.'+t.id,0);store.set('trailNew.'+t.id,0)});store.set('headEq',0);HEADS.forEach(h=>{store.set('head.'+h.id,0);store.set('headNew.'+h.id,0)});ACHIEVEMENTS.forEach(a=>{store.set('ach.'+a.id,0);store.set('ach.'+a.id+'.claimed',0);store.set('ach.'+a.id+'.seen',0)});load(0);showToast('Progress reset')}});
 
 // ---- updates (called by the app)
 const upd=document.getElementById('upd');
@@ -1080,10 +1129,20 @@ function renderTrails(){
     const k=9;drawCometAt(48,13,-0.85,0.53,k,c.dataset.t);g=saved});
   el.querySelectorAll('.tb').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,t=TRAILS[i];if(trailOwned(t.id)||coins()<t.price)return;
     addCoins(-t.price);store.set('trail.'+t.id,1);store.set('trailNew.'+t.id,1);coinPop=performance.now();renderShop();draw();showToast(t.name+' bought',2000)});
+  renderHeads();
+}
+function renderHeads(){
+  const eq=equippedHead(),el=document.getElementById('headList');
+  el.innerHTML=HEADS.map((h,i)=>{if(h.id=='classic')return '';const own=headOwned(h.id),on=eq==h.id;
+    return '<div class="it"><canvas class="pv" data-h="'+h.id+'" width="192" height="120"></canvas><div style="flex:1"><div class="t">'+h.name+'</div><div class="d">'+(h.set?h.set+' · ':'')+h.desc+(!own&&coins()<h.price?'<br><i>Not enough coins</i>':'')+'</div></div>'+
+      (own?'<button class="eq" disabled>'+(on?'Equipped':'Owned')+'</button>'
+          :'<button class="buy hb" data-i="'+i+'"'+(coins()>=h.price?'':' disabled')+'><span class="coin"></span>'+h.price+'</button>')+'</div>'}).join('');
+  el.querySelectorAll('canvas.pv').forEach(drawPv);
+  el.querySelectorAll('.hb').forEach(b=>b.onclick=()=>{const h=HEADS[+b.dataset.i];if(headOwned(h.id)||coins()<h.price)return;
+    addCoins(-h.price);store.set('head.'+h.id,1);store.set('headNew.'+h.id,1);coinPop=performance.now();renderShop();draw();showToast(h.name+' bought',2000)});
 }
 function drawTrailPreviews(){
-  document.querySelectorAll('#trailList canvas.pv').forEach(c=>{const saved=g;g=c.getContext('2d');g.setTransform(3,0,0,3,0,0);g.fillStyle=NAVY;g.fillRect(0,0,64,40);
-    drawCometAt(48,13,-0.85,0.53,9,c.dataset.t);g=saved})}
+  document.querySelectorAll('#trailList canvas.pv,#headList canvas.pv').forEach(drawPv)}
 // Idle trail animation: redraw ~20 times a second, only while the page is visible and nothing else is
 // animating. With a pop-up open the board is paused; the shop animates just its previews.
 const popupOpen=()=>['tut','dbg','lb','ach','shop','ad','custom','settings','stages'].some(id=>getComputedStyle(document.getElementById(id)).display!='none');
@@ -1128,24 +1187,24 @@ function drawTutPic(kind){
   const track=(y,x0,x1)=>{g.strokeStyle=GOLD;g.lineWidth=1;g.beginPath();g.moveTo(x0,y);g.lineTo(x1,y);g.stroke();
     g.strokeStyle=DIM;g.setLineDash([3,4]);for(let x=x0+22;x<x1;x+=44){g.beginPath();g.moveTo(x,y-18);g.lineTo(x,y+18);g.stroke()}g.setLineDash([])};
   const cell=i=>20+i*44;
-  if(kind=='intro'){track(mid,0,w);drawCometAt(cell(1),mid,-1,0,k,'classic');drawMoon(cell(3),mid,k,false);drawTarget(cell(5),mid,k);arrow(cell(3)+20,mid-22,cell(5)-16,mid-22)}
+  if(kind=='intro'){track(mid,0,w);drawCometAt(cell(1),mid,-1,0,k,'classic','classic');drawMoon(cell(3),mid,k,false);drawTarget(cell(5),mid,k);arrow(cell(3)+20,mid-22,cell(5)-16,mid-22)}
   else if(kind=='rings'){cx=60;cy=mid;sunR=22;drawSun();g.strokeStyle=GOLD;g.lineWidth=1;for(const r of [40,62,84]){g.beginPath();g.arc(cx,cy,r,-0.9,0.9);g.stroke()}
     g.strokeStyle=DIM;g.setLineDash([3,4]);for(const a of [-0.6,-0.2,0.2,0.6]){g.beginPath();g.moveTo(cx+30*Math.cos(a),cy+30*Math.sin(a));g.lineTo(cx+96*Math.cos(a),cy+96*Math.sin(a));g.stroke()}g.setLineDash([]);
-    drawCometAt(cx+62,cy,-1,0,11,'classic');g.fillStyle=CREAM;g.font='12px Georgia,serif';g.textAlign='left';g.fillText('ring',175,44);g.fillText('sector',175,84);
+    drawCometAt(cx+62,cy,-1,0,11,'classic','classic');g.fillStyle=CREAM;g.font='12px Georgia,serif';g.textAlign='left';g.fillText('ring',175,44);g.fillText('sector',175,84);
     g.strokeStyle=DIM;g.lineWidth=1;g.beginPath();g.moveTo(170,40);g.lineTo(cx+84*Math.cos(-0.35)+4,cy+84*Math.sin(-0.35));g.moveTo(170,80);g.lineTo(cx+74*Math.cos(0.4),cy+74*Math.sin(0.4));g.stroke()}
   else if(kind=='move'){const x=w/2;g.strokeStyle=GOLD;g.lineWidth=1;g.beginPath();g.moveTo(30,mid);g.lineTo(w-30,mid);g.stroke();
-    drawCometAt(x,mid,-0.7,0.7,k,'classic');arrow(x+18,mid,x+62,mid);arrow(x-18,mid,x-62,mid);arrow(x,mid-18,x,mid-46);arrow(x,mid+18,x,mid+46);
+    drawCometAt(x,mid,-0.7,0.7,k,'classic','classic');arrow(x+18,mid,x+62,mid);arrow(x-18,mid,x-62,mid);arrow(x,mid-18,x,mid-46);arrow(x,mid+18,x,mid+46);
     g.fillStyle=CREAM;g.font='11px Georgia,serif';g.textAlign='center';g.fillText('clockwise',x+96,mid+4);g.fillText('counter',x-96,mid-2);g.fillText('clockwise',x-96,mid+11);g.fillText('outward',x+34,mid-38);g.fillText('inward',x+30,mid+46)}
-  else if(kind=='push'){track(mid,0,w);drawCometAt(cell(2),mid,-1,0,k,'classic');drawMoon(cell(3),mid,k,false);arrow(cell(3)+18,mid,cell(4)-4,mid);
+  else if(kind=='push'){track(mid,0,w);drawCometAt(cell(2),mid,-1,0,k,'classic','classic');drawMoon(cell(3),mid,k,false);arrow(cell(3)+18,mid,cell(4)-4,mid);
     g.globalAlpha=0.35;drawMoon(cell(4),mid,k,false);g.globalAlpha=1}
   else if(kind=='nopull'){track(36,0,w);track(88,0,w);
-    drawMoon(cell(1),36,k,false);drawCometAt(cell(2),36,0.6,0.8,k,'classic');arrow(cell(2)+18,26,cell(3)+4,26,DIM);cross(cell(1),14);
-    drawCometAt(cell(3),88,-1,0,k,'classic');drawMoon(cell(4),88,k,false);drawMoon(cell(5),88,k,false);cross(cell(4)+22,70)}
-  else if(kind=='asteroid'){track(mid,0,w);drawCometAt(cell(1),mid,-1,0,k,'classic');drawMoon(cell(2),mid,k,false);drawAsteroid(cell(3),mid,k,7);cross(cell(2)+22,mid-24);
+    drawMoon(cell(1),36,k,false);drawCometAt(cell(2),36,0.6,0.8,k,'classic','classic');arrow(cell(2)+18,26,cell(3)+4,26,DIM);cross(cell(1),14);
+    drawCometAt(cell(3),88,-1,0,k,'classic','classic');drawMoon(cell(4),88,k,false);drawMoon(cell(5),88,k,false);cross(cell(4)+22,70)}
+  else if(kind=='asteroid'){track(mid,0,w);drawCometAt(cell(1),mid,-1,0,k,'classic','classic');drawMoon(cell(2),mid,k,false);drawAsteroid(cell(3),mid,k,7);cross(cell(2)+22,mid-24);
     drawAsteroid(cell(5),mid,k,3)}
   else if(kind=='aids'){const lab=['Undo','Hint','Restart'];g.font='15px Georgia,serif';g.textAlign='center';
     lab.forEach((l,i)=>{const x=18+i*88;g.strokeStyle=GOLD;g.lineWidth=1.2;rrect(x,mid-20,76,40,6);g.stroke();g.fillStyle=GOLD;g.fillText(l,x+38,mid+5);if(i<2){drawCountBadge(x+76,mid-20,i?1:3);g.font='15px Georgia,serif';g.textAlign='center'}})}
-  else if(kind=='win'){track(mid,0,w);drawMoon(cell(2),mid,k,true);drawMoon(cell(4),mid,k,true);drawCometAt(cell(5),mid,1,0,k,'classic');
+  else if(kind=='win'){track(mid,0,w);drawMoon(cell(2),mid,k,true);drawMoon(cell(4),mid,k,true);drawCometAt(cell(5),mid,1,0,k,'classic','classic');
     g.fillStyle=GOLD;g.font='16px Georgia,serif';g.textAlign='center';g.fillText('Tabula completa ✦',w/2,22)}
   g=saved;[cx,cy,sunR]=sv}
 // ---- Menu and Stages (replace the old Prev / Next buttons)
@@ -1161,9 +1220,15 @@ function renderCustom(){
       (own?'<button class="eq" data-i="'+i+'"'+(on?' disabled':'')+'>'+(on?'✓':'Equip')+'</button>':'<button class="eq shopgo">Shop</button>')+'</div>'}).join('');
   el.querySelectorAll('.eq[data-i]').forEach(b=>b.onclick=()=>{store.set('trailEq',+b.dataset.i);store.set('trailNew.'+TRAILS[+b.dataset.i].id,0);draw();renderCustom();showToast(TRAILS[+b.dataset.i].name+' equipped',1800)});
   el.querySelectorAll('.shopgo').forEach(b=>b.onclick=()=>{customEl.style.display='none';openShop();setTimeout(()=>document.getElementById('trailList').scrollIntoView({block:'start'}),30)});
+  const eh=equippedHead(),hl=document.getElementById('customHeads');
+  hl.innerHTML=HEADS.map((h,i)=>{const own=headOwned(h.id),on=eh==h.id;
+    return '<div class="it'+(on?' on':'')+'"><canvas class="pv" data-h="'+h.id+'" width="192" height="120"></canvas><div style="flex:1"><div class="t">'+h.name+(headIsNew(h.id)?' <b class="newdot"></b>':'')+'</div><div class="d">'+(own?(on?'Equipped':'Owned'):'In the shop · '+h.price+' coins')+'</div></div>'+
+      (own?'<button class="eq" data-h="'+i+'"'+(on?' disabled':'')+'>'+(on?'✓':'Equip')+'</button>':'<button class="eq shopgoh">Shop</button>')+'</div>'}).join('');
+  hl.querySelectorAll('.eq[data-h]').forEach(b=>b.onclick=()=>{const i=+b.dataset.h;store.set('headEq',i);store.set('headNew.'+HEADS[i].id,0);draw();renderCustom();showToast(HEADS[i].name+' equipped',1800)});
+  hl.querySelectorAll('.shopgoh').forEach(b=>b.onclick=()=>{customEl.style.display='none';openShop();setTimeout(()=>document.getElementById('headList').scrollIntoView({block:'start'}),30)});
   drawCustomPreviews()}
 function drawCustomPreviews(){
-  document.querySelectorAll('#customTrails canvas.pv').forEach(c=>{const saved=g;g=c.getContext('2d');g.setTransform(3,0,0,3,0,0);g.fillStyle=NAVY;g.fillRect(0,0,64,40);drawCometAt(48,13,-0.85,0.53,9,c.dataset.t);g=saved});
+  document.querySelectorAll('#customTrails canvas.pv,#customHeads canvas.pv').forEach(drawPv);
   const c=document.getElementById('customPv'),saved=g;g=c.getContext('2d');g.setTransform(3,0,0,3,0,0);
   {const lg=g.createLinearGradient(0,0,0,110);lg.addColorStop(0,T.bgTop);lg.addColorStop(1,T.bg);g.fillStyle=lg;g.fillRect(0,0,300,110)}
   // particles streaming past, in the current galaxy's colours: the comet looks like it's flying
