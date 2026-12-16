@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="13">
+<meta name="content-version" content="14">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -65,10 +65,77 @@ const LEVELS = [
   {name:"Octava",  rings:["##..$....o", ".$.o#@#...", "$##...#...", "......o.##"]},
   {name:"Nona",    rings:["o@..#..$..", ".#.$....o#", "#..$..##.#", "..#.#..o.."]},
   {name:"Decima",  rings:["...#..#@.o", "..$$..##$.", "..o..#....", "..#...o###"]},
+  // Galaxy III
+  {name:"Aquila", rings:["...$@###.o", ".#..#...#$", "o.$o#....."]}, // 45 moves
+  {name:"Lyra", rings:["##@..####.", ".#...$.$.$", "o......o.o"]}, // 49 moves
+  {name:"Draco", rings:["o.o....#..", "##..#o$$$.", "..........", ".@###.#.#."]}, // 55 moves
+  {name:"Hydra", rings:["#..#..#...", "$.#.o$...$", ".oo...###.", "...#.#@..."]}, // 58 moves
+  {name:"Orion", rings:["###.$@o#.#", ".$...#.#.$", ".........#", "....#..o.o"]}, // 64 moves
+  // Galaxy IV
+  {name:"Cygnus", rings:["....o#o...", ".......o.#", "...$.#.$.$", "@..####.##"]}, // 50 moves
+  {name:"Lepus", rings:["....#.+#..", "$......#.$", "##.#$.o...", "###....o.."]}, // 55 moves
+  {name:"Corvus", rings:[".##@.##o.#..", ".#.#.o#..#..", "$$.##$......", "......o....."]}, // 57 moves
+  {name:"Crater", rings:["#.#..#@..##.", ".$....##.$.$", "...#...#....", "o..o...##..o"]}, // 63 moves
+  {name:"Ara", rings:[".o.....o#...", ".......#.o..", ".$.$.$.##...", "####.##@...#"]}, // 71 moves
+  // Galaxy V
+  {name:"Pavo", rings:["#.#..#......", "o.+#.####.##", "..#.$.$.$...", "......o....."]}, // 55 moves
+  {name:"Grus", rings:[".####.#@....", ".#.#..#....o", "$$.....$o...", ".#..#.#...o."]}, // 58 moves
+  {name:"Indus", rings:[".#...#o.#.#.", ".........#o.", ".$.#.....$.$", "###o..#..@#."]}, // 65 moves
+  {name:"Tucana", rings:[".........###", "....o.o$#.#.", "..o..$.$..#@", "..#.###....#"]}, // 72 moves
+  {name:"Musca", rings:[".#....##..o.", ".#..$.#@....", "$...$.#o....", "#.#...#.o.##"]}, // 79 moves
+  // Galaxy VI
+  {name:"Volans", rings:["o#......#.", "o.....o...", ".###.#....", "...$.$.$.#", "...@##.###"]}, // 57 moves
+  {name:"Norma", rings:["##.#..#..#", "#.$..$$...", ".......##.", "...o..#oo.", "...###@..."]}, // 65 moves
+  {name:"Pyxis", rings:[".o.......#", "##o..#..##", "#.o.......", "#.$.$.$...", "@.##.##..."]}, // 72 moves
+  {name:"Fornax", rings:["#....#...#", "o.##$o....", ".....#..o#", "....@$.#.$", "#...#.#.#."]}, // 79 moves
+  {name:"Caelum", rings:["....#.o#..", "....#.o.$.", "...#@$.$..", "...#.#.###", "#...o.##.."]}, // 88 moves
+  // Galaxy VII
+  {name:"Dorado", rings:["..o....#.#.#", "..#....o....", "..$.$.$.#...", ".###.#.#...#", "..#.#...#.+."]}, // 65 moves
+  {name:"Mensa", rings:["##..#.o#o..#", "o...$.$...$.", "#.#...$##..#", "##...#@..o#."]}, // 73 moves
+  {name:"Octans", rings:["..#...o#o...", "..#$##....o.", "......$.#.#.", ".....$#.#..#", "#....@#..#.#"]}, // 81 moves
+  {name:"Pictor", rings:["....#@#...o.", "#....$$.##..", "...##.$.##..", "...#...##.o.", "..#......#o."]}, // 87 moves
+  {name:"Sagitta", rings:[".o..##...#o$", "$....##.$$..", "..###.#o.#.#", "..#@..o..##."]}, // 98 moves
+  // Galaxy VIII
+  {name:"Scutum", rings:[".#...#.....#", "..$..@#ooo$$", "..$..####...", "##..##.#..#o"]}, // 73 moves
+  {name:"Vela", rings:["#.#..#.##o..", "#..#.##.$.$.", "#..$...o....", "....##$o##.#", "#..o@#..#..."]}, // 80 moves
+  {name:"Carina", rings:["....o.oo#.o.", "..###.##.$.#", "$.#..#.$..$.", ".##.#@.#...#"]}, // 89 moves
+  {name:"Puppis", rings:["##o..##.####", "..$.##...#.$", "$.$......#.@", "#..#....o..#", "##.#o....o.."]}, // 96 moves
+  {name:"Antlia", rings:[".@##...##...", "#$$.$..#o.##", "$.....##..o.", "o#.##..#..o."]}, // 106 moves
+  // Galaxy IX
+  {name:"Columba", rings:["##.###o#o.###.", "....@$$.......", ".$###$....o##.", "...#........o#"]}, // 81 moves
+  {name:"Lupus", rings:["##.#....#...o#", ".$..$$..o..oo#", ".#$#.@#.##....", ".....###..#.#."]}, // 89 moves
+  {name:"Cetus", rings:["#.#oo##.#.o..#", "##......#...$.", "..$...#..##$..", ".##.......$+##"]}, // 97 moves
+  {name:"Aries", rings:["##.@#..###..", ".#o##...#.#.", ".#.#o#....$$", ".....#..$#$.", "...oo#.#...."]}, // 107 moves
+  {name:"Taurus", rings:["...o.###...#..", "..##...$.$#.#.", "..#.#$.#...$o.", ".###@...##.oo."]}, // 117 moves
+  // Galaxy X
+  {name:"Gemini", rings:["...##@.o.o....", "#....###.##.#.", "....oo..$.....", ".#..#$#$.#$##.", ".#.##.......##"]}, // 87 moves
+  {name:"Cancer", rings:[".#..###..##.#.", "..o..o..#.$...", "#o...o#.$..$$#", "..##..#..##@.."]}, // 96 moves
+  {name:"Leo", rings:["#..#.#....o.##", "#o...o...####@", "$.$..#$.#...$.", "#.##.....o...#"]}, // 107 moves
+  {name:"Virgo", rings:["...#......##..", "o$.$o$.#..#o##", ".##@.##..o....", "...$#..#.#....", "#...###....##."]}, // 119 moves
+  {name:"Libra", rings:[".#..o..#...#..", "##.o.o.@####..", "....#.$$#..###", "...##....$.$.#", "......#.##...o"]}, // 131 moves
 ];
+// Shortest solution of each chart from its start (0 cw, 1 ccw, 2 out, 3 in). Lets Hint
+// answer fast on big charts: it only has to find its way back onto this route.
+const SOLUTIONS = ["2111311211111", "311131120020300000003000121213", "311123000221113111100002000303102002000", "30021311111220003211133000002000020000300011131112", "200000020030000011111220313000302120030000131212120", "00331111211211113200003003000020", "11111113311221111331200200033002200000133000", "21131111000022111313000302233000001200000112200000", "02200111211111131300013000122311112111211100030300000", "0000021112111211331111311230002200200030003200030021200", "110221111113112000003312020033112211131120000", "0022003111312021111131111131202111311111113120211", "1133312021111330212111112133130001112110211111112133130", "0000003003000300211113120211113111111312121121130311111211", "0220020033000300121200200311111131202111330000200331202111312021", "00330021112133031111022000203130000020000020331300", "1222130000330230021131200000002032020031103300213122021", "020200000020320000001111311133021211111213211113111112133", "002200003000302202111113113000003022021111311111300000003022021", "00030030021113112203130000203002111113112203130003000000221111132111213", "1121112113000002032000030000000302120000011300000000203", "0222130000203000000000030302120000000003312021111111121311", "11311131111112111112130311111102111111131112111111213031213112021", "000003002111112131300000020020031111111121313000030000231122002003111111", "0000200030300210221311111111000000330020211111113112203000003302021111111312330", "111333000022111213313000000022111112133311102211111112133", "00000030033302021131202111111000330020033122021111113311113122021", "033000020020303111111200002030311002200303200003002213031111100030311111", "1111331122000203031121303111112211121313330002211121303111312120121111213031213", "2211131313111200002030220033003312020000200331111100002022003300320000203021200133311111", "00330330022111112130311111102111111131112111130312211113122130311", "0003311131200000000030202213031111112132211133111111113122311121121303111", "111131313111121111112133031111211131112202203111213031213031111112132111112130311", "211113111111211111312000023002122113030311112111312200033000022203303111113111002202111", "00003330200300231120300200311112001111112203130000300210221331111312202103300000300211113012111312", "1110221311111330212000311110000200203033112103002121110311110020000311111", "11330000000330022111111112113302120300000221303302000331202111031121111211300000", "03002003322113303000000000111111111212203032113030000000011112211131300000011111121202033", "121111113112130000000200300000331202000020003003020033120200030230220033000203200020033122020111", "1111220000003030021211111112113302120003000000331202111111121133021203330000202003112111112130330000202111", "111111111112131111111111131200000022031300000022130300302203000000000002001322000", "12111113111311113112000000020320030000000000020002003211330000000000200002000032113300000", "1111113111111311002000000200000030013312311200302020000203031000202000330312200000032203322000000", "12221133121110000221111311330200020000020311111131122000000011133312111112030002000111211313000030221200033", "003311311111221211300200331202113111133021200000300300020022130300302120000200331200330002000030212000003300012211021", "000000221111111111121332003311111112222003211130311111111213320033111110221111110022113", "000030000300200300000003021200111211113130000003020000200300220313000000021131111111200203130000", "21121111132113131120030002211320003311110000220000030000030002211320000030000000030003000112212001111313011", "03300000220000033002131221200200311111131112200321133001133111121113122120020031111110000003031110003002103002222003031", "11111211221111311110000200000000033300212130311131222303002221113112111131111313111222000330020002003111111331131122221100000330331"];
 // Temporary: set to false to hide the debug menu before a real release.
 const DEBUG=true;
-const NAVY="#101b33", GOLD="#d9b56a", CREAM="#efe3c2", DIM="rgba(217,181,106,0.4)", SHADE="#c9b48a";
+// Galaxy looks. Galaxies cycle through these in order (Galaxy X starts again at the first).
+const THEMES=[
+ {name:"Antique Chart", bg:"#101b33",bgTop:"#14213d",line:"#d9b56a",light:"#efe3c2",dim:"rgba(217,181,106,0.4)",shade:"#c9b48a",neb:["rgba(217,181,106,0.07)","rgba(120,90,160,0.10)","rgba(217,181,106,0.06)"],particle:"cross",pcolor:"#efe3c2",drift:[1,0.35],shoot:"239,227,194"},
+ {name:"Crimson Nebula",bg:"#1e0c14",bgTop:"#2c0f1a",line:"#e39a7a",light:"#f6dccb",dim:"rgba(227,154,122,0.4)",shade:"#d8a58e",neb:["rgba(220,60,70,0.16)","rgba(255,140,80,0.10)","rgba(150,30,60,0.14)"],particle:"ember",pcolor:"#ffb27a",drift:[0.25,-1.2],shoot:"255,190,140"},
+ {name:"Emerald Veil",  bg:"#071a17",bgTop:"#0b2520",line:"#8fd4a8",light:"#e2f4e4",dim:"rgba(143,212,168,0.4)",shade:"#b3d6bd",neb:["rgba(60,200,140,0.10)","rgba(20,120,110,0.14)","rgba(180,230,120,0.06)"],particle:"ember",pcolor:"#d6ff9a",drift:[0.5,0.2],shoot:"214,255,154"},
+ {name:"Frost Halo",    bg:"#0e1823",bgTop:"#1a2a3a",line:"#cfe3f2",light:"#f4fbff",dim:"rgba(207,227,242,0.38)",shade:"#bccfdd",neb:["rgba(160,210,255,0.10)","rgba(220,240,255,0.07)","rgba(90,140,200,0.10)"],particle:"shard",pcolor:"#e8f6ff",drift:[0.15,1.1],shoot:"232,246,255"},
+ {name:"Violet Abyss",  bg:"#140b24",bgTop:"#1e1036",line:"#c7a2f0",light:"#efe2ff",dim:"rgba(199,162,240,0.4)",shade:"#c3abde",neb:["rgba(170,80,255,0.14)","rgba(255,80,200,0.09)","rgba(80,60,200,0.12)"],particle:"ring",pcolor:"#e3c8ff",drift:[-0.3,-0.6],shoot:"240,200,255"},
+ {name:"Solar Forge",   bg:"#150d07",bgTop:"#24140a",line:"#f2a24a",light:"#ffe6c2",dim:"rgba(242,162,74,0.4)",shade:"#e2b27a",neb:["rgba(255,120,20,0.14)","rgba(255,200,80,0.08)","rgba(180,60,10,0.12)"],particle:"streak",pcolor:"#ffc070",drift:[1.4,0.9],shoot:"255,220,150"},
+ {name:"Rose Dawn",     bg:"#2a1424",bgTop:"#3a1c30",line:"#f3b8b0",light:"#fff0ea",dim:"rgba(243,184,176,0.4)",shade:"#e8c3ba",neb:["rgba(255,170,180,0.12)","rgba(255,210,170,0.10)","rgba(200,110,170,0.10)"],particle:"petal",pcolor:"#ffc9d2",drift:[0.6,0.7],shoot:"255,225,220"},
+ {name:"Cyan Pulsar",   bg:"#040d16",bgTop:"#071828",line:"#5fe0f0",light:"#dcfbff",dim:"rgba(95,224,240,0.38)",shade:"#9fd8e0",neb:["rgba(40,220,255,0.10)","rgba(40,90,255,0.12)","rgba(120,255,230,0.06)"],particle:"streak",pcolor:"#9ff3ff",drift:[0,-2.2],shoot:"180,250,255"},
+ {name:"Aurora Reach",  bg:"#06141c",bgTop:"#0a1f2a",line:"#9ef0c8",light:"#e6fff4",dim:"rgba(158,240,200,0.38)",shade:"#b4dccb",neb:["rgba(60,255,170,0.06)","rgba(80,140,255,0.08)","rgba(170,90,255,0.06)"],aurora:["rgba(80,255,170,0.22)","rgba(90,190,255,0.16)","rgba(180,110,255,0.14)"],particle:"cross",pcolor:"#d8fff0",drift:[0.4,0.15],shoot:"220,255,240"},
+];
+let T=THEMES[0], NAVY, GOLD, CREAM, DIM, SHADE;
+function applyTheme(gal){T=THEMES[gal%THEMES.length];NAVY=T.bg;GOLD=T.line;CREAM=T.light;DIM=T.dim;SHADE=T.shade;
+  document.body.style.background=NAVY;
+  const r=document.documentElement.style;r.setProperty('--line',GOLD);r.setProperty('--bg',NAVY);r.setProperty('--light',CREAM)}
+applyTheme(0);
 const cv=document.getElementById('c'), g=cv.getContext('2d');
 let W=0,H=0,DPR=1;
 let level=0,R,S,wall,target,moon,pr,ps,moves,pushes,won,lastDir=0,undo=[];
@@ -81,7 +148,7 @@ const rnd=seed=>()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
 const stars=[];{const r=rnd(7);for(let i=0;i<90;i++)stars.push([r(),r(),0.2+r()*0.6])}
 
 function load(i){
-  level=i; const L=LEVELS[i].rings; R=L.length; S=L[0].length;
+  level=i; applyTheme(Math.floor(i/PER_GALAXY)); const L=LEVELS[i].rings; R=L.length; S=L[0].length;
   const mk=()=>Array.from({length:R+1},()=>Array(S).fill(false));
   wall=mk();target=mk();moon=mk();
   for(let r=1;r<=R;r++)for(let s=0;s<S;s++){const ch=L[r-1][s];
@@ -108,27 +175,42 @@ function tryMove(d){
   checkWin(); tick();
 }
 // ---- solver: breadth-first search for the shortest solution from the current position
-function solve(limit){
+function solve(limit,useRoute){
   const N=R*S, idx=(r,s)=>(r-1)*S+s;
   const blocked=new Uint8Array(N), goal=[];
   for(let r=1;r<=R;r++)for(let s=0;s<S;s++){if(wall[r][s])blocked[idx(r,s)]=1;if(target[r][s])goal.push(idx(r,s))}
-  const goalKey=goal.sort((a,b)=>a-b).join(',');
   const nb=new Int16Array(N*4);
   for(let r=1;r<=R;r++)for(let s=0;s<S;s++)for(let d=0;d<4;d++){const [a,b]=stepCell(r,s,d);nb[idx(r,s)*4+d]=(a<1||a>R||blocked[idx(a,b)])?-1:idx(a,b)}
-  const m0=[];for(let r=1;r<=R;r++)for(let s=0;s<S;s++)if(moon[r][s])m0.push(idx(r,s));
-  const startM=m0.sort((a,b)=>a-b).join(','), start=idx(pr,ps)+'|'+startM;
-  if(startM==goalKey)return [];
-  const prev=new Map([[start,null]]); let q=[start];
-  while(q.length){const nq=[];
-    for(const k of q){const bar=k.indexOf('|'),p=+k.slice(0,bar),ms=k.slice(bar+1),mm=ms.split(',').map(Number),set=new Set(mm);
-      for(let d=0;d<4;d++){const n=nb[p*4+d];if(n<0)continue;let nm=ms;
-        if(set.has(n)){const n2=nb[n*4+d];if(n2<0||set.has(n2))continue;
-          nm=mm.map(x=>x==n?n2:x).sort((a,b)=>a-b).join(',')}
-        const key=n+'|'+nm; if(prev.has(key))continue;
-        prev.set(key,[k,d]);
-        if(nm==goalKey){const path=[];let c=key;while(prev.get(c)){const [pk,dd]=prev.get(c);path.push(dd);c=pk}return path.reverse()}
-        if(prev.size>limit)return undefined; nq.push(key)}}
-    q=nq}
+  const K=goal.length, B=128;
+  // state = player + sorted moons, packed as base-128 digits in one number
+  const pack=(p,m)=>{let k=0;for(let i=K-1;i>=0;i--)k=k*B+m[i];return k*B+p};
+  const goalM=goal.sort((a,b)=>a-b); let goalK=0;for(let i=K-1;i>=0;i--)goalK=goalK*B+goalM[i];
+  const m0=[];for(let r=1;r<=R;r++)for(let s=0;s<S;s++)if(moon[r][s])m0.push(idx(r,s));m0.sort((a,b)=>a-b);
+  const start=pack(idx(pr,ps),m0); if(Math.floor(start/B)==goalK)return [];
+  // states along the stored route from the chart's start → index of the next route move
+  let route=null;
+  if(useRoute&&SOLUTIONS[level]){route=new Map();const L=LEVELS[level].rings;let p0=-1;const ms=[];
+    for(let r=1;r<=R;r++)for(let s=0;s<S;s++){const ch=L[r-1][s];if(ch=='@'||ch=='+')p0=idx(r,s);if(ch=='$'||ch=='*')ms.push(idx(r,s))}
+    const sol=SOLUTIONS[level];
+    for(let j=0;j<=sol.length;j++){ms.sort((a,b)=>a-b);route.set(pack(p0,ms),j);if(j==sol.length)break;
+      const d=+sol[j],n=nb[p0*4+d],hi=ms.indexOf(n);if(hi>=0)ms[hi]=nb[n*4+d];p0=n}
+    if(route.has(start))return SOLUTIONS[level].slice(route.get(start)).split('').map(Number)}
+  const seen=new Map([[start,-1]]); const keys=[start], par=[-1], dir=[-1];
+  const m=new Array(K), mm=new Array(K);
+  for(let h=0;h<keys.length;h++){
+    let k=keys[h];const p=k%B;k=Math.floor(k/B);for(let i=0;i<K;i++){m[i]=k%B;k=Math.floor(k/B)}
+    for(let d=0;d<4;d++){const n=nb[p*4+d];if(n<0)continue;
+      let hit=-1;for(let i=0;i<K;i++)if(m[i]==n){hit=i;break}
+      let key;
+      if(hit>=0){const n2=nb[n*4+d];if(n2<0)continue;let bad=false;for(let i=0;i<K;i++)if(m[i]==n2){bad=true;break}if(bad)continue;
+        for(let i=0;i<K;i++)mm[i]=i==hit?n2:m[i];mm.sort((a,b)=>a-b);key=pack(n,mm)}
+      else key=pack(n,m);
+      if(seen.has(key))continue;
+      seen.set(key,keys.length);keys.push(key);par.push(h);dir.push(d);
+      const onRoute=route&&route.has(key);
+      if(onRoute||Math.floor(key/B)==goalK){const path=[];let c=keys.length-1;while(par[c]>=0){path.push(dir[c]);c=par[c]}path.reverse();
+        return onRoute?path.concat(SOLUTIONS[level].slice(route.get(key)).split('').map(Number)):path}
+      if(keys.length>limit)return undefined}}
   return null; // no solution from here
 }
 const DIRNAME=['clockwise','counter-clockwise','outward','inward'];
@@ -171,18 +253,18 @@ function closeAd(){if(adTimer){clearInterval(adTimer);adTimer=null}adEl.style.di
 function doHint(){
   if(won||solving)return;
   if(hintUsed(level)){adOffer('hint');return}
-  const path=solve(3000000);
+  const path=solve(1500000,true);
   if(path===undefined){showToast('Too many positions to search. Try Undo.');return}
   if(path===null){showToast('Stuck: no solution from here. Undo or Restart.',3500);return}
   if(!path.length)return;
   const d=path[0],[r,s]=stepCell(pr,ps,d);
   hint={r,s,d,t0:performance.now(),left:path.length};store.set('hint'+level,1);
-  showToast('Hint: move '+DIRNAME[d]+' · '+path.length+(path.length==1?' move':' moves')+' to solve',3000);
+  showToast('Hint: move '+DIRNAME[d],3000);
   (function pulse(){if(hint){draw();requestAnimationFrame(pulse)}})();
 }
 function stopSolve(){if(solving){clearTimeout(solving);solving=null}}
 function autoSolve(){
-  const path=solve(3000000); if(!path){showToast('No solution from here. Restart first.');return}
+  const path=solve(1500000,true); if(!path){showToast('No solution from here. Restart first.');return}
   cheated=true; let i=0; const stepF=()=>{if(i>=path.length||won){solving=null;return}tryMove(path[i++]);solving=setTimeout(stepF,170)};
   solving=setTimeout(stepF,150);
 }
@@ -326,7 +408,7 @@ function drawComet(r,s,k){const x=sx(r,s),y=sy(r,s),a=angle(s),rx=Math.cos(a),ry
   g.globalAlpha=1;g.lineCap='butt';
   g.fillStyle=CREAM;g.beginPath();g.arc(x,y,k*0.5,0,7);g.fill();
   g.strokeStyle=GOLD;g.lineWidth=1.4;g.stroke();g.fillStyle=GOLD;g.beginPath();g.arc(x,y,k*0.2,0,7);g.fill()}
-const roman=n=>['','I','II','III','IV','V','VI','VII','VIII','IX','X'][n]||String(n);
+function roman(n){let o='';for(const [v,sy] of [[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']])while(n>=v){o+=sy;n-=v}return o}
 
 // ---- input
 let down=null;
@@ -416,22 +498,33 @@ function drawBg(now){
   if(!W)return;
   const t=now/1000;
   bg.setTransform(DPR,0,0,DPR,0,0);
-  bg.fillStyle=NAVY;bg.fillRect(0,0,W,H);
+  {const lg=bg.createLinearGradient(0,0,0,H);lg.addColorStop(0,T.bgTop);lg.addColorStop(1,T.bg);bg.fillStyle=lg;bg.fillRect(0,0,W,H)}
+  if(T.aurora){for(let b=0;b<3;b++){bg.beginPath();const yb=H*(0.18+b*0.09);bg.moveTo(0,yb);
+    for(let x=0;x<=W;x+=10)bg.lineTo(x,yb+18*Math.sin(x/70+b*1.7+t*0.3)+10*Math.sin(x/31+b));
+    bg.lineTo(W,yb+90);bg.lineTo(0,yb+90);bg.closePath();const ag=bg.createLinearGradient(0,yb-20,0,yb+90);
+    ag.addColorStop(0,T.aurora[b]);ag.addColorStop(1,'rgba(0,0,0,0)');bg.fillStyle=ag;bg.fill()}}
   // faint drifting nebula glows
   for(const d of dust){
     const x=(d.x+0.04*Math.sin(t*0.05+d.ph))*W, y=(d.y+0.04*Math.cos(t*0.04+d.ph))*H, R0=d.rad*Math.max(W,H);
     const gr=bg.createRadialGradient(x,y,0,x,y,R0);
-    gr.addColorStop(0,d.hue==1?'rgba(120,90,160,0.10)':'rgba(217,181,106,0.07)');gr.addColorStop(1,'rgba(16,27,51,0)');
+    gr.addColorStop(0,T.neb[d.hue]);gr.addColorStop(1,'rgba(0,0,0,0)');
     bg.fillStyle=gr;bg.fillRect(0,0,W,H)}
   // keep stars off the golden double border: clip out the band it sits in
   bg.save();bg.beginPath();bg.rect(0,0,W,H);bg.rect(3,3,W-6,H-6);bg.rect(13,13,W-26,H-26);bg.clip('evenodd');
   // star layers drifting diagonally, twinkling
-  bg.strokeStyle=CREAM;bg.lineWidth=0.8;
+  bg.strokeStyle=bg.fillStyle=T.pcolor;bg.lineWidth=0.8;const [dx,dy]=T.drift,P=T.particle;
   for(const L of layers){const k=L.size;
     for(const st of L.st){
-      const x=((st.x+t*L.speed)%1)*W, y=((st.y+t*L.speed*0.35)%1)*H;
+      const x=(((st.x+t*L.speed*dx)%1)+1)%1*W, y=(((st.y+t*L.speed*dy)%1)+1)%1*H;
       bg.globalAlpha=st.a*(0.55+0.45*Math.sin(t*st.tws+st.tw));
-      bg.beginPath();bg.moveTo(x-k,y);bg.lineTo(x+k,y);bg.moveTo(x,y-k);bg.lineTo(x,y+k);bg.stroke()}}
+      bg.beginPath();
+      if(P=='cross'){bg.moveTo(x-k,y);bg.lineTo(x+k,y);bg.moveTo(x,y-k);bg.lineTo(x,y+k);bg.stroke()}
+      else if(P=='ember'){bg.shadowColor=T.pcolor;bg.shadowBlur=8;bg.arc(x,y,k*0.5,0,7);bg.fill();bg.shadowBlur=0}
+      else if(P=='shard'){const a=st.tw+t*0.3;bg.save();bg.translate(x,y);bg.rotate(a);bg.moveTo(0,-k*1.3);bg.lineTo(k*0.5,0);bg.lineTo(0,k*1.3);bg.lineTo(-k*0.5,0);bg.closePath();bg.stroke();bg.restore()}
+      else if(P=='ring'){bg.arc(x,y,k*0.9,0,7);bg.stroke()}
+      else if(P=='streak'){const L2=Math.hypot(dx,dy)||1;bg.lineWidth=1;bg.moveTo(x,y);bg.lineTo(x-dx/L2*k*5,y-dy/L2*k*5);bg.stroke();bg.lineWidth=0.8}
+      else if(P=='petal'){bg.save();bg.translate(x,y);bg.rotate(st.tw+t*0.5);bg.ellipse(0,0,k*0.9,k*0.4,0,0,7);bg.fill();bg.restore()}
+    }}
   // an occasional shooting star
   if(!shooting&&now>nextShoot){const r=Math.random;
     shooting={x:r()*W*0.8,y:r()*H*0.4,vx:(0.5+r()*0.4)*W,vy:(0.25+r()*0.2)*H,t0:now,dur:900}}
@@ -439,7 +532,7 @@ function drawBg(now){
     if(p>=1){shooting=null;nextShoot=now+6000+Math.random()*9000}
     else{const x=shooting.x+shooting.vx*p,y=shooting.y+shooting.vy*p,len=0.12;
       const gr=bg.createLinearGradient(x,y,x-shooting.vx*len,y-shooting.vy*len);
-      gr.addColorStop(0,'rgba(239,227,194,'+(1-p)+')');gr.addColorStop(1,'rgba(239,227,194,0)');
+      gr.addColorStop(0,'rgba('+T.shoot+','+(1-p)+')');gr.addColorStop(1,'rgba('+T.shoot+',0)');
       bg.globalAlpha=1;bg.strokeStyle=gr;bg.lineWidth=1.6;bg.beginPath();bg.moveTo(x,y);bg.lineTo(x-shooting.vx*len,y-shooting.vy*len);bg.stroke()}}
   bg.globalAlpha=1;bg.restore();
 }
