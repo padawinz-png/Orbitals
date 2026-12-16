@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="28">
+<meta name="content-version" content="29">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -723,7 +723,7 @@ document.getElementById('lbAdd').onclick=()=>{const inp=document.getElementById(
 const solvedCount=()=>{let n=0;for(let i=0;i<LEVELS.length;i++)if(store.get('solved'+i,0))n++;return n};
 const galaxiesDone=()=>{let n=0;for(let g=0;g*PER_GALAXY<LEVELS.length;g++){let all=true;for(let k=0;k<PER_GALAXY&&g*PER_GALAXY+k<LEVELS.length;k++)if(!store.get('solved'+(g*PER_GALAXY+k),0))all=false;if(all)n++}return n};
 const ACHIEVEMENTS=[
-  {id:'perfect10',icon:'✦',name:'Perfect Orbits',desc:'Solve 5 charts in the fewest moves possible.',goal:5,reward:20,
+  {id:'perfect10',icon:'✦',name:'Perfect Orbits',desc:'Every 5 charts solved in the fewest moves possible.',step:5,tiers:Math.floor(LEVELS.length/5),reward:20,
    progress:()=>{let n=0;for(let i=0;i<LEVELS.length;i++)if(store.get('perfect'+i,0))n++;return n}},
   {id:'charts',icon:'☉',name:'Cartographer',desc:'Every 10 charts you complete.',step:10,tiers:Math.floor(LEVELS.length/10),reward:5,progress:solvedCount},
   {id:'galaxies',icon:'✺',name:'Galaxy Voyager',desc:'Every 5 galaxies you complete.',step:5,tiers:Math.floor(Math.ceil(LEVELS.length/PER_GALAXY)/5),reward:25,progress:galaxiesDone},
@@ -731,19 +731,25 @@ const ACHIEVEMENTS=[
 const achEl=document.getElementById('ach');
 // one-time: ach.<id> 0 = in progress, 1 = reached (ready to claim), 2 = claimed
 // tiered:   ach.<id>.claimed = tiers claimed, ach.<id>.seen = tiers announced
+// Perfect Orbits used to be one-time (ach.perfect10 = 1 reached / 2 claimed). Carry that over as rank I.
+function migrateAch(){const old=store.get('ach.perfect10',0);if(!old)return;
+  store.set('ach.perfect10.claimed',Math.max(store.get('ach.perfect10.claimed',0),old==2?1:0));
+  store.set('ach.perfect10.seen',Math.max(store.get('ach.perfect10.seen',0),1));store.set('ach.perfect10',0)}
 const tiersReached=a=>Math.min(a.tiers,Math.floor(a.progress()/a.step));
 const toClaim=a=>a.step?tiersReached(a)-store.get('ach.'+a.id+'.claimed',0):(store.get('ach.'+a.id,0)==1?1:0);
 const isComplete=a=>a.step?tiersReached(a)>=a.tiers:store.get('ach.'+a.id,0)>=1;
 function checkAchievements(){
+  migrateAch();
   for(const a of ACHIEVEMENTS){
     if(a.step){const r=tiersReached(a),seen=store.get('ach.'+a.id+'.seen',0);
       if(r>seen){store.set('ach.'+a.id+'.seen',r);setTimeout(()=>showToast(a.name+' '+roman(r)+' reached. Claim '+a.reward+' coins!',3500),600)}
       continue}
     if(store.get('ach.'+a.id,0))continue;
     if(a.progress()>=a.goal){store.set('ach.'+a.id,1);setTimeout(()=>showToast('Achievement reached: '+a.name+'. Claim it!',3500),600)}}}
-const achToClaim=()=>ACHIEVEMENTS.some(a=>toClaim(a)>0);
+const achToClaim=()=>{migrateAch();return ACHIEVEMENTS.some(a=>toClaim(a)>0)};
 function openAch(){checkAchievements();renderAch();achEl.style.display='flex'}
 function renderAch(){
+  migrateAch();
   const me=players.find(p=>p.id==playerId).name;
   document.getElementById('achList').innerHTML=ACHIEVEMENTS.map(a=>{
     const pend=toClaim(a);let bar,foot,head='',done,title=a.name;
