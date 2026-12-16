@@ -27,7 +27,7 @@ Every term the game uses, with a one-line meaning.
 - **Galaxy**: a group of 5 stages. There are 10 galaxies, I to X, and 50 stages.
 - **Galaxy progress bar**: the five nodes under the title. A filled node is solved, and the ringed node is the current stage.
 - **Theme**: each galaxy's colours and particles.
-- **Theme names**: Antique Chart, Cobalt Tide, Lagoon, Verdant Veil, Moss Lantern, Amber Dusk, Ember Forge, Crimson Rift, Orchid Bloom, Violet Abyss.
+- **Theme names**: Antique Chart (Galaxy I, the original look), then Ink & Vellum, Astrolabe Dunes, Circuit Board, Origami, Art Deco, Blueprint, Synthwave, Chalkboard, Vinyl. Galaxies II–X each redraw the background, sun, rings, moons, asteroids and targets (`THEME_ART`).
 - **Test galaxy**: debug-only stages for trying new mechanics. They give no coins, unlocks or achievement progress.
 - **Test stages**:
   - Vortex: the ring turns on its own.
