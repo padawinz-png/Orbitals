@@ -82,6 +82,9 @@ Every term the game uses, with a one-line meaning.
   - Reset progress
   - Remove unlimited undos
   - Galaxy and stage jump
+- **Comet (bottom-left button)**: the comet customization screen. Equip trails you own here; unowned ones link to the shop.
+- **Stages (bottom-right button)**: the stage select, grouped by galaxy. Open, solved and perfect charts are marked, and locked ones are dimmed.
+- **Settings (gear icon, left)**: switch player, manage players, and turn the moving background, animated trail and move animation on or off.
 - **× close**: the button in the top-right corner of every pop-up.
 - **Update banner**: appears when a newer page version is available.
 - **Page version (v44…)**: the game's content version. It updates without reinstalling.
