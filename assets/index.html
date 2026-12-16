@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="134">
+<meta name="content-version" content="135">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -3654,8 +3654,8 @@ document.getElementById('gdGo').onclick=()=>{if(gdFly)return;gdFly=performance.n
 // k = position in the release queue. A real completion shows it once (shopSeen remembers how many were shown);
 // the debug preview always shows what the current galaxy brings.
 // ---- gift: once a day, five reels spin and each lands on a shard for one of your trails (not yet at max level)
-const GIFT_COOLDOWN=24*3600e3,GIFT_N=5;
-const giftReady=()=>Date.now()>=store.get('giftNext',0);
+const GIFT_COOLDOWN=0,GIFT_N=5; // no timer for now (was 24h)
+const giftReady=()=>GIFT_COOLDOWN<=0||Date.now()>=store.get('giftNext',0);
 const giftEl=document.getElementById('gift'),giftCv=document.getElementById('giftCv');let giftSpin=null,giftLoop=0;
 function giftPool(){const own=TRAILS.filter(t=>trailUpgradable(t)&&trailOwned(t.id));const p=own.filter(t=>trailLv(t.id)<TRAIL_MAX_LV);return p.length?p:own}
 function fmtWait(ms){const m=Math.ceil(ms/60000),h=Math.floor(m/60);return h?h+'h '+(m%60)+'m':m+'m'}
