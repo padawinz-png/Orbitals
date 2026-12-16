@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="110">
+<meta name="content-version" content="111">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -2437,7 +2437,7 @@ settingsEl.addEventListener('click',e=>{if(e.target==settingsEl)hide(settingsEl)
 // dbg: the debug menu's version of this screen: only the test galaxies are listed
 function openStages(dbg){
   const nG=Math.ceil(LEVELS.length/PER_GALAXY);let h='',solvedN=0;
-  for(let gi=0;gi<(dbg?0:nG);gi++){const base=gi*PER_GALAXY;if(base>unlocked&&gi>0&&base-1>unlocked){}
+  for(let gi=0;gi<(dbg?0:nG);gi++){const base=gi*PER_GALAXY;if(!stageOpen(base))continue; // only galaxies you have reached; their locked stages still show
     let done=0;for(let k=0;k<PER_GALAXY;k++)if(store.get('solved'+(base+k),0))done++;solvedN+=done;
     h+='<h4>GALAXY '+roman(gi+1)+'<small>'+THEMES[gi%THEMES.length].name+' · '+done+'/'+PER_GALAXY+'</small></h4><div class="grid">';
     for(let k=0;k<PER_GALAXY&&base+k<LEVELS.length;k++){const i=base+k,open=dbg||stageOpen(i),sol=store.get('solved'+i,0),per=store.get('perfect'+i,0);
@@ -2449,6 +2449,7 @@ function openStages(dbg){
     ids.forEach((i,k)=>{const sol=store.get('solved'+i,0),per=store.get('perfect'+i,0);
       h+='<button class="'+['st',per?'perfect':sol?'solved':'',i==level?'cur':''].join(' ')+'" data-i="'+i+'" title="'+ALL[i].name+'">'+(k+1)+'</button>'});
     h+='</div>'}
+  if(!dbg&&!stageOpen(LEVELS.length-1))h+='<div class="more" style="text-align:center;opacity:.6;font-style:italic;margin:12px 0 4px">Finish a galaxy to unlock the next</div>';
   document.getElementById('stagesList').innerHTML=h;
   document.getElementById('stagesTitle').textContent=dbg?'Test galaxies':'Stages';
   document.getElementById('stagesSub').textContent=dbg?'Debug: jump to a test stage':solvedN+' of '+LEVELS.length+' stages solved';
