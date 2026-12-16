@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="19">
+<meta name="content-version" content="20">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -20,6 +20,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 #dbg .sub{color:rgba(217,181,106,.6);font-size:12px;margin-bottom:12px}
 #dbg button{display:block;width:100%;margin:6px 0;padding:10px;font:15px Georgia,serif;background:transparent;color:#d9b56a;border:1px solid #d9b56a;border-radius:6px;text-align:left}
 #dbg .lv{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}#dbg .lv button{margin:0}#dbg .lv button{text-align:center;padding:10px 0}
+#dbg .jump{display:flex;gap:6px;margin:6px 0}#dbg select{flex:1;min-width:0;padding:9px 6px;font:14px Georgia,serif;background:#0b1428;color:#efe3c2;border:1px solid #d9b56a;border-radius:6px}#dbg .jump button{width:auto;margin:0;padding:9px 14px;text-align:center;background:#d9b56a;color:#101b33}
 #dbg .close{text-align:center;background:#d9b56a;color:#101b33}
 #ad{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,10,22,.75)}
 #ad .box{background:#101b33;border:1.5px solid #d9b56a;border-radius:12px;padding:22px 18px 16px;width:min(300px,84vw);color:#efe3c2;font:15px Georgia,serif;text-align:center}
@@ -81,7 +82,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <button data-a="givehint">Refill this chart's hint and undos</button>
 <button data-a="unlock">Unlock all charts</button>
 <button data-a="reset">Reset all progress</button>
-<div class="lv" id="dbgLevels"></div>
+<div class="jump"><select id="dbgGal"></select><select id="dbgStage"></select><button id="dbgGo">Go</button></div>
 <button data-a="close" class="close">Close</button>
 </div></div>
 <div id="lb"><div class="box">
@@ -517,8 +518,14 @@ function openDbg(){
   const cv=document.querySelector('meta[name=content-version]').content;
   let app='browser';try{if(window.Android)app='app v'+Android.apkVersion()}catch(e){}
   document.getElementById('dbgInfo').textContent='Page v'+cv+' · '+app+' · chart '+(level+1)+' of '+LEVELS.length+' · unlocked up to '+(unlocked+1);
-  const lv=document.getElementById('dbgLevels');lv.innerHTML='';
-  LEVELS.forEach((L,i)=>{const b=document.createElement('button');b.textContent=roman(i+1);b.onclick=()=>{closeDbg();load(i)};lv.appendChild(b)});
+  // jump to any stage: pick a galaxy, then one of its stages
+  const gs=document.getElementById('dbgGal'),ss=document.getElementById('dbgStage'),nG=Math.ceil(LEVELS.length/PER_GALAXY);
+  gs.innerHTML=Array.from({length:nG},(_,g)=>'<option value="'+g+'">Galaxy '+roman(g+1)+'</option>').join('');
+  const fillStages=()=>{const g=+gs.value;let h='';for(let k=0;k<PER_GALAXY;k++){const i=g*PER_GALAXY+k;if(i>=LEVELS.length)break;
+    h+='<option value="'+i+'">Stage '+(k+1)+' · '+LEVELS[i].name+'</option>'}ss.innerHTML=h};
+  gs.value=Math.floor(level/PER_GALAXY);fillStages();ss.value=level;
+  gs.onchange=fillStages;
+  document.getElementById('dbgGo').onclick=()=>{closeDbg();load(+ss.value)};
   dbg.style.display='flex'}
 function closeDbg(){dbg.style.display='none'}
 dbg.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(e.target==dbg){closeDbg();return}if(!a)return;closeDbg();
