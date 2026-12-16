@@ -78,6 +78,8 @@ Every term the game uses, with a one-line meaning.
 - **Stargazer**: reach all 10 galaxies. One-time, 50 coins.
 - **Astronomer**: every 100 different stages completed. Endless ranks, 25 coins per rank.
 - **Orbit Surveyor**: every 100 orbits charted, counting each stage's rings once. Endless ranks, 20 coins per rank.
+- **Trailblazer**: every 10 comet trails owned. Classic doesn't count. 15 coins per rank.
+- **Curator**: every 10 comets owned. Classic doesn't count. 15 coins per rank.
 - **Galaxy Voyager**: every 5 galaxies completed. 25 coins per rank.
 
 ## Players and screens

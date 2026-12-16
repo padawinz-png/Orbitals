@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="79">
+<meta name="content-version" content="80">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -1188,6 +1188,11 @@ const ACHIEVEMENTS=[
    progress:solvedCount},
   {id:'surveyor',icon:'◎',name:'Orbit Surveyor',desc:'Every 100 orbits charted.',step:100,tiers:Infinity,reward:20,
    progress:orbitsCharted},
+  // cosmetics owned (the free Classics and retired items don't count)
+  {id:'trailblazer',icon:'≋',name:'Trailblazer',desc:'Every 10 comet trails you own.',step:10,
+   tiers:Math.floor(TRAILS.filter(t=>t.price&&!t.retired).length/10),reward:15,progress:()=>TRAILS.filter(t=>t.price&&trailOwned(t.id)).length},
+  {id:'curator',icon:'❖',name:'Curator',desc:'Every 10 comets you own.',step:10,
+   tiers:Math.floor(HEADS.filter(h=>h.price).length/10),reward:15,progress:()=>HEADS.filter(h=>h.price&&headOwned(h.id)).length},
   {id:'galaxies',icon:'✺',name:'Galaxy Voyager',desc:'Every 5 galaxies you complete.',step:5,tiers:Math.floor(Math.ceil(LEVELS.length/PER_GALAXY)/5),reward:25,progress:galaxiesDone},
 ];
 const achEl=document.getElementById('ach');
