@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="18">
+<meta name="content-version" content="19">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -50,6 +50,24 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 #lb input{flex:1;min-width:0;padding:8px;font:14px Georgia,serif;background:#0b1428;color:#efe3c2;border:1px solid rgba(217,181,106,.5);border-radius:6px}
 #lb .add button,#lb .close{padding:8px 12px;font:14px Georgia,serif;background:#d9b56a;color:#101b33;border:0;border-radius:6px}
 #lb .close{display:block;width:100%;margin-top:12px;padding:10px}
+#ach{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,10,22,.75)}
+#ach .box{background:#101b33;border:1.5px solid #d9b56a;border-radius:12px;padding:16px;width:min(330px,88vw);max-height:84vh;overflow:auto;color:#efe3c2;font:14px Georgia,serif}
+#ach h3{margin:0 0 2px;color:#d9b56a;font-weight:normal;font-size:20px;text-align:center}
+#ach .sub{text-align:center;color:rgba(217,181,106,.65);font-size:12px;margin-bottom:12px}
+#ach .a{display:flex;gap:12px;align-items:center;padding:12px 10px;border:1px solid rgba(217,181,106,.3);border-radius:10px;margin-bottom:8px}
+#ach .a.done{border-color:#d9b56a;background:rgba(217,181,106,.12)}
+#ach .medal{flex:none;width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(217,181,106,.5);display:flex;align-items:center;justify-content:center;font-size:20px;color:rgba(217,181,106,.5)}
+#ach .a.done .medal{background:#d9b56a;color:#101b33;border-color:#d9b56a}
+#ach .t{color:#d9b56a;font-size:16px}#ach .d{font-size:13px;margin:2px 0 6px;color:rgba(239,227,194,.85)}
+#ach .bar{height:6px;border-radius:3px;background:rgba(217,181,106,.18);overflow:hidden}#ach .bar i{display:block;height:100%;background:#d9b56a}
+#ach .n{font-size:11px;color:rgba(217,181,106,.75);margin-top:3px}
+#ach .claim{margin-top:8px;padding:8px 16px;font:bold 14px Georgia,serif;background:#d9b56a;color:#101b33;border:0;border-radius:16px;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.06);box-shadow:0 0 14px rgba(217,181,106,.7)}}
+#ach .a{position:relative}
+#ach .spark{position:absolute;left:31px;top:50%;color:#efe3c2;font-size:14px;pointer-events:none;animation:burst .9s ease-out forwards}
+@keyframes burst{from{transform:translate(0,-50%) scale(.4);opacity:1}to{transform:translate(var(--dx),calc(-50% + var(--dy))) scale(1.2);opacity:0}}
+#ach .top{margin:0 2px 14px}#ach .bar.big{height:10px;border-radius:5px}#ach .bar i{transition:width .4s}#ach .tn{text-align:center;font-size:12px;color:#d9b56a;margin-top:5px}
+#ach .close{display:block;width:100%;margin-top:6px;padding:10px;font:14px Georgia,serif;background:#d9b56a;color:#101b33;border:0;border-radius:6px}
 </style>
 </head>
 <body>
@@ -73,6 +91,12 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <h4>Who's playing?</h4><div class="players" id="lbPlayers"></div>
 <div class="add"><input id="lbName" maxlength="16" placeholder="New player name"><button id="lbAdd">Add</button></div>
 <button class="close" id="lbClose">Close</button>
+</div></div>
+<div id="ach"><div class="box">
+<h3>Achievements</h3><div class="sub" id="achSub"></div>
+<div class="top"><div class="bar big"><i id="achTopBar"></i></div><div class="tn" id="achTopN"></div></div>
+<div id="achList"></div>
+<button class="close" id="achClose">Close</button>
 </div></div>
 <div id="ad"><div class="box" id="adBox"></div></div>
 <div id="upd"><span id="updText"></span><button id="updBtn"></button></div>
@@ -167,8 +191,8 @@ applyTheme(0);
 const cv=document.getElementById('c'), g=cv.getContext('2d');
 let W=0,H=0,DPR=1;
 let level=0,R,S,wall,target,moon,pr,ps,moves,pushes,won,lastDir=0,undo=[];
-let anim=null; const ANIM_MS=110; let hint=null, toast=null, solving=null, cheated=false;
-let cx,cy,sunR,gap; let btns=[], dbgBtn=null, lbBtn=null;
+let anim=null; const ANIM_MS=110; let hint=null, toast=null, solving=null, cheated=false, perfectNow=false;
+let cx,cy,sunR,gap; let btns=[], dbgBtn=null, lbBtn=null, achBtn=null;
 // ---- player profiles (local). Player 0 keeps the original save keys.
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let players=JSON.parse(LS.get('orbitals.players')||'null')||[{id:0,name:'Player 1'}];
@@ -311,6 +335,9 @@ function checkWin(){
   for(let r=1;r<=R;r++)for(let s=0;s<S;s++)if(moon[r][s]&&!target[r][s])return;
   won=true;
   store.set('solved'+level,1);
+  // a perfect orbit: solved in the fewest moves possible (debug solves don't count)
+  perfectNow=false;
+  if(!cheated&&SOLUTIONS[level]&&moves<=SOLUTIONS[level].length){perfectNow=!store.get('perfect'+level,0);store.set('perfect'+level,1);checkAchievements()}
   // Solving a chart yourself gives its hint back (debug solves don't count).
   if(!cheated)resetAids(level);
   if(level+1>unlocked){unlocked=Math.min(level+1,LEVELS.length-1);store.set('unlocked',unlocked)}
@@ -349,7 +376,13 @@ function draw(){
     g.strokeStyle=GOLD;g.lineWidth=1.2;g.beginPath();g.arc(ix,iy,ir,0,7);g.stroke();
     g.fillStyle=GOLD;const bw=5.5,base=iy+7;
     g.fillRect(ix-bw*1.5-1,base-7,bw,7);g.fillRect(ix-bw/2,base-12,bw,12);g.fillRect(ix+bw/2+1,base-4.5,bw,4.5);
-    drawStar(ix,iy-9.5,3.2)}
+    drawStar(ix,iy-9.5,3.2)
+    // achievements icon: a medal on a ribbon, just below
+    const ay=iy+42;achBtn=[ix-ir,ay-ir,ix+ir,ay+ir];
+    g.beginPath();g.arc(ix,ay,ir,0,7);g.stroke();
+    g.beginPath();g.moveTo(ix-5,ay-10);g.lineTo(ix-1,ay-2);g.moveTo(ix+5,ay-10);g.lineTo(ix+1,ay-2);g.stroke();
+    g.beginPath();g.arc(ix,ay+3,5.5,0,7);g.fill();g.fillStyle=NAVY;g.beginPath();g.arc(ix,ay+3,2.2,0,7);g.fill();
+    if(achToClaim()){g.fillStyle=CREAM;g.beginPath();g.arc(ix+ir-3,ay-ir+3,3.5,0,7);g.fill()}}
   // orbits & rays
   g.strokeStyle=GOLD;g.lineWidth=1;
   for(let r=1;r<=R;r++){g.beginPath();g.arc(cx,cy,radius(r),0,7);g.stroke()}
@@ -391,7 +424,7 @@ function draw(){
     g.fillStyle='rgba(16,27,51,0.88)';g.fillRect(30,cy-bh/2,W-60,bh);
     g.strokeStyle=GOLD;g.lineWidth=1.4;g.strokeRect(30,cy-bh/2,W-60,bh);
     g.fillStyle=GOLD;g.font='24px Georgia,serif';g.fillText(last?'Opus completum':galEnd?'Galaxia '+roman(level/PER_GALAXY+1|0)+' completa':'Tabula completa',cx,cy-18);
-    g.fillStyle=CREAM;g.font='14px Georgia,serif';g.fillText(moves+' moves, '+pushes+' pushes',cx,cy+10);
+    g.fillStyle=CREAM;g.font='14px Georgia,serif';g.fillText(moves+' moves, '+pushes+' pushes'+(SOLUTIONS[level]&&!cheated?(moves<=SOLUTIONS[level].length?'  ✦ perfect':'  (best '+SOLUTIONS[level].length+')'):''),cx,cy+10);
     g.fillText(last?'All charts solved. Tap to replay.':galEnd?'Tap to fly to Galaxy '+roman(level/PER_GALAXY+2|0):'Tap for the next chart',cx,cy+38);}
 }
 function drawAdBadge(xr,yt){ // small "▶ AD" tag on the button's top-right corner
@@ -463,7 +496,8 @@ function onTap(x,y){
   for(let i=0;i<btns.length;i++){const b=btns[i];if(b&&x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3]){button(i);return}}
   for(const [nx,ny,i,open] of galaxyNodes)if(Math.hypot(x-nx,y-ny)<16){if(open&&i!=level)load(i);return}
   if(dbgBtn&&x>=dbgBtn[0]-4&&x<=dbgBtn[2]+8&&y>=dbgBtn[1]-10&&y<=dbgBtn[3]+10){openDbg();return}
-  if(lbBtn&&x>=lbBtn[0]-8&&x<=lbBtn[2]+8&&y>=lbBtn[1]-8&&y<=lbBtn[3]+8){openLb();return}
+  if(lbBtn&&x>=lbBtn[0]-8&&x<=lbBtn[2]+8&&y>=lbBtn[1]-8&&y<=lbBtn[3]+6){openLb();return}
+  if(achBtn&&x>=achBtn[0]-8&&x<=achBtn[2]+8&&y>=achBtn[1]-6&&y<=achBtn[3]+8){openAch();return}
   if(won){load(level<LEVELS.length-1?level+1:0);return}
   let best=gap*0.6,bd=-1;
   for(let d=0;d<4;d++){const [nr,ns]=stepCell(pr,ps,d);if(nr<1||nr>R)continue;
@@ -493,7 +527,7 @@ dbg.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if
   else if(a=='autosolve'){load(level);autoSolve()}
   else if(a=='unlock'){unlocked=LEVELS.length-1;store.set('unlocked',unlocked);draw();showToast('All charts unlocked')}
   else if(a=='givehint'){resetAids(level);draw();showToast('Hint and undos refilled')}
-  else if(a=='reset'){unlocked=0;store.set('unlocked',0);LEVELS.forEach((L,i)=>{resetAids(i);store.set('solved'+i,0)});store.set('totalMoves',0);load(0);showToast('Progress reset')}});
+  else if(a=='reset'){unlocked=0;store.set('unlocked',0);LEVELS.forEach((L,i)=>{resetAids(i);store.set('solved'+i,0)});store.set('totalMoves',0);LEVELS.forEach((L,i)=>store.set('perfect'+i,0));ACHIEVEMENTS.forEach(a=>store.set('ach.'+a.id,0));load(0);showToast('Progress reset')}});
 
 // ---- updates (called by the app)
 const upd=document.getElementById('upd');
@@ -609,6 +643,39 @@ lbEl.addEventListener('click',e=>{if(e.target==lbEl){lbEl.style.display='none';d
 document.getElementById('lbAdd').onclick=()=>{const inp=document.getElementById('lbName');const name=inp.value.trim().slice(0,16);
   if(!name){inp.focus();return}
   const id=Math.max(...players.map(p=>p.id))+1;players.push({id,name});inp.value='';switchPlayer(id)};
+// ---- achievements (per player). Add more entries here later.
+const ACHIEVEMENTS=[
+  {id:'perfect10',icon:'✦',name:'Perfect Orbits',desc:'Solve 10 charts in the fewest moves possible.',goal:10,
+   progress:()=>{let n=0;for(let i=0;i<LEVELS.length;i++)if(store.get('perfect'+i,0))n++;return n}},
+];
+const achEl=document.getElementById('ach');
+function checkAchievements(){
+  for(const a of ACHIEVEMENTS){if(store.get('ach.'+a.id,0))continue;
+    if(a.progress()>=a.goal){store.set('ach.'+a.id,1);setTimeout(()=>showToast('Achievement reached: '+a.name+'. Claim it!',3500),600)}}}
+// ach.<id>: 0 = in progress, 1 = reached (ready to claim), 2 = claimed
+const achToClaim=()=>ACHIEVEMENTS.some(a=>store.get('ach.'+a.id,0)==1);
+function openAch(){renderAch();achEl.style.display='flex'}
+function renderAch(){
+  const me=players.find(p=>p.id==playerId).name;let done=0;
+  document.getElementById('achList').innerHTML=ACHIEVEMENTS.map(a=>{const n=Math.min(a.progress(),a.goal),st=store.get('ach.'+a.id,0);if(st==2)done++;
+    const foot=st==2?'<div class="n">Claimed ✓</div>':st==1?'<div class="n">Reached!</div><button class="claim" data-id="'+a.id+'">Claim</button>':'<div class="n">'+n+' / '+a.goal+'</div>';
+    return '<div class="a'+(st==2?' done':'')+'" id="a_'+a.id+'"><div class="medal">'+a.icon+'</div><div style="flex:1"><div class="t">'+a.name+'</div><div class="d">'+a.desc+'</div>'+
+      '<div class="bar"><i style="width:'+(100*n/a.goal)+'%"></i></div>'+foot+'</div></div>'}).join('');
+  const comp=ACHIEVEMENTS.filter(a=>store.get('ach.'+a.id,0)>=1).length,tot=ACHIEVEMENTS.length;
+  document.getElementById('achSub').textContent=me;
+  document.getElementById('achTopBar').style.width=(100*comp/tot)+'%';
+  document.getElementById('achTopN').textContent=comp+' / '+tot+' completed'+(comp>done?' · '+(comp-done)+' to claim':'');
+  document.querySelectorAll('#ach .claim').forEach(b=>b.onclick=()=>claimAch(b.dataset.id));
+}
+function claimAch(id){
+  store.set('ach.'+id,2);renderAch();draw();
+  const card=document.getElementById('a_'+id);
+  for(let i=0;i<14;i++){const sp=document.createElement('span');sp.className='spark';sp.textContent=i%2?'✦':'✧';
+    const a=i/14*6.283,r=50+Math.random()*30;sp.style.setProperty('--dx',Math.cos(a)*r+'px');sp.style.setProperty('--dy',Math.sin(a)*r+'px');
+    card.appendChild(sp);setTimeout(()=>sp.remove(),950)}
+}
+document.getElementById('achClose').onclick=()=>{achEl.style.display='none';draw()};
+achEl.addEventListener('click',e=>{if(e.target==achEl){achEl.style.display='none';draw()}});
 load(Math.min(store.get('level',0),LEVELS.length-1));
 resize();
 </script>
