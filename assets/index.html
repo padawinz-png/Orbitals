@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="5">
+<meta name="content-version" content="6">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
 html,body{margin:0;height:100%;background:#101b33;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
-canvas{display:block;width:100vw;height:100vh}
+canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 #upd{position:fixed;left:12px;right:12px;top:12px;display:none;align-items:center;justify-content:space-between;gap:10px;
  background:#efe3c2;color:#101b33;font:15px Georgia,serif;padding:10px 12px;border-radius:8px;box-shadow:0 2px 10px #0008}
 #upd button{font:bold 15px Georgia,serif;background:#101b33;color:#efe3c2;border:0;border-radius:6px;padding:9px 14px}
@@ -24,6 +24,7 @@ canvas{display:block;width:100vw;height:100vh}
 </style>
 </head>
 <body>
+<canvas id="bg"></canvas>
 <canvas id="c"></canvas>
 <div id="dbg"><div class="box">
 <h3>Debug menu</h3><div class="sub" id="dbgInfo"></div>
@@ -151,19 +152,18 @@ const radius=r=>sunR+gap*r, angle=s=>-Math.PI/2+s*2*Math.PI/S;
 const sx=(r,s)=>cx+radius(r)*Math.cos(angle(s)), sy=(r,s)=>cy+radius(r)*Math.sin(angle(s));
 function lerpS(a,b,t){let d=b-a;if(d>S/2)d-=S;if(d<-S/2)d+=S;return a+d*t}
 
-function resize(){DPR=window.devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;draw()}
+function resize(){DPR=window.devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=bgc.width=W*DPR;cv.height=bgc.height=H*DPR;draw()}
 function tick(){draw(); if(anim&&performance.now()-anim.t0<ANIM_MS)requestAnimationFrame(tick); else {anim=null;draw()}}
 
 function draw(){
   if(!W||R==null)return;
   g.setTransform(DPR,0,0,DPR,0,0);
-  g.fillStyle=NAVY;g.fillRect(0,0,W,H);
+  g.clearRect(0,0,W,H);
   const top=78,bottom=H-92;
   cx=W/2;cy=(top+bottom)/2;
   const maxR=Math.min(W/2-14,(bottom-top)/2);
   gap=maxR/(R+1.1);sunR=gap*0.75;
   g.lineWidth=0.8;g.strokeStyle=CREAM;
-  for(const [x,y,a] of stars){g.globalAlpha=a;const X=x*W,Y=y*H;g.beginPath();g.moveTo(X-2.5,Y);g.lineTo(X+2.5,Y);g.moveTo(X,Y-2.5);g.lineTo(X,Y+2.5);g.stroke()}
   g.globalAlpha=1;g.strokeStyle=GOLD;g.lineWidth=1.2;g.strokeRect(6,6,W-12,H-12);g.lineWidth=0.6;g.strokeRect(10,10,W-20,H-20);
   // header
   g.fillStyle=GOLD;g.textBaseline='alphabetic';
@@ -313,6 +313,47 @@ async function checkUpdateNow(){
 }
 window.onApkUpdate=()=>updShow('apk');
 
+// ---- moving space background (its own canvas, behind the chart)
+const bgc=document.getElementById('bg'), bg=bgc.getContext('2d');
+const layers=[];{const r=rnd(11);
+  // three depths: far stars drift slowly, near stars faster and brighter
+  [[70,0.004,0.5,1.6],[40,0.009,0.75,2.4],[18,0.018,1,3.4]].forEach(([n,speed,alpha,size])=>{
+    const st=[];for(let i=0;i<n;i++)st.push({x:r(),y:r(),tw:r()*6.28,tws:0.6+r()*1.8,a:alpha*(0.5+r()*0.5)});
+    layers.push({st,speed,size})})}
+const dust=[];{const r=rnd(23);for(let i=0;i<3;i++)dust.push({x:r(),y:r(),rad:0.35+r()*0.3,ph:r()*6.28,hue:i})}
+let shooting=null, nextShoot=performance.now()+4000, lastBg=0;
+function drawBg(now){
+  requestAnimationFrame(drawBg);
+  if(now-lastBg<33)return; lastBg=now; // ~30 fps is plenty for a slow drift
+  if(!W)return;
+  const t=now/1000;
+  bg.setTransform(DPR,0,0,DPR,0,0);
+  bg.fillStyle=NAVY;bg.fillRect(0,0,W,H);
+  // faint drifting nebula glows
+  for(const d of dust){
+    const x=(d.x+0.04*Math.sin(t*0.05+d.ph))*W, y=(d.y+0.04*Math.cos(t*0.04+d.ph))*H, R0=d.rad*Math.max(W,H);
+    const gr=bg.createRadialGradient(x,y,0,x,y,R0);
+    gr.addColorStop(0,d.hue==1?'rgba(120,90,160,0.10)':'rgba(217,181,106,0.07)');gr.addColorStop(1,'rgba(16,27,51,0)');
+    bg.fillStyle=gr;bg.fillRect(0,0,W,H)}
+  // star layers drifting diagonally, twinkling
+  bg.strokeStyle=CREAM;bg.lineWidth=0.8;
+  for(const L of layers){const k=L.size;
+    for(const st of L.st){
+      const x=((st.x+t*L.speed)%1)*W, y=((st.y+t*L.speed*0.35)%1)*H;
+      bg.globalAlpha=st.a*(0.55+0.45*Math.sin(t*st.tws+st.tw));
+      bg.beginPath();bg.moveTo(x-k,y);bg.lineTo(x+k,y);bg.moveTo(x,y-k);bg.lineTo(x,y+k);bg.stroke()}}
+  // an occasional shooting star
+  if(!shooting&&now>nextShoot){const r=Math.random;
+    shooting={x:r()*W*0.8,y:r()*H*0.4,vx:(0.5+r()*0.4)*W,vy:(0.25+r()*0.2)*H,t0:now,dur:900}}
+  if(shooting){const p=(now-shooting.t0)/shooting.dur;
+    if(p>=1){shooting=null;nextShoot=now+6000+Math.random()*9000}
+    else{const x=shooting.x+shooting.vx*p,y=shooting.y+shooting.vy*p,len=0.12;
+      const gr=bg.createLinearGradient(x,y,x-shooting.vx*len,y-shooting.vy*len);
+      gr.addColorStop(0,'rgba(239,227,194,'+(1-p)+')');gr.addColorStop(1,'rgba(239,227,194,0)');
+      bg.globalAlpha=1;bg.strokeStyle=gr;bg.lineWidth=1.6;bg.beginPath();bg.moveTo(x,y);bg.lineTo(x-shooting.vx*len,y-shooting.vy*len);bg.stroke()}}
+  bg.globalAlpha=1;
+}
+requestAnimationFrame(drawBg);
 addEventListener('resize',resize);
 load(Math.min(store.get('level',0),LEVELS.length-1));
 resize();
