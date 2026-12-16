@@ -1,0 +1,88 @@
+# Orbitals glossary
+
+Every term the game uses, with a one-line meaning.
+
+## Pieces
+- **Comet**: the piece you control. Swipe or tap to move it, and it trails a tail behind it.
+- **Moon**: the pieces you push. You can push one moon at a time, and you can't pull.
+- **Star target (✦)**: the dashed circle with a star where a moon must end up.
+- **Moon on target**: a moon sitting on a ✦, shown with a ring around it.
+- **Asteroid**: a hatched rock that blocks a cell.
+- **Sun**: the centre of the chart. It's decoration only, and nothing can stand on it.
+
+## The board
+- **Ring / orbit**: one of the circles around the sun. Rings are counted from the inside out.
+- **Sector**: one cell on a ring. All rings in a chart have the same number of sectors.
+- **Clockwise / counter-clockwise**: moving along a ring.
+- **Outward / inward**: moving to the next ring out or in, within the same sector.
+- **Turning ring**: a ring drawn with a double line and ticks. It carries along everything on it: moons, the comet and targets.
+- **Turns per move**: a turning ring that steps one sector after each of your moves.
+- **Turns on its own**: a turning ring that steps one sector every 1.6 seconds.
+
+## Structure
+- **Chart (stage)**: one puzzle. Called "Tabula" in Latin.
+- **TAB. I, II, …**: the chart number shown in the title, in Roman numerals.
+- **Chart names**: Galaxies I and II use Latin ordinals (Prima to Decima). Galaxies III to X use constellation names (Aquila to Libra).
+- **Galaxy**: a group of 5 charts. There are 10 galaxies, I to X, and 50 charts.
+- **Galaxy progress bar**: the five nodes under the title. A filled node is solved, and the ringed node is the current chart.
+- **Theme**: each galaxy's colours and particles.
+- **Theme names**: Antique Chart, Cobalt Tide, Lagoon, Verdant Veil, Moss Lantern, Amber Dusk, Ember Forge, Crimson Rift, Orchid Bloom, Violet Abyss.
+- **Test galaxy**: debug-only charts for trying new mechanics. They give no coins, unlocks or achievement progress.
+- **Test charts**:
+  - Gyra: the ring turns per move.
+  - Vortex: the ring turns on its own.
+  - Carousel: a target rides a ring that turns per move.
+  - Maelstrom: shelved.
+- **Unlocked**: the charts you can play. Solving a chart opens the next one.
+
+## Scoring and results
+- **Moves / pushes**: the counters at the top. A push is a move that shifts a moon.
+- **Perfect (✦ perfect)**: solved in the fewest possible moves. Otherwise the win screen shows "(best N)".
+- **Tabula completa**: chart solved.
+- **Galaxia X completa**: galaxy finished.
+- **Opus completum**: the last chart solved.
+
+## Aids
+- **Hint**: shows the next correct move. You get 1 per chart, and it comes back when you solve the chart yourself.
+- **Undo**: takes back one move. You get 3 per chart, with the same refill rule as Hint.
+- **Restart**: starts the chart over. It doesn't refill Hint or Undo.
+- **Ad badge (▶ AD)**: appears on an empty Hint or Undo and offers a reward ad. It's a mock for now.
+
+## Currency and shop
+- **Coins**: the in-game currency. You earn 1 coin the first time you solve each chart, plus achievement rewards.
+- **Shop**: the bag icon.
+- **Hint refill**: costs 5 coins.
+- **Undo refill**: costs 3 coins.
+- **Comet trails**: coming soon.
+- **Unlimited undos (Premium)**: a one-time real-money purchase, $1.99 placeholder, and a mock checkout for now.
+
+## Achievements
+- **Achievements**: the medal icon. The top bar shows how many are completed out of the total and how many are ready to claim.
+- **Rank**: a level within an achievement, such as Cartographer I, II, III. Each rank pays coins when you claim it.
+- **Claim**: the button that collects the coins for a reached rank.
+- **Perfect Orbits**: every 5 perfect charts. 20 coins per rank.
+- **Cartographer**: every 10 charts completed. 5 coins per rank.
+- **Steady Hand**: every 5 charts solved without using undo. 10 coins per rank.
+- **Lone Navigator**: every galaxy finished without using a hint. 15 coins per rank.
+- **Orbit Keeper**: moon pushes at 100, 500, 1000, 2500 and 5000. 10 coins per rank.
+- **Stargazer**: reach all 10 galaxies. One-time, 50 coins.
+- **Astronomer**: every 100 different charts completed. Endless ranks, 25 coins per rank.
+- **Orbit Surveyor**: every 100 orbits charted, counting each chart's rings once. Endless ranks, 20 coins per rank.
+- **Galaxy Voyager**: every 5 galaxies completed. 25 coins per rank.
+
+## Players and screens
+- **Leaderboard**: the podium icon. It ranks local players by highest level or by most moves.
+- **Player**: a local profile on the device, with its own progress.
+- **Debug menu**: the DEBUG pill, for testing only:
+  - Check for update now
+  - Complete this chart
+  - Auto-solve
+  - Refill aids
+  - Unlock all
+  - Reset progress
+  - Remove unlimited undos
+  - Galaxy and stage jump
+- **× close**: the button in the top-right corner of every pop-up.
+- **Update banner**: appears when a newer page version is available.
+- **Page version (v44…)**: the game's content version. It updates without reinstalling.
+- **App version (v3)**: the installed APK shell.
