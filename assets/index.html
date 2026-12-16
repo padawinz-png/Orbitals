@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="44">
+<meta name="content-version" content="45">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -780,11 +780,13 @@ const countFlag=f=>{let n=0;for(let i=0;i<LEVELS.length;i++)if(store.get(f+i,0))
 const orbitsCharted=()=>{let n=0;for(let i=0;i<LEVELS.length;i++)if(store.get('solved'+i,0))n+=LEVELS[i].rings.length;return n};
 const solvedCount=()=>{let n=0;for(let i=0;i<LEVELS.length;i++)if(store.get('solved'+i,0))n++;return n};
 const galaxiesDone=()=>{let n=0;for(let g=0;g*PER_GALAXY<LEVELS.length;g++){let all=true;for(let k=0;k<PER_GALAXY&&g*PER_GALAXY+k<LEVELS.length;k++)if(!store.get('solved'+(g*PER_GALAXY+k),0))all=false;if(all)n++}return n};
+// Steady Hand: an open palm drawn in thin gold line, matching the other icons' stroke
+const STEADY_ICON='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V6.5a1.2 1.2 0 0 1 2.4 0V11M10.4 10.5V4.8a1.2 1.2 0 0 1 2.4 0v5.7M12.8 10.5V5.6a1.2 1.2 0 0 1 2.4 0v6M15.2 11V8a1.2 1.2 0 0 1 2.4 0v5.5c0 3.4-2.4 6-5.6 6-2.4 0-3.6-1.2-4.8-3l-2.3-3.6a1.2 1.2 0 0 1 2-1.3L8 14"/></svg>';
 const ACHIEVEMENTS=[
   {id:'perfect10',icon:'✦',name:'Perfect Orbits',desc:'Every 5 charts solved in the fewest moves possible.',step:5,tiers:Math.floor(LEVELS.length/5),reward:20,
    progress:()=>{let n=0;for(let i=0;i<LEVELS.length;i++)if(store.get('perfect'+i,0))n++;return n}},
   {id:'charts',icon:'☉',name:'Cartographer',desc:'Every 10 charts you complete.',step:10,tiers:Math.floor(LEVELS.length/10),reward:5,progress:solvedCount},
-  {id:'steady',icon:'✋',name:'Steady Hand',desc:'Every 5 charts solved without using undo.',step:5,tiers:Math.floor(LEVELS.length/5),reward:10,
+  {id:'steady',icon:STEADY_ICON,name:'Steady Hand',desc:'Every 5 charts solved without using undo.',step:5,tiers:Math.floor(LEVELS.length/5),reward:10,
    progress:()=>countFlag('steady')},
   {id:'lone',icon:'☾',name:'Lone Navigator',desc:'Every galaxy finished without using a hint.',step:1,tiers:Math.ceil(LEVELS.length/PER_GALAXY),reward:15,
    progress:()=>{let n=0;for(let g=0;g*PER_GALAXY<LEVELS.length;g++){let all=true;for(let k=0;k<PER_GALAXY;k++)if(!store.get('nohint'+(g*PER_GALAXY+k),0))all=false;if(all)n++}return n}},
