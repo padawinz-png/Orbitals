@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="10">
+<meta name="content-version" content="11">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -187,6 +187,7 @@ function completeNow(){
 function checkWin(){
   for(let r=1;r<=R;r++)for(let s=0;s<S;s++)if(moon[r][s]&&!target[r][s])return;
   won=true;
+  store.set('solved'+level,1);
   // Solving a chart yourself gives its hint back (debug solves don't count).
   if(!cheated)resetAids(level);
   if(level+1>unlocked){unlocked=Math.min(level+1,LEVELS.length-1);store.set('unlocked',unlocked)}
@@ -203,7 +204,7 @@ function draw(){
   if(!W||R==null)return;
   g.setTransform(DPR,0,0,DPR,0,0);
   g.clearRect(0,0,W,H);
-  const top=78,bottom=H-92;
+  const top=78,bottom=H-122;
   cx=W/2;cy=(top+bottom)/2;
   const maxR=Math.min(W/2-14,(bottom-top)/2);
   gap=maxR/(R+1.1);sunR=gap*0.75;
@@ -243,8 +244,9 @@ function draw(){
     g.setLineDash([5,4]);g.beginPath();g.moveTo(ax,ay);g.lineTo(bx,by2);g.stroke();g.setLineDash([]);
     g.fillStyle=CREAM;g.beginPath();g.moveTo(bx+ux*7,by2+uy*7);g.lineTo(bx-uy*5,by2+ux*5);g.lineTo(bx+uy*5,by2-ux*5);g.closePath();g.fill()}
   if(toast&&!won&&performance.now()<toast.until){g.font='14px Georgia,serif';g.textAlign='center';
-    const tw=g.measureText(toast.msg).width+28,ty=H-124;
+    const tw=g.measureText(toast.msg).width+28,ty=H-162;
     g.fillStyle='rgba(239,227,194,0.95)';rrect(cx-tw/2,ty,tw,32,16);g.fill();g.fillStyle=NAVY;g.fillText(toast.msg,cx,ty+21)}
+  drawGalaxyBar();
   // buttons
   const uLeft=undosLeft(level),hUsed=hintUsed(level);
   const labels=['‹ Prev','Undo '+uLeft,hUsed?'Hint 0':'Hint 1','Restart','Next ›'],NB=labels.length,bw=(W-36)/NB,by=H-74;btns=[];
@@ -266,6 +268,24 @@ function drawAdBadge(xr,yt){ // small "▶ AD" tag on the button's top-right cor
   g.fillStyle=CREAM;rrect(x,y,w,h,8);g.fill();g.strokeStyle=GOLD;g.lineWidth=1;g.stroke();
   g.fillStyle=NAVY;g.beginPath();g.moveTo(x+7,y+4);g.lineTo(x+7,y+12);g.lineTo(x+13,y+8);g.closePath();g.fill();
   const f=g.font;g.font='bold 9px Georgia,serif';g.textAlign='left';g.fillText('AD',x+15,y+11.5);g.font=f;g.textAlign='center'}
+// Galaxy progress: the 5 charts as nodes on one line. Tap a reached node to go there.
+let galaxyNodes=[];
+function drawGalaxyBar(){
+  const n=LEVELS.length,y=H-100,x0=Math.max(W*0.22,98),x1=W-x0,step=(x1-x0)/(n-1);
+  g.font='11px Georgia,serif';g.textAlign='right';g.fillStyle=DIM;g.fillText('GALAXY I',x0-16,y+4);
+  const solvedN=LEVELS.filter((L,i)=>store.get('solved'+i,0)).length;
+  g.textAlign='left';g.fillText(solvedN+'/'+n,x1+16,y+4);
+  galaxyNodes=[];
+  for(let i=0;i<n-1;i++){const reached=i+1<=unlocked;
+    g.strokeStyle=reached?GOLD:DIM;g.lineWidth=reached?2:1.2;
+    g.beginPath();g.moveTo(x0+i*step+7,y);g.lineTo(x0+(i+1)*step-7,y);g.stroke()}
+  for(let i=0;i<n;i++){const x=x0+i*step,solved=store.get('solved'+i,0)==1,cur=i==level,open=i<=unlocked;
+    galaxyNodes.push([x,y,i,open]);
+    if(cur){g.strokeStyle=CREAM;g.lineWidth=1.2;g.beginPath();g.arc(x,y,10,0,7);g.stroke()}
+    g.beginPath();g.arc(x,y,5.5,0,7);
+    if(solved){g.fillStyle=GOLD;g.fill()}
+    else{g.fillStyle=NAVY;g.fill();g.strokeStyle=open?GOLD:DIM;g.lineWidth=1.4;g.stroke()}}
+}
 function rrect(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
 function drawSun(){const sr=sunR*0.55;
   g.fillStyle=GOLD;g.beginPath();g.arc(cx,cy,sr,0,7);g.fill();
@@ -309,6 +329,7 @@ cv.addEventListener('pointerup',e=>{if(!down)return;const x=e.clientX,y=e.client
   if(Math.abs(radial)>Math.abs(tang))tryMove(radial>0?2:3);else tryMove(tang>0?0:1)});
 function onTap(x,y){
   for(let i=0;i<btns.length;i++){const b=btns[i];if(b&&x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3]){button(i);return}}
+  for(const [nx,ny,i,open] of galaxyNodes)if(Math.hypot(x-nx,y-ny)<16){if(open&&i!=level)load(i);return}
   if(dbgBtn&&x>=dbgBtn[0]-8&&x<=dbgBtn[2]+8&&y>=dbgBtn[1]-10&&y<=dbgBtn[3]+10){openDbg();return}
   if(won){load(level<LEVELS.length-1?level+1:0);return}
   let best=gap*0.6,bd=-1;
@@ -339,7 +360,7 @@ dbg.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if
   else if(a=='autosolve'){load(level);autoSolve()}
   else if(a=='unlock'){unlocked=LEVELS.length-1;store.set('unlocked',unlocked);draw();showToast('All charts unlocked')}
   else if(a=='givehint'){resetAids(level);draw();showToast('Hint and undos refilled')}
-  else if(a=='reset'){unlocked=0;store.set('unlocked',0);LEVELS.forEach((L,i)=>resetAids(i));load(0);showToast('Progress reset')}});
+  else if(a=='reset'){unlocked=0;store.set('unlocked',0);LEVELS.forEach((L,i)=>{resetAids(i);store.set('solved'+i,0)});load(0);showToast('Progress reset')}});
 
 // ---- updates (called by the app)
 const upd=document.getElementById('upd');
