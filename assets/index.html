@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="122">
+<meta name="content-version" content="123">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -3159,8 +3159,9 @@ function drawTutPic(kind){
   else if(kind=='heavy'){track(mid-14,0,w);track(mid+40,0,w);drawCometAt(cell(1),mid-14,-1,0,k,'classic','classic');drawMoonKind(cell(2),mid-14,k,2,false);
     arrow(cell(2)+22,mid-14,cell(3)+2,mid-14);drawCometAt(cell(4),mid-38,0,-1,k*0.85,'classic','classic');drawMoonKind(cell(4),mid-14,k,2,false);
     g.strokeStyle=DIM;g.lineWidth=1.2;g.setLineDash([3,3]);g.beginPath();g.moveTo(cell(4),mid+4);g.lineTo(cell(4),mid+28);g.stroke();g.setLineDash([]);cross(cell(4)+20,mid+18)}
-  else if(kind=='win'){const t=TT(3),e=ramp(t,0.2,0.9),f=ramp(t,1.0,1.5)*(1-ramp(t,2.6,3));track(mid,0,w);drawTarget(cell(2),mid,k);drawTarget(cell(4),mid,k);
-    drawMoon(cell(2),mid,k,true);drawMoon(cell(3)+44*e,mid,k,e>0.98);drawCometAt(cell(2)+44*e+0.01,mid,-1,0,k,'classic','classic');
+  else if(kind=='win'){const t=TT(3),e=ramp(t,0.2,0.9),f=ramp(t,1.0,1.5)*(1-ramp(t,2.6,3));track(mid,0,w);drawTarget(cell(1),mid,k);drawTarget(cell(4),mid,k);
+    // one moon already sits on its ✦; the comet, right behind the second moon, pushes it onto the last ✦
+    drawMoon(cell(1),mid,k,true);drawMoon(cell(3)+44*e,mid,k,e>0.98);drawCometAt(cell(2)+44*e,mid,-1,0,k,'classic','classic');
     g.globalAlpha=f;g.fillStyle=GOLD;g.font='16px Georgia,serif';g.textAlign='center';g.fillText('Tabula completa ✦',w/2,22);g.globalAlpha=1}
   g=saved;[cx,cy,sunR]=sv}
 // ---- Menu and Stages (replace the old Prev / Next buttons)
