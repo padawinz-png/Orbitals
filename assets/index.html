@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="76">
+<meta name="content-version" content="77">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -193,10 +193,10 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <div id="dbg"><div class="box">
 <button class="xbtn" aria-label="Close">×</button><h3>Debug menu</h3><div class="sub" id="dbgInfo"></div>
 <button data-a="checkupd">Check for update now</button>
-<button data-a="complete">Complete this chart</button>
+<button data-a="complete">Complete this stage</button>
 <button data-a="autosolve">Auto-solve (watch the solution)</button>
-<button data-a="givehint">Refill this chart's hint and undos</button>
-<button data-a="unlock">Unlock all charts</button>
+<button data-a="givehint">Refill this stage's hint and undos</button>
+<button data-a="unlock">Unlock all stages</button>
 <button data-a="reset">Reset all progress</button>
 <button data-a="unpremium">Remove unlimited undos (test)</button>
 <button data-a="unowntrails">Unown all trails and comets</button>
@@ -680,7 +680,7 @@ function draw(){
     g.strokeStyle=GOLD;g.lineWidth=1.4;g.strokeRect(30,cy-bh/2,W-60,bh);
     g.fillStyle=GOLD;g.font='24px Georgia,serif';g.fillText(last?'Opus completum':galEnd?'Galaxia '+roman(level/PER_GALAXY+1|0)+' completa':'Tabula completa',cx,cy-18);
     g.fillStyle=CREAM;g.font='14px Georgia,serif';g.fillText(moves+' moves, '+pushes+' pushes'+(SOLUTIONS[level]&&(!cheated||autoSolved)?(moves<=SOLUTIONS[level].length?'  ✦ perfect':'  (best '+SOLUTIONS[level].length+')'):''),cx,cy+10);
-    g.fillText(test?(level<ALL.length-1?'Tap for the next test chart':'Tap to replay the test galaxy'):last?'All charts solved. Tap to replay.':galEnd?'Tap to fly to Galaxy '+roman(level/PER_GALAXY+2|0):'Tap for the next chart',cx,cy+38);}
+    g.fillText(test?(level<ALL.length-1?'Tap for the next test stage':'Tap to replay the test galaxy'):last?'All stages solved. Tap to replay.':galEnd?'Tap to fly to Galaxy '+roman(level/PER_GALAXY+2|0):'Tap for the next stage',cx,cy+38);}
 }
 function drawCountBadge(xr,yt,n){ // small round count on the button's top-right corner, styled like the AD tag
   const r=8.5,x=xr-3,y=yt;g.fillStyle=CREAM;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.strokeStyle=GOLD;g.lineWidth=1;g.stroke();
@@ -892,7 +892,7 @@ const dbg=document.getElementById('dbg');
 function openDbg(){
   const cv=document.querySelector('meta[name=content-version]').content;
   let app='browser';try{if(window.Android)app='app v'+Android.apkVersion()}catch(e){}
-  document.getElementById('dbgInfo').textContent='Version '+verName(+cv)+' · '+app+' · '+(isTest(level)?'test chart '+(level-MAIN+1):'chart '+(level+1)+' of '+LEVELS.length)+' · unlocked up to '+(unlocked+1);
+  document.getElementById('dbgInfo').textContent='Version '+verName(+cv)+' · '+app+' · '+(isTest(level)?'test stage '+(level-MAIN+1):'stage '+(level+1)+' of '+LEVELS.length)+' · unlocked up to '+(unlocked+1);
   // jump to any stage: pick a galaxy, then one of its stages
   const gs=document.getElementById('dbgGal'),ss=document.getElementById('dbgStage'),nG=Math.ceil(LEVELS.length/PER_GALAXY);
   gs.innerHTML=Array.from({length:nG},(_,g)=>'<option value="'+g+'">Galaxy '+roman(g+1)+'</option>').join('')+'<option value="test">Test galaxy</option>';
@@ -909,7 +909,7 @@ dbg.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if
   if(a=='checkupd')checkUpdateNow();
   else if(a=='complete')completeNow();
   else if(a=='autosolve'){load(level);autoSolve()}
-  else if(a=='unlock'){unlocked=LEVELS.length-1;store.set('unlocked',unlocked);draw();showToast('All charts unlocked')}
+  else if(a=='unlock'){unlocked=LEVELS.length-1;store.set('unlocked',unlocked);draw();showToast('All stages unlocked')}
   else if(a=='givehint'){resetAids(level);draw();showToast('Hint and undos refilled')}
   else if(a=='unowntrails'){TRAILS.forEach(t=>{store.set('trail.'+t.id,0);store.set('trailNew.'+t.id,0)});store.set('trailEq',0);HEADS.forEach(h=>{store.set('head.'+h.id,0);store.set('headNew.'+h.id,0)});store.set('headEq',0);draw();showToast('All trails and comets removed. Classic equipped.')}
   else if(a=='infcoins'){LS.set('orbitals.infCoins',infCoins()?'0':'1');coinPop=performance.now();draw();showToast(infCoins()?'Unlimited coins on':'Unlimited coins off')}
@@ -1038,8 +1038,8 @@ function openPlayerCard(pid){const p=players.find(x=>x.id==pid);if(!p)return;pcI
   document.getElementById('pcName').textContent=p.name;
   document.getElementById('pcSub').textContent=h.name+' comet · '+t.name+' trail';
   const cell=(v,l)=>'<div><b>'+v+'</b>'+l+'</div>';
-  document.getElementById('pcStats').innerHTML=cell('Galaxy '+roman(Math.floor((r.highest-1)/PER_GALAXY)+1)+' · TAB. '+roman(r.highest),'highest chart')+cell(r.solved,'charts solved')+
-    cell(r.totalMoves.toLocaleString(),'total moves')+cell(perfect,'perfect charts')+cell(st.get('coins',0).toLocaleString(),'coins')+cell(st.get('totalPushes',0).toLocaleString(),'moons pushed');
+  document.getElementById('pcStats').innerHTML=cell('Galaxy '+roman(Math.floor((r.highest-1)/PER_GALAXY)+1)+' · TAB. '+roman(r.highest),'highest stage')+cell(r.solved,'stages solved')+
+    cell(r.totalMoves.toLocaleString(),'total moves')+cell(perfect,'perfect stages')+cell(st.get('coins',0).toLocaleString(),'coins')+cell(st.get('totalPushes',0).toLocaleString(),'moons pushed');
   pcEl.style.display='flex';drawPlayerCard()}
 // drawn in the theme of the galaxy that player is on (their current chart), then the viewer's theme is put back
 function drawPlayerCard(){if(pcId==null)return;const lv=storeFor(pcId).get('level',0),th=THEMES[(isTest(lv)?0:Math.floor(lv/PER_GALAXY))%THEMES.length];
@@ -1067,10 +1067,10 @@ const galaxiesDone=()=>{let n=0;for(let g=0;g*PER_GALAXY<LEVELS.length;g++){let 
 // Steady Hand: an open palm drawn in thin gold line, matching the other icons' stroke
 const STEADY_ICON='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V6.5a1.2 1.2 0 0 1 2.4 0V11M10.4 10.5V4.8a1.2 1.2 0 0 1 2.4 0v5.7M12.8 10.5V5.6a1.2 1.2 0 0 1 2.4 0v6M15.2 11V8a1.2 1.2 0 0 1 2.4 0v5.5c0 3.4-2.4 6-5.6 6-2.4 0-3.6-1.2-4.8-3l-2.3-3.6a1.2 1.2 0 0 1 2-1.3L8 14"/></svg>';
 const ACHIEVEMENTS=[
-  {id:'perfect10',icon:'✦',name:'Perfect Orbits',desc:'Every 5 charts solved in the fewest moves possible.',step:5,tiers:Math.floor(LEVELS.length/5),reward:20,
+  {id:'perfect10',icon:'✦',name:'Perfect Orbits',desc:'Every 5 stages solved in the fewest moves possible.',step:5,tiers:Math.floor(LEVELS.length/5),reward:20,
    progress:()=>{let n=0;for(let i=0;i<LEVELS.length;i++)if(store.get('perfect'+i,0))n++;return n}},
-  {id:'charts',icon:'☉',name:'Cartographer',desc:'Every 10 charts you complete.',step:10,tiers:Math.floor(LEVELS.length/10),reward:5,progress:solvedCount},
-  {id:'steady',icon:STEADY_ICON,name:'Steady Hand',desc:'Every 5 charts solved without using undo.',step:5,tiers:Math.floor(LEVELS.length/5),reward:10,
+  {id:'charts',icon:'☉',name:'Cartographer',desc:'Every 10 stages you complete.',step:10,tiers:Math.floor(LEVELS.length/10),reward:5,progress:solvedCount},
+  {id:'steady',icon:STEADY_ICON,name:'Steady Hand',desc:'Every 5 stages solved without using undo.',step:5,tiers:Math.floor(LEVELS.length/5),reward:10,
    progress:()=>countFlag('steady')},
   {id:'lone',icon:'☾',name:'Lone Navigator',desc:'Every galaxy finished without using a hint.',step:1,tiers:Math.ceil(LEVELS.length/PER_GALAXY),reward:15,
    progress:()=>{let n=0;for(let g=0;g*PER_GALAXY<LEVELS.length;g++){let all=true;for(let k=0;k<PER_GALAXY;k++)if(!store.get('nohint'+(g*PER_GALAXY+k),0))all=false;if(all)n++}return n}},
@@ -1078,7 +1078,7 @@ const ACHIEVEMENTS=[
    progress:()=>store.get('totalPushes',0)},
   {id:'stargazer',icon:'✧',name:'Stargazer',desc:'Reach every galaxy and see all its skies.',goal:Math.ceil(LEVELS.length/PER_GALAXY),reward:50,
    progress:()=>Math.min(Math.ceil(LEVELS.length/PER_GALAXY),Math.floor(Math.max(unlocked,store.get('unlocked',0))/PER_GALAXY)+1)},
-  {id:'astronomer',icon:'☄',name:'Astronomer',desc:'Every 100 different charts completed.',step:100,tiers:Infinity,reward:25,
+  {id:'astronomer',icon:'☄',name:'Astronomer',desc:'Every 100 different stages completed.',step:100,tiers:Infinity,reward:25,
    progress:solvedCount},
   {id:'surveyor',icon:'◎',name:'Orbit Surveyor',desc:'Every 100 orbits charted.',step:100,tiers:Infinity,reward:20,
    progress:orbitsCharted},
@@ -1151,18 +1151,18 @@ achEl.addEventListener('click',e=>{if(e.target==achEl){achEl.style.display='none
 // ---- shop (per player coins)
 const shopEl=document.getElementById('shop');
 const SHOP=[
-  {id:'hint',icon:'✦',name:'Hint refill',desc:()=>'Get this chart\'s hint back.',price:5,
+  {id:'hint',icon:'✦',name:'Hint refill',desc:()=>'Get this stage\'s hint back.',price:5,
    can:()=>hintUsed(level),why:'Hint still available',buy:()=>store.set('hint'+level,0)},
-  {id:'undo',icon:'↶',name:'Undo refill',desc:()=>'Back to 3 undos on this chart.',price:3,
+  {id:'undo',icon:'↶',name:'Undo refill',desc:()=>'Back to 3 undos on this stage.',price:3,
    can:()=>!premiumUndo()&&undosLeft(level)<UNDOS,get why(){return premiumUndo()?'You have unlimited undos':'Undos already full'},buy:()=>store.set('undo'+level,0)},
 ];
 // Premium offer (real money later). Mock checkout: nothing is charged.
 const PREMIUM_PRICE='$1.99';
 function renderPremium(step){
   const el=document.getElementById('premium');
-  if(premiumUndo()){el.innerHTML='<div class="p"><span class="tag">PREMIUM</span><div class="h">∞ Unlimited undos</div><div class="s">Undo as much as you like, on every chart.</div><div class="owned">✓ Owned</div></div>';return}
+  if(premiumUndo()){el.innerHTML='<div class="p"><span class="tag">PREMIUM</span><div class="h">∞ Unlimited undos</div><div class="s">Undo as much as you like, on every stage.</div><div class="owned">✓ Owned</div></div>';return}
   el.innerHTML='<div class="p"><span class="tag">PREMIUM · BEST VALUE</span><div class="h">∞ Unlimited undos</div>'+
-    '<div class="s">Never run out. Undo as much as you like, on every chart, forever.</div>'+
+    '<div class="s">Never run out. Undo as much as you like, on every stage, forever.</div>'+
     (step=='confirm'?'<div class="sheet"><b>Test purchase</b><br>Real payment isn\'t set up yet. Nothing will be charged.<br><button class="ok" id="pOk">Confirm '+PREMIUM_PRICE+'</button><button class="no" id="pNo">Cancel</button></div>'
       :'<div class="row"><div class="price">'+PREMIUM_PRICE+'<small>one-time</small></div><button class="pbuy" id="pBuy">Buy</button></div>')+'</div>';
   if(step=='confirm'){document.getElementById('pOk').onclick=()=>{LS.set('orbitals.premiumUndo','1');renderPremium();draw();showToast('Unlimited undos unlocked!',2500)};
@@ -1227,13 +1227,13 @@ let lastTrailFrame=0;
 // ---- Tutorial: step-by-step cards with a small drawing each (test galaxy for now)
 const TUT=[
   {t:'Welcome, navigator',p:'Guide your comet around the sun and push every moon onto a ✦ star target.',pic:'intro'},
-  {t:'Rings and sectors',p:'Each chart is a set of rings around the sun. Every ring is split into sectors, and you move one sector at a time.',pic:'rings'},
+  {t:'Rings and sectors',p:'Each stage is a set of rings around the sun. Every ring is split into sectors, and you move one sector at a time.',pic:'rings'},
   {t:'Moving',p:'Swipe along a ring to go clockwise or counter-clockwise. Swipe toward or away from the sun to change ring. You can also tap the sector next to you.',pic:'move'},
   {t:'Pushing moons',p:'Move into a moon to push it one sector in the same direction. It works along a ring and between rings.',pic:'push'},
   {t:'Push, never pull',p:'You can only push. You can\'t pull a moon back, push two moons at once, or push one into an asteroid.',pic:'nopull'},
   {t:'Asteroids',p:'Asteroids block the way for your comet and for moons. Plan your route around them.',pic:'asteroid'},
-  {t:'Undo, Hint and Restart',p:'Undo takes back a move (3 per chart). Hint shows the next correct move (1 per chart). Both refill when you solve the chart. Restart starts over.',pic:'aids'},
-  {t:'Charting a win',p:'When every ✦ holds a moon, the chart is solved. Use the fewest moves possible for a ✦ perfect. Try it on this chart.',pic:'win'},
+  {t:'Undo, Hint and Restart',p:'Undo takes back a move (3 per stage). Hint shows the next correct move (1 per stage). Both refill when you solve the stage. Restart starts over.',pic:'aids'},
+  {t:'Clearing a stage',p:'When every ✦ holds a moon, the stage is solved. Use the fewest moves possible for a ✦ perfect. Try it on this stage.',pic:'win'},
 ];
 let tutI=0;const tutEl=document.getElementById('tut');
 function openTutorial(){tutI=0;renderTut();tutEl.style.display='flex'}
@@ -1345,7 +1345,7 @@ function openStages(){
       h+='<button class="'+cls+'" data-i="'+i+'" title="'+LEVELS[i].name+'"'+(open?'':' disabled')+'>'+(open?i+1:'·')+'</button>'}
     h+='</div>'}
   document.getElementById('stagesList').innerHTML=h;
-  document.getElementById('stagesSub').textContent=solvedN+' of '+LEVELS.length+' charts solved';
+  document.getElementById('stagesSub').textContent=solvedN+' of '+LEVELS.length+' stages solved';
   document.querySelectorAll('#stages .st').forEach(b=>b.onclick=()=>{stagesEl.style.display='none';load(+b.dataset.i)});
   stagesEl.style.display='flex';
   const cur=document.querySelector('#stages .st.cur');if(cur)cur.scrollIntoView({block:'center'});

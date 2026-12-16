@@ -8,11 +8,11 @@ Every term the game uses, with a one-line meaning.
 - **Star target (✦)**: the dashed circle with a star where a moon must end up.
 - **Moon on target**: a moon sitting on a ✦, shown with a ring around it.
 - **Asteroid**: a hatched rock that blocks a cell.
-- **Sun**: the centre of the chart. It's decoration only, and nothing can stand on it.
+- **Sun**: the centre of the stage. It's decoration only, and nothing can stand on it.
 
 ## The board
 - **Ring / orbit**: one of the circles around the sun. Rings are counted from the inside out.
-- **Sector**: one cell on a ring. All rings in a chart have the same number of sectors.
+- **Sector**: one cell on a ring. All rings in a stage have the same number of sectors.
 - **Clockwise / counter-clockwise**: moving along a ring.
 - **Outward / inward**: moving to the next ring out or in, within the same sector.
 - **Turning ring**: a ring drawn with a double line and ticks. It carries along everything on it: moons, the comet and targets.
@@ -20,36 +20,36 @@ Every term the game uses, with a one-line meaning.
 - **Turns on its own**: a turning ring that steps one sector every 1.6 seconds.
 
 ## Structure
-- **Chart (stage)**: one puzzle. Called "Tabula" in Latin.
-- **TAB. I, II, …**: the chart number shown in the title, in Roman numerals.
-- **Chart names**: Galaxies I and II use Latin ordinals (Prima to Decima). Galaxies III to X use constellation names (Aquila to Libra).
-- **Galaxy**: a group of 5 charts. There are 10 galaxies, I to X, and 50 charts.
-- **Galaxy progress bar**: the five nodes under the title. A filled node is solved, and the ringed node is the current chart.
+- **Stage**: one puzzle. Called "Tabula" in Latin. The game says "stage" everywhere the player reads it, never "stage".
+- **TAB. I, II, …**: the stage number shown in the title, in Roman numerals.
+- **Stage names**: Galaxies I and II use Latin ordinals (Prima to Decima). Galaxies III to X use constellation names (Aquila to Libra).
+- **Galaxy**: a group of 5 stages. There are 10 galaxies, I to X, and 50 stages.
+- **Galaxy progress bar**: the five nodes under the title. A filled node is solved, and the ringed node is the current stage.
 - **Theme**: each galaxy's colours and particles.
 - **Theme names**: Antique Chart, Cobalt Tide, Lagoon, Verdant Veil, Moss Lantern, Amber Dusk, Ember Forge, Crimson Rift, Orchid Bloom, Violet Abyss.
-- **Test galaxy**: debug-only charts for trying new mechanics. They give no coins, unlocks or achievement progress.
-- **Test charts**:
+- **Test galaxy**: debug-only stages for trying new mechanics. They give no coins, unlocks or achievement progress.
+- **Test stages**:
   - Gyra: the ring turns per move.
   - Vortex: the ring turns on its own.
   - Carousel: a target rides a ring that turns per move.
   - Maelstrom: shelved.
-- **Unlocked**: the charts you can play. Solving a chart opens the next one.
+- **Unlocked**: the stages you can play. Solving a stage opens the next one.
 
 ## Scoring and results
 - **Moves / pushes**: the counters at the top. A push is a move that shifts a moon.
 - **Perfect (✦ perfect)**: solved in the fewest possible moves. Otherwise the win screen shows "(best N)".
-- **Tabula completa**: chart solved.
+- **Tabula completa**: stage solved.
 - **Galaxia X completa**: galaxy finished.
-- **Opus completum**: the last chart solved.
+- **Opus completum**: the last stage solved.
 
 ## Aids
-- **Hint**: shows the next correct move. You get 1 per chart, and it comes back when you solve the chart yourself.
-- **Undo**: takes back one move. You get 3 per chart, with the same refill rule as Hint.
-- **Restart**: starts the chart over. It doesn't refill Hint or Undo.
+- **Hint**: shows the next correct move. You get 1 per stage, and it comes back when you solve the stage yourself.
+- **Undo**: takes back one move. You get 3 per stage, with the same refill rule as Hint.
+- **Restart**: starts the stage over. It doesn't refill Hint or Undo.
 - **Ad badge (▶ AD)**: appears on an empty Hint or Undo and offers a reward ad. It's a mock for now.
 
 ## Currency and shop
-- **Coins**: the in-game currency. You earn 1 coin the first time you solve each chart, plus achievement rewards.
+- **Coins**: the in-game currency. You earn 1 coin the first time you solve each stage, plus achievement rewards.
 - **Shop**: the bag icon.
 - **Hint refill**: costs 5 coins.
 - **Undo refill**: costs 3 coins.
@@ -67,14 +67,14 @@ Every term the game uses, with a one-line meaning.
 - **Achievements**: the medal icon. The top bar shows how many are completed out of the total and how many are ready to claim.
 - **Rank**: a level within an achievement, such as Cartographer I, II, III. Each rank pays coins when you claim it.
 - **Claim**: the button that collects the coins for a reached rank.
-- **Perfect Orbits**: every 5 perfect charts. 20 coins per rank.
-- **Cartographer**: every 10 charts completed. 5 coins per rank.
-- **Steady Hand**: every 5 charts solved without using undo. 10 coins per rank.
+- **Perfect Orbits**: every 5 perfect stages. 20 coins per rank.
+- **Cartographer**: every 10 stages completed. 5 coins per rank.
+- **Steady Hand**: every 5 stages solved without using undo. 10 coins per rank.
 - **Lone Navigator**: every galaxy finished without using a hint. 15 coins per rank.
 - **Orbit Keeper**: moon pushes at 100, 500, 1000, 2500 and 5000. 10 coins per rank.
 - **Stargazer**: reach all 10 galaxies. One-time, 50 coins.
-- **Astronomer**: every 100 different charts completed. Endless ranks, 25 coins per rank.
-- **Orbit Surveyor**: every 100 orbits charted, counting each chart's rings once. Endless ranks, 20 coins per rank.
+- **Astronomer**: every 100 different stages completed. Endless ranks, 25 coins per rank.
+- **Orbit Surveyor**: every 100 orbits charted, counting each stage's rings once. Endless ranks, 20 coins per rank.
 - **Galaxy Voyager**: every 5 galaxies completed. 25 coins per rank.
 
 ## Players and screens
@@ -82,7 +82,7 @@ Every term the game uses, with a one-line meaning.
 - **Player**: a local profile on the device, with its own progress.
 - **Debug menu**: the DEBUG pill, for testing only:
   - Check for update now
-  - Complete this chart
+  - Complete this stage
   - Auto-solve
   - Refill aids
   - Unlock all
@@ -90,7 +90,7 @@ Every term the game uses, with a one-line meaning.
   - Remove unlimited undos
   - Galaxy and stage jump
 - **Comet (bottom-left button)**: the comet customization screen. Equip trails you own here; unowned ones link to the shop.
-- **Stages (bottom-right button)**: the stage select, grouped by galaxy. Open, solved and perfect charts are marked, and locked ones are dimmed.
+- **Stages (bottom-right button)**: the stage select, grouped by galaxy. Open, solved and perfect stages are marked, and locked ones are dimmed.
 - **Settings (gear icon, left)**: switch player, manage players, and turn the moving background, animated trail and move animation on or off.
 - **× close**: the button in the top-right corner of every pop-up.
 - **Update banner**: appears when a newer page version is available.
