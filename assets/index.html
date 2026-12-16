@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="72">
+<meta name="content-version" content="73">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -85,6 +85,15 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 #tut .nav button.next{background:#d9b56a;color:#101b33}
 #tut .nav button:disabled{opacity:.35}
 #tut .skip{margin-top:10px;background:none;border:0;color:rgba(239,227,194,.55);font:12px Georgia,serif;text-decoration:underline}
+#pcard{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,10,22,.6)}
+#pcard .box{background:#101b33;border:1.5px solid #d9b56a;border-radius:12px;padding:14px;width:min(300px,84vw);color:#efe3c2;font:14px Georgia,serif}
+#pcard h3{margin:0;color:#d9b56a;font-weight:normal;font-size:20px;text-align:center}
+#pcard .sub{text-align:center;font-size:12px;color:rgba(239,227,194,.6);margin:2px 0 10px}
+#pcard canvas{position:static;display:block;width:100%;height:auto;aspect-ratio:300/110;border-radius:10px;border:1px solid rgba(217,181,106,.3)}
+#pcard .stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+#pcard .stats div{border:1px solid rgba(217,181,106,.25);border-radius:8px;padding:6px 8px;font-size:11px;color:rgba(239,227,194,.7)}
+#pcard .stats b{display:block;color:#d9b56a;font-size:15px;font-weight:normal}
+#lb .nm{cursor:pointer;text-decoration:underline dotted rgba(217,181,106,.5);text-underline-offset:3px}
 #custom,#settings,#stages{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,10,22,.75)}
 #custom .box,#settings .box,#stages .box{background:#101b33;border:1.5px solid #d9b56a;border-radius:12px;padding:16px;width:min(330px,88vw);max-height:84vh;overflow:auto;color:#efe3c2;font:14px Georgia,serif}
 #custom h3,#settings h3,#stages h3{margin:0 0 4px;color:#d9b56a;font-weight:normal;font-size:20px;text-align:center}
@@ -244,6 +253,11 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <p id="tutText"></p><div class="dots" id="tutDots"></div>
 <div class="nav"><button id="tutBack">Back</button><button class="next" id="tutNext">Next</button></div>
 <button class="skip" id="tutSkip">Skip tutorial</button>
+</div></div>
+<div id="pcard"><div class="box"><button class="xbtn" aria-label="Close">×</button>
+<h3 id="pcName"></h3><div class="sub" id="pcSub"></div>
+<canvas id="pcPv" width="900" height="330"></canvas>
+<div class="stats" id="pcStats"></div>
 </div></div>
 <div id="ad"><div class="box" id="adBox"></div></div>
 <div id="upd"><span id="updText"></span><button id="updBtn"></button></div>
@@ -777,6 +791,8 @@ const HEADS=[
   ['lastq','Last Quarter',0.75,110,'Half lit, on the left.'],['wancres','Waning Crescent',0.82,110,'The last sliver before the new moon.']]
   .map(([id,name,p,price,desc])=>({id,name,desc,price,set:'Lunar Phases',draw:(x,y,k)=>moonPhase(x,y,k*0.5,p)})));
 const headOwned=id=>id=='classic'||store.get('head.'+id,0)==1;
+const headFor=pid=>{const st=storeFor(pid),h=HEADS[st.get('headEq',0)];return h&&(h.id=='classic'||st.get('head.'+h.id,0)==1)?h.id:'classic'};
+const trailFor=pid=>{const st=storeFor(pid),t=TRAILS[st.get('trailEq',0)];return t&&(t.id=='classic'||st.get('trail.'+t.id,0)==1)?t.id:'classic'};
 const equippedHead=()=>{const h=HEADS[store.get('headEq',0)];return h&&headOwned(h.id)?h.id:'classic'};
 const headIsNew=id=>store.get('headNew.'+id,0)==1&&headOwned(id);
 const anyNewHead=()=>HEADS.some(h=>headIsNew(h.id));
@@ -1005,11 +1021,26 @@ function renderLb(){
   document.getElementById('lbList').innerHTML=rows.map((r,i)=>{
     const g=Math.floor((r.highest-1)/PER_GALAXY)+1;
     const val=lbTab=='level'?'TAB. '+roman(r.highest)+'<br><small>Galaxy '+roman(g)+' · '+r.solved+' solved</small>':r.totalMoves.toLocaleString()+' moves';
-    return '<li class="'+(r.id==playerId?'me':'')+'"><span class="rk">'+(i+1)+'</span><span class="nm">'+esc(r.name)+'</span><span class="val">'+val+'</span></li>'}).join('');
+    return '<li class="'+(r.id==playerId?'me':'')+'"><span class="rk">'+(i+1)+'</span><span class="nm" data-pid="'+r.id+'">'+esc(r.name)+'</span><span class="val">'+val+'</span></li>'}).join('');
   document.getElementById('lbPlayers').innerHTML=players.map(p=>'<button data-id="'+p.id+'" class="'+(p.id==playerId?'on':'')+'">'+esc(p.name)+'</button>').join('');
   document.querySelectorAll('#lbPlayers button').forEach(b=>b.onclick=()=>switchPlayer(+b.dataset.id));
+  document.querySelectorAll('#lbList .nm').forEach(n=>n.onclick=()=>openPlayerCard(+n.dataset.pid));
 }
 const esc=t=>t.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// ---- player card: tap a name on the leaderboard to see their comet and a few stats
+const pcEl=document.getElementById('pcard');let pcId=null;
+function openPlayerCard(pid){const p=players.find(x=>x.id==pid);if(!p)return;pcId=pid;const st=storeFor(pid),r=playerStats(p);
+  const h=HEADS.find(x=>x.id==headFor(pid)),t=TRAILS.find(x=>x.id==trailFor(pid));
+  let perfect=0;for(let i=0;i<LEVELS.length;i++)if(st.get('perfect'+i,0))perfect++;
+  document.getElementById('pcName').textContent=p.name;
+  document.getElementById('pcSub').textContent=h.name+' comet · '+t.name+' trail';
+  const cell=(v,l)=>'<div><b>'+v+'</b>'+l+'</div>';
+  document.getElementById('pcStats').innerHTML=cell('TAB. '+roman(r.highest),'highest chart')+cell(r.solved+' / '+LEVELS.length,'charts solved')+
+    cell(r.totalMoves.toLocaleString(),'total moves')+cell(perfect,'perfect charts')+cell(st.get('coins',0).toLocaleString(),'coins')+cell(st.get('totalPushes',0).toLocaleString(),'moons pushed');
+  pcEl.style.display='flex';drawPlayerCard()}
+function drawPlayerCard(){if(pcId!=null)drawBigPreview(document.getElementById('pcPv'),trailFor(pcId),headFor(pcId))}
+pcEl.querySelector('.xbtn').onclick=e=>{e.stopPropagation();pcEl.style.display='none';pcId=null};
+pcEl.addEventListener('click',e=>{if(e.target==pcEl){pcEl.style.display='none';pcId=null}});
 function openLb(){renderLb();lbEl.style.display='flex'}
 function switchPlayer(id){if(id==playerId){renderLb();return}playerId=id;savePlayers();
   unlocked=store.get('unlocked',0);load(Math.min(store.get('level',0),LEVELS.length-1));renderLb();
@@ -1177,13 +1208,14 @@ function drawTrailPreviews(){
   document.querySelectorAll('#trailList canvas.pv,#headList canvas.pv').forEach(drawPv)}
 // Idle trail animation: redraw ~20 times a second, only while the page is visible and nothing else is
 // animating. With a pop-up open the board is paused; the shop animates just its previews.
-const popupOpen=()=>['tut','dbg','lb','ach','shop','ad','custom','settings','stages'].some(id=>getComputedStyle(document.getElementById(id)).display!='none');
+const popupOpen=()=>['pcard','tut','dbg','lb','ach','shop','ad','custom','settings','stages'].some(id=>getComputedStyle(document.getElementById(id)).display!='none');
 let lastTrailFrame=0;
 (function trailLoop(now){requestAnimationFrame(trailLoop);
   if(document.hidden||now-lastTrailFrame<50)return;lastTrailFrame=now;
   if(!setting('trailAnim'))return;
   if(shopEl.style.display=='flex'){drawTrailPreviews();return}
   if(customEl.style.display=='flex'){drawCustomPreviews();return}
+  if(pcEl.style.display=='flex'){drawPlayerCard();return}
   if(popupOpen()||anim||spinAnim||solving)return;
   draw()})(0);
 // ---- Tutorial: step-by-step cards with a small drawing each (test galaxy for now)
@@ -1268,7 +1300,9 @@ let customTab='heads';
 document.querySelectorAll('#custom .ctabs button').forEach(b=>b.onclick=()=>{customTab=b.dataset.ct;renderCustom()});
 function drawCustomPreviews(){
   document.querySelectorAll('#customTrails canvas.pv,#customHeads canvas.pv').forEach(drawPv);
-  const c=document.getElementById('customPv'),saved=g;g=c.getContext('2d');g.setTransform(3,0,0,3,0,0);
+  drawBigPreview(document.getElementById('customPv'),equippedTrail(),equippedHead())}
+// large animated comet preview: themed particles streaming past, the orbit arc, then the comet
+function drawBigPreview(c,trailId,headId){const saved=g;g=c.getContext('2d');g.setTransform(3,0,0,3,0,0);
   {const lg=g.createLinearGradient(0,0,0,110);lg.addColorStop(0,T.bgTop);lg.addColorStop(1,T.bg);g.fillStyle=lg;g.fillRect(0,0,300,110)}
   // particles streaming past, in the current galaxy's colours: the comet looks like it's flying
   const tm=setting('trailAnim')?performance.now()/1000:0;
@@ -1280,7 +1314,7 @@ function drawCustomPreviews(){
   g.globalAlpha=1;
   // the orbit arc the comet rides along, drawn over the particles
   g.strokeStyle=DIM;g.lineWidth=1;g.beginPath();g.arc(150,420,370,Math.PI*1.25,Math.PI*1.75);g.stroke();
-  drawCometAt(225,55,-1,0,22,equippedTrail());g=saved}
+  drawCometAt(225,55,-1,0,22,trailId,headId);g=saved}
 customEl.querySelector('.close').onclick=()=>hide(customEl);
 customEl.addEventListener('click',e=>{if(e.target==customEl)hide(customEl)});
 function openSettings(){renderSettings();settingsEl.style.display='flex'}
