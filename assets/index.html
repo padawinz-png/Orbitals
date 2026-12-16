@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="69">
+<meta name="content-version" content="70">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -717,13 +717,15 @@ function drawComet(r,s,k){const x=sx(r,s),y=sy(r,s),a=angle(s),rx=Math.cos(a),ry
   let tx,ty; if(lastDir==0){tx=-txv;ty=-tyv}else if(lastDir==1){tx=txv;ty=tyv}else if(lastDir==2){tx=-rx;ty=-ry}else{tx=rx;ty=ry}
   drawCometAt(x,y,tx,ty,k,equippedTrail())}
 // ---- comet trails. tx,ty: unit vector pointing back along the tail.
+// Prices are scaled so that buying every cosmetic takes roughly 1,000 stages of play (stage coins plus
+// automatic achievements, excluding Perfect Orbits, Steady Hand and Lone Navigator).
 const TRAILS=[
   {id:'classic',name:'Classic',desc:'Three straight streaks. The original.',price:0},
-  {id:'stardust',name:'Stardust',desc:'A scatter of tiny stars that fade behind you.',price:15},
-  {id:'ribbon',name:'Ribbon',desc:'Two silk ribbons twisting round each other.',price:25},
-  {id:'ember',name:'Ember Wake',desc:'A hot tapered flame with drifting sparks.',price:40},
-  {id:'aurora',name:'Aurora',desc:'A fan of polar lights in green, blue and violet.',price:60},
-  {id:'constellation',name:'Constellation',desc:'Your path drawn as a little star chart.',price:80},
+  {id:'stardust',name:'Stardust',desc:'A scatter of tiny stars that fade behind you.',price:80},
+  {id:'ribbon',name:'Ribbon',desc:'Two silk ribbons twisting round each other.',price:140},
+  {id:'ember',name:'Ember Wake',desc:'A hot tapered flame with drifting sparks.',price:220},
+  {id:'aurora',name:'Aurora',desc:'A fan of polar lights in green, blue and violet.',price:330},
+  {id:'constellation',name:'Constellation',desc:'Your path drawn as a little star chart.',price:440},
 ];
 // a newly bought trail is marked with a dot until it has been equipped once
 const trailIsNew=id=>store.get('trailNew.'+id,0)==1&&trailOwned(id);
@@ -741,34 +743,34 @@ function moonPhase(x,y,r,p){ // p: 0 new, .25 first quarter, .5 full, .75 last q
   g.strokeStyle=GOLD;g.lineWidth=1.3;g.beginPath();g.arc(x,y,r,0,7);g.stroke()}
 const HEADS=[
  {id:'classic',name:'Classic',desc:'The original cream comet.',price:0,draw:(x,y,k)=>{g.fillStyle=CREAM;g.beginPath();g.arc(x,y,k*0.5,0,7);g.fill();g.strokeStyle=GOLD;g.lineWidth=1.4;g.stroke();g.fillStyle=GOLD;g.beginPath();g.arc(x,y,k*0.2,0,7);g.fill()}},
- {id:'astrolabe',name:'Astrolabe',desc:'An engraved brass instrument with a turning pointer.',price:25,draw:(x,y,k,tm)=>{const r=k*0.52;
+ {id:'astrolabe',name:'Astrolabe',desc:'An engraved brass instrument with a turning pointer.',price:140,draw:(x,y,k,tm)=>{const r=k*0.52;
    g.fillStyle=CREAM;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.strokeStyle=GOLD;g.lineWidth=1.4;g.stroke();
    g.lineWidth=0.8;g.beginPath();g.arc(x,y,r*0.68,0,7);g.stroke();
    for(let i=0;i<12;i++){const a=i*Math.PI/6;g.beginPath();g.moveTo(x+r*0.78*Math.cos(a),y+r*0.78*Math.sin(a));g.lineTo(x+r*0.95*Math.cos(a),y+r*0.95*Math.sin(a));g.stroke()}
    const a=tm*0.7-0.6;g.lineWidth=1.4;g.beginPath();g.moveTo(x-r*0.6*Math.cos(a),y-r*0.6*Math.sin(a));g.lineTo(x+r*0.6*Math.cos(a),y+r*0.6*Math.sin(a));g.stroke();
    g.fillStyle=GOLD;g.beginPath();g.arc(x,y,r*0.13,0,7);g.fill()}},
- {id:'ringed',name:'Ringed',desc:'A little planet-comet wearing a tilted ring.',price:40,draw:(x,y,k)=>{const r=k*0.42;
+ {id:'ringed',name:'Ringed',desc:'A little planet-comet wearing a tilted ring.',price:220,draw:(x,y,k)=>{const r=k*0.42;
    g.strokeStyle=GOLD;g.lineWidth=1.6;g.beginPath();g.ellipse(x,y,r*1.9,r*0.55,-0.4,Math.PI,2*Math.PI);g.stroke();
    g.fillStyle=CREAM;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.strokeStyle=GOLD;g.lineWidth=1.3;g.stroke();
    g.strokeStyle=SHADE;g.lineWidth=1;g.beginPath();g.arc(x,y,r*0.62,0.3,2.6);g.stroke();
    g.strokeStyle=GOLD;g.lineWidth=1.6;g.beginPath();g.ellipse(x,y,r*1.9,r*0.55,-0.4,0,Math.PI);g.stroke()}},
- {id:'compass',name:'Compass Rose',desc:'An eight-point compass rose from an old sea chart.',price:45,draw:(x,y,k)=>{const r=k*0.72;
+ {id:'compass',name:'Compass Rose',desc:'An eight-point compass rose from an old sea chart.',price:250,draw:(x,y,k)=>{const r=k*0.72;
    const pt=(n,rr,inner,fillA,fillB)=>{for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n+(n==4?Math.PI/4:0),b1=a-Math.PI/n,b2=a+Math.PI/n;
      g.fillStyle=fillA;g.beginPath();g.moveTo(x,y);g.lineTo(x+rr*Math.cos(a),y+rr*Math.sin(a));g.lineTo(x+inner*Math.cos(b1),y+inner*Math.sin(b1));g.closePath();g.fill();
      g.fillStyle=fillB;g.beginPath();g.moveTo(x,y);g.lineTo(x+rr*Math.cos(a),y+rr*Math.sin(a));g.lineTo(x+inner*Math.cos(b2),y+inner*Math.sin(b2));g.closePath();g.fill()}};
    pt(4,r*0.62,r*0.18,SHADE,CREAM);pt(4,r,r*0.2,GOLD,CREAM);g.strokeStyle=GOLD;g.lineWidth=0.8;g.beginPath();g.arc(x,y,r*0.35,0,7);g.stroke()}},
- {id:'pearl',name:'Pearl',desc:'A shimmering pearl with a rainbow sheen.',price:60,draw:(x,y,k,tm)=>{const r=k*0.5,a=tm*0.8;
+ {id:'pearl',name:'Pearl',desc:'A shimmering pearl with a rainbow sheen.',price:330,draw:(x,y,k,tm)=>{const r=k*0.5,a=tm*0.8;
    const gr=g.createLinearGradient(x+r*Math.cos(a),y+r*Math.sin(a),x-r*Math.cos(a),y-r*Math.sin(a));
    gr.addColorStop(0,'#fde7f1');gr.addColorStop(0.35,'#e4f2ff');gr.addColorStop(0.65,'#efe7ff');gr.addColorStop(1,'#fff6df');
    g.fillStyle=gr;g.beginPath();g.arc(x,y,r,0,7);g.fill();g.strokeStyle=GOLD;g.lineWidth=1.3;g.stroke();
    g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.ellipse(x-r*0.32,y-r*0.38,r*0.26,r*0.13,-0.6,0,7);g.fill()}},
- {id:'eclipse',name:'Eclipse',desc:'A dark core ringed with burning light.',price:75,draw:(x,y,k,tm)=>{const r=k*0.48;
+ {id:'eclipse',name:'Eclipse',desc:'A dark core ringed with burning light.',price:410,draw:(x,y,k,tm)=>{const r=k*0.48;
    g.save();g.shadowColor='#ffd27a';g.shadowBlur=10;g.strokeStyle='#ffe3a3';g.lineWidth=2.2;g.beginPath();g.arc(x,y,r,0,7);g.stroke();g.restore();
    g.strokeStyle='rgba(255,210,122,.55)';g.lineWidth=1;for(let i=0;i<3;i++){const a=tm*0.8+i*2.1;g.beginPath();g.arc(x,y,r*1.35,a,a+0.9);g.stroke()}
    g.fillStyle='#05070d';g.beginPath();g.arc(x,y,r*0.92,0,7);g.fill();g.fillStyle='rgba(255,227,163,.9)';g.beginPath();g.arc(x+r*0.55,y-r*0.55,r*0.16,0,7);g.fill()}},
-].concat([['newmoon','New Moon',0,35,'All shadow, a gold rim and a faint glow.'],['waxcres','Waxing Crescent',0.18,20,'The first sliver of light.'],['firstq','First Quarter',0.25,20,'Half lit, on the right.'],
-  ['waxgib','Waxing Gibbous',0.38,25,'Almost full, growing.'],['fullmoon','Full Moon',0.5,35,'Fully lit, every crater showing.'],['wangib','Waning Gibbous',0.62,25,'Just past full, shrinking.'],
-  ['lastq','Last Quarter',0.75,20,'Half lit, on the left.'],['wancres','Waning Crescent',0.82,20,'The last sliver before the new moon.']]
+].concat([['newmoon','New Moon',0,190,'All shadow, a gold rim and a faint glow.'],['waxcres','Waxing Crescent',0.18,110,'The first sliver of light.'],['firstq','First Quarter',0.25,110,'Half lit, on the right.'],
+  ['waxgib','Waxing Gibbous',0.38,140,'Almost full, growing.'],['fullmoon','Full Moon',0.5,190,'Fully lit, every crater showing.'],['wangib','Waning Gibbous',0.62,140,'Just past full, shrinking.'],
+  ['lastq','Last Quarter',0.75,110,'Half lit, on the left.'],['wancres','Waning Crescent',0.82,110,'The last sliver before the new moon.']]
   .map(([id,name,p,price,desc])=>({id,name,desc,price,set:'Lunar Phases',draw:(x,y,k)=>moonPhase(x,y,k*0.5,p)})));
 const headOwned=id=>id=='classic'||store.get('head.'+id,0)==1;
 const equippedHead=()=>{const h=HEADS[store.get('headEq',0)];return h&&headOwned(h.id)?h.id:'classic'};

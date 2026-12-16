@@ -54,12 +54,12 @@ Every term the game uses, with a one-line meaning.
 - **Hint refill**: costs 5 coins.
 - **Undo refill**: costs 3 coins.
 - **Comets**: comet head cosmetics.
-  - Astrolabe: 25 coins.
-  - Ringed: 40 coins.
-  - Compass Rose: 45 coins.
-  - Pearl: 60 coins.
-  - Eclipse: 75 coins.
-  - The Lunar Phases set of 8 moon phases: 20 to 35 coins each.
+  - Astrolabe: 140 coins.
+  - Ringed: 220 coins.
+  - Compass Rose: 250 coins.
+  - Pearl: 330 coins.
+  - Eclipse: 410 coins.
+  - The Lunar Phases set of 8 moon phases: 110 to 190 coins each.
 - **Comet trails**: Stardust, Ribbon, Ember Wake, Aurora and Constellation. Classic is free.
 - **Unlimited undos (Premium)**: a one-time real-money purchase, $1.99 placeholder, and a mock checkout for now.
 
