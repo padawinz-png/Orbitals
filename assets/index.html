@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="20">
+<meta name="content-version" content="21">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -192,7 +192,7 @@ applyTheme(0);
 const cv=document.getElementById('c'), g=cv.getContext('2d');
 let W=0,H=0,DPR=1;
 let level=0,R,S,wall,target,moon,pr,ps,moves,pushes,won,lastDir=0,undo=[];
-let anim=null; const ANIM_MS=110; let hint=null, toast=null, solving=null, cheated=false, perfectNow=false;
+let anim=null; const ANIM_MS=110; let hint=null, toast=null, solving=null, cheated=false, autoSolved=false, perfectNow=false;
 let cx,cy,sunR,gap; let btns=[], dbgBtn=null, lbBtn=null, achBtn=null;
 // ---- player profiles (local). Player 0 keeps the original save keys.
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -213,7 +213,7 @@ function load(i){
   for(let r=1;r<=R;r++)for(let s=0;s<S;s++){const ch=L[r-1][s];
     wall[r][s]=ch=='#'; target[r][s]='o*+'.includes(ch); moon[r][s]='$*'.includes(ch);
     if(ch=='@'||ch=='+'){pr=r;ps=s}}
-  moves=pushes=0;won=false;undo=[];anim=null;lastDir=0;hint=null;stopSolve();cheated=false;
+  moves=pushes=0;won=false;undo=[];anim=null;lastDir=0;hint=null;stopSolve();cheated=false;autoSolved=false;
   store.set('level',i); draw();
 }
 const snap=()=>({pr,ps,moves,pushes,lastDir,moon:moon.map(a=>a.slice())});
@@ -324,7 +324,7 @@ function doHint(){
 function stopSolve(){if(solving){clearTimeout(solving);solving=null}}
 function autoSolve(){
   const path=solve(1500000,true); if(!path){showToast('No solution from here. Restart first.');return}
-  cheated=true; let i=0; const stepF=()=>{if(i>=path.length||won){solving=null;return}tryMove(path[i++]);solving=setTimeout(stepF,170)};
+  cheated=true; autoSolved=true; let i=0; const stepF=()=>{if(i>=path.length||won){solving=null;return}tryMove(path[i++]);solving=setTimeout(stepF,170)};
   solving=setTimeout(stepF,150);
 }
 function completeNow(){
@@ -336,9 +336,9 @@ function checkWin(){
   for(let r=1;r<=R;r++)for(let s=0;s<S;s++)if(moon[r][s]&&!target[r][s])return;
   won=true;
   store.set('solved'+level,1);
-  // a perfect orbit: solved in the fewest moves possible (debug solves don't count)
+  // a perfect orbit: solved in the fewest moves possible (debug auto-solve counts, Complete doesn't)
   perfectNow=false;
-  if(!cheated&&SOLUTIONS[level]&&moves<=SOLUTIONS[level].length){perfectNow=!store.get('perfect'+level,0);store.set('perfect'+level,1);checkAchievements()}
+  if((!cheated||autoSolved)&&SOLUTIONS[level]&&moves<=SOLUTIONS[level].length){perfectNow=!store.get('perfect'+level,0);store.set('perfect'+level,1);checkAchievements()}
   // Solving a chart yourself gives its hint back (debug solves don't count).
   if(!cheated)resetAids(level);
   if(level+1>unlocked){unlocked=Math.min(level+1,LEVELS.length-1);store.set('unlocked',unlocked)}
@@ -425,7 +425,7 @@ function draw(){
     g.fillStyle='rgba(16,27,51,0.88)';g.fillRect(30,cy-bh/2,W-60,bh);
     g.strokeStyle=GOLD;g.lineWidth=1.4;g.strokeRect(30,cy-bh/2,W-60,bh);
     g.fillStyle=GOLD;g.font='24px Georgia,serif';g.fillText(last?'Opus completum':galEnd?'Galaxia '+roman(level/PER_GALAXY+1|0)+' completa':'Tabula completa',cx,cy-18);
-    g.fillStyle=CREAM;g.font='14px Georgia,serif';g.fillText(moves+' moves, '+pushes+' pushes'+(SOLUTIONS[level]&&!cheated?(moves<=SOLUTIONS[level].length?'  ✦ perfect':'  (best '+SOLUTIONS[level].length+')'):''),cx,cy+10);
+    g.fillStyle=CREAM;g.font='14px Georgia,serif';g.fillText(moves+' moves, '+pushes+' pushes'+(SOLUTIONS[level]&&(!cheated||autoSolved)?(moves<=SOLUTIONS[level].length?'  ✦ perfect':'  (best '+SOLUTIONS[level].length+')'):''),cx,cy+10);
     g.fillText(last?'All charts solved. Tap to replay.':galEnd?'Tap to fly to Galaxy '+roman(level/PER_GALAXY+2|0):'Tap for the next chart',cx,cy+38);}
 }
 function drawAdBadge(xr,yt){ // small "▶ AD" tag on the button's top-right corner
