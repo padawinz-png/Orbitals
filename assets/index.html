@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="108">
+<meta name="content-version" content="109">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -244,8 +244,8 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <div id="custom"><div class="box"><button class="xbtn" aria-label="Close">×</button>
 <h3>Your comet</h3><div class="sub">Customize how your comet looks</div>
 <canvas class="big" id="customPv" width="900" height="330"></canvas>
-<div class="ctabs"><button data-ct="heads">Comet</button><button data-ct="trails">Trails</button></div>
-<div id="customHeads"></div><div id="customTrails"></div>
+<div class="ctabs"><button data-ct="heads">Comet</button><button data-ct="trails">Trails</button><button data-ct="themes">Themes</button></div>
+<div id="customHeads"></div><div id="customTrails"></div><div id="customThemes"></div>
 <button class="close">Close</button>
 </div></div>
 <div id="settings"><div class="box"><button class="xbtn" aria-label="Close">×</button>
@@ -862,7 +862,14 @@ const NEUTRAL_UI={name:'Neutral',bg:'#1d1f24',line:'#c8ccd4',light:'#f1f1ee',dim
 const uiPal=()=>{let v=null;try{v=localStorage.getItem('orbitals.set.galaxyUI')}catch(e){}return v!='0'?T:NEUTRAL_UI};
 function applyUI(){const p=uiPal(),r=document.documentElement.style,rgb=h=>{const n=parseInt(h.slice(1),16);return (n>>16)+','+((n>>8)&255)+','+(n&255)};
   r.setProperty('--uL',p.line);r.setProperty('--uB',p.bg);r.setProperty('--uC',p.light);r.setProperty('--uB2',p==NEUTRAL_UI?'#15171b':p==THEMES[0]?'#0b1428':p.bg);r.setProperty('--uLr',rgb(p.line));r.setProperty('--uCr',rgb(p.light))}
-function applyTheme(gal){T=THEMES[gal%THEMES.length];setPal(T);
+// Themes (inventory): reaching a galaxy unlocks its look. The player can follow each galaxy's own look (default)
+// or keep one unlocked theme everywhere. themePick: -1 = follow the galaxy, otherwise a THEMES index.
+const galReached=gl=>gl==0||stageOpen(gl*PER_GALAXY);
+const themeUnlocked=ti=>{if(ti==0)return true;for(let gl=ti;gl<GALAXY_COUNT;gl+=THEMES.length)if(galReached(gl))return true;return false};
+const themePick=()=>{let v=-1;try{v=+store.get('themePick',-1)}catch(e){}return v>=0&&v<THEMES.length&&themeUnlocked(v)?v:-1};
+const themeIsNew=ti=>ti>0&&themeUnlocked(ti)&&!store.get('themeSeen.'+ti,0);
+const anyNewTheme=()=>{for(let i=1;i<THEMES.length;i++)if(themeIsNew(i))return true;return false};
+function applyTheme(gal){const pk=themePick();T=THEMES[pk>=0?pk:gal%THEMES.length];setPal(T);
   document.body.style.background=NAVY;
   const r=document.documentElement.style;r.setProperty('--line',GOLD);r.setProperty('--bg',NAVY);r.setProperty('--light',CREAM);applyUI()}
 applyTheme(0);
@@ -890,7 +897,7 @@ const rnd=seed=>()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
 const stars=[];{const r=rnd(7);for(let i=0;i<90;i++)stars.push([r(),r(),0.2+r()*0.6])}
 
 function load(i){
-  clearTimeout(gdAuto);level=i; applyTheme(isTest(i)?0:Math.floor(i/PER_GALAXY)); const L=ALL[i].rings; R=L.length; S=L[0].length;
+  clearTimeout(gdAuto);level=i; applyTheme(isTest(i)?0:Math.floor(i/PER_GALAXY));themeUnlockNote(i); const L=ALL[i].rings; R=L.length; S=L[0].length;
   const mk=()=>Array.from({length:R+1},()=>Array(S).fill(false));
   wall=mk();target=mk();moon=mk();mkind=Array.from({length:R+1},()=>Array(S).fill(0));mcol=Array.from({length:R+1},()=>Array(S).fill(-1));let nc=0;
   for(let r=1;r<=R;r++)for(let s=0;s<S;s++){const ch=L[r-1][s];
@@ -1224,7 +1231,7 @@ function draw(){
     g.fillText(labels[i],(x0+x1)/2,by+28);
     if((i==1&&uLeft==0)||(i==2&&hUsed))drawAdBadge(x1,by);
     else if(i==1)drawCountBadge(x1,by,uLeft==Infinity?'∞':uLeft);else if(i==2)drawCountBadge(x1,by,1);
-    if(i==0&&(anyNewTrail()||anyNewHead())){g.fillStyle=CREAM;g.beginPath();g.arc(x1-5,by+5,3.5,0,7);g.fill()}}
+    if(i==0&&(anyNewTrail()||anyNewHead()||anyNewTheme())){g.fillStyle=CREAM;g.beginPath();g.arc(x1-5,by+5,3.5,0,7);g.fill()}}
   if(won&&t>=1&&!galEndStage(level)){const test=isTest(level),bh=146,last=!test&&level==LEVELS.length-1,galEnd=!test&&(level+1)%PER_GALAXY==0;
     g.globalAlpha=0.9;g.fillStyle=NAVY;g.fillRect(30,cy-bh/2,W-60,bh);g.globalAlpha=1;
     g.strokeStyle=GOLD;g.lineWidth=1.4;g.strokeRect(30,cy-bh/2,W-60,bh);
@@ -2314,14 +2321,45 @@ function renderCustom(){
   hl.querySelectorAll('.shopgoh').forEach(b=>b.onclick=()=>{customEl.style.display='none';openShop();setTimeout(()=>document.getElementById('headList').scrollIntoView({block:'start'}),30)});
   hl.classList.add('gridv');el.classList.add('gridv'); // grid is the only view
   // Comet / Trails tabs: show one list at a time; a dot marks a tab with something newly bought
-  const tab=customTab;hl.style.display=tab=='heads'?'':'none';el.style.display=tab=='trails'?'':'none';
+  const tab=customTab,tl=document.getElementById('customThemes');hl.style.display=tab=='heads'?'':'none';el.style.display=tab=='trails'?'':'none';tl.style.display=tab=='themes'?'':'none';
+  if(tab=='themes')renderThemes(tl);
   document.querySelectorAll('#custom .ctabs button').forEach(b=>{const t=b.dataset.ct;b.classList.toggle('on',t==tab);
-    b.innerHTML=(t=='heads'?'Comet':'Trails')+((t=='heads'?anyNewHead():anyNewTrail())?'<b class="newdot"></b>':'')});
+    b.innerHTML=({heads:'Comet',trails:'Trails',themes:'Themes'})[t]+((t=='heads'?anyNewHead():t=='trails'?anyNewTrail():anyNewTheme())?'<b class="newdot"></b>':'')});
+  if(tab=='themes'){for(let i=1;i<THEMES.length;i++)if(themeIsNew(i))store.set('themeSeen.'+i,1)}
   drawCustomPreviews()}
+// Themes tab: "Follow the galaxy" first, then every unlocked theme in galaxy order
+function renderThemes(tl){const pk=themePick(),gNum=ti=>{for(let gl=ti;gl<GALAXY_COUNT;gl+=THEMES.length)if(galReached(gl))return gl;return ti};
+  const row=(id,name,desc,on,isNew)=>'<div class="it'+(on?' on':'')+'"><canvas class="pv" data-th="'+id+'" width="192" height="120"></canvas><div style="flex:1"><div class="t">'+name+(isNew?' <b class="newdot"></b>':'')+'</div><div class="d">'+desc+'</div></div><button class="eq" data-tp="'+id+'"'+(on?' disabled':'')+'>'+(on?'✓':'Use')+'</button></div>';
+  let h=row(-1,'Follow the galaxy','Each galaxy shows its own look',pk<0,false),n=0;
+  for(let i=0;i<THEMES.length;i++)if(themeUnlocked(i)){n++;h+=row(i,THEMES[i].name,'Galaxy '+roman(gNum(i)+1)+(pk==i?' · Always on':''),pk==i,themeIsNew(i))}
+  h+='<div class="d" style="text-align:center;margin:6px 0 2px">'+n+' of '+THEMES.length+' themes unlocked. Reach a new galaxy to unlock its theme.</div>';
+  tl.innerHTML=h;tl.classList.add('gridv');
+  tl.querySelectorAll('.eq[data-tp]').forEach(b=>b.onclick=()=>{const v=+b.dataset.tp;store.set('themePick',v);applyTheme(isTest(level)?0:Math.floor(level/PER_GALAXY));draw();renderCustom();
+    showToast(v<0?'Following each galaxy\'s theme':THEMES[v].name+' theme on',1800)})}
+// first visit to a galaxy whose theme is new: say it is now in the inventory
+function themeUnlockNote(i){if(isTest(i))return;const gl=Math.floor(i/PER_GALAXY),ti=gl%THEMES.length;if(ti==0||store.get('themeKnown.'+ti,0))return;
+  store.set('themeKnown.'+ti,1);setTimeout(()=>showToast('Theme unlocked: '+THEMES[ti].name+'. Find it under Your comet → Themes.',3500),900)}
+// small still picture of a theme: its backdrop, sun, two rings, a moon, a rock and a target
+function drawThemeThumb(c,ti){const sv=[g,W,H,cx,cy,sunR,gap,R,S,T,NAVY,GOLD,CREAM,DIM,SHADE];
+  try{g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,c.width,c.height);const sc=c.width/160;g.setTransform(sc,0,0,sc,0,0);
+    W=160;H=100;cx=80;cy=50;sunR=9;gap=13;R=3;S=8;
+    if(ti<0){ // follow the galaxy: slices of the galaxies reached so far
+      const seen=[];for(let gl=0;gl<GALAXY_COUNT&&seen.length<5;gl++)if(galReached(gl)&&!seen.includes(gl%THEMES.length))seen.push(gl%THEMES.length);
+      seen.forEach((t,k)=>{g.save();g.beginPath();g.rect(k*W/seen.length,0,W/seen.length+1,H);g.clip();drawThemeThumbBody(THEMES[t]);g.restore()});
+      g.fillStyle='rgba(0,0,0,.35)';g.fillRect(0,H-22,W,22);g.fillStyle='#fff';g.font='11px Georgia,serif';g.textAlign='center';g.textBaseline='middle';g.fillText('Galaxy look',W/2,H-11)}
+    else drawThemeThumbBody(THEMES[ti])}
+  catch(e){}finally{[g,W,H,cx,cy,sunR,gap,R,S,T,NAVY,GOLD,CREAM,DIM,SHADE]=sv}}
+function drawThemeThumbBody(th){T=th;NAVY=T.bg;GOLD=T.line;CREAM=T.light;DIM=T.dim;SHADE=T.shade;
+  g.save();if(T.art)T.art.bg();else{const lg=g.createLinearGradient(0,0,0,H);lg.addColorStop(0,T.bgTop);lg.addColorStop(1,T.bg);g.fillStyle=lg;g.fillRect(0,0,W,H)}g.restore();
+  g.save();g.strokeStyle=GOLD;g.lineWidth=1;if(T.art)T.art.rings();else for(let r=1;r<=R;r++){g.beginPath();g.arc(cx,cy,radius(r),0,7);g.stroke()}g.restore();
+  g.save();drawSun();g.restore();
+  const k=gap*0.38,at=(r,s)=>[cx+radius(r)*Math.cos(angle(s)),cy+radius(r)*Math.sin(angle(s))];
+  g.save();drawTarget(...at(2,2),k);g.restore();g.save();drawMoon(...at(1,6),k,false);g.restore();g.save();drawMoon(...at(3,1),k,false);g.restore();g.save();drawAsteroid(...at(2,5),k,0.37);g.restore()}
 let customTab='heads';
 document.querySelectorAll('#custom .ctabs button').forEach(b=>b.onclick=()=>{customTab=b.dataset.ct;renderCustom()});
 function drawCustomPreviews(){
   document.querySelectorAll('#customTrails canvas.pv,#customHeads canvas.pv').forEach(drawPv);
+  document.querySelectorAll('#customThemes canvas.pv').forEach(c=>drawThemeThumb(c,+c.dataset.th));
   drawBigPreview(document.getElementById('customPv'),equippedTrail(),equippedHead())}
 // large animated comet preview: themed particles streaming past, the orbit arc, then the comet
 // ---- galaxy complete: a celebration card, then the comet flies off to the next galaxy

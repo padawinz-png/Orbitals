@@ -127,3 +127,4 @@ Every term the game uses, with a one-line meaning.
 - **Update banner**: appears when a newer page version is available.
 - **Page version (v44…)**: the game's content version. It updates without reinstalling.
 - **App version (v3)**: the installed APK shell.
+- **Themes tab (inventory)**: reaching a galaxy unlocks its theme. Your comet → Themes lists unlocked themes; "Follow the galaxy" (default) uses each galaxy's own look, or pick one theme to keep everywhere (`themePick`, per player). The galaxy-travel animation still previews the next galaxy's real look.
