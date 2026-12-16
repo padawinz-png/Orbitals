@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="132">
+<meta name="content-version" content="133">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -87,6 +87,15 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 #trUp .nm{margin:0 0 10px;font-size:13px}#trUp .nm b{color:var(--uL);font-weight:normal}#trUp .nm span{color:rgba(var(--uCr),.7);font-style:italic}
 #trUp .bar{height:8px;border:1px solid rgba(var(--uLr),.5);border-radius:5px;overflow:hidden;margin:4px 0 2px}#trUp .bar i{display:block;height:100%;background:var(--uL)}
 #trUp button{width:100%;padding:11px;font:15px Georgia,serif;border-radius:6px;margin-top:6px}#trUp .next{border:0;background:var(--uL);color:var(--uB)}#trUp .close,#trUp .buy{background:transparent;border:1px solid var(--uL);color:var(--uL)}#trUp button:disabled{opacity:.4}
+#trPick{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,10,22,.78)}
+#trPick .box{background:var(--uB);border:1.5px solid var(--uL);border-radius:12px;padding:16px;width:min(320px,88vw);color:var(--uC);font:14px Georgia,serif;text-align:center}
+#trPick .step{font-size:11px;letter-spacing:.12em;color:rgba(var(--uLr),.7)}#trPick h3{margin:4px 0 10px;color:var(--uL);font-weight:normal;font-size:22px}
+#trPick canvas{position:static;display:block;width:100%;height:auto;aspect-ratio:300/110;border:1px solid rgba(var(--uLr),.25);border-radius:10px;margin:0 0 4px}
+#trPick .nm{margin:0 0 10px;font-size:13px}#trPick .nm b{color:var(--uL);font-weight:normal}#trPick .nm span{color:rgba(var(--uCr),.7);font-style:italic}
+#trPick .bar{height:8px;border:1px solid rgba(var(--uLr),.5);border-radius:5px;overflow:hidden;margin:4px 0 2px}#trPick .bar i{display:block;height:100%;background:var(--uL)}
+#trPick button{width:100%;padding:11px;font:15px Georgia,serif;border-radius:6px;margin-top:6px}#trPick .next{border:0;background:var(--uL);color:var(--uB)}#trPick .close,#trPick .buy{background:transparent;border:1px solid var(--uL);color:var(--uL)}#trPick button:disabled{opacity:.4}
+#trPick .lvs{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:56vh;overflow:auto}#trPick .lvs>div{border:1px solid rgba(var(--uLr),.3);border-radius:10px;padding:4px;cursor:pointer}#trPick .lvs>div.on{border-color:var(--uL);background:rgba(var(--uLr),.1)}#trPick .lvs canvas{margin:0 0 2px;border:0}#trPick .lvs .nm{margin:0;font-size:12px}
+#custom .gridv canvas.pv[data-t]{cursor:pointer}
 #custom .gridv .lvb{color:var(--uL)}#custom .gridv .up{margin-top:2px}
 #newShop{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,10,22,.78)}
 #newShop .box{background:var(--uB);border:1.5px solid var(--uL);border-radius:12px;padding:16px;width:min(320px,88vw);color:var(--uC);font:14px Georgia,serif;text-align:center}
@@ -304,6 +313,10 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <div id="gift"><div class="box">
 <div class="step">GIFT</div><h3>Shard roulette</h3><canvas id="giftCv" width="900" height="786"></canvas><div id="giftRes"></div>
 <button class="next" id="giftGo"></button><button class="close" id="giftClose">Close</button>
+</div></div>
+<div id="trPick"><div class="box">
+<div class="step">CHOOSE A LOOK</div><h3 id="tpTitle"></h3><div class="lvs" id="tpList"></div><div class="nm" style="margin-top:6px"><span>Tap a level to use it</span></div>
+<button class="close" id="tpClose">Close</button>
 </div></div>
 <div id="trUp"><div class="box">
 <div class="step">TRAIL UPGRADE</div><h3 id="tuTitle"></h3><div id="tuBody"></div>
@@ -2484,7 +2497,7 @@ function drawMoon(x,y,k,on){if(T.art)return T.art.moon(x,y,k,on);const m=k*0.85;
   if(on){g.lineWidth=1.6;g.beginPath();g.ellipse(x,y,k*1.45,k*0.45,0,0,7);g.stroke()}}
 function drawComet(r,s,k){const x=sx(r,s),y=sy(r,s),a=angle(s),rx=Math.cos(a),ry=Math.sin(a),txv=-ry,tyv=rx;
   let tx,ty; if(lastDir==0){tx=-txv;ty=-tyv}else if(lastDir==1){tx=txv;ty=tyv}else if(lastDir==2){tx=-rx;ty=-ry}else{tx=rx;ty=ry}
-  drawCometAt(x,y,tx,ty,k,equippedTrail(),undefined,trailLv(equippedTrail()))}
+  drawCometAt(x,y,tx,ty,k,equippedTrail(),undefined,trailShowLv(equippedTrail()))}
 // ---- comet trails. tx,ty: unit vector pointing back along the tail.
 // Prices are scaled so that buying every cosmetic takes roughly 1,000 stages of play (stage coins plus
 // automatic achievements, excluding Perfect Orbits, Steady Hand and Lone Navigator).
@@ -2968,6 +2981,8 @@ function drawTrail(x,y,tx,ty,k,id){
 // ---- trail upgrades: level 1 is the plain trail; each level adds to the wake. Shards from the shop pay for levels.
 const TRAIL_LV_NAMES=['Base','Shimmer','Sparks','Echo','Stardust','Ascended'],TRAIL_MAX_LV=TRAIL_LV_NAMES.length;
 const trailLv=id=>Math.min(TRAIL_MAX_LV,Math.max(1,store.get('trailLv.'+id,1)));
+// the level shown can be set lower than the level owned; unset = the highest owned
+const trailShowLv=id=>{const l=trailLv(id),u=store.get('trailUse.'+id,0);return u>=1&&u<=l?u:l};
 const trailShards=id=>store.get('trailShard.'+id,0);
 const shardsNeed=lv=>2*lv+1; // shards to go from lv to lv+1: 3, 5, 7, 9, 11
 const shardPrice=t=>t.price||20;
@@ -3549,10 +3564,11 @@ function renderCustom(){
   // only what you own is listed; a link at the end goes to the shop for more
   el.innerHTML=byPrice(TRAILS).filter(([t])=>trailOwned(t.id)).map(([t,i])=>{const own=trailOwned(t.id),on=eq==t.id;
     const lv=trailLv(t.id),upOk=own&&trailUpgradable(t);
-    return '<div class="it'+(on?' on':'')+(own?'':' locked')+'"><canvas class="pv" data-t="'+t.id+'" data-lv="'+lv+'" width="192" height="120"></canvas><div style="flex:1"><div class="t">'+t.name+(trailIsNew(t.id)?' <b class="newdot"></b>':'')+'</div><div class="d">'+(upOk?'<span class="lvb">Lv '+lv+'</span> · ':'')+(own?(on?'Equipped':'Owned'):t.special?'Claim the Dark Star achievement':'In the shop · '+t.price+' coins')+'</div></div>'+
+    return '<div class="it'+(on?' on':'')+(own?'':' locked')+'"><canvas class="pv" data-t="'+t.id+'" data-lv="'+trailShowLv(t.id)+'"'+(upOk?' data-pick="'+i+'"':'')+' width="192" height="120"></canvas><div style="flex:1"><div class="t">'+t.name+(trailIsNew(t.id)?' <b class="newdot"></b>':'')+'</div><div class="d">'+(upOk?'<span class="lvb">Lv '+(trailShowLv(t.id)<lv?trailShowLv(t.id)+'/'+lv:lv)+'</span> · ':'')+(own?(on?'Equipped':'Owned'):t.special?'Claim the Dark Star achievement':'In the shop · '+t.price+' coins')+'</div></div>'+
       (own?'<button class="eq" data-i="'+i+'"'+(on?' disabled':'')+'>'+(on?'✓':'Equip')+'</button>'+(upOk?'<button class="eq up" data-u="'+i+'">'+(lv>=TRAIL_MAX_LV?'Max':'Upgrade')+'</button>':''):t.special?'<button class="eq" disabled>Locked</button>':'<button class="eq shopgo">Shop</button>')+'</div>'}).join('')+'<div class="d" style="grid-column:1/-1;text-align:center;margin:6px 0 2px">'+byPrice(TRAILS).filter(([t])=>trailOwned(t.id)).length+' of '+byPrice(TRAILS).length+' trails owned. <button class="eq shopgo" style="display:inline-block;width:auto;margin-left:6px">Shop</button></div>';
   el.querySelectorAll('.eq[data-i]').forEach(b=>b.onclick=()=>{store.set('trailEq',+b.dataset.i);store.set('trailNew.'+TRAILS[+b.dataset.i].id,0);draw();renderCustom();showToast(TRAILS[+b.dataset.i].name+' equipped',1800)});
   el.querySelectorAll('.up[data-u]').forEach(b=>b.onclick=()=>openTrailUp(+b.dataset.u));
+  el.querySelectorAll('canvas[data-pick]').forEach(c=>c.onclick=()=>openTrailPick(+c.dataset.pick));
   el.querySelectorAll('.shopgo').forEach(b=>b.onclick=()=>{customEl.style.display='none';openShop();setTimeout(()=>document.getElementById('trailList').scrollIntoView({block:'start'}),30)});
   const eh=equippedHead(),hl=document.getElementById('customHeads');
   hl.innerHTML=byPrice(HEADS).filter(([h])=>headOwned(h.id)).map(([h,i])=>{const own=headOwned(h.id),on=eh==h.id;
@@ -3696,9 +3712,21 @@ function renderTrailUp(){const t=TRAILS[tuIdx],lv=trailLv(t.id),sh=trailShards(t
   ub.style.display=max?'none':'';ub.textContent='Upgrade to Lv '+(lv+1);ub.disabled=sh<need}
 document.getElementById('tuBuy').onclick=()=>{const t=TRAILS[tuIdx],pr=shardPrice(t);if(coins()<pr)return;addCoins(-pr);store.set('trailShard.'+t.id,trailShards(t.id)+1);coinPop=performance.now();renderTrailUp();draw();showToast(t.name+' shard bought',1500);checkAchievements()};
 document.getElementById('tuUp').onclick=()=>{const t=TRAILS[tuIdx],lv=trailLv(t.id),need=shardsNeed(lv);if(lv>=TRAIL_MAX_LV||trailShards(t.id)<need)return;
-  store.set('trailShard.'+t.id,trailShards(t.id)-need);store.set('trailLv.'+t.id,lv+1);renderTrailUp();renderCustom();draw();showToast(t.name+' is now Lv '+(lv+1)+' · '+TRAIL_LV_NAMES[lv],2200);checkAchievements()};
+  store.set('trailShard.'+t.id,trailShards(t.id)-need);store.set('trailLv.'+t.id,lv+1);store.set('trailUse.'+t.id,0);renderTrailUp();renderCustom();draw();showToast(t.name+' is now Lv '+(lv+1)+' · '+TRAIL_LV_NAMES[lv],2200);checkAchievements()};
 document.getElementById('tuClose').onclick=()=>hide(tuEl);
 tuEl.addEventListener('click',e=>{if(e.target==tuEl)hide(tuEl)});
+// trail look picker: tap a trail's picture in Inventory to choose any level you own
+const tpEl=document.getElementById('trPick');let tpLoop=0,tpIdx=0;
+function openTrailPick(i){tpIdx=i;renderTrailPick();tpEl.style.display='flex';const me=++tpLoop;
+  const lp=()=>{if(tpEl.style.display!='flex'||me!=tpLoop)return;tpEl.querySelectorAll('canvas').forEach(c=>drawBigPreview(c,TRAILS[tpIdx].id,equippedHead(),0,{lv:+c.dataset.lv}));requestAnimationFrame(lp)};lp()}
+function renderTrailPick(){const t=TRAILS[tpIdx],lv=trailLv(t.id),cur=trailShowLv(t.id);document.getElementById('tpTitle').textContent=t.name;
+  let h='';for(let l=1;l<=lv;l++)h+='<div data-l="'+l+'"'+(l==cur?' class="on"':'')+'><canvas width="900" height="330" data-lv="'+l+'"></canvas><div class="nm"><b>Lv '+l+'</b> <span>· '+TRAIL_LV_NAMES[l-1]+(l==cur?' ✓':'')+'</span></div></div>';
+  if(lv<TRAIL_MAX_LV)h+='<div data-more="1" style="display:flex;align-items:center;justify-content:center;min-height:60px"><div class="nm"><span>Lv '+(lv+1)+'+ · upgrade to unlock</span></div></div>';
+  const el=document.getElementById('tpList');el.innerHTML=h;
+  el.querySelectorAll('[data-l]').forEach(d=>d.onclick=()=>{const l=+d.dataset.l;store.set('trailUse.'+t.id,l==lv?0:l);renderTrailPick();renderCustom();draw();showToast(t.name+' · Lv '+l+' '+TRAIL_LV_NAMES[l-1],1500)});
+  const m=el.querySelector('[data-more]');if(m)m.onclick=()=>{hide(tpEl);openTrailUp(tpIdx)}}
+document.getElementById('tpClose').onclick=()=>hide(tpEl);
+tpEl.addEventListener('click',e=>{if(e.target==tpEl)hide(tpEl)});
 const nsEl=document.getElementById('newShop');let nsLoop=0;
 function showNewShop(gal,preview){let k;
   if(preview)k=SHOP_STARTER+gal;
@@ -3713,7 +3741,7 @@ function showNewShop(gal,preview){let k;
 document.getElementById('nsClose').onclick=()=>hide(nsEl);
 document.getElementById('nsShop').onclick=()=>{nsEl.style.display='none';openShop()};
 nsEl.addEventListener('click',e=>{if(e.target==nsEl)hide(nsEl)});
-function drawBigPreview(c,trailId,headId,fly,opt){opt=opt||{};const lv=opt.lv||(trailOwned(trailId)?trailLv(trailId):1);const saved=g;g=c.getContext('2d');g.setTransform(3,0,0,3,0,0);
+function drawBigPreview(c,trailId,headId,fly,opt){opt=opt||{};const lv=opt.lv||(trailOwned(trailId)?trailShowLv(trailId):1);const saved=g;g=c.getContext('2d');g.setTransform(3,0,0,3,0,0);
   {const lg=g.createLinearGradient(0,0,0,110);lg.addColorStop(0,T.bgTop);lg.addColorStop(1,T.bg);g.fillStyle=lg;g.fillRect(0,0,300,110)}
   // particles streaming past, in the current galaxy's colours: the comet looks like it's flying
   const tm=setting('trailAnim')?performance.now()/1000:0,dist=tm+(opt.extra||0),warp=opt.warp||0;
