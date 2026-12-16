@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="89">
+<meta name="content-version" content="90">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -342,25 +342,28 @@ const TEST_LEVELS=[
   {name:"Gemini Gears", rings:[".#.#@#.#", "$$..o..$", ".....o..", "..#.o.#."], spin:{rings:[[2,1],[3,-1]],mode:'move'}, sol:"202123133202233200301321112000"}, // 30 moves
   // the long one: two opposite turning rings (ring 2 clockwise, ring 4 counter-clockwise)
   {name:"Ouroboros", rings:["#####.###.##", "......$$$$..", "#.#.#...###.", "....o..o....", "#.######.##.", "...o+####..."], spin:{rings:[[2,1],[4,-1]],mode:'move'}, sol:"101010101011111331133000001111132000000111230000020010101300000111113222101032111330000011200130000011111322211231113300000203000221113211102200001111331133000001111132221123111330000020200010112200013311"}, // 204 moves
-  // ---- mechanic playtests (see the mechanics block below). T = twin moon, H = heavy moon.
-  // Wormholes: a moon pushed into one swirl pops out of the other.
-  {name:"Wormholes", rings:["$..o#.$.", ".$..#o.@", "..#o...."], worm:[[2,2],[1,7]], sol:"11300020031100021111130000",
-    intro:"Wormholes: push a moon into one swirl and it pops out of the other."}, // 26 moves
-  // Twin moons: pushing one twin moves its partner the same way, when the partner has room.
-  {name:"Twin moons", rings:[".....@T.", "o......#", ".o..T#..", ".##.##.."], sol:"000002003102211111213003311111112",
-    intro:"Twin moons: push one twin and its partner moves the same way, if it has room."}, // 33 moves
-  // Locked lanes: the marked lanes between rings 3 and 4 stay shut until a moon sits on the key target.
-  {name:"Locked lanes", rings:[".$..o#@.", "........", "$....o.$", "##..o#.."], key:[1,4], lanes:[[3,2],[3,3],[3,4],[3,6],[3,7]], sol:"000002000220300003020033020211",
-    intro:"Locked lanes: the barred lanes open while a moon sits on the key target."}, // 30 moves
-  // Heavy moons: they only roll along their own ring, never in or out.
-  {name:"Heavy moons", rings:["H.o.....", "$.#.@...", "o#.H....", "...o#.##"], sol:"0002020030000033002111113122",
-    intro:"Heavy moons: they roll along their ring but can't be pushed in or out."}, // 28 moves
   // tutorial: a nearly empty practice chart; the step-by-step guide opens when it loads
   {name:"Primer",   rings:["...#....", "@.$..o.."], tutorial:true},
+  // ---- Test galaxy II: mechanic playtests (see the mechanics block below). T = twin moon, H = heavy moon.
+  // Wormholes: a moon pushed into one swirl pops out of the other.
+  {name:"Wormholes", tg:2, rings:["$..o#.$.", ".$..#o.@", "..#o...."], worm:[[2,2],[1,7]], sol:"11300020031100021111130000",
+    intro:"Wormholes: push a moon into one swirl and it pops out of the other."}, // 26 moves
+  // Twin moons: pushing one twin moves its partner the same way, when the partner has room.
+  {name:"Twin moons", tg:2, rings:[".....@T.", "o......#", ".o..T#..", ".##.##.."], sol:"000002003102211111213003311111112",
+    intro:"Twin moons: push one twin and its partner moves the same way, if it has room."}, // 33 moves
+  // Locked lanes: the marked lanes between rings 3 and 4 stay shut until a moon sits on the key target.
+  {name:"Locked lanes", tg:2, rings:[".$..o#@.", "........", "$....o.$", "##..o#.."], key:[1,4], lanes:[[3,2],[3,3],[3,4],[3,6],[3,7]], sol:"000002000220300003020033020211",
+    intro:"Locked lanes: the barred lanes open while a moon sits on the key target."}, // 30 moves
+  // Heavy moons: they only roll along their own ring, never in or out.
+  {name:"Heavy moons", tg:2, rings:["H.o.....", "$.#.@...", "o#.H....", "...o#.##"], sol:"0002020030000033002111113122",
+    intro:"Heavy moons: they roll along their ring but can't be pushed in or out."}, // 28 moves
   // Shelved for now (see docs/design-notes.md). Uncomment to bring it back:
   // {name:"Maelstrom",rings:[".#...@.#", "..$.##.$", ".o......", "....o..."], spin:{ring:3,mode:'time'}},
 ];
 const MAIN=LEVELS.length, ALL=LEVELS.concat(TEST_LEVELS), isTest=i=>i>=MAIN;
+// test stages are split into test galaxies (tg, default 1); each one's stages sit next to each other
+const testGal=i=>ALL[i].tg||1, testIdx=t=>ALL.map((_,i)=>i).filter(i=>isTest(i)&&testGal(i)==t), NTG=Math.max(...TEST_LEVELS.map(L=>L.tg||1));
+const testName=t=>'TEST GALAXY'+(t>1?' '+roman(t):'');
 // test charts may carry their shortest solution (sol) for hints and the ✦ perfect check
 TEST_LEVELS.forEach((L,k)=>{if(L.sol)SOLUTIONS[MAIN+k]=L.sol});
 // ---- playtest mechanics (test galaxy): wormholes, twin moons, locked lanes, heavy moons.
@@ -684,7 +687,7 @@ function draw(){
   g.fillStyle=GOLD;g.textBaseline='alphabetic';
   // title shrinks to leave room for the coin and move counters on the right
   {g.font='14px Georgia,serif';const rightW=g.measureText('moves '+moves+'   pushes '+pushes).width+g.measureText(coinText()).width+16+10+7+14;
-   const title=(isTest(level)?'TEST '+(level-MAIN+1):'TAB. '+roman(level+1))+'  ·  '+ALL[level].name;let fs=17;g.font=fs+'px Georgia,serif';
+   const title=(isTest(level)?'TEST '+(testGal(level)>1?roman(testGal(level))+'.':'')+(testIdx(testGal(level)).indexOf(level)+1):'TAB. '+roman(level+1))+'  ·  '+ALL[level].name;let fs=17;g.font=fs+'px Georgia,serif';
    while(fs>11&&g.measureText(title).width>W-44-rightW){fs--;g.font=fs+'px Georgia,serif'}
    g.textAlign='left';g.fillText(title,22,40)}
   g.font='14px Georgia,serif';g.textAlign='right';const mt='moves '+moves+'   pushes '+pushes;g.fillText(mt,W-22,40);
@@ -803,12 +806,12 @@ function drawAdBadge(xr,yt){ // small "▶ AD" tag on the button's top-right cor
 // Galaxy progress (under the header): the 5 charts as nodes on one line. Tap a reached node to go there.
 let galaxyNodes=[];
 function drawGalaxyBar(){
-  const test=isTest(level),gal=Math.floor(level/PER_GALAXY),base=test?MAIN:gal*PER_GALAXY,n=test?TEST_LEVELS.length:Math.min(PER_GALAXY,LEVELS.length-base);
+  const test=isTest(level),gal=Math.floor(level/PER_GALAXY),tIdx=test?testIdx(testGal(level)):null,base=test?tIdx[0]:gal*PER_GALAXY,n=test?tIdx.length:Math.min(PER_GALAXY,LEVELS.length-base);
   const y=72,x0=Math.max(W*0.22,80),x1=W-x0,step=(x1-x0)/(n-1);
   g.font='11px Georgia,serif';g.textAlign='center';g.fillStyle=DIM;
   let solvedN=0;for(let i=0;i<n;i++)if(store.get('solved'+(base+i),0))solvedN++;
   // galaxy name and progress, centred under the bar
-  g.fillText((test?'TEST GALAXY':'GALAXY '+roman(gal+1))+'  ·  '+T.name,W/2,y+25);
+  g.fillText((test?testName(testGal(level)):'GALAXY '+roman(gal+1))+'  ·  '+T.name,W/2,y+25);
   galaxyNodes=[];
   for(let i=0;i<n-1;i++){const reached=test||stageOpen(base+i+1);
     g.strokeStyle=reached?GOLD:DIM;g.lineWidth=reached?2:1.2;
@@ -1158,10 +1161,10 @@ function openDbg(){
   document.getElementById('dbgInfo').textContent='Version '+verName(+cv)+' · '+app+' · '+(isTest(level)?'test stage '+(level-MAIN+1):'stage '+(level+1)+' of '+LEVELS.length)+' · unlocked up to '+(unlocked+1);
   // jump to any stage: pick a galaxy, then one of its stages
   const gs=document.getElementById('dbgGal'),ss=document.getElementById('dbgStage'),nG=Math.ceil(LEVELS.length/PER_GALAXY);
-  gs.innerHTML=Array.from({length:nG},(_,g)=>'<option value="'+g+'">Galaxy '+roman(g+1)+'</option>').join('')+'<option value="test">Test galaxy</option>';
-  const fillStages=()=>{if(gs.value=='test'){ss.innerHTML=TEST_LEVELS.map((L,k)=>'<option value="'+(MAIN+k)+'">Test '+(k+1)+' · '+L.name+(L.tutorial?' (tutorial)':L.spin.rings?' (two rings, opposite ways)':L.spin.mode=='move'?' (turns per move)':' (turns on its own)')+'</option>').join('');return}const g=+gs.value;let h='';for(let k=0;k<PER_GALAXY;k++){const i=g*PER_GALAXY+k;if(i>=LEVELS.length)break;
+  gs.innerHTML=Array.from({length:nG},(_,g)=>'<option value="'+g+'">Galaxy '+roman(g+1)+'</option>').join('')+Array.from({length:NTG},(_,t)=>'<option value="test'+(t+1)+'">Test galaxy'+(t?' '+roman(t+1):'')+'</option>').join('');
+  const fillStages=()=>{if(gs.value.startsWith('test')){ss.innerHTML=testIdx(+gs.value.slice(4)).map((i,k)=>{const L=ALL[i];return '<option value="'+i+'">Test '+(k+1)+' · '+L.name+(L.tutorial?' (tutorial)':!L.spin?'':L.spin.rings?' (two rings, opposite ways)':L.spin.mode=='move'?' (turns per move)':' (turns on its own)')+'</option>'}).join('');return}const g=+gs.value;let h='';for(let k=0;k<PER_GALAXY;k++){const i=g*PER_GALAXY+k;if(i>=LEVELS.length)break;
     h+='<option value="'+i+'">Stage '+(k+1)+' · '+LEVELS[i].name+'</option>'}ss.innerHTML=h};
-  gs.value=isTest(level)?'test':Math.floor(level/PER_GALAXY);fillStages();ss.value=level;
+  gs.value=isTest(level)?'test'+testGal(level):Math.floor(level/PER_GALAXY);fillStages();ss.value=level;
   gs.onchange=fillStages;
   document.getElementById('dbgGo').onclick=()=>{closeDbg();load(+ss.value)};
   document.getElementById('dbgCoins').textContent='Unlimited coins: '+(infCoins()?'on':'off');
