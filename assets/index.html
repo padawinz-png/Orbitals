@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<!-- Bump content-version on every change so installed apps pick it up.
+     min-app-version = lowest APK versionCode this page works with. -->
+<meta name="content-version" content="1">
+<meta name="min-app-version" content="2">
+<title>Orbitals</title>
+<style>
+html,body{margin:0;height:100%;background:#101b33;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+canvas{display:block;width:100vw;height:100vh}
+#upd{position:fixed;left:12px;right:12px;top:12px;display:none;align-items:center;justify-content:space-between;gap:10px;
+ background:#efe3c2;color:#101b33;font:15px Georgia,serif;padding:10px 12px;border-radius:8px;box-shadow:0 2px 10px #0008}
+#upd button{font:bold 15px Georgia,serif;background:#101b33;color:#efe3c2;border:0;border-radius:6px;padding:9px 14px}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="upd"><span id="updText"></span><button id="updBtn"></button></div>
+<script>
+// ---- Levels: rings listed inner to outer.
+// # asteroid, $ moon, o target, * moon on target, @ comet, + comet on target
+const LEVELS = [
+  {name:"Prima",   rings:[".#@.#...", "....$.#o"]},
+  {name:"Secunda", rings:["..o...o#", ".$....$.", ".#..#@#."]},
+  {name:"Tertia",  rings:["..#.#..o", "@$...$##", ".##....o"]},
+  {name:"Quarta",  rings:["....o#.#..", "#$@$.o.$.#", "..#.#.#.o."]},
+  {name:"Quinta",  rings:["...#.@#o$.##", "#..$.......o", ".$.#....###.", "....#...o.##"]},
+];
+const NAVY="#101b33", GOLD="#d9b56a", CREAM="#efe3c2", DIM="rgba(217,181,106,0.4)", SHADE="#c9b48a";
+const cv=document.getElementById('c'), g=cv.getContext('2d');
+let W=0,H=0,DPR=1;
+let level=0,R,S,wall,target,moon,pr,ps,moves,pushes,won,lastDir=0,undo=[];
+let anim=null; const ANIM_MS=110;
+let cx,cy,sunR,gap; let btns=[];
+const store={get(k,d){try{const v=localStorage.getItem('orbitals.'+k);return v==null?d:+v}catch(e){return d}},
+             set(k,v){try{localStorage.setItem('orbitals.'+k,v)}catch(e){}}};
+let unlocked=store.get('unlocked',0);
+const rnd=seed=>()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
+const stars=[];{const r=rnd(7);for(let i=0;i<90;i++)stars.push([r(),r(),0.2+r()*0.6])}
+
+function load(i){
+  level=i; const L=LEVELS[i].rings; R=L.length; S=L[0].length;
+  const mk=()=>Array.from({length:R+1},()=>Array(S).fill(false));
+  wall=mk();target=mk();moon=mk();
+  for(let r=1;r<=R;r++)for(let s=0;s<S;s++){const ch=L[r-1][s];
+    wall[r][s]=ch=='#'; target[r][s]='o*+'.includes(ch); moon[r][s]='$*'.includes(ch);
+    if(ch=='@'||ch=='+'){pr=r;ps=s}}
+  moves=pushes=0;won=false;undo=[];anim=null;lastDir=0;
+  store.set('level',i); draw();
+}
+const snap=()=>({pr,ps,moves,pushes,lastDir,moon:moon.map(a=>a.slice())});
+function restore(st){({pr,ps,moves,pushes,lastDir}=st);moon=st.moon;won=false;anim=null}
+// dir: 0 = +sector (clockwise on screen), 1 = -sector, 2 = outward, 3 = inward
+function stepCell(r,s,d){return d==0?[r,(s+1)%S]:d==1?[r,(s+S-1)%S]:d==2?[r+1,s]:[r-1,s]}
+const free=(r,s)=>r>=1&&r<=R&&!wall[r][s];
+function tryMove(d){
+  if(won)return;
+  const [nr,ns]=stepCell(pr,ps,d); if(!free(nr,ns))return;
+  const before=snap(); let mv=null;
+  if(moon[nr][ns]){const [mr,ms]=stepCell(nr,ns,d);
+    if(!free(mr,ms)||moon[mr][ms])return;
+    moon[nr][ns]=false;moon[mr][ms]=true;mv={r:mr,s:ms,fr:nr,fs:ns};pushes++}
+  undo.push(before);
+  anim={t0:performance.now(),fr:pr,fs:ps,moon:mv};
+  pr=nr;ps=ns;moves++;lastDir=d;
+  checkWin(); tick();
+}
+function checkWin(){
+  for(let r=1;r<=R;r++)for(let s=0;s<S;s++)if(moon[r][s]&&!target[r][s])return;
+  won=true;
+  if(level+1>unlocked){unlocked=Math.min(level+1,LEVELS.length-1);store.set('unlocked',unlocked)}
+}
+// geometry
+const radius=r=>sunR+gap*r, angle=s=>-Math.PI/2+s*2*Math.PI/S;
+const sx=(r,s)=>cx+radius(r)*Math.cos(angle(s)), sy=(r,s)=>cy+radius(r)*Math.sin(angle(s));
+function lerpS(a,b,t){let d=b-a;if(d>S/2)d-=S;if(d<-S/2)d+=S;return a+d*t}
+
+function resize(){DPR=window.devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;draw()}
+function tick(){draw(); if(anim&&performance.now()-anim.t0<ANIM_MS)requestAnimationFrame(tick); else {anim=null;draw()}}
+
+function draw(){
+  if(!W||R==null)return;
+  g.setTransform(DPR,0,0,DPR,0,0);
+  g.fillStyle=NAVY;g.fillRect(0,0,W,H);
+  const top=78,bottom=H-92;
+  cx=W/2;cy=(top+bottom)/2;
+  const maxR=Math.min(W/2-14,(bottom-top)/2);
+  gap=maxR/(R+1.1);sunR=gap*0.75;
+  g.lineWidth=0.8;g.strokeStyle=CREAM;
+  for(const [x,y,a] of stars){g.globalAlpha=a;const X=x*W,Y=y*H;g.beginPath();g.moveTo(X-2.5,Y);g.lineTo(X+2.5,Y);g.moveTo(X,Y-2.5);g.lineTo(X,Y+2.5);g.stroke()}
+  g.globalAlpha=1;g.strokeStyle=GOLD;g.lineWidth=1.2;g.strokeRect(6,6,W-12,H-12);g.lineWidth=0.6;g.strokeRect(10,10,W-20,H-20);
+  // header
+  g.fillStyle=GOLD;g.textBaseline='alphabetic';
+  g.font='17px Georgia,serif';g.textAlign='left';g.fillText('TAB. '+roman(level+1)+'  ·  '+LEVELS[level].name,22,40);
+  g.font='14px Georgia,serif';g.textAlign='right';g.fillText('moves '+moves+'   pushes '+pushes,W-22,40);
+  g.font='11px Georgia,serif';g.textAlign='left';g.fillStyle=DIM;
+  g.fillText('Swipe or tap next to the comet. Push every moon onto a ✦.',22,62);
+  // orbits & rays
+  g.strokeStyle=GOLD;g.lineWidth=1;
+  for(let r=1;r<=R;r++){g.beginPath();g.arc(cx,cy,radius(r),0,7);g.stroke()}
+  g.strokeStyle=DIM;g.setLineDash([4,7]);
+  for(let s=0;s<S;s++){const a=angle(s+0.5),r0=sunR+gap*0.5,r1=radius(R+0.5);
+    g.beginPath();g.moveTo(cx+r0*Math.cos(a),cy+r0*Math.sin(a));g.lineTo(cx+r1*Math.cos(a),cy+r1*Math.sin(a));g.stroke()}
+  g.setLineDash([]);
+  drawSun();
+  const t=anim?Math.min(1,(performance.now()-anim.t0)/ANIM_MS):1;
+  const k=gap*0.32;
+  for(let r=1;r<=R;r++)for(let s=0;s<S;s++){
+    if(wall[r][s])drawAsteroid(sx(r,s),sy(r,s),k,r*31+s+1);
+    if(target[r][s])drawTarget(sx(r,s),sy(r,s),k);}
+  for(let r=1;r<=R;r++)for(let s=0;s<S;s++){if(!moon[r][s])continue;
+    let mr=r,ms=s; const m=anim&&anim.moon;
+    if(t<1&&m&&m.r==r&&m.s==s){mr=m.fr+(r-m.fr)*t;ms=lerpS(m.fs,s,t)}
+    drawMoon(sx(mr,ms),sy(mr,ms),k,target[r][s]);}
+  let crr=pr,css=ps; if(t<1){crr=anim.fr+(pr-anim.fr)*t;css=lerpS(anim.fs,ps,t)}
+  drawComet(crr,css,k);
+  // buttons
+  const labels=['‹ Prev','Undo','Restart','Next ›'],bw=(W-44)/4,by=H-74;btns=[];
+  g.textAlign='center';g.font='15px Georgia,serif';
+  for(let i=0;i<4;i++){const x0=22+i*bw+4,x1=22+(i+1)*bw-4;btns.push([x0,by,x1,by+46]);
+    const en=i==0?level>0:i==3?level<Math.min(unlocked,LEVELS.length-1):(i!=1||undo.length>0);
+    g.strokeStyle=g.fillStyle=en?GOLD:DIM;g.lineWidth=1.2;rrect(x0,by,x1-x0,46,6);g.stroke();
+    g.fillText(labels[i],(x0+x1)/2,by+28);}
+  if(won&&t>=1){const bh=130,last=level==LEVELS.length-1;
+    g.fillStyle='rgba(16,27,51,0.88)';g.fillRect(30,cy-bh/2,W-60,bh);
+    g.strokeStyle=GOLD;g.lineWidth=1.4;g.strokeRect(30,cy-bh/2,W-60,bh);
+    g.fillStyle=GOLD;g.font='24px Georgia,serif';g.fillText(last?'Opus completum':'Tabula completa',cx,cy-18);
+    g.fillStyle=CREAM;g.font='14px Georgia,serif';g.fillText(moves+' moves, '+pushes+' pushes',cx,cy+10);
+    g.fillText(last?'All charts solved. Tap to replay.':'Tap for the next chart',cx,cy+38);}
+}
+function rrect(x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function drawSun(){const sr=sunR*0.55;
+  g.fillStyle=GOLD;g.beginPath();g.arc(cx,cy,sr,0,7);g.fill();
+  g.strokeStyle=NAVY;g.lineWidth=0.8;for(const f of [0.75,0.45]){g.beginPath();g.arc(cx,cy,sr*f,0,7);g.stroke()}
+  g.strokeStyle=GOLD;g.lineWidth=1.4;
+  for(let i=0;i<16;i++){const a=i*Math.PI/8,l=i%2?sunR*0.78:sunR*0.95;
+    g.beginPath();g.moveTo(cx+sr*1.12*Math.cos(a),cy+sr*1.12*Math.sin(a));g.lineTo(cx+l*Math.cos(a),cy+l*Math.sin(a));g.stroke()}}
+function drawAsteroid(x,y,k,seed){const r=rnd(seed*7919);const n=7,rot=r()*6.28;
+  const poly=new Path2D();for(let i=0;i<n;i++){const a=rot+i*2*Math.PI/n,rr=k*(0.8+r()*0.35);
+    i?poly.lineTo(x+rr*Math.cos(a),y+rr*Math.sin(a)):poly.moveTo(x+rr*Math.cos(a),y+rr*Math.sin(a))}
+  poly.closePath();g.fillStyle=NAVY;g.fill(poly);
+  g.save();g.clip(poly);g.strokeStyle=GOLD;g.lineWidth=1;
+  for(let o=-2*k;o<2*k;o+=3.5){g.beginPath();g.moveTo(x+o-k,y+k);g.lineTo(x+o+k,y-k);g.stroke()}
+  g.restore();g.lineWidth=1.4;g.strokeStyle=GOLD;g.stroke(poly)}
+function drawStar(x,y,k){g.beginPath();for(let i=0;i<8;i++){const a=-Math.PI/2+i*Math.PI/4,rr=i%2?k*0.28:k;
+  i?g.lineTo(x+rr*Math.cos(a),y+rr*Math.sin(a)):g.moveTo(x+rr*Math.cos(a),y+rr*Math.sin(a))}g.closePath();g.fillStyle=GOLD;g.fill()}
+function drawTarget(x,y,k){g.strokeStyle=GOLD;g.lineWidth=1.1;g.setLineDash([2.5,2.5]);g.beginPath();g.arc(x,y,k*1.05,0,7);g.stroke();g.setLineDash([]);drawStar(x,y,k*0.55)}
+function drawMoon(x,y,k,on){const m=k*0.85;
+  g.fillStyle=CREAM;g.beginPath();g.arc(x,y,m,0,7);g.fill();
+  g.save();g.beginPath();g.arc(x,y,m,0,7);g.clip();
+  g.fillStyle=SHADE;g.beginPath();g.rect(x-2*k,y-2*k,4*k,4*k);g.moveTo(x-k*0.3+m,y-k*0.25);g.arc(x-k*0.3,y-k*0.25,m,0,7,true);g.fill('evenodd');g.restore();
+  g.strokeStyle=GOLD;g.lineWidth=1.2;g.beginPath();g.arc(x,y,m,0,7);g.stroke();
+  g.beginPath();g.arc(x-k*0.3,y-k*0.2,k*0.12,0,7);g.stroke();
+  if(on){g.lineWidth=1.6;g.beginPath();g.ellipse(x,y,k*1.45,k*0.45,0,0,7);g.stroke()}}
+function drawComet(r,s,k){const x=sx(r,s),y=sy(r,s),a=angle(s),rx=Math.cos(a),ry=Math.sin(a),txv=-ry,tyv=rx;
+  let tx,ty; if(lastDir==0){tx=-txv;ty=-tyv}else if(lastDir==1){tx=txv;ty=tyv}else if(lastDir==2){tx=-rx;ty=-ry}else{tx=rx;ty=ry}
+  const len=k*2.4;g.strokeStyle=CREAM;g.lineCap='round';
+  for(let i=-1;i<=1;i++){const ox=-ty*i*k*0.35,oy=tx*i*k*0.35;g.lineWidth=i?1.1:2.2;g.globalAlpha=i?0.67:1;
+    g.beginPath();g.moveTo(x,y);g.lineTo(x+tx*len+ox*1.6,y+ty*len+oy*1.6);g.stroke()}
+  g.globalAlpha=1;g.lineCap='butt';
+  g.fillStyle=CREAM;g.beginPath();g.arc(x,y,k*0.5,0,7);g.fill();
+  g.strokeStyle=GOLD;g.lineWidth=1.4;g.stroke();g.fillStyle=GOLD;g.beginPath();g.arc(x,y,k*0.2,0,7);g.fill()}
+const roman=n=>['','I','II','III','IV','V','VI','VII','VIII','IX','X'][n]||String(n);
+
+// ---- input
+let down=null;
+cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
+cv.addEventListener('pointerup',e=>{if(!down)return;const x=e.clientX,y=e.clientY,dx=x-down[0],dy=y-down[1];down=null;
+  if(Math.hypot(dx,dy)<18||won){onTap(x,y);return}
+  const a=angle(ps),rx=Math.cos(a),ry=Math.sin(a),radial=dx*rx+dy*ry,tang=-dx*ry+dy*rx;
+  if(Math.abs(radial)>Math.abs(tang))tryMove(radial>0?2:3);else tryMove(tang>0?0:1)});
+function onTap(x,y){
+  for(let i=0;i<4;i++){const b=btns[i];if(b&&x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3]){button(i);return}}
+  if(won){load(level<LEVELS.length-1?level+1:0);return}
+  let best=gap*0.6,bd=-1;
+  for(let d=0;d<4;d++){const [nr,ns]=stepCell(pr,ps,d);if(nr<1||nr>R)continue;
+    const dd=Math.hypot(sx(nr,ns)-x,sy(nr,ns)-y);if(dd<best){best=dd;bd=d}}
+  if(bd>=0)tryMove(bd)}
+function button(i){
+  if(i==0&&level>0)load(level-1);
+  else if(i==1&&undo.length){restore(undo.pop());draw()}
+  else if(i==2)load(level);
+  else if(i==3&&level<Math.min(unlocked,LEVELS.length-1))load(level+1)}
+
+// ---- updates (called by the app)
+const upd=document.getElementById('upd');
+function updShow(kind){
+  document.getElementById('updText').textContent=kind=='apk'?'New app version – download it':'A new version is ready';
+  const b=document.getElementById('updBtn');b.textContent=kind=='apk'?'Download':'Update';
+  b.onclick=()=>{if(!window.Android)return;kind=='apk'?Android.openApkDownload():Android.reload()};
+  upd.style.display='flex'}
+window.onUpdateReady=()=>updShow('page');
+window.onApkUpdate=()=>updShow('apk');
+
+addEventListener('resize',resize);
+load(Math.min(store.get('level',0),LEVELS.length-1));
+resize();
+</script>
+</body>
+</html>
