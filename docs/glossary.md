@@ -30,10 +30,9 @@ Every term the game uses, with a one-line meaning.
 - **Theme names**: Antique Chart, Cobalt Tide, Lagoon, Verdant Veil, Moss Lantern, Amber Dusk, Ember Forge, Crimson Rift, Orchid Bloom, Violet Abyss.
 - **Test galaxy**: debug-only stages for trying new mechanics. They give no coins, unlocks or achievement progress.
 - **Test stages**:
-  - Gyra: the ring turns per move.
   - Vortex: the ring turns on its own.
-  - Carousel: a target rides a ring that turns per move.
   - Gemini Gears: two turning rings going opposite ways (ring 2 clockwise, ring 3 counter-clockwise), each carrying a target.
+  - Ouroboros: a very long stage (over 200 moves) with two turning rings going opposite ways (ring 2 clockwise, ring 4 counter-clockwise).
   - Maelstrom: shelved.
 - **Unlocked**: the stages you can play. Solving a stage opens the next one.
 

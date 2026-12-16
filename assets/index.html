@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="87">
+<meta name="content-version" content="88">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -337,12 +337,11 @@ const SOLUTIONS = ["2111311211111", "311131120020300000003000121213", "311123000
 // spin: one ring turns clockwise, carrying whatever is on it. mode 'move' = one sector after each
 // move (solver and hints follow it); mode 'time' = one sector every SPIN_EVERY ms on its own.
 const TEST_LEVELS=[
-  {name:"Gyra",   rings:["#....o..", "##$o.#@$", "........", "###o$.#."], spin:{ring:3,mode:'move'}},
   {name:"Vortex", rings:[".o..$.##", "#.#o#.$.", "........", "....#..@"], spin:{ring:3,mode:'time'}},
-  // a ✦ target rides on the turning ring; a moon parked on it turns with it and stays on target
-  {name:"Carousel", rings:[".##.....", ".$...##$", ".o......", "#.@...o."], spin:{ring:3,mode:'move'}},
   // two turning rings going opposite ways: ring 2 clockwise, ring 3 counter-clockwise
   {name:"Gemini Gears", rings:[".#.#@#.#", "$$..o..$", ".....o..", "..#.o.#."], spin:{rings:[[2,1],[3,-1]],mode:'move'}, sol:"202123133202233200301321112000"}, // 30 moves
+  // the long one: two opposite turning rings (ring 2 clockwise, ring 4 counter-clockwise)
+  {name:"Ouroboros", rings:["#####.###.##", "......$$$$..", "#.#.#...###.", "....o..o....", "#.######.##.", "...o+####..."], spin:{rings:[[2,1],[4,-1]],mode:'move'}, sol:"101010101011111331133000001111132000000111230000020010101300000111113222101032111330000011200130000011111322211231113300000203000221113211102200001111331133000001111132221123111330000020200010112200013311"}, // 204 moves
   // tutorial: a nearly empty practice chart; the step-by-step guide opens when it loads
   {name:"Primer",   rings:["...#....", "@.$..o.."], tutorial:true},
   // Shelved for now (see docs/design-notes.md). Uncomment to bring it back:
