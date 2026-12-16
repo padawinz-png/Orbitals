@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="60">
+<meta name="content-version" content="61">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -796,7 +796,7 @@ const dbg=document.getElementById('dbg');
 function openDbg(){
   const cv=document.querySelector('meta[name=content-version]').content;
   let app='browser';try{if(window.Android)app='app v'+Android.apkVersion()}catch(e){}
-  document.getElementById('dbgInfo').textContent='Page v'+cv+' · '+app+' · '+(isTest(level)?'test chart '+(level-MAIN+1):'chart '+(level+1)+' of '+LEVELS.length)+' · unlocked up to '+(unlocked+1);
+  document.getElementById('dbgInfo').textContent='Version '+verName(+cv)+' · '+app+' · '+(isTest(level)?'test chart '+(level-MAIN+1):'chart '+(level+1)+' of '+LEVELS.length)+' · unlocked up to '+(unlocked+1);
   // jump to any stage: pick a galaxy, then one of its stages
   const gs=document.getElementById('dbgGal'),ss=document.getElementById('dbgStage'),nG=Math.ceil(LEVELS.length/PER_GALAXY);
   gs.innerHTML=Array.from({length:nG},(_,g)=>'<option value="'+g+'">Galaxy '+roman(g+1)+'</option>').join('')+'<option value="test">Test galaxy</option>';
@@ -823,7 +823,7 @@ dbg.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if
 // ---- updates (called by the app)
 const upd=document.getElementById('upd');
 function updShow(kind){
-  document.getElementById('updText').textContent=kind=='apk'?'New app version – download it':'A new version is ready';
+  document.getElementById('updText').textContent=kind=='apk'?'New app version – download it':(foundVer?'Version '+verName(foundVer)+' is ready':'A new version is ready');
   const b=document.getElementById('updBtn');b.textContent=kind=='apk'?'Download':'Update';
   b.onclick=()=>{if(!window.Android)return;kind=='apk'?Android.openApkDownload():Android.reload()};
   upd.style.display='flex'}
@@ -833,6 +833,8 @@ window.onApkUpdate=()=>{toast=null;draw();updShow('apk')};
 // The GitHub API is used because raw.githubusercontent.com caches files for minutes.
 const API_PAGE='https://api.github.com/repos/padawinz-png/orbitals/contents/assets/index.html?ref=main';
 const pageVersion=()=>+document.querySelector('meta[name=content-version]').content;
+// Shown version: 1.minor.patch from the page counter (page 60 → 1.0.60, page 100 → 1.1.0). The plain counter is still used for update checks.
+const verName=n=>'1.'+Math.floor(n/100)+'.'+(n%100);let foundVer=0;
 const appVer=()=>{try{return window.Android?Android.apkVersion():0}catch(e){return 0}};
 function checkUpdateNow(){
   showToast('Checking for an update…',8000);
@@ -844,7 +846,8 @@ function checkUpdateNow(){
 }
 window.onUpdateResult=(status,v)=>{
   if(status=='error'){showToast('Could not reach GitHub. Are you online?',3000);return}
-  if(v<=pageVersion()){showToast('No update: you have the newest version (v'+pageVersion()+')',3000);return}
+  if(v<=pageVersion()){showToast('No update: you have the newest version ('+verName(pageVersion())+')',3000);return}
+  foundVer=v;
   toast=null;draw();
   if(window.Android&&!Android.checkNow)updShow('apk'); // older app can't fetch it reliably
   else updShow('page');
@@ -1174,7 +1177,7 @@ function renderSettings(){
   document.querySelectorAll('#settings .tg').forEach(b=>{b.classList.toggle('on',setting(b.dataset.s));
     b.onclick=()=>{LS.set('orbitals.set.'+b.dataset.s,setting(b.dataset.s)?'0':'1');bgStill=null;renderSettings()}});
   let app='browser';try{if(window.Android)app='app v'+Android.apkVersion()}catch(e){}
-  document.getElementById('setVer').textContent='Orbitals · page v'+pageVersion()+' · '+app}
+  document.getElementById('setVer').textContent='Orbitals '+verName(pageVersion())+' · '+app}
 document.getElementById('setManage').onclick=()=>{settingsEl.style.display='none';openLb();setTimeout(()=>document.getElementById('lbPlayers').scrollIntoView({block:'center'}),30)};
 settingsEl.querySelector('.close').onclick=()=>hide(settingsEl);
 settingsEl.addEventListener('click',e=>{if(e.target==settingsEl)hide(settingsEl)});
