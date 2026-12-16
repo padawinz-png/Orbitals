@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="11">
+<meta name="content-version" content="12">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -204,7 +204,7 @@ function draw(){
   if(!W||R==null)return;
   g.setTransform(DPR,0,0,DPR,0,0);
   g.clearRect(0,0,W,H);
-  const top=78,bottom=H-122;
+  const top=114,bottom=H-92;
   cx=W/2;cy=(top+bottom)/2;
   const maxR=Math.min(W/2-14,(bottom-top)/2);
   gap=maxR/(R+1.1);sunR=gap*0.75;
@@ -218,6 +218,7 @@ function draw(){
   g.fillText('Swipe or tap next to the comet. Moons onto ✦.',22,62);
   dbgBtn=null;if(DEBUG){g.font='11px Georgia,serif';g.textAlign='right';const tw=g.measureText('DEBUG').width+16;
     dbgBtn=[W-22-tw,50,W-22,68];g.strokeStyle=DIM;g.lineWidth=1;rrect(dbgBtn[0],dbgBtn[1],tw,18,9);g.stroke();g.fillStyle=GOLD;g.fillText('DEBUG',W-30,63)}
+  drawGalaxyBar();
   // orbits & rays
   g.strokeStyle=GOLD;g.lineWidth=1;
   for(let r=1;r<=R;r++){g.beginPath();g.arc(cx,cy,radius(r),0,7);g.stroke()}
@@ -244,9 +245,8 @@ function draw(){
     g.setLineDash([5,4]);g.beginPath();g.moveTo(ax,ay);g.lineTo(bx,by2);g.stroke();g.setLineDash([]);
     g.fillStyle=CREAM;g.beginPath();g.moveTo(bx+ux*7,by2+uy*7);g.lineTo(bx-uy*5,by2+ux*5);g.lineTo(bx+uy*5,by2-ux*5);g.closePath();g.fill()}
   if(toast&&!won&&performance.now()<toast.until){g.font='14px Georgia,serif';g.textAlign='center';
-    const tw=g.measureText(toast.msg).width+28,ty=H-162;
+    const tw=g.measureText(toast.msg).width+28,ty=H-124;
     g.fillStyle='rgba(239,227,194,0.95)';rrect(cx-tw/2,ty,tw,32,16);g.fill();g.fillStyle=NAVY;g.fillText(toast.msg,cx,ty+21)}
-  drawGalaxyBar();
   // buttons
   const uLeft=undosLeft(level),hUsed=hintUsed(level);
   const labels=['‹ Prev','Undo '+uLeft,hUsed?'Hint 0':'Hint 1','Restart','Next ›'],NB=labels.length,bw=(W-36)/NB,by=H-74;btns=[];
@@ -268,10 +268,10 @@ function drawAdBadge(xr,yt){ // small "▶ AD" tag on the button's top-right cor
   g.fillStyle=CREAM;rrect(x,y,w,h,8);g.fill();g.strokeStyle=GOLD;g.lineWidth=1;g.stroke();
   g.fillStyle=NAVY;g.beginPath();g.moveTo(x+7,y+4);g.lineTo(x+7,y+12);g.lineTo(x+13,y+8);g.closePath();g.fill();
   const f=g.font;g.font='bold 9px Georgia,serif';g.textAlign='left';g.fillText('AD',x+15,y+11.5);g.font=f;g.textAlign='center'}
-// Galaxy progress: the 5 charts as nodes on one line. Tap a reached node to go there.
+// Galaxy progress (under the header): the 5 charts as nodes on one line. Tap a reached node to go there.
 let galaxyNodes=[];
 function drawGalaxyBar(){
-  const n=LEVELS.length,y=H-100,x0=Math.max(W*0.22,98),x1=W-x0,step=(x1-x0)/(n-1);
+  const n=LEVELS.length,y=94,x0=Math.max(W*0.22,98),x1=W-x0,step=(x1-x0)/(n-1);
   g.font='11px Georgia,serif';g.textAlign='right';g.fillStyle=DIM;g.fillText('GALAXY I',x0-16,y+4);
   const solvedN=LEVELS.filter((L,i)=>store.get('solved'+i,0)).length;
   g.textAlign='left';g.fillText(solvedN+'/'+n,x1+16,y+4);
