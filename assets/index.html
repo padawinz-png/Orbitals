@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="101">
+<meta name="content-version" content="102">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -208,6 +208,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <button data-a="complete">Complete this stage</button>
 <button data-a="autosolve">Auto-solve (watch the solution)</button>
 <button data-a="givehint">Refill this stage's hint and undos</button>
+<button data-a="galdone">Play galaxy-complete animation</button>
 <button data-a="resettut">Show new-mechanic popups again</button>
 <button data-a="unlock">Unlock all stages</button>
 <button data-a="reset">Reset all progress</button>
@@ -1483,6 +1484,7 @@ dbg.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if
   else if(a=='complete')completeNow();
   else if(a=='autosolve'){load(level);autoSolve()}
   else if(a=='unlock'){unlocked=LEVELS.length-1;store.set('unlocked',unlocked);store.set('unlockAll',1);draw();showToast('All stages unlocked')}
+  else if(a=='galdone'){closeDbg();openGalaxyDone(true)}
   else if(a=='resettut'){TUT_FLAGS.forEach(f=>store.set(f,0));closeDbg();load(level)}
   else if(a=='givehint'){resetAids(level);draw();showToast('Hint and undos refilled')}
   else if(a=='unowntrails'){TRAILS.forEach(t=>{store.set('trail.'+t.id,0);store.set('trailNew.'+t.id,0)});store.set('trailEq',0);store.set('ach.'+SPECIAL,0);HEADS.forEach(h=>{store.set('head.'+h.id,0);store.set('headNew.'+h.id,0)});store.set('headEq',0);draw();showToast('All trails and comets removed. Classic equipped.')}
@@ -1963,13 +1965,14 @@ const gdEl=document.getElementById('galDone');let gdFly=null,gdNext=0;const gdA=
 const GD={out:2.6,mixA:2.0,mixB:3.4,inA:3.0,inB:4.4,hold:1.0};
 const smooth=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
 function withTheme(gal,fn){const sv=[T,NAVY,GOLD,CREAM,DIM,SHADE];T=THEMES[gal%THEMES.length];NAVY=T.bg;GOLD=T.line;CREAM=T.light;DIM=T.dim;SHADE=T.shade;try{fn()}finally{[T,NAVY,GOLD,CREAM,DIM,SHADE]=sv}}
-function openGalaxyDone(){const gal=Math.floor(level/PER_GALAXY);gdNext=level+1;gdFly=null;
+// preview (debug): plays the card and animation for the current galaxy, then returns to the stage you were on
+function openGalaxyDone(preview){const gal=isTest(level)?0:Math.floor(level/PER_GALAXY),NG=Math.ceil(LEVELS.length/PER_GALAXY);gdNext=preview?-1:level+1;gdFly=null;
   document.getElementById('gdStep').textContent='GALAXY '+roman(gal+1)+' COMPLETE';
   document.getElementById('gdTitle').textContent='Galaxia '+roman(gal+1)+' completa';
-  const best=SOLUTIONS[level];document.getElementById('gdRes').textContent=moves+' moves, '+pushes+' pushes'+(best&&(!cheated||autoSolved)?(moves<=best.length?'  ✦ perfect':'  (best '+best.length+')'):'');
-  document.getElementById('gdText').textContent='Every stage of '+T.name+' is charted. Next stop: Galaxy '+roman(gal+2)+', '+THEMES[(gal+1)%THEMES.length].name+'.';
+  const best=SOLUTIONS[level];document.getElementById('gdRes').textContent=preview?'Debug preview':moves+' moves, '+pushes+' pushes'+(best&&(!cheated||autoSolved)?(moves<=best.length?'  ✦ perfect':'  (best '+best.length+')'):'');
+  document.getElementById('gdText').textContent='Every stage of '+T.name+' is charted. Next stop: Galaxy '+roman((gal+1)%NG+1)+', '+THEMES[(gal+1)%NG%THEMES.length].name+'.';
   const go=document.getElementById('gdGo');go.disabled=false;go.textContent='Travel to next galaxy';
-  gdEl.style.display='flex';const pv=document.getElementById('gdPv'),ng=gal+1;let arrived=false;
+  gdEl.style.display='flex';const pv=document.getElementById('gdPv'),ng=(gal+1)%NG;let arrived=false;
   const lp=()=>{if(gdEl.style.display!='flex')return;const tr=equippedTrail(),hd=equippedHead();
     if(!gdFly){drawBigPreview(pv,tr,hd);requestAnimationFrame(lp);return}
     const u=(performance.now()-gdFly)/1000,p=Math.min(1,u/GD.out),e=Math.pow(p,2.4),mix=smooth((u-GD.mixA)/(GD.mixB-GD.mixA));
@@ -1984,7 +1987,7 @@ function openGalaxyDone(){const gal=Math.floor(level/PER_GALAXY);gdNext=level+1;
       document.getElementById('gdRes').textContent=th.name;document.getElementById('gdText').textContent='Galaxy '+roman(ng+1)+' is uncharted. Five new stages are waiting.';document.getElementById('gdGo').textContent='Arriving…'}
     requestAnimationFrame(lp)};requestAnimationFrame(lp)}
 document.getElementById('gdGo').onclick=()=>{if(gdFly)return;gdFly=performance.now();const go=document.getElementById('gdGo');go.disabled=true;go.textContent='Travelling…';
-  setTimeout(()=>{gdEl.style.display='none';load(gdNext)},(GD.inB+GD.hold)*1000)};
+  setTimeout(()=>{gdEl.style.display='none';if(gdNext>=0)load(gdNext);else draw()},(GD.inB+GD.hold)*1000)};
 function drawBigPreview(c,trailId,headId,fly,opt){opt=opt||{};const saved=g;g=c.getContext('2d');g.setTransform(3,0,0,3,0,0);
   {const lg=g.createLinearGradient(0,0,0,110);lg.addColorStop(0,T.bgTop);lg.addColorStop(1,T.bg);g.fillStyle=lg;g.fillRect(0,0,300,110)}
   // particles streaming past, in the current galaxy's colours: the comet looks like it's flying
