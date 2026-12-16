@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="3">
+<meta name="content-version" content="4">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -52,7 +52,7 @@ const NAVY="#101b33", GOLD="#d9b56a", CREAM="#efe3c2", DIM="rgba(217,181,106,0.4
 const cv=document.getElementById('c'), g=cv.getContext('2d');
 let W=0,H=0,DPR=1;
 let level=0,R,S,wall,target,moon,pr,ps,moves,pushes,won,lastDir=0,undo=[];
-let anim=null; const ANIM_MS=110; let hint=null, toast=null, solving=null;
+let anim=null; const ANIM_MS=110; let hint=null, toast=null, solving=null, cheated=false;
 let cx,cy,sunR,gap; let btns=[], dbgBtn=null;
 const store={get(k,d){try{const v=localStorage.getItem('orbitals.'+k);return v==null?d:+v}catch(e){return d}},
              set(k,v){try{localStorage.setItem('orbitals.'+k,v)}catch(e){}}};
@@ -67,7 +67,7 @@ function load(i){
   for(let r=1;r<=R;r++)for(let s=0;s<S;s++){const ch=L[r-1][s];
     wall[r][s]=ch=='#'; target[r][s]='o*+'.includes(ch); moon[r][s]='$*'.includes(ch);
     if(ch=='@'||ch=='+'){pr=r;ps=s}}
-  moves=pushes=0;won=false;undo=[];anim=null;lastDir=0;hint=null;stopSolve();
+  moves=pushes=0;won=false;undo=[];anim=null;lastDir=0;hint=null;stopSolve();cheated=false;
   store.set('level',i); draw();
 }
 const snap=()=>({pr,ps,moves,pushes,lastDir,moon:moon.map(a=>a.slice())});
@@ -130,16 +130,19 @@ function doHint(){
 function stopSolve(){if(solving){clearTimeout(solving);solving=null}}
 function autoSolve(){
   const path=solve(3000000); if(!path){showToast('No solution from here. Restart first.');return}
-  let i=0; const stepF=()=>{if(i>=path.length||won){solving=null;return}tryMove(path[i++]);solving=setTimeout(stepF,170)};
+  cheated=true; let i=0; const stepF=()=>{if(i>=path.length||won){solving=null;return}tryMove(path[i++]);solving=setTimeout(stepF,170)};
   solving=setTimeout(stepF,150);
 }
 function completeNow(){
+  cheated=true;
   for(let r=1;r<=R;r++)for(let s=0;s<S;s++)moon[r][s]=target[r][s];
   anim=null;checkWin();draw();
 }
 function checkWin(){
   for(let r=1;r<=R;r++)for(let s=0;s<S;s++)if(moon[r][s]&&!target[r][s])return;
   won=true;
+  // Solving a chart yourself gives its hint back (debug solves don't count).
+  if(!cheated)store.set('hint'+level,0);
   if(level+1>unlocked){unlocked=Math.min(level+1,LEVELS.length-1);store.set('unlocked',unlocked)}
 }
 // geometry
