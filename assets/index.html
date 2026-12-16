@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="40">
+<meta name="content-version" content="41">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -52,8 +52,8 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 #lb .add button,#lb .close{padding:8px 12px;font:14px Georgia,serif;background:#d9b56a;color:#101b33;border:0;border-radius:6px}
 #lb .close{display:block;width:100%;margin-top:12px;padding:10px}
 /* small × close button in each pop-up's top-right corner; scrolls away with the content */
-.xbtn{position:relative;float:right;z-index:2;width:30px;height:30px;margin:-8px -8px 0 6px;padding:0;border:1px solid #d9b56a88;border-radius:50%;background:#101b33;color:#d9b56a;font:20px/27px Georgia,serif;text-align:center;cursor:pointer}
-.xbtn:active{background:#d9b56a;color:#101b33}
+.xbtn,#dbg .xbtn{position:relative;float:right;z-index:2;width:30px;height:30px;margin:-8px -8px 0 6px;padding:0;border:1px solid #d9b56a88;border-radius:50%;background:#101b33;color:#d9b56a;font:20px/27px Georgia,serif;text-align:center;cursor:pointer}
+.xbtn:active,#dbg .xbtn:active{background:#d9b56a;color:#101b33}
 #ach{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,10,22,.75)}
 #ach .box{background:#101b33;border:1.5px solid #d9b56a;border-radius:12px;padding:16px;width:min(330px,88vw);max-height:84vh;overflow:auto;color:#efe3c2;font:14px Georgia,serif}
 #ach h3{margin:0 0 2px;color:#d9b56a;font-weight:normal;font-size:20px;text-align:center}
