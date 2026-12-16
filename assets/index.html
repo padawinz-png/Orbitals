@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="54">
+<meta name="content-version" content="55">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -72,6 +72,19 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 @keyframes burst{from{transform:translate(0,-50%) scale(.4);opacity:1}to{transform:translate(var(--dx),calc(-50% + var(--dy))) scale(1.2);opacity:0}}
 #ach .top{margin:0 2px 14px}#ach .bar.big{height:10px;border-radius:5px}#ach .bar i{transition:width .4s}#ach .tn{text-align:center;font-size:12px;color:#d9b56a;margin-top:5px}
 #ach .close{display:block;width:100%;margin-top:6px;padding:10px;font:14px Georgia,serif;background:#d9b56a;color:#101b33;border:0;border-radius:6px}
+#tut{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,10,22,.72)}
+#tut .box{background:#101b33;border:1.5px solid #d9b56a;border-radius:12px;padding:16px;width:min(320px,88vw);color:#efe3c2;font:14px Georgia,serif;text-align:center}
+#tut .step{font-size:11px;letter-spacing:.12em;color:rgba(217,181,106,.7)}
+#tut h3{margin:4px 0 10px;color:#d9b56a;font-weight:normal;font-size:20px}
+#tut canvas{position:static;display:block;width:100%;height:120px;border:1px solid rgba(217,181,106,.25);border-radius:10px;margin-bottom:12px}
+#tut p{margin:0 0 14px;line-height:1.45;min-height:62px}
+#tut .dots{display:flex;justify-content:center;gap:6px;margin-bottom:12px}
+#tut .dots i{width:7px;height:7px;border-radius:50%;border:1px solid #d9b56a}#tut .dots i.on{background:#d9b56a}
+#tut .nav{display:flex;gap:8px}
+#tut .nav button{flex:1;padding:10px;font:15px Georgia,serif;border-radius:6px;border:1px solid #d9b56a;background:transparent;color:#d9b56a}
+#tut .nav button.next{background:#d9b56a;color:#101b33}
+#tut .nav button:disabled{opacity:.35}
+#tut .skip{margin-top:10px;background:none;border:0;color:rgba(239,227,194,.55);font:12px Georgia,serif;text-decoration:underline}
 #custom,#settings,#stages{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,10,22,.75)}
 #custom .box,#settings .box,#stages .box{background:#101b33;border:1.5px solid #d9b56a;border-radius:12px;padding:16px;width:min(330px,88vw);max-height:84vh;overflow:auto;color:#efe3c2;font:14px Georgia,serif}
 #custom h3,#settings h3,#stages h3{margin:0 0 4px;color:#d9b56a;font-weight:normal;font-size:20px;text-align:center}
@@ -205,6 +218,13 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <div class="key"><span><b class="dot"></b>open</span><span><b class="dot solved"></b>solved</span><span><b class="dot perfect"></b>perfect</span></div>
 <button class="close">Close</button>
 </div></div>
+<div id="tut"><div class="box">
+<div class="step" id="tutStep"></div><h3 id="tutTitle"></h3>
+<canvas id="tutPic" width="864" height="360"></canvas>
+<p id="tutText"></p><div class="dots" id="tutDots"></div>
+<div class="nav"><button id="tutBack">Back</button><button class="next" id="tutNext">Next</button></div>
+<button class="skip" id="tutSkip">Skip tutorial</button>
+</div></div>
 <div id="ad"><div class="box" id="adBox"></div></div>
 <div id="upd"><span id="updText"></span><button id="updBtn"></button></div>
 <script>
@@ -283,6 +303,8 @@ const TEST_LEVELS=[
   {name:"Vortex", rings:[".o..$.##", "#.#o#.$.", "........", "....#..@"], spin:{ring:3,mode:'time'}},
   // a ✦ target rides on the turning ring; a moon parked on it turns with it and stays on target
   {name:"Carousel", rings:[".##.....", ".$...##$", ".o......", "#.@...o."], spin:{ring:3,mode:'move'}},
+  // tutorial: a nearly empty practice chart; the step-by-step guide opens when it loads
+  {name:"Primer",   rings:["...#....", "@.$..o.."], tutorial:true},
   // Shelved for now (see docs/design-notes.md). Uncomment to bring it back:
   // {name:"Maelstrom",rings:[".#...@.#", "..$.##.$", ".o......", "....o..."], spin:{ring:3,mode:'time'}},
 ];
@@ -343,6 +365,7 @@ function load(i){
   moves=pushes=0;won=false;undo=[];anim=null;lastDir=0;hint=null;stopSolve();cheated=false;autoSolved=false;usedUndo=false;usedHint=false;
   store.set('level',i);
   spin=ALL[i].spin||null;spinAnim=null;spinTurns=0;if(spinTimer){clearInterval(spinTimer);spinTimer=null}
+  if(ALL[i].tutorial)setTimeout(()=>openTutorial(),250);
   if(spin&&spin.mode=='time')spinTimer=setInterval(()=>{if(won||level!=i)return;spinStep(0)},SPIN_EVERY);
   draw();
 }
@@ -771,7 +794,7 @@ function openDbg(){
   // jump to any stage: pick a galaxy, then one of its stages
   const gs=document.getElementById('dbgGal'),ss=document.getElementById('dbgStage'),nG=Math.ceil(LEVELS.length/PER_GALAXY);
   gs.innerHTML=Array.from({length:nG},(_,g)=>'<option value="'+g+'">Galaxy '+roman(g+1)+'</option>').join('')+'<option value="test">Test galaxy</option>';
-  const fillStages=()=>{if(gs.value=='test'){ss.innerHTML=TEST_LEVELS.map((L,k)=>'<option value="'+(MAIN+k)+'">Test '+(k+1)+' · '+L.name+(L.spin.mode=='move'?' (turns per move)':' (turns on its own)')+'</option>').join('');return}const g=+gs.value;let h='';for(let k=0;k<PER_GALAXY;k++){const i=g*PER_GALAXY+k;if(i>=LEVELS.length)break;
+  const fillStages=()=>{if(gs.value=='test'){ss.innerHTML=TEST_LEVELS.map((L,k)=>'<option value="'+(MAIN+k)+'">Test '+(k+1)+' · '+L.name+(L.tutorial?' (tutorial)':L.spin.mode=='move'?' (turns per move)':' (turns on its own)')+'</option>').join('');return}const g=+gs.value;let h='';for(let k=0;k<PER_GALAXY;k++){const i=g*PER_GALAXY+k;if(i>=LEVELS.length)break;
     h+='<option value="'+i+'">Stage '+(k+1)+' · '+LEVELS[i].name+'</option>'}ss.innerHTML=h};
   gs.value=isTest(level)?'test':Math.floor(level/PER_GALAXY);fillStages();ss.value=level;
   gs.onchange=fillStages;
@@ -1054,7 +1077,7 @@ function drawTrailPreviews(){
     drawCometAt(48,13,-0.85,0.53,9,c.dataset.t);g=saved})}
 // Idle trail animation: redraw ~20 times a second, only while the page is visible and nothing else is
 // animating. With a pop-up open the board is paused; the shop animates just its previews.
-const popupOpen=()=>['dbg','lb','ach','shop','ad','custom','settings','stages'].some(id=>getComputedStyle(document.getElementById(id)).display!='none');
+const popupOpen=()=>['tut','dbg','lb','ach','shop','ad','custom','settings','stages'].some(id=>getComputedStyle(document.getElementById(id)).display!='none');
 let lastTrailFrame=0;
 (function trailLoop(now){requestAnimationFrame(trailLoop);
   if(document.hidden||now-lastTrailFrame<50)return;lastTrailFrame=now;
@@ -1063,6 +1086,60 @@ let lastTrailFrame=0;
   if(customEl.style.display=='flex'){drawCustomPreviews();return}
   if(popupOpen()||anim||spinAnim||solving)return;
   draw()})(0);
+// ---- Tutorial: step-by-step cards with a small drawing each (test galaxy for now)
+const TUT=[
+  {t:'Welcome, navigator',p:'Guide your comet around the sun and push every moon onto a ✦ star target.',pic:'intro'},
+  {t:'Rings and sectors',p:'Each chart is a set of rings around the sun. Every ring is split into sectors, and you move one sector at a time.',pic:'rings'},
+  {t:'Moving',p:'Swipe along a ring to go clockwise or counter-clockwise. Swipe toward or away from the sun to change ring. You can also tap the sector next to you.',pic:'move'},
+  {t:'Pushing moons',p:'Move into a moon to push it one sector in the same direction. It works along a ring and between rings.',pic:'push'},
+  {t:'Push, never pull',p:'You can only push. You can\'t pull a moon back, push two moons at once, or push one into an asteroid.',pic:'nopull'},
+  {t:'Asteroids',p:'Asteroids block the way for your comet and for moons. Plan your route around them.',pic:'asteroid'},
+  {t:'Undo, Hint and Restart',p:'Undo takes back a move (3 per chart). Hint shows the next correct move (1 per chart). Both refill when you solve the chart. Restart starts over.',pic:'aids'},
+  {t:'Charting a win',p:'When every ✦ holds a moon, the chart is solved. Use the fewest moves possible for a ✦ perfect. Try it on this chart.',pic:'win'},
+];
+let tutI=0;const tutEl=document.getElementById('tut');
+function openTutorial(){tutI=0;renderTut();tutEl.style.display='flex'}
+function closeTutorial(){tutEl.style.display='none';draw()}
+function renderTut(){const c=TUT[tutI];
+  document.getElementById('tutStep').textContent='TUTORIAL · '+(tutI+1)+' / '+TUT.length;
+  document.getElementById('tutTitle').textContent=c.t;document.getElementById('tutText').textContent=c.p;
+  document.getElementById('tutDots').innerHTML=TUT.map((_,i)=>'<i'+(i==tutI?' class="on"':'')+'></i>').join('');
+  document.getElementById('tutBack').disabled=tutI==0;
+  document.getElementById('tutNext').textContent=tutI==TUT.length-1?'Start':'Next';
+  drawTutPic(c.pic)}
+document.getElementById('tutNext').onclick=()=>{if(tutI<TUT.length-1){tutI++;renderTut()}else closeTutorial()};
+document.getElementById('tutBack').onclick=()=>{if(tutI>0){tutI--;renderTut()}};
+document.getElementById('tutSkip').onclick=closeTutorial;
+function drawTutPic(kind){
+  const c=document.getElementById('tutPic'),saved=g,sv=[cx,cy,sunR];g=c.getContext('2d');g.setTransform(3,0,0,3,0,0);
+  const w=288,h=120,k=13,mid=h/2;g.fillStyle=NAVY;g.fillRect(0,0,w,h);
+  const arrow=(x1,y1,x2,y2,col)=>{const a=Math.atan2(y2-y1,x2-x1);g.strokeStyle=g.fillStyle=col||CREAM;g.lineWidth=1.4;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();
+    g.beginPath();g.moveTo(x2,y2);g.lineTo(x2-7*Math.cos(a-0.45),y2-7*Math.sin(a-0.45));g.lineTo(x2-7*Math.cos(a+0.45),y2-7*Math.sin(a+0.45));g.closePath();g.fill()};
+  const cross=(x,y)=>{g.strokeStyle='#e8826a';g.lineWidth=2.2;g.beginPath();g.moveTo(x-6,y-6);g.lineTo(x+6,y+6);g.moveTo(x+6,y-6);g.lineTo(x-6,y+6);g.stroke()};
+  const track=(y,x0,x1)=>{g.strokeStyle=GOLD;g.lineWidth=1;g.beginPath();g.moveTo(x0,y);g.lineTo(x1,y);g.stroke();
+    g.strokeStyle=DIM;g.setLineDash([3,4]);for(let x=x0+22;x<x1;x+=44){g.beginPath();g.moveTo(x,y-18);g.lineTo(x,y+18);g.stroke()}g.setLineDash([])};
+  const cell=i=>20+i*44;
+  if(kind=='intro'){track(mid,0,w);drawCometAt(cell(1),mid,-1,0,k,'classic');drawMoon(cell(3),mid,k,false);drawTarget(cell(5),mid,k);arrow(cell(3)+20,mid-22,cell(5)-16,mid-22)}
+  else if(kind=='rings'){cx=60;cy=mid;sunR=22;drawSun();g.strokeStyle=GOLD;g.lineWidth=1;for(const r of [40,62,84]){g.beginPath();g.arc(cx,cy,r,-0.9,0.9);g.stroke()}
+    g.strokeStyle=DIM;g.setLineDash([3,4]);for(const a of [-0.6,-0.2,0.2,0.6]){g.beginPath();g.moveTo(cx+30*Math.cos(a),cy+30*Math.sin(a));g.lineTo(cx+96*Math.cos(a),cy+96*Math.sin(a));g.stroke()}g.setLineDash([]);
+    drawCometAt(cx+62,cy,-1,0,11,'classic');g.fillStyle=CREAM;g.font='12px Georgia,serif';g.textAlign='left';g.fillText('ring',175,44);g.fillText('sector',175,84);
+    g.strokeStyle=DIM;g.lineWidth=1;g.beginPath();g.moveTo(170,40);g.lineTo(cx+84*Math.cos(-0.35)+4,cy+84*Math.sin(-0.35));g.moveTo(170,80);g.lineTo(cx+74*Math.cos(0.4),cy+74*Math.sin(0.4));g.stroke()}
+  else if(kind=='move'){const x=w/2;g.strokeStyle=GOLD;g.lineWidth=1;g.beginPath();g.moveTo(30,mid);g.lineTo(w-30,mid);g.stroke();
+    drawCometAt(x,mid,-0.7,0.7,k,'classic');arrow(x+18,mid,x+62,mid);arrow(x-18,mid,x-62,mid);arrow(x,mid-18,x,mid-46);arrow(x,mid+18,x,mid+46);
+    g.fillStyle=CREAM;g.font='11px Georgia,serif';g.textAlign='center';g.fillText('clockwise',x+96,mid+4);g.fillText('counter',x-96,mid-2);g.fillText('clockwise',x-96,mid+11);g.fillText('outward',x+34,mid-38);g.fillText('inward',x+30,mid+46)}
+  else if(kind=='push'){track(mid,0,w);drawCometAt(cell(2),mid,-1,0,k,'classic');drawMoon(cell(3),mid,k,false);arrow(cell(3)+18,mid,cell(4)-4,mid);
+    g.globalAlpha=0.35;drawMoon(cell(4),mid,k,false);g.globalAlpha=1}
+  else if(kind=='nopull'){track(36,0,w);track(88,0,w);
+    drawMoon(cell(1),36,k,false);drawCometAt(cell(2),36,0.6,0.8,k,'classic');arrow(cell(2)+18,26,cell(3)+4,26,DIM);cross(cell(1),14);
+    drawCometAt(cell(3),88,-1,0,k,'classic');drawMoon(cell(4),88,k,false);drawMoon(cell(5),88,k,false);cross(cell(4)+22,70)}
+  else if(kind=='asteroid'){track(mid,0,w);drawCometAt(cell(1),mid,-1,0,k,'classic');drawMoon(cell(2),mid,k,false);drawAsteroid(cell(3),mid,k,7);cross(cell(2)+22,mid-24);
+    drawAsteroid(cell(5),mid,k,3)}
+  else if(kind=='aids'){const lab=['Undo 3','Hint 1','Restart'];g.font='15px Georgia,serif';g.textAlign='center';
+    lab.forEach((l,i)=>{const x=18+i*88;g.strokeStyle=GOLD;g.lineWidth=1.2;rrect(x,mid-20,76,40,6);g.stroke();g.fillStyle=GOLD;g.fillText(l,x+38,mid+5)});
+    drawAdBadge(18+88+76,mid-20)}
+  else if(kind=='win'){track(mid,0,w);drawMoon(cell(2),mid,k,true);drawMoon(cell(4),mid,k,true);drawCometAt(cell(5),mid,1,0,k,'classic');
+    g.fillStyle=GOLD;g.font='16px Georgia,serif';g.textAlign='center';g.fillText('Tabula completa ✦',w/2,22)}
+  g=saved;[cx,cy,sunR]=sv}
 // ---- Menu and Stages (replace the old Prev / Next buttons)
 const stagesEl=document.getElementById('stages'),customEl=document.getElementById('custom'),settingsEl=document.getElementById('settings');
 const hide=el=>{el.style.display='none';draw()};
