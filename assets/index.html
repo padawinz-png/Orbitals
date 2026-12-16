@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="75">
+<meta name="content-version" content="76">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -92,7 +92,8 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 #pcard canvas{position:static;display:block;width:100%;height:auto;aspect-ratio:300/110;border-radius:10px;border:1px solid rgba(217,181,106,.3)}
 #pcard .stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
 #pcard .stats div{border:1px solid rgba(217,181,106,.25);border-radius:8px;padding:6px 8px;font-size:11px;color:rgba(239,227,194,.7)}
-#pcard .stats b{display:block;color:#d9b56a;font-size:15px;font-weight:normal}
+#pcard .stats b{display:block;color:#d9b56a;font-size:15px;font-weight:normal;white-space:nowrap}
+#pcard .stats div:first-child b{font-size:13px}
 #lb .nm{cursor:pointer;text-decoration:underline dotted rgba(217,181,106,.5);text-underline-offset:3px}
 #custom,#settings,#stages{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,10,22,.75)}
 #custom .box,#settings .box,#stages .box{background:#101b33;border:1.5px solid #d9b56a;border-radius:12px;padding:16px;width:min(330px,88vw);max-height:84vh;overflow:auto;color:#efe3c2;font:14px Georgia,serif}
@@ -1037,7 +1038,7 @@ function openPlayerCard(pid){const p=players.find(x=>x.id==pid);if(!p)return;pcI
   document.getElementById('pcName').textContent=p.name;
   document.getElementById('pcSub').textContent=h.name+' comet · '+t.name+' trail';
   const cell=(v,l)=>'<div><b>'+v+'</b>'+l+'</div>';
-  document.getElementById('pcStats').innerHTML=cell('TAB. '+roman(r.highest),'highest chart')+cell(r.solved+' / '+LEVELS.length,'charts solved')+
+  document.getElementById('pcStats').innerHTML=cell('Galaxy '+roman(Math.floor((r.highest-1)/PER_GALAXY)+1)+' · TAB. '+roman(r.highest),'highest chart')+cell(r.solved,'charts solved')+
     cell(r.totalMoves.toLocaleString(),'total moves')+cell(perfect,'perfect charts')+cell(st.get('coins',0).toLocaleString(),'coins')+cell(st.get('totalPushes',0).toLocaleString(),'moons pushed');
   pcEl.style.display='flex';drawPlayerCard()}
 // drawn in the theme of the galaxy that player is on (their current chart), then the viewer's theme is put back
