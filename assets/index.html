@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="136">
+<meta name="content-version" content="137">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -3660,7 +3660,7 @@ const giftReady=()=>GIFT_COOLDOWN<=0||Date.now()>=store.get('giftNext',0);
 const giftEl=document.getElementById('gift'),giftCv=document.getElementById('giftCv');let giftSpin=null,giftLoop=0;
 // gift level: every shard you get from a gift is 1 XP. Higher levels raise the odds of rarer pulls, which give more shards
 const RARITY=[{name:'Common',n:1,col:null},{name:'Rare',n:2,col:'#6fb0ff'},{name:'Epic',n:3,col:'#c48bff'},{name:'Legendary',n:5,col:'#ffcf4a'}];
-const GIFT_ODDS=[[85,12,3,0],[80,15,4,1],[75,18,5,2],[70,20,7,3],[65,22,9,4],[60,24,11,5],[55,26,13,6],[50,28,15,7],[45,30,17,8],[40,32,19,9]];
+const GIFT_ODDS=[[100,0,0,0],[80,15,4,1],[75,18,5,2],[70,20,7,3],[65,22,9,4],[60,24,11,5],[55,26,13,6],[50,28,15,7],[45,30,17,8],[40,32,19,9]];
 const giftXpNeed=l=>10*l; // XP from level l to l+1: 10, 20, ... 90 (450 in all to reach level 10)
 function giftLevel(){let xp=store.get('giftXp',0),l=1;while(l<GIFT_ODDS.length&&xp>=giftXpNeed(l)){xp-=giftXpNeed(l);l++}return {l,xp,need:l<GIFT_ODDS.length?giftXpNeed(l):0}}
 function rollRarity(l){let x=Math.random()*100;const o=GIFT_ODDS[l-1];for(let r=0;r<o.length;r++){if(x<o[r])return r;x-=o[r]}return 0}
