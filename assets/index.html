@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="48">
+<meta name="content-version" content="49">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -613,33 +613,42 @@ const equippedTrail=()=>{const id=TRAILS[store.get('trailEq',0)]?TRAILS[store.ge
 function brightStar(x,y,k){g.beginPath();for(let i=0;i<8;i++){const a=-Math.PI/2+i*Math.PI/4,rr=i%2?k*0.3:k;
   i?g.lineTo(x+rr*Math.cos(a),y+rr*Math.sin(a)):g.moveTo(x+rr*Math.cos(a),y+rr*Math.sin(a))}g.closePath();
   g.lineJoin='round';g.strokeStyle=NAVY;g.lineWidth=1.8;g.stroke();g.save();g.shadowColor=CREAM;g.shadowBlur=2;g.globalAlpha*=0.9;g.fillStyle=CREAM;g.fill();g.restore();g.lineJoin='miter'}
+// Each trail has a gentle idle animation driven by the clock (see trailLoop below).
 function drawTrail(x,y,tx,ty,k,id){
-  const px=-ty,py=tx,len=k*2.4;g.lineCap='round';
-  if(id=='stardust'){const r=rnd(11);g.strokeStyle=CREAM;g.globalAlpha=0.4;g.lineWidth=1;g.beginPath();g.moveTo(x,y);g.lineTo(x+tx*len*1.1,y+ty*len*1.1);g.stroke();
-    for(let i=1;i<=9;i++){const t=i/9,o=(r()-0.5)*k*1.1*t,qx=x+tx*len*1.35*t+px*o,qy=y+ty*len*1.35*t+py*o;
-      g.globalAlpha=1-t*0.7;brightStar(qx,qy,k*(0.46-0.22*t))}
+  const px=-ty,py=tx,len=k*2.4,tm=performance.now()/1000;g.lineCap='round';
+  if(id=='stardust'){ // stars twinkle one after another
+    const r=rnd(11);g.strokeStyle=CREAM;g.globalAlpha=0.4;g.lineWidth=1;g.beginPath();g.moveTo(x,y);g.lineTo(x+tx*len*1.1,y+ty*len*1.1);g.stroke();
+    for(let i=1;i<=9;i++){const t=i/9,o=(r()-0.5)*k*1.1*t,qx=x+tx*len*1.35*t+px*o,qy=y+ty*len*1.35*t+py*o,tw=0.5+0.5*Math.sin(tm*3.2-i*1.1);
+      g.globalAlpha=(1-t*0.7)*(0.55+0.45*tw);brightStar(qx,qy,k*(0.46-0.22*t)*(0.8+0.3*tw))}
     g.globalAlpha=1}
-  else if(id=='ribbon'){for(const [ph,col,w] of [[0,CREAM,1.8],[Math.PI,GOLD,1.3]]){g.strokeStyle=col;g.lineWidth=w;g.beginPath();
-      for(let i=0;i<=24;i++){const t=i/24,o=Math.sin(t*Math.PI*2.6+ph)*k*0.5*Math.min(1,t*2.2),qx=x+tx*len*1.4*t+px*o,qy=y+ty*len*1.4*t+py*o;i?g.lineTo(qx,qy):g.moveTo(qx,qy)}
+  else if(id=='ribbon'){ // the ribbons ripple backwards along the tail
+    for(const [ph,col,w] of [[0,CREAM,1.8],[Math.PI,GOLD,1.3]]){g.strokeStyle=col;g.lineWidth=w;g.beginPath();
+      for(let i=0;i<=24;i++){const t=i/24,o=Math.sin(t*Math.PI*2.6+ph-tm*3)*k*0.5*Math.min(1,t*2.2),qx=x+tx*len*1.4*t+px*o,qy=y+ty*len*1.4*t+py*o;i?g.lineTo(qx,qy):g.moveTo(qx,qy)}
       g.globalAlpha=0.95;g.stroke()}g.globalAlpha=1}
-  else if(id=='ember'){const L=len*1.45,w=k*0.55,gr=g.createLinearGradient(x,y,x+tx*L,y+ty*L);
+  else if(id=='ember'){ // the flame flickers and sparks drift off the end
+    const fl=1+0.07*Math.sin(tm*9)+0.05*Math.sin(tm*14.3),L=len*1.45*fl,w=k*0.55*(1+0.04*Math.sin(tm*11)),gr=g.createLinearGradient(x,y,x+tx*L,y+ty*L);
     gr.addColorStop(0,'rgba(255,224,150,0.95)');gr.addColorStop(0.45,'rgba(255,140,40,0.7)');gr.addColorStop(1,'rgba(220,60,20,0)');
     g.fillStyle=gr;g.beginPath();g.moveTo(x+px*w,y+py*w);g.quadraticCurveTo(x+tx*L*0.45+px*w*0.9,y+ty*L*0.45+py*w*0.9,x+tx*L,y+ty*L);
     g.quadraticCurveTo(x+tx*L*0.45-px*w*0.9,y+ty*L*0.45-py*w*0.9,x-px*w,y-py*w);g.closePath();g.fill();
-    const r=rnd(5);for(let i=0;i<6;i++){const t=0.35+r()*0.75,o=(r()-0.5)*k*1.4;g.fillStyle='rgba(255,'+(150+r()*80|0)+',60,'+(1-t*0.7)+')';
-      g.beginPath();g.arc(x+tx*L*t+px*o,y+ty*L*t+py*o,k*0.09+r()*k*0.06,0,7);g.fill()}}
-  else if(id=='aurora'){const cols=['#7cf2c4','#5fd3f0','#9b8cff','#d98cff','#7cf2c4'];
-    for(let i=0;i<5;i++){const sp=(i-2)*0.22,L=len*(1.15+0.25*Math.cos(i*1.7)),ex=tx+px*sp,ey=ty+py*sp;
-      g.strokeStyle=cols[i];g.globalAlpha=0.8;g.lineWidth=i==2?2.2:1.4;g.beginPath();g.moveTo(x,y);
-      g.quadraticCurveTo(x+tx*L*0.5+px*sp*k*0.4,y+ty*L*0.5+py*sp*k*0.4,x+ex*L,y+ey*L);g.stroke()}g.globalAlpha=1}
-  else if(id=='constellation'){const pts=[[0,0]];const offs=[0.45,-0.35,0.3,-0.15];
+    const r=rnd(5);for(let i=0;i<6;i++){const t0=r(),sp=0.25+r()*0.2,t=0.3+((t0+tm*sp)%1)*0.85,o=(r()-0.5)*k*1.4*(0.6+t*0.5),fade=Math.max(0,1-(t-0.3)/0.85);
+      g.fillStyle='rgba(255,'+(150+r()*80|0)+',60,'+fade.toFixed(2)+')';
+      g.beginPath();g.arc(x+tx*len*1.45*t+px*o,y+ty*len*1.45*t+py*o,k*0.09+r()*k*0.06,0,7);g.fill()}}
+  else if(id=='aurora'){ // the lights sway and shimmer
+    const cols=['#7cf2c4','#5fd3f0','#9b8cff','#d98cff','#7cf2c4'];
+    for(let i=0;i<5;i++){const sw=Math.sin(tm*1.4+i*1.3),sp=(i-2)*0.22+sw*0.05,L=len*(1.15+0.25*Math.cos(i*1.7))*(1+0.05*Math.sin(tm*2+i)),ex=tx+px*sp,ey=ty+py*sp;
+      g.strokeStyle=cols[i];g.globalAlpha=0.6+0.25*(0.5+0.5*Math.sin(tm*2.2+i*2));g.lineWidth=i==2?2.2:1.4;g.beginPath();g.moveTo(x,y);
+      g.quadraticCurveTo(x+tx*L*0.5+px*(sp+sw*0.15)*k*0.6,y+ty*L*0.5+py*(sp+sw*0.15)*k*0.6,x+ex*L,y+ey*L);g.stroke()}g.globalAlpha=1}
+  else if(id=='constellation'){ // the line flows outward and the stars light up in turn
+    const pts=[[0,0]];const offs=[0.45,-0.35,0.3,-0.15];
     for(let i=0;i<4;i++){const t=(i+1)/4;pts.push([tx*len*1.45*t+px*k*offs[i],ty*len*1.45*t+py*k*offs[i]])}
     const path=()=>{g.beginPath();pts.forEach(([a,b],i)=>i?g.lineTo(x+a,y+b):g.moveTo(x+a,y+b))};
     path();g.strokeStyle=NAVY;g.lineWidth=3;g.stroke();
-    path();g.strokeStyle=CREAM;g.globalAlpha=0.7;g.lineWidth=1.1;g.setLineDash([3,2.5]);g.stroke();g.setLineDash([]);g.globalAlpha=1;
-    for(let i=1;i<pts.length;i++){g.globalAlpha=1-i*0.12;brightStar(x+pts[i][0],y+pts[i][1],k*(0.55-i*0.06))}g.globalAlpha=1}
-  else{for(let i=-1;i<=1;i++){const ox=-ty*i*k*0.35,oy=tx*i*k*0.35;g.strokeStyle=CREAM;g.lineWidth=i?1.1:2.2;g.globalAlpha=i?0.67:1;
-    g.beginPath();g.moveTo(x,y);g.lineTo(x+tx*len+ox*1.6,y+ty*len+oy*1.6);g.stroke()}g.globalAlpha=1}
+    path();g.strokeStyle=CREAM;g.globalAlpha=0.7;g.lineWidth=1.1;g.setLineDash([3,2.5]);g.lineDashOffset=-tm*8;g.stroke();g.setLineDash([]);g.lineDashOffset=0;g.globalAlpha=1;
+    for(let i=1;i<pts.length;i++){const lit=Math.max(0,Math.cos(tm*2.2-i*0.9));g.globalAlpha=(1-i*0.12)*(0.7+0.3*lit);brightStar(x+pts[i][0],y+pts[i][1],k*(0.55-i*0.06)*(0.9+0.2*lit))}g.globalAlpha=1}
+  else{ // classic: the three streaks shimmer gently
+    for(let i=-1;i<=1;i++){const ox=-ty*i*k*0.35,oy=tx*i*k*0.35,sh=1+0.07*Math.sin(tm*3.1+i*2.1);g.strokeStyle=CREAM;g.lineWidth=i?1.1:2.2;
+      g.globalAlpha=(i?0.67:1)*(0.85+0.15*Math.sin(tm*4+i*1.7));
+      g.beginPath();g.moveTo(x,y);g.lineTo(x+(tx*len+ox*1.6)*sh,y+(ty*len+oy*1.6)*sh);g.stroke()}g.globalAlpha=1}
   g.lineCap='butt'}
 function drawCometAt(x,y,tx,ty,k,id){drawTrail(x,y,tx,ty,k,id);
   g.fillStyle=CREAM;g.beginPath();g.arc(x,y,k*0.5,0,7);g.fill();
@@ -957,12 +966,25 @@ function renderTrails(){
       (own?'<button class="eq" data-i="'+i+'"'+(on?' disabled':'')+'>'+(on?'Equipped':'Equip')+'</button>'
           :'<button class="buy tb" data-i="'+i+'"'+(coins()>=t.price?'':' disabled')+'><span class="coin"></span>'+t.price+'</button>')+'</div>'}).join('');
   // small previews, drawn with the game's own comet code
-  el.querySelectorAll('canvas.pv').forEach(c=>{const saved=g;g=c.getContext('2d');g.setTransform(3,0,0,3,0,0);g.fillStyle=NAVY;g.fillRect(0,0,64,40);
+  drawTrailPreviews();
+  if(0)el.querySelectorAll('canvas.pv').forEach(c=>{const saved=g;g=c.getContext('2d');g.setTransform(3,0,0,3,0,0);g.fillStyle=NAVY;g.fillRect(0,0,64,40);
     const k=9;drawCometAt(48,13,-0.85,0.53,k,c.dataset.t);g=saved});
   el.querySelectorAll('.eq').forEach(b=>b.onclick=()=>{store.set('trailEq',+b.dataset.i);renderTrails();draw();showToast(TRAILS[+b.dataset.i].name+' equipped',2000)});
   el.querySelectorAll('.tb').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,t=TRAILS[i];if(trailOwned(t.id)||coins()<t.price)return;
     addCoins(-t.price);store.set('trail.'+t.id,1);store.set('trailEq',i);coinPop=performance.now();renderShop();draw();showToast(t.name+' bought and equipped',2200)});
 }
+function drawTrailPreviews(){
+  document.querySelectorAll('#trailList canvas.pv').forEach(c=>{const saved=g;g=c.getContext('2d');g.setTransform(3,0,0,3,0,0);g.fillStyle=NAVY;g.fillRect(0,0,64,40);
+    drawCometAt(48,13,-0.85,0.53,9,c.dataset.t);g=saved})}
+// Idle trail animation: redraw ~20 times a second, only while the page is visible and nothing else is
+// animating. With a pop-up open the board is paused; the shop animates just its previews.
+const popupOpen=()=>['dbg','lb','ach','shop','ad'].some(id=>getComputedStyle(document.getElementById(id)).display!='none');
+let lastTrailFrame=0;
+(function trailLoop(now){requestAnimationFrame(trailLoop);
+  if(document.hidden||now-lastTrailFrame<50)return;lastTrailFrame=now;
+  if(shopEl.style.display=='flex'){drawTrailPreviews();return}
+  if(popupOpen()||anim||spinAnim||solving)return;
+  draw()})(0);
 function openShop(){renderShop();shopEl.style.display='flex'}
 document.getElementById('shopClose').onclick=()=>{shopEl.style.display='none';draw()};
 shopEl.addEventListener('click',e=>{if(e.target==shopEl){shopEl.style.display='none';draw()}});
