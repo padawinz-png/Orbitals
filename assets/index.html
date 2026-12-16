@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="144">
+<meta name="content-version" content="145">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -78,7 +78,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 #gift .box{background:var(--uB);border:1.5px solid var(--uL);border-radius:12px;padding:16px;width:min(340px,92vw);color:var(--uC);font:14px Georgia,serif;text-align:center}
 #gift .step{font-size:11px;letter-spacing:.12em;color:rgba(var(--uLr),.7)}#gift h3{margin:4px 0 10px;color:var(--uL);font-weight:normal;font-size:22px}
 #gift canvas{position:static;display:block;width:100%;height:auto;aspect-ratio:300/262;margin:0 0 4px}
-#gift .bar{height:7px;border:1px solid rgba(var(--uLr),.5);border-radius:5px;overflow:hidden;margin:3px 0}#gift .bar i{display:block;height:100%;background:var(--uL)}#gift .odds{font-size:11px;margin:0 0 6px;color:rgba(var(--uCr),.75)}#gift .odds b{font-weight:normal}
+#gift .bar{height:7px;border:1px solid rgba(var(--uLr),.5);border-radius:5px;overflow:hidden;margin:3px 0}#gift .bar i{display:block;height:100%;background:var(--uL)}#gift .odds{display:flex;justify-content:space-between;gap:4px;white-space:nowrap;font-size:clamp(8.5px,2.7vw,11px);margin:0 0 6px;color:rgba(var(--uCr),.75)}#gift .odds b{font-weight:normal}
 #gift .nm{margin:2px 0;font-size:13px;min-height:1.3em}#gift .nm b{color:var(--uL);font-weight:normal}#gift .nm span{color:rgba(var(--uCr),.7);font-style:italic}
 #gift button{width:100%;padding:11px;font:15px Georgia,serif;border-radius:6px;margin-top:6px}#gift .next{border:0;background:var(--uL);color:var(--uB)}#gift .close{background:transparent;border:1px solid var(--uL);color:var(--uL)}#gift button:disabled{opacity:.4}
 #trUp{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,10,22,.78)}
@@ -3673,13 +3673,13 @@ const giftEl=document.getElementById('gift'),giftCv=document.getElementById('gif
 // gift level: every shard you get from a gift is 1 XP. Higher levels raise the odds of rarer pulls, which give more shards
 // rarity = the trail level the shard is for (Lv 2 to Lv 6); every pull is one shard
 const RARITY=[{L:2,col:null},{L:3,col:'#6fb0ff'},{L:4,col:'#c48bff'},{L:5,col:'#ffcf4a'},{L:6,col:'#ff6f91'}].map(r=>({...r,n:1,name:TRAIL_LV_NAMES[r.L-1]}));
-const GIFT_ODDS=[[100,0,0,0,0],[80,15,4,1,0],[70,20,7,2,1],[60,24,10,4,2],[52,26,13,6,3],[45,27,16,8,4],[38,28,19,10,5],[32,28,21,13,6],[26,28,23,15,8],[20,27,25,18,10]];
+const GIFT_ODDS=[[100,0,0,0,0],[92,6,2,0,0],[86,9,4,1,0],[80,12,5,2,1],[74,15,7,3,1],[68,18,9,4,1],[62,20,11,5,2],[56,22,13,6,3],[50,24,15,7,4],[44,26,17,8,5]];
 const giftXpNeed=l=>10*l; // XP from level l to l+1: 10, 20, ... 90 (450 in all to reach level 10)
 function giftLevel(){let xp=store.get('giftXp',0),l=1;while(l<GIFT_ODDS.length&&xp>=giftXpNeed(l)){xp-=giftXpNeed(l);l++}return {l,xp,need:l<GIFT_ODDS.length?giftXpNeed(l):0}}
 function rollRarity(l){let x=Math.random()*100;const o=GIFT_ODDS[l-1];for(let r=0;r<o.length;r++){if(x<o[r])return r;x-=o[r]}return 0}
 function giftLvHtml(){const L=giftLevel(),o=GIFT_ODDS[L.l-1];
   return '<div class="nm" style="margin:0"><b>Gift level '+L.l+'</b> <span>· '+(L.need?L.xp+' / '+L.need+' XP':'max level')+'</span></div><div class="bar"><i style="width:'+(L.need?L.xp/L.need*100:100)+'%"></i></div>'+
-    '<div class="odds">'+RARITY.map((r,i)=>'<b style="color:'+(r.col||'inherit')+'">'+r.name+'</b> '+o[i]+'%').join(' · ')+'</div>'}
+    '<div class="odds">'+RARITY.map((r,i)=>'<span><b style="color:'+(r.col||'inherit')+'">'+r.name+'</b> '+o[i]+'%</span>').join('')+'</div>'}
 function giftPool(){const own=TRAILS.filter(t=>trailUpgradable(t)&&trailOwned(t.id));const p=own.filter(t=>trailLv(t.id)<TRAIL_MAX_LV);return p.length?p:own}
 // shards a trail can still use: what's left to reach Lv 6 (3+5+...+11 from its level) minus shards already held
 const shardsToMax=id=>{let n=0;for(let L=trailLv(id)+1;L<=TRAIL_MAX_LV;L++)n+=Math.max(0,2*L-1-shardAt(id,L));return n};
