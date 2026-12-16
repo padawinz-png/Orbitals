@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="17">
+<meta name="content-version" content="18">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -342,8 +342,14 @@ function draw(){
   dbgBtn=null;let pillR=W-22;g.font='11px Georgia,serif';g.textAlign='right';
   if(DEBUG){const tw=g.measureText('DEBUG').width+16;
     dbgBtn=[pillR-tw,50,pillR,68];g.strokeStyle=DIM;g.lineWidth=1;rrect(dbgBtn[0],dbgBtn[1],tw,18,9);g.stroke();g.fillStyle=GOLD;g.fillText('DEBUG',pillR-8,63);pillR-=tw+8}
-  {const tw=g.measureText('RANKS').width+16;lbBtn=[pillR-tw,50,pillR,68];g.strokeStyle=GOLD;g.lineWidth=1;rrect(lbBtn[0],50,tw,18,9);g.stroke();g.fillStyle=GOLD;g.fillText('RANKS',pillR-8,63)}
+
   drawGalaxyBar();
+  // leaderboard icon: a small podium in a ring, right side under DEBUG and the progress bar
+  {const ix=W-38,iy=130,ir=15;lbBtn=[ix-ir,iy-ir,ix+ir,iy+ir];
+    g.strokeStyle=GOLD;g.lineWidth=1.2;g.beginPath();g.arc(ix,iy,ir,0,7);g.stroke();
+    g.fillStyle=GOLD;const bw=5.5,base=iy+7;
+    g.fillRect(ix-bw*1.5-1,base-7,bw,7);g.fillRect(ix-bw/2,base-12,bw,12);g.fillRect(ix+bw/2+1,base-4.5,bw,4.5);
+    drawStar(ix,iy-9.5,3.2)}
   // orbits & rays
   g.strokeStyle=GOLD;g.lineWidth=1;
   for(let r=1;r<=R;r++){g.beginPath();g.arc(cx,cy,radius(r),0,7);g.stroke()}
@@ -457,7 +463,7 @@ function onTap(x,y){
   for(let i=0;i<btns.length;i++){const b=btns[i];if(b&&x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3]){button(i);return}}
   for(const [nx,ny,i,open] of galaxyNodes)if(Math.hypot(x-nx,y-ny)<16){if(open&&i!=level)load(i);return}
   if(dbgBtn&&x>=dbgBtn[0]-4&&x<=dbgBtn[2]+8&&y>=dbgBtn[1]-10&&y<=dbgBtn[3]+10){openDbg();return}
-  if(lbBtn&&x>=lbBtn[0]-8&&x<=lbBtn[2]+3&&y>=lbBtn[1]-10&&y<=lbBtn[3]+10){openLb();return}
+  if(lbBtn&&x>=lbBtn[0]-8&&x<=lbBtn[2]+8&&y>=lbBtn[1]-8&&y<=lbBtn[3]+8){openLb();return}
   if(won){load(level<LEVELS.length-1?level+1:0);return}
   let best=gap*0.6,bd=-1;
   for(let d=0;d<4;d++){const [nr,ns]=stepCell(pr,ps,d);if(nr<1||nr>R)continue;
