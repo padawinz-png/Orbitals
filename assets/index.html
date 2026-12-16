@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="43">
+<meta name="content-version" content="44">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -213,7 +213,8 @@ const TEST_LEVELS=[
   {name:"Vortex", rings:[".o..$.##", "#.#o#.$.", "........", "....#..@"], spin:{ring:3,mode:'time'}},
   // a ✦ target rides on the turning ring; a moon parked on it turns with it and stays on target
   {name:"Carousel", rings:[".##.....", ".$...##$", ".o......", "#.@...o."], spin:{ring:3,mode:'move'}},
-  {name:"Maelstrom",rings:[".#...@.#", "..$.##.$", ".o......", "....o..."], spin:{ring:3,mode:'time'}},
+  // Shelved for now (see docs/design-notes.md). Uncomment to bring it back:
+  // {name:"Maelstrom",rings:[".#...@.#", "..$.##.$", ".o......", "....o..."], spin:{ring:3,mode:'time'}},
 ];
 const MAIN=LEVELS.length, ALL=LEVELS.concat(TEST_LEVELS), isTest=i=>i>=MAIN;
 const SPIN_EVERY=1600, SPIN_MS=380;
