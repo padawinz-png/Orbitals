@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="59">
+<meta name="content-version" content="60">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -657,7 +657,7 @@ function drawGalaxyBar(){
   g.font='11px Georgia,serif';g.textAlign='center';g.fillStyle=DIM;
   let solvedN=0;for(let i=0;i<n;i++)if(store.get('solved'+(base+i),0))solvedN++;
   // galaxy name and progress, centred under the bar
-  g.fillText((test?'TEST GALAXY':'GALAXY '+roman(gal+1))+'  ·  '+solvedN+'/'+n,W/2,y+25);
+  g.fillText((test?'TEST GALAXY':'GALAXY '+roman(gal+1))+'  ·  '+T.name,W/2,y+25);
   galaxyNodes=[];
   for(let i=0;i<n-1;i++){const reached=test||base+i+1<=unlocked;
     g.strokeStyle=reached?GOLD:DIM;g.lineWidth=reached?2:1.2;
