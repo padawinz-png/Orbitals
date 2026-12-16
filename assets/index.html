@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="135">
+<meta name="content-version" content="136">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -77,7 +77,8 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 #gift{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,10,22,.78)}
 #gift .box{background:var(--uB);border:1.5px solid var(--uL);border-radius:12px;padding:16px;width:min(340px,92vw);color:var(--uC);font:14px Georgia,serif;text-align:center}
 #gift .step{font-size:11px;letter-spacing:.12em;color:rgba(var(--uLr),.7)}#gift h3{margin:4px 0 10px;color:var(--uL);font-weight:normal;font-size:22px}
-#gift canvas{position:static;display:block;width:100%;height:auto;aspect-ratio:300/262;margin:0 0 6px}
+#gift canvas{position:static;display:block;width:100%;height:auto;aspect-ratio:300/262;margin:0 0 4px}
+#gift .bar{height:7px;border:1px solid rgba(var(--uLr),.5);border-radius:5px;overflow:hidden;margin:3px 0}#gift .bar i{display:block;height:100%;background:var(--uL)}#gift .odds{font-size:11px;margin:0 0 6px;color:rgba(var(--uCr),.75)}#gift .odds b{font-weight:normal}
 #gift .nm{margin:2px 0;font-size:13px;min-height:1.3em}#gift .nm b{color:var(--uL);font-weight:normal}#gift .nm span{color:rgba(var(--uCr),.7);font-style:italic}
 #gift button{width:100%;padding:11px;font:15px Georgia,serif;border-radius:6px;margin-top:6px}#gift .next{border:0;background:var(--uL);color:var(--uB)}#gift .close{background:transparent;border:1px solid var(--uL);color:var(--uL)}#gift button:disabled{opacity:.4}
 #trUp{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,10,22,.78)}
@@ -311,7 +312,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <button class="next" id="nsShop">Open the shop</button><button class="close" id="nsClose">Continue</button>
 </div></div>
 <div id="gift"><div class="box">
-<div class="step">GIFT</div><h3>Shard roulette</h3><canvas id="giftCv" width="900" height="786"></canvas><div id="giftRes"></div>
+<div class="step">GIFT</div><h3>Shard roulette</h3><div id="giftLv"></div><canvas id="giftCv" width="900" height="786"></canvas><div id="giftRes"></div>
 <button class="next" id="giftGo"></button><button class="close" id="giftClose">Close</button>
 </div></div>
 <div id="trPick"><div class="box">
@@ -3657,6 +3658,15 @@ document.getElementById('gdGo').onclick=()=>{if(gdFly)return;gdFly=performance.n
 const GIFT_COOLDOWN=0,GIFT_N=5; // no timer for now (was 24h)
 const giftReady=()=>GIFT_COOLDOWN<=0||Date.now()>=store.get('giftNext',0);
 const giftEl=document.getElementById('gift'),giftCv=document.getElementById('giftCv');let giftSpin=null,giftLoop=0;
+// gift level: every shard you get from a gift is 1 XP. Higher levels raise the odds of rarer pulls, which give more shards
+const RARITY=[{name:'Common',n:1,col:null},{name:'Rare',n:2,col:'#6fb0ff'},{name:'Epic',n:3,col:'#c48bff'},{name:'Legendary',n:5,col:'#ffcf4a'}];
+const GIFT_ODDS=[[85,12,3,0],[80,15,4,1],[75,18,5,2],[70,20,7,3],[65,22,9,4],[60,24,11,5],[55,26,13,6],[50,28,15,7],[45,30,17,8],[40,32,19,9]];
+const giftXpNeed=l=>10*l; // XP from level l to l+1: 10, 20, ... 90 (450 in all to reach level 10)
+function giftLevel(){let xp=store.get('giftXp',0),l=1;while(l<GIFT_ODDS.length&&xp>=giftXpNeed(l)){xp-=giftXpNeed(l);l++}return {l,xp,need:l<GIFT_ODDS.length?giftXpNeed(l):0}}
+function rollRarity(l){let x=Math.random()*100;const o=GIFT_ODDS[l-1];for(let r=0;r<o.length;r++){if(x<o[r])return r;x-=o[r]}return 0}
+function giftLvHtml(){const L=giftLevel(),o=GIFT_ODDS[L.l-1];
+  return '<div class="nm" style="margin:0"><b>Gift level '+L.l+'</b> <span>· '+(L.need?L.xp+' / '+L.need+' XP':'max level')+'</span></div><div class="bar"><i style="width:'+(L.need?L.xp/L.need*100:100)+'%"></i></div>'+
+    '<div class="odds">'+RARITY.map((r,i)=>'<b style="color:'+(r.col||'inherit')+'">'+r.name+(r.n>1?' ×'+r.n:'')+'</b> '+o[i]+'%').join(' · ')+'</div>'}
 function giftPool(){const own=TRAILS.filter(t=>trailUpgradable(t)&&trailOwned(t.id));const p=own.filter(t=>trailLv(t.id)<TRAIL_MAX_LV);return p.length?p:own}
 function fmtWait(ms){const m=Math.ceil(ms/60000),h=Math.floor(m/60);return h?h+'h '+(m%60)+'m':m+'m'}
 const GR={TW:66,TH:44,RH:52,top:8,DUR:2.4,STAG:0.45,TILES:46,HIT:40};
@@ -3664,19 +3674,21 @@ function openGift(){giftSpin=null;renderGift();giftEl.style.display='flex';const
   const lp=()=>{if(giftEl.style.display!='flex'||me!=giftLoop)return;drawGift();
     if(giftSpin&&!giftSpin.done&&(performance.now()-giftSpin.t0)/1000>GR.DUR+GR.STAG*(GIFT_N-1)+0.15){giftSpin.done=true;renderGift()}
     if(!giftSpin)renderGift(true);requestAnimationFrame(lp)};lp()}
-function renderGift(tickOnly){const ready=giftReady(),go=document.getElementById('giftGo'),res=document.getElementById('giftRes');
+function renderGift(tickOnly){if(!tickOnly)document.getElementById('giftLv').innerHTML=giftLvHtml();const ready=giftReady(),go=document.getElementById('giftGo'),res=document.getElementById('giftRes');
   if(giftSpin&&!giftSpin.done){go.disabled=true;go.textContent='Spinning…';res.innerHTML='<div class="nm"><span>Five shards for your trails</span></div>';return}
-  if(giftSpin){const c={};giftSpin.res.forEach(id=>c[id]=(c[id]||0)+1);
-    res.innerHTML=Object.keys(c).map(id=>'<div class="nm"><b>+'+c[id]+' '+TRAILS.find(t=>t.id==id).name+' shard'+(c[id]>1?'s':'')+'</b></div>').join('');
+  if(giftSpin){
+    res.innerHTML=giftSpin.res.map(x=>{const R=RARITY[x.r],n=R.n;return '<div class="nm"><b'+(R.col?' style="color:'+R.col+'"':'')+'>+'+n+' '+TRAILS.find(t=>t.id==x.id).name+' shard'+(n>1?'s':'')+'</b>'+(x.r?' <span>· '+R.name+'</span>':'')+'</div>'}).join('')+
+      '<div class="nm"><span>+'+giftSpin.total+' XP'+(giftSpin.up?' · Gift level '+giftSpin.up+'!':'')+'</span></div>';
     go.disabled=false;go.textContent='Collect';return}
   if(tickOnly&&ready)return;
   res.innerHTML='<div class="nm"><span>'+(ready?'Spin for 5 random shards for your trails':'Next gift in '+fmtWait(store.get('giftNext',0)-Date.now()))+'</span></div>';
   go.disabled=!ready;go.textContent=ready?'Open gift':'Come back later'}
-function startGift(){if(!giftReady()||giftSpin)return;const pool=giftPool(),pick=()=>pool[Math.floor(Math.random()*pool.length)].id;
+function startGift(){if(!giftReady()||giftSpin)return;const pool=giftPool(),L0=giftLevel().l,pick=()=>({id:pool[Math.floor(Math.random()*pool.length)].id,r:rollRarity(L0)});
   const res=[],reels=[];for(let i=0;i<GIFT_N;i++){const strip=[];for(let j=0;j<GR.TILES;j++)strip.push(pick());res.push(strip[GR.HIT]);reels.push({strip,jit:(Math.random()-0.5)*GR.TW*0.6,last:-1})}
-  // shards are given now, so closing early can't lose them
-  for(const id of res)store.set('trailShard.'+id,trailShards(id)+1);
-  store.set('giftNext',Date.now()+GIFT_COOLDOWN);giftSpin={t0:performance.now(),res,reels,done:false};renderGift();checkAchievements();draw()}
+  // shards are given now, so closing early can't lose them; each shard is 1 gift XP
+  let total=0;for(const x of res){const n=RARITY[x.r].n;total+=n;store.set('trailShard.'+x.id,trailShards(x.id)+n)}
+  store.set('giftXp',store.get('giftXp',0)+total);const L1=giftLevel().l;
+  store.set('giftNext',Date.now()+GIFT_COOLDOWN);giftSpin={t0:performance.now(),res,reels,done:false,total,up:L1>L0?L1:0};renderGift();checkAchievements();draw()}
 function drawGift(){const saved=g;g=giftCv.getContext('2d');g.setTransform(3,0,0,3,0,0);const W=300,H=262;g.clearRect(0,0,W,H);
   const now=performance.now(),mid=W/2;
   for(let r=0;r<GIFT_N;r++){const y=GR.top+r*GR.RH,rl=giftSpin?giftSpin.reels[r]:null;
@@ -3685,17 +3697,20 @@ function drawGift(){const saved=g;g=giftCv.getContext('2d');g.setTransform(3,0,0
     else off=((now/1000*20)%GR.TW);
     g.save();g.beginPath();g.rect(0,y,W,GR.TH);g.clip();
     const i0=Math.floor(off/GR.TW);
-    for(let i=i0;i<i0+Math.ceil(W/GR.TW)+2;i++){const x=i*GR.TW-off;const id=rl?rl.strip[i]||rl.strip[0]:(giftPool()[((i%giftPool().length)+giftPool().length)%giftPool().length]||TRAILS[0]).id;
+    for(let i=i0;i<i0+Math.ceil(W/GR.TW)+2;i++){const x=i*GR.TW-off;const gp=giftPool(),cell=rl?rl.strip[i]||rl.strip[0]:{id:(gp[((i%gp.length)+gp.length)%gp.length]||TRAILS[0]).id,r:[0,0,1,0,0,2,0,1,0,3][((i*7+r*3)%10+10)%10]},id=cell.id,RC=RARITY[cell.r].col;
       const won=rl&&giftSpin.done&&i==GR.HIT;
-      g.fillStyle=won?'rgba(240,210,140,.16)':NAVY;rrect(x+2,y+1,GR.TW-4,GR.TH-2,6);g.fill();g.strokeStyle=won?GOLD:DIM;g.lineWidth=won?1.4:1;g.stroke();
-      g.save();g.beginPath();g.rect(x+2,y+1,GR.TW-4,GR.TH-2);g.clip();drawCometAt(x+GR.TW*0.72,y+GR.TH*0.36,-0.85,0.53,9,id,'classic',1);g.restore()}
+      g.fillStyle=won?'rgba(240,210,140,.16)':NAVY;rrect(x+2,y+1,GR.TW-4,GR.TH-2,6);g.fill();
+      if(RC){g.globalAlpha=0.14;g.fillStyle=RC;g.fill();g.globalAlpha=1}
+      g.strokeStyle=RC||(won?GOLD:DIM);g.lineWidth=won?2:RC?1.3:1;g.stroke();
+      g.save();g.beginPath();g.rect(x+2,y+1,GR.TW-4,GR.TH-2);g.clip();drawCometAt(x+GR.TW*0.72,y+GR.TH*0.36,-0.85,0.53,9,id,'classic',1);g.restore();
+      if(RC){g.fillStyle=RC;g.font='bold 9px Georgia,serif';g.textAlign='left';g.fillText('×'+RARITY[cell.r].n,x+6,y+GR.TH-6)}}
     g.restore();
     // fade the edges and mark the centre
     const fl=g.createLinearGradient(0,0,W,0);fl.addColorStop(0,'rgba(5,10,22,.85)');fl.addColorStop(0.22,'rgba(5,10,22,0)');fl.addColorStop(0.78,'rgba(5,10,22,0)');fl.addColorStop(1,'rgba(5,10,22,.85)');g.fillStyle=fl;g.fillRect(0,y,W,GR.TH)}
   g.strokeStyle=GOLD;g.lineWidth=1.4;g.beginPath();g.moveTo(mid,2);g.lineTo(mid,H-2);g.stroke();
   g.fillStyle=GOLD;g.beginPath();g.moveTo(mid-5,0);g.lineTo(mid+5,0);g.lineTo(mid,6);g.closePath();g.fill();g.beginPath();g.moveTo(mid-5,H);g.lineTo(mid+5,H);g.lineTo(mid,H-6);g.closePath();g.fill();
   g=saved}
-document.getElementById('giftGo').onclick=()=>{if(giftSpin&&giftSpin.done){hide(giftEl);showToast(GIFT_N+' shards added. Upgrade trails in Inventory',2500);return}startGift()};
+document.getElementById('giftGo').onclick=()=>{if(giftSpin&&giftSpin.done){hide(giftEl);showToast(giftSpin.total+' shards added. Upgrade trails in Inventory',2500);return}startGift()};
 document.getElementById('giftClose').onclick=()=>hide(giftEl);
 giftEl.addEventListener('click',e=>{if(e.target==giftEl)hide(giftEl)});
 // trail upgrade panel: now / next preview, shard progress, buy a shard, upgrade
