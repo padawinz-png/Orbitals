@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="2">
+<meta name="content-version" content="3">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -29,6 +29,7 @@ canvas{display:block;width:100vw;height:100vh}
 <h3>Debug menu</h3><div class="sub" id="dbgInfo"></div>
 <button data-a="complete">Complete this chart</button>
 <button data-a="autosolve">Auto-solve (watch the solution)</button>
+<button data-a="givehint">Give back this chart's hint</button>
 <button data-a="unlock">Unlock all charts</button>
 <button data-a="reset">Reset all progress</button>
 <div class="lv" id="dbgLevels"></div>
@@ -112,14 +113,17 @@ function solve(limit){
 }
 const DIRNAME=['clockwise','counter-clockwise','outward','inward'];
 function showToast(msg,ms){toast={msg,until:performance.now()+(ms||2500)};draw();setTimeout(draw,(ms||2500)+20)}
+// One hint per chart. Stored per chart, so Restart doesn't give it back.
+const hintUsed=i=>store.get('hint'+i,0)==1;
 function doHint(){
   if(won||solving)return;
+  if(hintUsed(level)){showToast('Hint already used on this chart');return}
   const path=solve(3000000);
   if(path===undefined){showToast('Too many positions to search. Try Undo.');return}
   if(path===null){showToast('Stuck: no solution from here. Undo or Restart.',3500);return}
   if(!path.length)return;
   const d=path[0],[r,s]=stepCell(pr,ps,d);
-  hint={r,s,d,t0:performance.now(),left:path.length};
+  hint={r,s,d,t0:performance.now(),left:path.length};store.set('hint'+level,1);
   showToast('Hint: move '+DIRNAME[d]+' · '+path.length+(path.length==1?' move':' moves')+' to solve',3000);
   (function pulse(){if(hint){draw();requestAnimationFrame(pulse)}})();
 }
@@ -194,10 +198,10 @@ function draw(){
     const tw=g.measureText(toast.msg).width+28,ty=H-124;
     g.fillStyle='rgba(239,227,194,0.95)';rrect(cx-tw/2,ty,tw,32,16);g.fill();g.fillStyle=NAVY;g.fillText(toast.msg,cx,ty+21)}
   // buttons
-  const labels=['‹ Prev','Undo','Hint','Restart','Next ›'],NB=labels.length,bw=(W-36)/NB,by=H-74;btns=[];
+  const labels=['‹ Prev','Undo',hintUsed(level)?'Hint 0':'Hint 1','Restart','Next ›'],NB=labels.length,bw=(W-36)/NB,by=H-74;btns=[];
   g.textAlign='center';g.font=(W<380?13:15)+'px Georgia,serif';
   for(let i=0;i<NB;i++){const x0=18+i*bw+3,x1=18+(i+1)*bw-3;btns.push([x0,by,x1,by+46]);
-    const en=i==0?level>0:i==4?level<Math.min(unlocked,LEVELS.length-1):i==1?undo.length>0:i==2?!won:true;
+    const en=i==0?level>0:i==4?level<Math.min(unlocked,LEVELS.length-1):i==1?undo.length>0:i==2?!won&&!hintUsed(level):true;
     g.strokeStyle=g.fillStyle=en?GOLD:DIM;g.lineWidth=1.2;rrect(x0,by,x1-x0,46,6);g.stroke();
     g.fillText(labels[i],(x0+x1)/2,by+28);}
   if(won&&t>=1){const bh=130,last=level==LEVELS.length-1;
@@ -277,7 +281,8 @@ dbg.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if
   if(a=='complete')completeNow();
   else if(a=='autosolve'){load(level);autoSolve()}
   else if(a=='unlock'){unlocked=LEVELS.length-1;store.set('unlocked',unlocked);draw();showToast('All charts unlocked')}
-  else if(a=='reset'){unlocked=0;store.set('unlocked',0);load(0);showToast('Progress reset')}});
+  else if(a=='givehint'){store.set('hint'+level,0);draw();showToast('Hint is available again')}
+  else if(a=='reset'){unlocked=0;store.set('unlocked',0);LEVELS.forEach((L,i)=>store.set('hint'+i,0));load(0);showToast('Progress reset')}});
 
 // ---- updates (called by the app)
 const upd=document.getElementById('upd');
