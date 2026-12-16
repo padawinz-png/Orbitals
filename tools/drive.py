@@ -1,10 +1,14 @@
 import json,subprocess,random,os,sys
 P=json.load(open('/home/claude/plan/stage-plan.json'))
-out='results.jsonl';done={}
+import sys
+out=sys.argv[3] if len(sys.argv)>3 else 'results.jsonl';done={}
 if os.path.exists(out):
     for l in open(out):d=json.loads(l);done[d['stage']]=d
-seen={' '.join(d['rings']) for d in done.values()}
+seen={' '.join(d['rings']) for d in done.values()}|{' '.join(json.loads(l)['rings']) for l in open('results.jsonl')}
 def cfgs(t,g):
+    if g>=41:
+        return {4:[(5,14,4,26),(5,12,5,26),(6,12,4,28)],5:[(6,12,4,26),(6,12,5,30),(6,12,4,24)],
+                6:[(5,14,5,28),(6,12,5,30),(5,14,4,24)],7:[(6,12,5,30),(6,12,4,26),(6,14,4,32)]}[(g-1)//10]
     if t<=100: c=[(4,14,4,18),(5,12,4,22),(4,12,4,14)]
     elif t<=120: c=[(5,12,4,22),(5,14,4,24),(4,14,4,18)]
     else: c=[(5,14,4,24),(5,12,4,22),(5,14,4,26)]
