@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="26">
+<meta name="content-version" content="27">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -377,6 +377,7 @@ function checkWin(){
   // 1 coin the first time each chart is solved (replays don't pay again)
   if(!store.get('solved'+level,0)){addCoins(1);coinPop=performance.now()}
   store.set('solved'+level,1);
+  setTimeout(checkAchievements,0);
   // a perfect orbit: solved in the fewest moves possible (debug auto-solve counts, Complete doesn't)
   perfectNow=false;
   if((!cheated||autoSolved)&&SOLUTIONS[level]&&moves<=SOLUTIONS[level].length){perfectNow=!store.get('perfect'+level,0);store.set('perfect'+level,1);checkAchievements()}
@@ -596,7 +597,7 @@ dbg.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if
   else if(a=='unlock'){unlocked=LEVELS.length-1;store.set('unlocked',unlocked);draw();showToast('All charts unlocked')}
   else if(a=='givehint'){resetAids(level);draw();showToast('Hint and undos refilled')}
   else if(a=='unpremium'){LS.set('orbitals.premiumUndo','0');draw();showToast('Unlimited undos removed')}
-  else if(a=='reset'){unlocked=0;store.set('unlocked',0);LEVELS.forEach((L,i)=>{resetAids(i);store.set('solved'+i,0)});store.set('totalMoves',0);store.set('coins',0);LEVELS.forEach((L,i)=>store.set('perfect'+i,0));ACHIEVEMENTS.forEach(a=>store.set('ach.'+a.id,0));load(0);showToast('Progress reset')}});
+  else if(a=='reset'){unlocked=0;store.set('unlocked',0);LEVELS.forEach((L,i)=>{resetAids(i);store.set('solved'+i,0)});store.set('totalMoves',0);store.set('coins',0);LEVELS.forEach((L,i)=>store.set('perfect'+i,0));ACHIEVEMENTS.forEach(a=>{store.set('ach.'+a.id,0);store.set('ach.'+a.id+'.claimed',0);store.set('ach.'+a.id+'.seen',0)});load(0);showToast('Progress reset')}});
 
 // ---- updates (called by the app)
 const upd=document.getElementById('upd');
@@ -717,36 +718,58 @@ document.getElementById('lbAdd').onclick=()=>{const inp=document.getElementById(
   if(!name){inp.focus();return}
   const id=Math.max(...players.map(p=>p.id))+1;players.push({id,name});inp.value='';switchPlayer(id)};
 // ---- achievements (per player). Add more entries here later.
+// One-time achievements have goal+reward. Tiered (repeating) ones have step+tiers+reward:
+// every `step` of progress unlocks one tier that can be claimed for `reward` coins.
+const solvedCount=()=>{let n=0;for(let i=0;i<LEVELS.length;i++)if(store.get('solved'+i,0))n++;return n};
+const galaxiesDone=()=>{let n=0;for(let g=0;g*PER_GALAXY<LEVELS.length;g++){let all=true;for(let k=0;k<PER_GALAXY&&g*PER_GALAXY+k<LEVELS.length;k++)if(!store.get('solved'+(g*PER_GALAXY+k),0))all=false;if(all)n++}return n};
 const ACHIEVEMENTS=[
   {id:'perfect10',icon:'✦',name:'Perfect Orbits',desc:'Solve 5 charts in the fewest moves possible.',goal:5,reward:20,
    progress:()=>{let n=0;for(let i=0;i<LEVELS.length;i++)if(store.get('perfect'+i,0))n++;return n}},
+  {id:'charts',icon:'☉',name:'Cartographer',desc:'Every 10 charts you complete.',step:10,tiers:Math.floor(LEVELS.length/10),reward:5,progress:solvedCount},
+  {id:'galaxies',icon:'✺',name:'Galaxy Voyager',desc:'Every 5 galaxies you complete.',step:5,tiers:Math.floor(Math.ceil(LEVELS.length/PER_GALAXY)/5),reward:25,progress:galaxiesDone},
 ];
 const achEl=document.getElementById('ach');
+// one-time: ach.<id> 0 = in progress, 1 = reached (ready to claim), 2 = claimed
+// tiered:   ach.<id>.claimed = tiers claimed, ach.<id>.seen = tiers announced
+const tiersReached=a=>Math.min(a.tiers,Math.floor(a.progress()/a.step));
+const toClaim=a=>a.step?tiersReached(a)-store.get('ach.'+a.id+'.claimed',0):(store.get('ach.'+a.id,0)==1?1:0);
+const isComplete=a=>a.step?tiersReached(a)>=a.tiers:store.get('ach.'+a.id,0)>=1;
 function checkAchievements(){
-  for(const a of ACHIEVEMENTS){if(store.get('ach.'+a.id,0))continue;
+  for(const a of ACHIEVEMENTS){
+    if(a.step){const r=tiersReached(a),seen=store.get('ach.'+a.id+'.seen',0);
+      if(r>seen){store.set('ach.'+a.id+'.seen',r);setTimeout(()=>showToast(a.name+' tier '+r+' reached. Claim '+a.reward+' coins!',3500),600)}
+      continue}
+    if(store.get('ach.'+a.id,0))continue;
     if(a.progress()>=a.goal){store.set('ach.'+a.id,1);setTimeout(()=>showToast('Achievement reached: '+a.name+'. Claim it!',3500),600)}}}
-// ach.<id>: 0 = in progress, 1 = reached (ready to claim), 2 = claimed
-const achToClaim=()=>ACHIEVEMENTS.some(a=>store.get('ach.'+a.id,0)==1);
+const achToClaim=()=>ACHIEVEMENTS.some(a=>toClaim(a)>0);
 function openAch(){checkAchievements();renderAch();achEl.style.display='flex'}
 function renderAch(){
-  const me=players.find(p=>p.id==playerId).name;let done=0;
-  document.getElementById('achList').innerHTML=ACHIEVEMENTS.map(a=>{const n=Math.min(a.progress(),a.goal),st=store.get('ach.'+a.id,0);if(st==2)done++;
-    const foot=st==2?'<div class="n">Claimed ✓</div>':st==1?'<div class="n">Reached!</div><button class="claim" data-id="'+a.id+'">Claim</button>':'<div class="n">'+n+' / '+a.goal+'</div>';
-    return '<div class="a'+(st==2?' done':'')+'" id="a_'+a.id+'"><div class="medal">'+a.icon+'</div><div style="flex:1"><div class="t">'+a.name+'</div><div class="d">'+a.desc+(a.reward?'<br><span style="color:#d9b56a">Reward: '+a.reward+' coins</span>':'')+'</div>'+
-      '<div class="bar"><i style="width:'+(100*n/a.goal)+'%"></i></div>'+foot+'</div></div>'}).join('');
-  const comp=ACHIEVEMENTS.filter(a=>store.get('ach.'+a.id,0)>=1).length,tot=ACHIEVEMENTS.length;
+  const me=players.find(p=>p.id==playerId).name;
+  document.getElementById('achList').innerHTML=ACHIEVEMENTS.map(a=>{
+    const pend=toClaim(a);let bar,foot,head='',done;
+    if(a.step){const r=tiersReached(a),p=a.progress(),cl=store.get('ach.'+a.id+'.claimed',0);done=r>=a.tiers&&pend==0;
+      const inTier=r>=a.tiers?a.step:p-r*a.step;bar=100*inTier/a.step;
+      head='<span style="color:#d9b56a">Tier '+Math.min(r+1,a.tiers)+' of '+a.tiers+' · '+a.reward+' coins each</span>';
+      foot=(r>=a.tiers?'<div class="n">All tiers reached · '+cl+' claimed</div>':'<div class="n">'+inTier+' / '+a.step+' to next tier · '+cl+' claimed</div>')+
+        (pend?'<button class="claim" data-id="'+a.id+'">Claim '+a.reward+' coins'+(pend>1?' ('+pend+' ready)':'')+'</button>':'')}
+    else{const n=Math.min(a.progress(),a.goal),st=store.get('ach.'+a.id,0);done=st==2;bar=100*n/a.goal;
+      head='<span style="color:#d9b56a">Reward: '+a.reward+' coins</span>';
+      foot=st==2?'<div class="n">Claimed ✓</div>':st==1?'<div class="n">Reached!</div><button class="claim" data-id="'+a.id+'">Claim</button>':'<div class="n">'+n+' / '+a.goal+'</div>'}
+    return '<div class="a'+(done?' done':'')+'" id="a_'+a.id+'"><div class="medal">'+a.icon+'</div><div style="flex:1"><div class="t">'+a.name+'</div><div class="d">'+a.desc+'<br>'+head+'</div>'+
+      '<div class="bar"><i style="width:'+bar+'%"></i></div>'+foot+'</div></div>'}).join('');
+  const comp=ACHIEVEMENTS.filter(isComplete).length,tot=ACHIEVEMENTS.length,pend=ACHIEVEMENTS.reduce((n,a)=>n+toClaim(a),0);
   document.getElementById('achSub').textContent=me;
   document.getElementById('achTopBar').style.width=(100*comp/tot)+'%';
-  document.getElementById('achTopN').textContent=comp+' / '+tot+' completed'+(comp>done?' · '+(comp-done)+' to claim':'');
+  document.getElementById('achTopN').textContent=comp+' / '+tot+' completed'+(pend?' · '+pend+' to claim':'');
   document.querySelectorAll('#ach .claim').forEach(b=>b.onclick=()=>claimAch(b.dataset.id));
 }
 function claimAch(id){
-  if(store.get('ach.'+id,0)!=1)return;
-  const a=ACHIEVEMENTS.find(x=>x.id==id);addCoins(a.reward||0);coinPop=performance.now();
-  store.set('ach.'+id,2);renderAch();draw();showToast('+'+(a.reward||0)+' coins',2500);
+  const a=ACHIEVEMENTS.find(x=>x.id==id);if(toClaim(a)<=0)return;
+  if(a.step)store.set('ach.'+id+'.claimed',store.get('ach.'+id+'.claimed',0)+1);else store.set('ach.'+id,2);
+  addCoins(a.reward||0);coinPop=performance.now();renderAch();draw();showToast('+'+(a.reward||0)+' coins',2500);
   const card=document.getElementById('a_'+id);
   for(let i=0;i<14;i++){const sp=document.createElement('span');sp.className='spark';sp.textContent=i%2?'✦':'✧';
-    const a=i/14*6.283,r=50+Math.random()*30;sp.style.setProperty('--dx',Math.cos(a)*r+'px');sp.style.setProperty('--dy',Math.sin(a)*r+'px');
+    const ang=i/14*6.283,r=50+Math.random()*30;sp.style.setProperty('--dx',Math.cos(ang)*r+'px');sp.style.setProperty('--dy',Math.sin(ang)*r+'px');
     card.appendChild(sp);setTimeout(()=>sp.remove(),950)}
 }
 document.getElementById('achClose').onclick=()=>{achEl.style.display='none';draw()};
