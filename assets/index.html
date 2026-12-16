@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="16">
+<meta name="content-version" content="17">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -31,6 +31,25 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 #ad .no{background:transparent;color:rgba(217,181,106,.75);border-color:rgba(217,181,106,.4)}
 #ad .play{height:120px;border:1px dashed rgba(217,181,106,.5);border-radius:8px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;margin-bottom:6px;color:rgba(239,227,194,.7);font-size:13px}
 #ad .count{font-size:34px;color:#d9b56a}
+#lb{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,10,22,.75)}
+#lb .box{background:#101b33;border:1.5px solid #d9b56a;border-radius:12px;padding:16px;width:min(330px,88vw);max-height:84vh;overflow:auto;color:#efe3c2;font:14px Georgia,serif}
+#lb h3{margin:0 0 2px;color:#d9b56a;font-weight:normal;font-size:20px;text-align:center}
+#lb .sub{text-align:center;color:rgba(217,181,106,.65);font-size:12px;margin-bottom:10px}
+#lb .tabs{display:flex;gap:6px;margin-bottom:8px}
+#lb .tabs button{flex:1;padding:8px 4px;font:13px Georgia,serif;background:transparent;color:#d9b56a;border:1px solid rgba(217,181,106,.5);border-radius:6px}
+#lb .tabs button.on{background:#d9b56a;color:#101b33}
+#lb ol{list-style:none;margin:0 0 10px;padding:0}
+#lb li{display:flex;align-items:center;gap:10px;padding:8px 6px;border-bottom:1px solid rgba(217,181,106,.15)}
+#lb li .rk{width:22px;text-align:center;color:#d9b56a}
+#lb li .nm{flex:1}#lb li .val{color:#d9b56a;text-align:right;font-size:13px}
+#lb li.me{background:rgba(217,181,106,.12);border-radius:6px}
+#lb h4{margin:12px 0 6px;color:#d9b56a;font-weight:normal;font-size:14px}
+#lb .players button{padding:7px 10px;margin:0 6px 6px 0;font:13px Georgia,serif;background:transparent;color:#efe3c2;border:1px solid rgba(217,181,106,.5);border-radius:14px}
+#lb .players button.on{border-color:#d9b56a;background:rgba(217,181,106,.2)}
+#lb .add{display:flex;gap:6px;margin-top:4px}
+#lb input{flex:1;min-width:0;padding:8px;font:14px Georgia,serif;background:#0b1428;color:#efe3c2;border:1px solid rgba(217,181,106,.5);border-radius:6px}
+#lb .add button,#lb .close{padding:8px 12px;font:14px Georgia,serif;background:#d9b56a;color:#101b33;border:0;border-radius:6px}
+#lb .close{display:block;width:100%;margin-top:12px;padding:10px}
 </style>
 </head>
 <body>
@@ -46,6 +65,14 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <button data-a="reset">Reset all progress</button>
 <div class="lv" id="dbgLevels"></div>
 <button data-a="close" class="close">Close</button>
+</div></div>
+<div id="lb"><div class="box">
+<h3>Leaderboard</h3><div class="sub">Players on this device</div>
+<div class="tabs"><button data-t="level" class="on">Highest level</button><button data-t="moves">Most moves</button></div>
+<ol id="lbList"></ol>
+<h4>Who's playing?</h4><div class="players" id="lbPlayers"></div>
+<div class="add"><input id="lbName" maxlength="16" placeholder="New player name"><button id="lbAdd">Add</button></div>
+<button class="close" id="lbClose">Close</button>
 </div></div>
 <div id="ad"><div class="box" id="adBox"></div></div>
 <div id="upd"><span id="updText"></span><button id="updBtn"></button></div>
@@ -141,9 +168,15 @@ const cv=document.getElementById('c'), g=cv.getContext('2d');
 let W=0,H=0,DPR=1;
 let level=0,R,S,wall,target,moon,pr,ps,moves,pushes,won,lastDir=0,undo=[];
 let anim=null; const ANIM_MS=110; let hint=null, toast=null, solving=null, cheated=false;
-let cx,cy,sunR,gap; let btns=[], dbgBtn=null;
-const store={get(k,d){try{const v=localStorage.getItem('orbitals.'+k);return v==null?d:+v}catch(e){return d}},
-             set(k,v){try{localStorage.setItem('orbitals.'+k,v)}catch(e){}}};
+let cx,cy,sunR,gap; let btns=[], dbgBtn=null, lbBtn=null;
+// ---- player profiles (local). Player 0 keeps the original save keys.
+const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let players=JSON.parse(LS.get('orbitals.players')||'null')||[{id:0,name:'Player 1'}];
+let playerId=+(LS.get('orbitals.player')||0); if(!players.some(p=>p.id==playerId))playerId=players[0].id;
+const pfx=id=>id==0?'orbitals.':'orbitals.p'+id+'.';
+const storeFor=id=>({get(k,d){const v=LS.get(pfx(id)+k);return v==null?d:+v},set(k,v){LS.set(pfx(id)+k,v)}});
+const store={get:(k,d)=>storeFor(playerId).get(k,d),set:(k,v)=>storeFor(playerId).set(k,v)};
+const savePlayers=()=>{LS.set('orbitals.players',JSON.stringify(players));LS.set('orbitals.player',playerId)};
 let unlocked=store.get('unlocked',0);
 const rnd=seed=>()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
 const stars=[];{const r=rnd(7);for(let i=0;i<90;i++)stars.push([r(),r(),0.2+r()*0.6])}
@@ -172,7 +205,7 @@ function tryMove(d){
     moon[nr][ns]=false;moon[mr][ms]=true;mv={r:mr,s:ms,fr:nr,fs:ns};pushes++}
   undo.push(before);hint=null;
   anim={t0:performance.now(),fr:pr,fs:ps,moon:mv};
-  pr=nr;ps=ns;moves++;lastDir=d;
+  pr=nr;ps=ns;moves++;lastDir=d;store.set('totalMoves',store.get('totalMoves',0)+1);
   checkWin(); tick();
 }
 // ---- solver: breadth-first search for the shortest solution from the current position
@@ -305,9 +338,11 @@ function draw(){
   g.font='17px Georgia,serif';g.textAlign='left';g.fillText('TAB. '+roman(level+1)+'  ·  '+LEVELS[level].name,22,40);
   g.font='14px Georgia,serif';g.textAlign='right';g.fillText('moves '+moves+'   pushes '+pushes,W-22,40);
   g.font='11px Georgia,serif';g.textAlign='left';g.fillStyle=DIM;
-  g.fillText('Swipe or tap next to the comet. Moons onto ✦.',22,62);
-  dbgBtn=null;if(DEBUG){g.font='11px Georgia,serif';g.textAlign='right';const tw=g.measureText('DEBUG').width+16;
-    dbgBtn=[W-22-tw,50,W-22,68];g.strokeStyle=DIM;g.lineWidth=1;rrect(dbgBtn[0],dbgBtn[1],tw,18,9);g.stroke();g.fillStyle=GOLD;g.fillText('DEBUG',W-30,63)}
+  g.fillText('Swipe or tap. Moons onto ✦.',22,62);
+  dbgBtn=null;let pillR=W-22;g.font='11px Georgia,serif';g.textAlign='right';
+  if(DEBUG){const tw=g.measureText('DEBUG').width+16;
+    dbgBtn=[pillR-tw,50,pillR,68];g.strokeStyle=DIM;g.lineWidth=1;rrect(dbgBtn[0],dbgBtn[1],tw,18,9);g.stroke();g.fillStyle=GOLD;g.fillText('DEBUG',pillR-8,63);pillR-=tw+8}
+  {const tw=g.measureText('RANKS').width+16;lbBtn=[pillR-tw,50,pillR,68];g.strokeStyle=GOLD;g.lineWidth=1;rrect(lbBtn[0],50,tw,18,9);g.stroke();g.fillStyle=GOLD;g.fillText('RANKS',pillR-8,63)}
   drawGalaxyBar();
   // orbits & rays
   g.strokeStyle=GOLD;g.lineWidth=1;
@@ -421,7 +456,8 @@ cv.addEventListener('pointerup',e=>{if(!down)return;const x=e.clientX,y=e.client
 function onTap(x,y){
   for(let i=0;i<btns.length;i++){const b=btns[i];if(b&&x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3]){button(i);return}}
   for(const [nx,ny,i,open] of galaxyNodes)if(Math.hypot(x-nx,y-ny)<16){if(open&&i!=level)load(i);return}
-  if(dbgBtn&&x>=dbgBtn[0]-8&&x<=dbgBtn[2]+8&&y>=dbgBtn[1]-10&&y<=dbgBtn[3]+10){openDbg();return}
+  if(dbgBtn&&x>=dbgBtn[0]-4&&x<=dbgBtn[2]+8&&y>=dbgBtn[1]-10&&y<=dbgBtn[3]+10){openDbg();return}
+  if(lbBtn&&x>=lbBtn[0]-8&&x<=lbBtn[2]+3&&y>=lbBtn[1]-10&&y<=lbBtn[3]+10){openLb();return}
   if(won){load(level<LEVELS.length-1?level+1:0);return}
   let best=gap*0.6,bd=-1;
   for(let d=0;d<4;d++){const [nr,ns]=stepCell(pr,ps,d);if(nr<1||nr>R)continue;
@@ -451,7 +487,7 @@ dbg.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if
   else if(a=='autosolve'){load(level);autoSolve()}
   else if(a=='unlock'){unlocked=LEVELS.length-1;store.set('unlocked',unlocked);draw();showToast('All charts unlocked')}
   else if(a=='givehint'){resetAids(level);draw();showToast('Hint and undos refilled')}
-  else if(a=='reset'){unlocked=0;store.set('unlocked',0);LEVELS.forEach((L,i)=>{resetAids(i);store.set('solved'+i,0)});load(0);showToast('Progress reset')}});
+  else if(a=='reset'){unlocked=0;store.set('unlocked',0);LEVELS.forEach((L,i)=>{resetAids(i);store.set('solved'+i,0)});store.set('totalMoves',0);load(0);showToast('Progress reset')}});
 
 // ---- updates (called by the app)
 const upd=document.getElementById('upd');
@@ -539,6 +575,34 @@ function drawBg(now){
 }
 requestAnimationFrame(drawBg);
 addEventListener('resize',resize);
+// ---- leaderboard (local players). Kept as plain rows so an online board can reuse it later.
+const lbEl=document.getElementById('lb'); let lbTab='level';
+function playerStats(p){const st=storeFor(p.id);const un=Math.min(st.get('unlocked',0),LEVELS.length-1);
+  let solved=0;for(let i=0;i<LEVELS.length;i++)if(st.get('solved'+i,0))solved++;
+  return {id:p.id,name:p.name,highest:un+1,solved,totalMoves:st.get('totalMoves',0)}}
+function renderLb(){
+  document.querySelectorAll('#lb .tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==lbTab));
+  const rows=players.map(playerStats);
+  rows.sort(lbTab=='level'?(a,b)=>b.highest-a.highest||b.solved-a.solved||a.totalMoves-b.totalMoves:(a,b)=>b.totalMoves-a.totalMoves);
+  const medal=['✦','✧','·'];
+  document.getElementById('lbList').innerHTML=rows.map((r,i)=>{
+    const g=Math.floor((r.highest-1)/PER_GALAXY)+1;
+    const val=lbTab=='level'?'TAB. '+roman(r.highest)+'<br><small>Galaxy '+roman(g)+' · '+r.solved+' solved</small>':r.totalMoves.toLocaleString()+' moves';
+    return '<li class="'+(r.id==playerId?'me':'')+'"><span class="rk">'+(i+1)+'</span><span class="nm">'+esc(r.name)+'</span><span class="val">'+val+'</span></li>'}).join('');
+  document.getElementById('lbPlayers').innerHTML=players.map(p=>'<button data-id="'+p.id+'" class="'+(p.id==playerId?'on':'')+'">'+esc(p.name)+'</button>').join('');
+  document.querySelectorAll('#lbPlayers button').forEach(b=>b.onclick=()=>switchPlayer(+b.dataset.id));
+}
+const esc=t=>t.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function openLb(){renderLb();lbEl.style.display='flex'}
+function switchPlayer(id){if(id==playerId){renderLb();return}playerId=id;savePlayers();
+  unlocked=store.get('unlocked',0);load(Math.min(store.get('level',0),LEVELS.length-1));renderLb();
+  showToast('Now playing: '+players.find(p=>p.id==id).name,2000)}
+document.querySelectorAll('#lb .tabs button').forEach(b=>b.onclick=()=>{lbTab=b.dataset.t;renderLb()});
+document.getElementById('lbClose').onclick=()=>{lbEl.style.display='none';draw()};
+lbEl.addEventListener('click',e=>{if(e.target==lbEl){lbEl.style.display='none';draw()}});
+document.getElementById('lbAdd').onclick=()=>{const inp=document.getElementById('lbName');const name=inp.value.trim().slice(0,16);
+  if(!name){inp.focus();return}
+  const id=Math.max(...players.map(p=>p.id))+1;players.push({id,name});inp.value='';switchPlayer(id)};
 load(Math.min(store.get('level',0),LEVELS.length-1));
 resize();
 </script>
