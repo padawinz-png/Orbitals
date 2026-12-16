@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="61">
+<meta name="content-version" content="62">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -584,7 +584,7 @@ function draw(){
       g.beginPath();g.arc(ix,sy2-3,3.5,Math.PI,0);g.stroke();
       g.fillStyle=GOLD;g.beginPath();g.arc(ix,sy2+2.6,2.4,0,7);g.fill()}
     // settings icon: a small gear on the left side, mirroring the icons on the right
-    {const gx=38,gy=130;settingsBtn=[gx-ir,gy-ir,gx+ir,gy+ir];g.strokeStyle=GOLD;g.lineWidth=1.2;g.beginPath();g.arc(gx,gy,ir,0,7);g.stroke();
+    {const gx=38,gy=72;settingsBtn=[gx-ir,gy-ir,gx+ir,gy+ir];g.strokeStyle=GOLD;g.lineWidth=1.2;g.beginPath();g.arc(gx,gy,ir,0,7);g.stroke();
       g.beginPath();for(let i=0;i<16;i++){const a=i*Math.PI/8+Math.PI/16,rr=i%2?6.2:8.6;const a2=a+Math.PI/8;
         if(i==0)g.moveTo(gx+rr*Math.cos(a),gy+rr*Math.sin(a));else g.lineTo(gx+rr*Math.cos(a),gy+rr*Math.sin(a));g.lineTo(gx+rr*Math.cos(a2),gy+rr*Math.sin(a2))}
       g.closePath();g.stroke();g.beginPath();g.arc(gx,gy,2.6,0,7);g.stroke()}
