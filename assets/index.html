@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="41">
+<meta name="content-version" content="42">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -205,6 +205,15 @@ const LEVELS = [
 // Shortest solution of each chart from its start (0 cw, 1 ccw, 2 out, 3 in). Lets Hint
 // answer fast on big charts: it only has to find its way back onto this route.
 const SOLUTIONS = ["2111311211111", "311131120020300000003000121213", "311123000221113111100002000303102002000", "30021311111220003211133000002000020000300011131112", "200000020030000011111220313000302120030000131212120", "00331111211211113200003003000020", "11111113311221111331200200033002200000133000", "21131111000022111313000302233000001200000112200000", "02200111211111131300013000122311112111211100030300000", "0000021112111211331111311230002200200030003200030021200", "110221111113112000003312020033112211131120000", "0022003111312021111131111131202111311111113120211", "1133312021111330212111112133130001112110211111112133130", "0000003003000300211113120211113111111312121121130311111211", "0220020033000300121200200311111131202111330000200331202111312021", "00330021112133031111022000203130000020000020331300", "1222130000330230021131200000002032020031103300213122021", "020200000020320000001111311133021211111213211113111112133", "002200003000302202111113113000003022021111311111300000003022021", "00030030021113112203130000203002111113112203130003000000221111132111213", "1121112113000002032000030000000302120000011300000000203", "0222130000203000000000030302120000000003312021111111121311", "11311131111112111112130311111102111111131112111111213031213112021", "000003002111112131300000020020031111111121313000030000231122002003111111", "0000200030300210221311111111000000330020211111113112203000003302021111111312330", "111333000022111213313000000022111112133311102211111112133", "00000030033302021131202111111000330020033122021111113311113122021", "033000020020303111111200002030311002200303200003002213031111100030311111", "1111331122000203031121303111112211121313330002211121303111312120121111213031213", "2211131313111200002030220033003312020000200331111100002022003300320000203021200133311111", "00330330022111112130311111102111111131112111130312211113122130311", "0003311131200000000030202213031111112132211133111111113122311121121303111", "111131313111121111112133031111211131112202203111213031213031111112132111112130311", "211113111111211111312000023002122113030311112111312200033000022203303111113111002202111", "00003330200300231120300200311112001111112203130000300210221331111312202103300000300211113012111312", "1110221311111330212000311110000200203033112103002121110311110020000311111", "11330000000330022111111112113302120300000221303302000331202111031121111211300000", "03002003322113303000000000111111111212203032113030000000011112211131300000011111121202033", "121111113112130000000200300000331202000020003003020033120200030230220033000203200020033122020111", "1111220000003030021211111112113302120003000000331202111111121133021203330000202003112111112130330000202111", "111111111112131111111111131200000022031300000022130300302203000000000002001322000", "12111113111311113112000000020320030000000000020002003211330000000000200002000032113300000", "1111113111111311002000000200000030013312311200302020000203031000202000330312200000032203322000000", "12221133121110000221111311330200020000020311111131122000000011133312111112030002000111211313000030221200033", "003311311111221211300200331202113111133021200000300300020022130300302120000200331200330002000030212000003300012211021", "000000221111111111121332003311111112222003211130311111111213320033111110221111110022113", "000030000300200300000003021200111211113130000003020000200300220313000000021131111111200203130000", "21121111132113131120030002211320003311110000220000030000030002211320000030000000030003000112212001111313011", "03300000220000033002131221200200311111131112200321133001133111121113122120020031111110000003031110003002103002222003031", "11111211221111311110000200000000033300212130311131222303002221113112111131111313111222000330020002003111111331131122221100000330331"];
+// ---- Test galaxy (debug only, kept apart from the main charts: no coins, unlocks or achievements).
+// spin: one ring turns clockwise, carrying whatever is on it. mode 'move' = one sector after each
+// move (solver and hints follow it); mode 'time' = one sector every SPIN_EVERY ms on its own.
+const TEST_LEVELS=[
+  {name:"Gyra",   rings:["#....o..", "##$o.#@$", "........", "###o$.#."], spin:{ring:3,mode:'move'}},
+  {name:"Vortex", rings:[".o..$.##", "#.#o#.$.", "........", "....#..@"], spin:{ring:3,mode:'time'}},
+];
+const MAIN=LEVELS.length, ALL=LEVELS.concat(TEST_LEVELS), isTest=i=>i>=MAIN;
+const SPIN_EVERY=1600, SPIN_MS=380;
 // Temporary: set to false to hide the debug menu before a real release.
 const DEBUG=true;
 // Galaxy looks: a dark background hue with a contrasting accent (like navy and gold),
@@ -230,7 +239,7 @@ applyTheme(0);
 const cv=document.getElementById('c'), g=cv.getContext('2d');
 let W=0,H=0,DPR=1;
 let level=0,R,S,wall,target,moon,pr,ps,moves,pushes,won,lastDir=0,undo=[];
-let anim=null; const ANIM_MS=110; let usedUndo=false, usedHint=false;
+let anim=null; const ANIM_MS=110; let spin=null, spinAnim=null, spinTimer=null, spinTurns=0; let usedUndo=false, usedHint=false;
 let hint=null, toast=null, solving=null, cheated=false, autoSolved=false, perfectNow=false, coinPop=0;
 const coins=()=>store.get('coins',0);
 function addCoins(n){store.set('coins',coins()+n)}
@@ -248,15 +257,29 @@ const rnd=seed=>()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
 const stars=[];{const r=rnd(7);for(let i=0;i<90;i++)stars.push([r(),r(),0.2+r()*0.6])}
 
 function load(i){
-  level=i; applyTheme(Math.floor(i/PER_GALAXY)); const L=LEVELS[i].rings; R=L.length; S=L[0].length;
+  level=i; applyTheme(isTest(i)?0:Math.floor(i/PER_GALAXY)); const L=ALL[i].rings; R=L.length; S=L[0].length;
   const mk=()=>Array.from({length:R+1},()=>Array(S).fill(false));
   wall=mk();target=mk();moon=mk();
   for(let r=1;r<=R;r++)for(let s=0;s<S;s++){const ch=L[r-1][s];
     wall[r][s]=ch=='#'; target[r][s]='o*+'.includes(ch); moon[r][s]='$*'.includes(ch);
     if(ch=='@'||ch=='+'){pr=r;ps=s}}
   moves=pushes=0;won=false;undo=[];anim=null;lastDir=0;hint=null;stopSolve();cheated=false;autoSolved=false;usedUndo=false;usedHint=false;
-  store.set('level',i); draw();
+  store.set('level',i);
+  spin=ALL[i].spin||null;spinAnim=null;spinTurns=0;if(spinTimer){clearInterval(spinTimer);spinTimer=null}
+  if(spin&&spin.mode=='time')spinTimer=setInterval(()=>{if(won||level!=i)return;spinStep(0)},SPIN_EVERY);
+  draw();
 }
+// Turn the spinning ring one sector clockwise, carrying its moons and the comet.
+// delay: start the animation after the move animation finishes.
+function spinStep(delay){
+  const r=spin.ring,row=moon[r].slice();for(let s=0;s<S;s++)moon[r][(s+1)%S]=row[s];
+  if(pr==r)ps=(ps+1)%S;
+  if(anim&&anim.moon&&anim.moon.r==r)anim.moon.s=(anim.moon.s+1)%S;
+  if(hint&&hint.r==r)hint=null;
+  spinTurns++;spinAnim={t0:performance.now()+delay};tick();
+}
+// how far (in sectors) something on ring r is still drawn behind its real spot while the ring turns
+const spinLag=r=>{if(!spinAnim||!spin||r!=spin.ring)return 0;const t=(performance.now()-spinAnim.t0)/SPIN_MS;return t>=1?0:-(1-Math.max(0,t))};
 const snap=()=>({pr,ps,moves,pushes,lastDir,moon:moon.map(a=>a.slice())});
 function restore(st){({pr,ps,moves,pushes,lastDir}=st);moon=st.moon;won=false;anim=null;hint=null}
 // dir: 0 = +sector (clockwise on screen), 1 = -sector, 2 = outward, 3 = inward
@@ -272,6 +295,8 @@ function tryMove(d){
   undo.push(before);hint=null;
   anim={t0:performance.now(),fr:pr,fs:ps,moon:mv};
   pr=nr;ps=ns;moves++;lastDir=d;store.set('totalMoves',store.get('totalMoves',0)+1);
+  anim.tr=nr;anim.ts=ns;
+  if(spin&&spin.mode=='move')spinStep(ANIM_MS);
   checkWin(); tick();
 }
 // ---- solver: breadth-first search for the shortest solution from the current position
@@ -282,6 +307,8 @@ function solve(limit,useRoute){
   const nb=new Int16Array(N*4);
   for(let r=1;r<=R;r++)for(let s=0;s<S;s++)for(let d=0;d<4;d++){const [a,b]=stepCell(r,s,d);nb[idx(r,s)*4+d]=(a<1||a>R||blocked[idx(a,b)])?-1:idx(a,b)}
   const K=goal.length, B=128;
+  // a ring that turns one sector after every move: shift what is on it
+  const SR=spin&&spin.mode=='move'?spin.ring:0, rot=c=>SR&&Math.floor(c/S)+1==SR?(SR-1)*S+(c%S+1)%S:c;
   // state = player + sorted moons, packed as base-128 digits in one number
   const pack=(p,m)=>{let k=0;for(let i=K-1;i>=0;i--)k=k*B+m[i];return k*B+p};
   const goalM=goal.sort((a,b)=>a-b); let goalK=0;for(let i=K-1;i>=0;i--)goalK=goalK*B+goalM[i];
@@ -289,7 +316,7 @@ function solve(limit,useRoute){
   const start=pack(idx(pr,ps),m0); if(Math.floor(start/B)==goalK)return [];
   // states along the stored route from the chart's start → index of the next route move
   let route=null;
-  if(useRoute&&SOLUTIONS[level]){route=new Map();const L=LEVELS[level].rings;let p0=-1;const ms=[];
+  if(useRoute&&SOLUTIONS[level]&&!SR){route=new Map();const L=LEVELS[level].rings;let p0=-1;const ms=[];
     for(let r=1;r<=R;r++)for(let s=0;s<S;s++){const ch=L[r-1][s];if(ch=='@'||ch=='+')p0=idx(r,s);if(ch=='$'||ch=='*')ms.push(idx(r,s))}
     const sol=SOLUTIONS[level];
     for(let j=0;j<=sol.length;j++){ms.sort((a,b)=>a-b);route.set(pack(p0,ms),j);if(j==sol.length)break;
@@ -303,7 +330,8 @@ function solve(limit,useRoute){
       let hit=-1;for(let i=0;i<K;i++)if(m[i]==n){hit=i;break}
       let key;
       if(hit>=0){const n2=nb[n*4+d];if(n2<0)continue;let bad=false;for(let i=0;i<K;i++)if(m[i]==n2){bad=true;break}if(bad)continue;
-        for(let i=0;i<K;i++)mm[i]=i==hit?n2:m[i];mm.sort((a,b)=>a-b);key=pack(n,mm)}
+        for(let i=0;i<K;i++)mm[i]=rot(i==hit?n2:m[i]);mm.sort((a,b)=>a-b);key=pack(rot(n),mm)}
+      else if(SR){for(let i=0;i<K;i++)mm[i]=rot(m[i]);mm.sort((a,b)=>a-b);key=pack(rot(n),mm)}
       else key=pack(n,m);
       if(seen.has(key))continue;
       seen.set(key,keys.length);keys.push(key);par.push(h);dir.push(d);
@@ -354,6 +382,7 @@ function playMockAd(kind){
 function closeAd(){if(adTimer){clearInterval(adTimer);adTimer=null}adEl.style.display='none';draw()}
 function doHint(){
   if(won||solving)return;
+  if(spin&&spin.mode=='time'){showToast('No hints here: this ring turns on its own.',3000);return}
   if(hintUsed(level)){adOffer('hint');return}
   const path=solve(1500000,true);
   if(path===undefined){showToast('Too many positions to search. Try Undo.');return}
@@ -366,6 +395,7 @@ function doHint(){
 }
 function stopSolve(){if(solving){clearTimeout(solving);solving=null}}
 function autoSolve(){
+  if(spin&&spin.mode=='time'){showToast('Auto-solve can\'t time a ring that turns on its own.',3000);return}
   const path=solve(1500000,true); if(!path){showToast('No solution from here. Restart first.');return}
   cheated=true; autoSolved=true; let i=0; const stepF=()=>{if(i>=path.length||won){solving=null;return}tryMove(path[i++]);solving=setTimeout(stepF,170)};
   solving=setTimeout(stepF,150);
@@ -378,6 +408,8 @@ function completeNow(){
 function checkWin(){
   for(let r=1;r<=R;r++)for(let s=0;s<S;s++)if(moon[r][s]&&!target[r][s])return;
   won=true;
+  // test charts give no coins, unlocks or achievement progress
+  if(isTest(level)){store.set('solved'+level,1);if(!cheated)resetAids(level);return}
   // 1 coin the first time each chart is solved (replays don't pay again)
   if(!store.get('solved'+level,0)){addCoins(1);coinPop=performance.now()}
   store.set('solved'+level,1);
@@ -396,7 +428,10 @@ const sx=(r,s)=>cx+radius(r)*Math.cos(angle(s)), sy=(r,s)=>cy+radius(r)*Math.sin
 function lerpS(a,b,t){let d=b-a;if(d>S/2)d-=S;if(d<-S/2)d+=S;return a+d*t}
 
 function resize(){DPR=window.devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=bgc.width=W*DPR;cv.height=bgc.height=H*DPR;draw()}
-function tick(){draw(); if(anim&&performance.now()-anim.t0<ANIM_MS)requestAnimationFrame(tick); else {anim=null;draw()}}
+function tick(){const now=performance.now();draw();
+  const moving=anim&&now-anim.t0<ANIM_MS, turning=spinAnim&&now-spinAnim.t0<SPIN_MS;
+  if(moving||turning)requestAnimationFrame(tick); else {anim=null;spinAnim=null;draw()}
+}
 
 function draw(){
   if(!W||R==null)return;
@@ -412,7 +447,7 @@ function draw(){
   g.fillStyle=GOLD;g.textBaseline='alphabetic';
   // title shrinks to leave room for the coin and move counters on the right
   {g.font='14px Georgia,serif';const rightW=g.measureText('moves '+moves+'   pushes '+pushes).width+g.measureText(String(coins())).width+16+10+7+14;
-   const title='TAB. '+roman(level+1)+'  ·  '+LEVELS[level].name;let fs=17;g.font=fs+'px Georgia,serif';
+   const title=(isTest(level)?'TEST '+(level-MAIN+1):'TAB. '+roman(level+1))+'  ·  '+ALL[level].name;let fs=17;g.font=fs+'px Georgia,serif';
    while(fs>11&&g.measureText(title).width>W-44-rightW){fs--;g.font=fs+'px Georgia,serif'}
    g.textAlign='left';g.fillText(title,22,40)}
   g.font='14px Georgia,serif';g.textAlign='right';const mt='moves '+moves+'   pushes '+pushes;g.fillText(mt,W-22,40);
@@ -449,6 +484,12 @@ function draw(){
   // orbits & rays
   g.strokeStyle=GOLD;g.lineWidth=1;
   for(let r=1;r<=R;r++){g.beginPath();g.arc(cx,cy,radius(r),0,7);g.stroke()}
+  // the spinning ring: a second thin line and small ticks that turn with it
+  if(spin){const r=spin.ring,rr=radius(r);g.lineWidth=0.6;g.beginPath();g.arc(cx,cy,rr-gap*0.14,0,7);g.stroke();g.beginPath();g.arc(cx,cy,rr+gap*0.14,0,7);g.stroke();
+    g.lineWidth=1.4;const off=spinLag(r);
+    for(let s=0;s<S;s++){const a=angle(s+0.5+off),i0=rr-gap*0.14,i1=rr+gap*0.14;
+      g.beginPath();g.moveTo(cx+i0*Math.cos(a),cy+i0*Math.sin(a));g.lineTo(cx+i1*Math.cos(a),cy+i1*Math.sin(a));g.stroke()}
+    g.lineWidth=1}
   g.strokeStyle=DIM;g.setLineDash([4,7]);
   for(let s=0;s<S;s++){const a=angle(s+0.5),r0=sunR+gap*0.5,r1=radius(R+0.5);
     g.beginPath();g.moveTo(cx+r0*Math.cos(a),cy+r0*Math.sin(a));g.lineTo(cx+r1*Math.cos(a),cy+r1*Math.sin(a));g.stroke()}
@@ -460,10 +501,10 @@ function draw(){
     if(wall[r][s])drawAsteroid(sx(r,s),sy(r,s),k,r*31+s+1);
     if(target[r][s])drawTarget(sx(r,s),sy(r,s),k);}
   for(let r=1;r<=R;r++)for(let s=0;s<S;s++){if(!moon[r][s])continue;
-    let mr=r,ms=s; const m=anim&&anim.moon;
-    if(t<1&&m&&m.r==r&&m.s==s){mr=m.fr+(r-m.fr)*t;ms=lerpS(m.fs,s,t)}
+    let mr=r,ms=s+spinLag(r); const m=anim&&anim.moon;
+    if(t<1&&m&&m.r==r&&m.s==s){mr=m.fr+(r-m.fr)*t;ms=lerpS(m.fs,s+spinLag(r),t)}
     drawMoon(sx(mr,ms),sy(mr,ms),k,target[r][s]);}
-  let crr=pr,css=ps; if(t<1){crr=anim.fr+(pr-anim.fr)*t;css=lerpS(anim.fs,ps,t)}
+  let crr=pr,css=ps+spinLag(pr); if(t<1){crr=anim.fr+(pr-anim.fr)*t;css=lerpS(anim.fs,ps+spinLag(pr),t)}
   drawComet(crr,css,k);
   if(hint){const x=sx(hint.r,hint.s),y=sy(hint.r,hint.s),ph=((performance.now()-hint.t0)/700)%1;
     g.strokeStyle=CREAM;g.lineWidth=2;g.globalAlpha=1-ph;g.beginPath();g.arc(x,y,k*(1.1+ph*0.9),0,7);g.stroke();g.globalAlpha=1;
@@ -479,16 +520,16 @@ function draw(){
   const labels=['‹ Prev','Undo '+(uLeft==Infinity?'∞':uLeft),hUsed?'Hint 0':'Hint 1','Restart','Next ›'],NB=labels.length,bw=(W-36)/NB,by=H-74;btns=[];
   g.textAlign='center';g.font=(W<380?13:15)+'px Georgia,serif';
   for(let i=0;i<NB;i++){const x0=18+i*bw+3,x1=18+(i+1)*bw-3;btns.push([x0,by,x1,by+46]);
-    const en=i==0?level>0:i==4?level<Math.min(unlocked,LEVELS.length-1):i==1?(uLeft==0||undo.length>0):i==2?(hUsed||!won):true;
+    const en=i==0?prevOk():i==4?nextOk():i==1?(uLeft==0||undo.length>0):i==2?(hUsed||!won):true;
     g.strokeStyle=g.fillStyle=en?GOLD:DIM;g.lineWidth=1.2;rrect(x0,by,x1-x0,46,6);g.stroke();
     g.fillText(labels[i],(x0+x1)/2,by+28);
     if((i==1&&uLeft==0)||(i==2&&hUsed))drawAdBadge(x1,by);}
-  if(won&&t>=1){const bh=130,last=level==LEVELS.length-1,galEnd=(level+1)%PER_GALAXY==0;
+  if(won&&t>=1){const test=isTest(level),bh=130,last=!test&&level==LEVELS.length-1,galEnd=!test&&(level+1)%PER_GALAXY==0;
     g.fillStyle='rgba(16,27,51,0.88)';g.fillRect(30,cy-bh/2,W-60,bh);
     g.strokeStyle=GOLD;g.lineWidth=1.4;g.strokeRect(30,cy-bh/2,W-60,bh);
     g.fillStyle=GOLD;g.font='24px Georgia,serif';g.fillText(last?'Opus completum':galEnd?'Galaxia '+roman(level/PER_GALAXY+1|0)+' completa':'Tabula completa',cx,cy-18);
     g.fillStyle=CREAM;g.font='14px Georgia,serif';g.fillText(moves+' moves, '+pushes+' pushes'+(SOLUTIONS[level]&&(!cheated||autoSolved)?(moves<=SOLUTIONS[level].length?'  ✦ perfect':'  (best '+SOLUTIONS[level].length+')'):''),cx,cy+10);
-    g.fillText(last?'All charts solved. Tap to replay.':galEnd?'Tap to fly to Galaxy '+roman(level/PER_GALAXY+2|0):'Tap for the next chart',cx,cy+38);}
+    g.fillText(test?(level<ALL.length-1?'Tap for the next test chart':'Tap to replay the test galaxy'):last?'All charts solved. Tap to replay.':galEnd?'Tap to fly to Galaxy '+roman(level/PER_GALAXY+2|0):'Tap for the next chart',cx,cy+38);}
 }
 function drawAdBadge(xr,yt){ // small "▶ AD" tag on the button's top-right corner
   const w=30,h=16,x=xr-w+6,y=yt-8;
@@ -498,16 +539,16 @@ function drawAdBadge(xr,yt){ // small "▶ AD" tag on the button's top-right cor
 // Galaxy progress (under the header): the 5 charts as nodes on one line. Tap a reached node to go there.
 let galaxyNodes=[];
 function drawGalaxyBar(){
-  const gal=Math.floor(level/PER_GALAXY),base=gal*PER_GALAXY,n=Math.min(PER_GALAXY,LEVELS.length-base);
+  const test=isTest(level),gal=Math.floor(level/PER_GALAXY),base=test?MAIN:gal*PER_GALAXY,n=test?TEST_LEVELS.length:Math.min(PER_GALAXY,LEVELS.length-base);
   const y=94,x0=Math.max(W*0.22,98),x1=W-x0,step=(x1-x0)/(n-1);
-  g.font='11px Georgia,serif';g.textAlign='right';g.fillStyle=DIM;g.fillText('GALAXY '+roman(gal+1),x0-16,y+4);
+  g.font='11px Georgia,serif';g.textAlign='right';g.fillStyle=DIM;g.fillText(test?'TEST':'GALAXY '+roman(gal+1),x0-16,y+4);
   let solvedN=0;for(let i=0;i<n;i++)if(store.get('solved'+(base+i),0))solvedN++;
   g.textAlign='left';g.fillText(solvedN+'/'+n,x1+16,y+4);
   galaxyNodes=[];
-  for(let i=0;i<n-1;i++){const reached=base+i+1<=unlocked;
+  for(let i=0;i<n-1;i++){const reached=test||base+i+1<=unlocked;
     g.strokeStyle=reached?GOLD:DIM;g.lineWidth=reached?2:1.2;
     g.beginPath();g.moveTo(x0+i*step+7,y);g.lineTo(x0+(i+1)*step-7,y);g.stroke()}
-  for(let j=0;j<n;j++){const i=base+j,x=x0+j*step,solved=store.get('solved'+i,0)==1,cur=i==level,open=i<=unlocked;
+  for(let j=0;j<n;j++){const i=base+j,x=x0+j*step,solved=store.get('solved'+i,0)==1,cur=i==level,open=test||i<=unlocked;
     galaxyNodes.push([x,y,i,open]);
     if(cur){g.strokeStyle=CREAM;g.lineWidth=1.2;g.beginPath();g.arc(x,y,10,0,7);g.stroke()}
     g.beginPath();g.arc(x,y,5.5,0,7);
@@ -566,31 +607,33 @@ function onTap(x,y){
   if(lbBtn&&x>=lbBtn[0]-8&&x<=lbBtn[2]+8&&y>=lbBtn[1]-8&&y<=lbBtn[3]+6){openLb();return}
   if(achBtn&&x>=achBtn[0]-8&&x<=achBtn[2]+8&&y>=achBtn[1]-6&&y<=achBtn[3]+6){openAch();return}
   if(shopBtn&&x>=shopBtn[0]-8&&x<=shopBtn[2]+8&&y>=shopBtn[1]-6&&y<=shopBtn[3]+8){openShop();return}
-  if(won){load(level<LEVELS.length-1?level+1:0);return}
+  if(won){if(isTest(level))load(level<ALL.length-1?level+1:MAIN);else load(level<LEVELS.length-1?level+1:0);return}
   let best=gap*0.6,bd=-1;
   for(let d=0;d<4;d++){const [nr,ns]=stepCell(pr,ps,d);if(nr<1||nr>R)continue;
     const dd=Math.hypot(sx(nr,ns)-x,sy(nr,ns)-y);if(dd<best){best=dd;bd=d}}
   if(bd>=0)tryMove(bd)}
+const prevOk=()=>isTest(level)?level>MAIN:level>0;
+const nextOk=()=>isTest(level)?level<ALL.length-1:level<Math.min(unlocked,LEVELS.length-1);
 function button(i){
-  if(i==0&&level>0)load(level-1);
+  if(i==0&&prevOk())load(level-1);
   else if(i==1){if(undosLeft(level)==0){adOffer('undo');return}
     if(undo.length){stopSolve();restore(undo.pop());usedUndo=true;if(!premiumUndo())store.set('undo'+level,store.get('undo'+level,0)+1);draw()}}
   else if(i==2)doHint();
   else if(i==3)load(level);
-  else if(i==4&&level<Math.min(unlocked,LEVELS.length-1))load(level+1)}
+  else if(i==4&&nextOk())load(level+1)}
 
 // ---- temporary debug menu
 const dbg=document.getElementById('dbg');
 function openDbg(){
   const cv=document.querySelector('meta[name=content-version]').content;
   let app='browser';try{if(window.Android)app='app v'+Android.apkVersion()}catch(e){}
-  document.getElementById('dbgInfo').textContent='Page v'+cv+' · '+app+' · chart '+(level+1)+' of '+LEVELS.length+' · unlocked up to '+(unlocked+1);
+  document.getElementById('dbgInfo').textContent='Page v'+cv+' · '+app+' · '+(isTest(level)?'test chart '+(level-MAIN+1):'chart '+(level+1)+' of '+LEVELS.length)+' · unlocked up to '+(unlocked+1);
   // jump to any stage: pick a galaxy, then one of its stages
   const gs=document.getElementById('dbgGal'),ss=document.getElementById('dbgStage'),nG=Math.ceil(LEVELS.length/PER_GALAXY);
-  gs.innerHTML=Array.from({length:nG},(_,g)=>'<option value="'+g+'">Galaxy '+roman(g+1)+'</option>').join('');
-  const fillStages=()=>{const g=+gs.value;let h='';for(let k=0;k<PER_GALAXY;k++){const i=g*PER_GALAXY+k;if(i>=LEVELS.length)break;
+  gs.innerHTML=Array.from({length:nG},(_,g)=>'<option value="'+g+'">Galaxy '+roman(g+1)+'</option>').join('')+'<option value="test">Test galaxy</option>';
+  const fillStages=()=>{if(gs.value=='test'){ss.innerHTML=TEST_LEVELS.map((L,k)=>'<option value="'+(MAIN+k)+'">Test '+(k+1)+' · '+L.name+(L.spin.mode=='move'?' (turns per move)':' (turns on its own)')+'</option>').join('');return}const g=+gs.value;let h='';for(let k=0;k<PER_GALAXY;k++){const i=g*PER_GALAXY+k;if(i>=LEVELS.length)break;
     h+='<option value="'+i+'">Stage '+(k+1)+' · '+LEVELS[i].name+'</option>'}ss.innerHTML=h};
-  gs.value=Math.floor(level/PER_GALAXY);fillStages();ss.value=level;
+  gs.value=isTest(level)?'test':Math.floor(level/PER_GALAXY);fillStages();ss.value=level;
   gs.onchange=fillStages;
   document.getElementById('dbgGo').onclick=()=>{closeDbg();load(+ss.value)};
   dbg.style.display='flex'}
