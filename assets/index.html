@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="141">
+<meta name="content-version" content="142">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -164,6 +164,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 #custom .gridv .newdot{position:absolute;top:5px;right:5px;margin:0}
 #custom .gridv .eq{padding:3px 10px;font-size:12px}
 /* cosmetics you don't own yet: dimmed and grey, Shop button stays bright */
+#custom .ubar{width:80%;height:6px;margin:3px auto 2px;border:1px solid rgba(var(--uLr),.5);border-radius:4px;overflow:hidden}#custom .ubar i{display:block;height:100%;background:var(--uL)}
 #custom .it.locked canvas.pv,#custom .it.locked .t,#custom .it.locked .d{filter:grayscale(1);opacity:.4}
 #custom .soon{padding:10px;border:1px dashed rgba(var(--uLr),.35);border-radius:10px;font-size:12px;color:rgba(var(--uCr),.6);text-align:center}
 #settings .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px;border-bottom:1px solid rgba(var(--uLr),.15)}
@@ -3572,7 +3573,10 @@ function openCustom(){renderCustom();customEl.style.display='flex'}
 function renderCustom(){
   const eq=equippedTrail(),el=document.getElementById('customTrails');
   // only what you own is listed; a link at the end goes to the shop for more
-  el.innerHTML=byPrice(TRAILS).filter(([t])=>trailOwned(t.id)).map(([t,i])=>{const own=trailOwned(t.id),on=eq==t.id;
+  // owned trails, then (greyed out) trails you have unlock shards for
+  const partial=t=>!trailOwned(t.id)&&trailUpgradable(t)&&shardAt(t.id,1)>0;
+  el.innerHTML=byPrice(TRAILS).filter(([t])=>trailOwned(t.id)).concat(byPrice(TRAILS).filter(([t])=>partial(t))).map(([t,i])=>{const own=trailOwned(t.id),on=eq==t.id;
+    if(partial(t)){const n=shardAt(t.id,1);return '<div class="it locked"><canvas class="pv" data-t="'+t.id+'" width="192" height="120"></canvas><div style="flex:1"><div class="t">'+t.name+'</div><div class="d">'+n+' / '+UNLOCK_SHARDS+' unlock shards</div></div><div class="ubar"><i style="width:'+(n/UNLOCK_SHARDS*100)+'%"></i></div></div>'}
     const lv=trailLv(t.id),upOk=own&&trailUpgradable(t);
     return '<div class="it'+(on?' on':'')+(own?'':' locked')+'"><canvas class="pv" data-t="'+t.id+'" data-lv="'+trailShowLv(t.id)+'"'+(upOk?' data-pick="'+i+'"':'')+' width="192" height="120"></canvas><div style="flex:1"><div class="t">'+t.name+(trailIsNew(t.id)?' <b class="newdot"></b>':'')+'</div><div class="d">'+(upOk?'<span class="lvb">Lv '+(trailShowLv(t.id)<lv?trailShowLv(t.id)+'/'+lv:lv)+'</span> · ':'')+(own?(on?'Equipped':'Owned'):t.special?'Claim the Dark Star achievement':'In the shop · '+t.price+' coins')+'</div></div>'+
       (own?'<button class="eq" data-i="'+i+'"'+(on?' disabled':'')+'>'+(on?'✓':'Equip')+'</button>'+(upOk?'<button class="eq up" data-u="'+i+'">'+(lv>=TRAIL_MAX_LV?'Max':'Upgrade')+'</button>':''):t.special?'<button class="eq" disabled>Locked</button>':'<button class="eq shopgo">Shop</button>')+'</div>'}).join('')+'<div class="d" style="grid-column:1/-1;text-align:center;margin:6px 0 2px">'+byPrice(TRAILS).filter(([t])=>trailOwned(t.id)).length+' of '+byPrice(TRAILS).length+' trails owned. <button class="eq shopgo" style="display:inline-block;width:auto;margin-left:6px">Shop</button></div>';
