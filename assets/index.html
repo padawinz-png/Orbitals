@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="51">
+<meta name="content-version" content="52">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -122,6 +122,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 #shop h4.sh{margin:14px 0 8px;color:#d9b56a;font-weight:normal;font-size:16px;text-align:center}
 #shop canvas.pv{position:static;display:block;flex:none;width:64px;height:40px;border-radius:8px;border:1px solid rgba(217,181,106,.3)}
 #shop .eq{flex:none;padding:8px 12px;font:14px Georgia,serif;background:transparent;color:#d9b56a;border:1px solid #d9b56a;border-radius:16px}
+#shop .d a{color:#d9b56a}
 #shop .eq:disabled{border-color:rgba(217,181,106,.35);color:rgba(239,227,194,.6)}
 #shop .buy:disabled{background:rgba(217,181,106,.25);color:rgba(239,227,194,.5)}
 #premium .p{position:relative;overflow:hidden;margin-bottom:14px;padding:16px 14px 14px;border-radius:14px;color:#fff;
@@ -1030,17 +1031,18 @@ function renderShop(){
 }
 function renderTrails(){
   const eq=equippedTrail(),el=document.getElementById('trailList');
-  el.innerHTML=TRAILS.map((t,i)=>{const own=trailOwned(t.id),on=eq==t.id;
-    return '<div class="it"><canvas class="pv" data-t="'+t.id+'" width="192" height="120"></canvas><div style="flex:1"><div class="t">'+t.name+'</div><div class="d">'+t.desc+(!own&&coins()<t.price?'<br><i>Not enough coins</i>':'')+'</div></div>'+
-      (own?'<button class="eq" data-i="'+i+'"'+(on?' disabled':'')+'>'+(on?'Equipped':'Equip')+'</button>'
+  // the shop only sells trails; equipping happens on the Comet screen. Classic is free, so it isn't listed.
+  el.innerHTML=TRAILS.map((t,i)=>{if(t.id=='classic')return '';const own=trailOwned(t.id),on=eq==t.id;
+    return '<div class="it"><canvas class="pv" data-t="'+t.id+'" width="192" height="120"></canvas><div style="flex:1"><div class="t">'+t.name+'</div><div class="d">'+t.desc+(own?'<br><i>'+(on?'Equipped':'Equip it on the <a href="#" class="tocomet">Comet</a> screen')+'</i>':coins()<t.price?'<br><i>Not enough coins</i>':'')+'</div></div>'+
+      (own?'<button class="eq" disabled>Owned</button>'
           :'<button class="buy tb" data-i="'+i+'"'+(coins()>=t.price?'':' disabled')+'><span class="coin"></span>'+t.price+'</button>')+'</div>'}).join('');
   // small previews, drawn with the game's own comet code
   drawTrailPreviews();
   if(0)el.querySelectorAll('canvas.pv').forEach(c=>{const saved=g;g=c.getContext('2d');g.setTransform(3,0,0,3,0,0);g.fillStyle=NAVY;g.fillRect(0,0,64,40);
     const k=9;drawCometAt(48,13,-0.85,0.53,k,c.dataset.t);g=saved});
-  el.querySelectorAll('.eq').forEach(b=>b.onclick=()=>{store.set('trailEq',+b.dataset.i);renderTrails();draw();showToast(TRAILS[+b.dataset.i].name+' equipped',2000)});
+  el.querySelectorAll('.tocomet').forEach(a=>a.onclick=e=>{e.preventDefault();shopEl.style.display='none';openCustom()});
   el.querySelectorAll('.tb').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,t=TRAILS[i];if(trailOwned(t.id)||coins()<t.price)return;
-    addCoins(-t.price);store.set('trail.'+t.id,1);store.set('trailEq',i);coinPop=performance.now();renderShop();draw();showToast(t.name+' bought and equipped',2200)});
+    addCoins(-t.price);store.set('trail.'+t.id,1);coinPop=performance.now();renderShop();draw();showToast(t.name+' bought. Equip it on the Comet screen.',2800)});
 }
 function drawTrailPreviews(){
   document.querySelectorAll('#trailList canvas.pv').forEach(c=>{const saved=g;g=c.getContext('2d');g.setTransform(3,0,0,3,0,0);g.fillStyle=NAVY;g.fillRect(0,0,64,40);
