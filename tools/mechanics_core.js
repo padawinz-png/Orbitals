@@ -22,12 +22,12 @@ function mechStep(M,p,ms,ks,d){
   const locked=mechLocked(M,ms),n=mechNb(M,p,d,locked);if(n<0)return null;
   const h=ms.indexOf(n);if(h<0)return {p:n,ms,hit:-1};
   if(ks[h]==2&&d>=2)return null;               // heavy moons only roll along their own ring
-  const t0=mechNb(M,n,d,locked);if(t0<0)return null;
+  const t0=mechNb(M,n,d,locked);if(t0<0||ms.includes(t0))return null;   // a moon already on the wormhole blocks the way in
   const t=mechWarp(M,t0);if(t==n||ms.includes(t))return null;
-  const m2=ms.slice();m2[h]=t;let twin=-1,twinTo=-1;
+  const m2=ms.slice();m2[h]=t;let twin=-1,twinTo=-1,twinWarp=false;
   if(ks[h]==1)for(let j=0;j<ms.length;j++)if(j!=h&&ks[j]==1){ // its twin moves the same way if it can
-    const u=mechWarp(M,mechNb(M,ms[j],d,locked));if(u>=0&&u!=n&&!m2.includes(u)){m2[j]=u;twin=j;twinTo=u}}
-  return {p:n,ms:m2,hit:h,to:t,warp:t!=t0,twin,twinTo};
+    const u0=mechNb(M,ms[j],d,locked),u=mechWarp(M,u0);if(u>=0&&u!=n&&!m2.includes(u)&&!m2.includes(u0)){m2[j]=u;twin=j;twinTo=u;twinWarp=u!=u0}}
+  return {p:n,ms:m2,hit:h,to:t,warp:t!=t0,twin,twinTo,twinWarp};
 }
 const mechWon=(M,ms)=>ms.every(c=>M.target[c]);
 function mechKey(M,p,ms){let parts=[p];for(let k=0;k<3;k++){const g=[];for(let i=0;i<ms.length;i++)if(M.ks[i]==k)g.push(ms[i]);g.sort((a,b)=>a-b);parts.push(g.join(','))}return parts.join('|')}

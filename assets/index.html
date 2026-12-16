@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="93">
+<meta name="content-version" content="94">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -347,8 +347,8 @@ const TEST_LEVELS=[
   {name:"Primer",   rings:["...#....", "@.$..o.."], tutorial:true},
   // ---- Test galaxy II: mechanic playtests (see the mechanics block below). T = twin moon, H = heavy moon.
   // Wormholes: a moon pushed into one swirl pops out of the other.
-  {name:"Wormholes", tg:2, colors:true, rings:["$..o#.$.", ".$..#o.@", "..#o...."], worm:[[2,2],[1,7]], sol:"11300020031100021111130000",
-    intro:"Wormholes: push a moon into one swirl and it pops out of the other."}, // 26 moves
+  {name:"Wormholes", tg:2, colors:true, rings:["$..o#.$.", ".$..#o.@", "..#o...."], worm:[[2,2],[1,7]], sol:"300021112113302121131111102111",
+    intro:"Wormholes: push a moon into one swirl and it pops out of the other."}, // 30 moves
   // Twin moons: pushing one twin moves its partner the same way, when the partner has room.
   {name:"Twin moons", tg:2, rings:[".....@T.", "o......#", ".o..T#..", ".##.##.."], sol:"000002003102211111213003311111112",
     intro:"Twin moons: push one twin and its partner moves the same way, if it has room."}, // 33 moves
@@ -391,11 +391,11 @@ function mechStep(M,p,ms,ks,d){
   const locked=mechLocked(M,ms),n=mechNb(M,p,d,locked);if(n<0)return null;
   const h=ms.indexOf(n);if(h<0)return {p:n,ms,hit:-1};
   if(ks[h]==2&&d>=2)return null;               // heavy moons only roll along their own ring
-  const t0=mechNb(M,n,d,locked);if(t0<0)return null;
+  const t0=mechNb(M,n,d,locked);if(t0<0||ms.includes(t0))return null;   // a moon already on the wormhole blocks the way in
   const t=mechWarp(M,t0);if(t==n||ms.includes(t))return null;
   const m2=ms.slice();m2[h]=t;let twin=-1,twinTo=-1,twinWarp=false;
   if(ks[h]==1)for(let j=0;j<ms.length;j++)if(j!=h&&ks[j]==1){ // its twin moves the same way if it can
-    const u0=mechNb(M,ms[j],d,locked),u=mechWarp(M,u0);if(u>=0&&u!=n&&!m2.includes(u)){m2[j]=u;twin=j;twinTo=u;twinWarp=u!=u0}}
+    const u0=mechNb(M,ms[j],d,locked),u=mechWarp(M,u0);if(u>=0&&u!=n&&!m2.includes(u)&&!m2.includes(u0)){m2[j]=u;twin=j;twinTo=u;twinWarp=u!=u0}}
   return {p:n,ms:m2,hit:h,to:t,warp:t!=t0,twin,twinTo,twinWarp};
 }
 const mechWon=(M,ms)=>ms.every(c=>M.target[c]);
@@ -1524,7 +1524,7 @@ const CAROUSEL_TUT=[
 // first-time popups for the newer mechanics (one card each, shown the first time a stage has the mechanic)
 const MECH_TUT={
   timeSpin:{t:'A ring that turns by itself',p:'The ring drawn with a double line turns one sector every moment, whether you move or not. Everything on it rides along: moons, your comet and ✦ targets.',pic:'turnT'},
-  worm:{t:'Wormholes',p:'Two swirls are linked. Push a moon into one and it pops out of the other. Your comet just flies over them.',pic:'worm'},
+  worm:{t:'Wormholes',p:'Two swirls are linked. Push a moon into one and it pops out of the other. A moon sitting on a swirl blocks it. Your comet just flies over them.',pic:'worm'},
   twin:{t:'Twin moons',p:'Twin moons wear a small companion. Push one twin and the other moves the same way, if it has room. If it is blocked, it stays put.',pic:'twin'},
   lanes:{t:'Locked lanes',p:'Barred lanes between two rings block your comet and moons. Put a moon on the ✦ marked with a key and every barred lane opens. Move it off and they shut again.',pic:'lanes'},
   heavy:{t:'Heavy moons',p:'Heavy moons have a second outer ring. You can roll them along their ring, but you can\'t push them in or out to another ring.',pic:'heavy'},
