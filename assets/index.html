@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="37">
+<meta name="content-version" content="38">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -727,6 +727,7 @@ document.getElementById('lbAdd').onclick=()=>{const inp=document.getElementById(
 // One-time achievements have goal+reward. Tiered (repeating) ones have step+tiers+reward:
 // every `step` of progress unlocks one tier that can be claimed for `reward` coins.
 const countFlag=f=>{let n=0;for(let i=0;i<LEVELS.length;i++)if(store.get(f+i,0))n++;return n};
+const orbitsCharted=()=>{let n=0;for(let i=0;i<LEVELS.length;i++)if(store.get('solved'+i,0))n+=LEVELS[i].rings.length;return n};
 const solvedCount=()=>{let n=0;for(let i=0;i<LEVELS.length;i++)if(store.get('solved'+i,0))n++;return n};
 const galaxiesDone=()=>{let n=0;for(let g=0;g*PER_GALAXY<LEVELS.length;g++){let all=true;for(let k=0;k<PER_GALAXY&&g*PER_GALAXY+k<LEVELS.length;k++)if(!store.get('solved'+(g*PER_GALAXY+k),0))all=false;if(all)n++}return n};
 const ACHIEVEMENTS=[
@@ -743,6 +744,8 @@ const ACHIEVEMENTS=[
    progress:()=>Math.min(Math.ceil(LEVELS.length/PER_GALAXY),Math.floor(Math.max(unlocked,store.get('unlocked',0))/PER_GALAXY)+1)},
   {id:'astronomer',icon:'☄',name:'Astronomer',desc:'Every 100 different charts completed. Grows as new charts arrive.',step:100,tiers:Infinity,reward:25,
    progress:solvedCount},
+  {id:'surveyor',icon:'◎',name:'Orbit Surveyor',desc:'Every 100 orbits charted. Each chart adds its rings the first time you complete it.',step:100,tiers:Infinity,reward:20,
+   progress:orbitsCharted},
   {id:'galaxies',icon:'✺',name:'Galaxy Voyager',desc:'Every 5 galaxies you complete.',step:5,tiers:Math.floor(Math.ceil(LEVELS.length/PER_GALAXY)/5),reward:25,progress:galaxiesDone},
 ];
 const achEl=document.getElementById('ach');
