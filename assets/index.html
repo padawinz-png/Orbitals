@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="22">
+<meta name="content-version" content="23">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -665,7 +665,7 @@ document.getElementById('lbAdd').onclick=()=>{const inp=document.getElementById(
   const id=Math.max(...players.map(p=>p.id))+1;players.push({id,name});inp.value='';switchPlayer(id)};
 // ---- achievements (per player). Add more entries here later.
 const ACHIEVEMENTS=[
-  {id:'perfect10',icon:'✦',name:'Perfect Orbits',desc:'Solve 10 charts in the fewest moves possible.',goal:10,reward:20,
+  {id:'perfect10',icon:'✦',name:'Perfect Orbits',desc:'Solve 5 charts in the fewest moves possible.',goal:5,reward:20,
    progress:()=>{let n=0;for(let i=0;i<LEVELS.length;i++)if(store.get('perfect'+i,0))n++;return n}},
 ];
 const achEl=document.getElementById('ach');
@@ -674,7 +674,7 @@ function checkAchievements(){
     if(a.progress()>=a.goal){store.set('ach.'+a.id,1);setTimeout(()=>showToast('Achievement reached: '+a.name+'. Claim it!',3500),600)}}}
 // ach.<id>: 0 = in progress, 1 = reached (ready to claim), 2 = claimed
 const achToClaim=()=>ACHIEVEMENTS.some(a=>store.get('ach.'+a.id,0)==1);
-function openAch(){renderAch();achEl.style.display='flex'}
+function openAch(){checkAchievements();renderAch();achEl.style.display='flex'}
 function renderAch(){
   const me=players.find(p=>p.id==playerId).name;let done=0;
   document.getElementById('achList').innerHTML=ACHIEVEMENTS.map(a=>{const n=Math.min(a.progress(),a.goal),st=store.get('ach.'+a.id,0);if(st==2)done++;
@@ -700,6 +700,7 @@ document.getElementById('achClose').onclick=()=>{achEl.style.display='none';draw
 achEl.addEventListener('click',e=>{if(e.target==achEl){achEl.style.display='none';draw()}});
 load(Math.min(store.get('level',0),LEVELS.length-1));
 resize();
+checkAchievements(); // e.g. players who already met a lowered goal
 </script>
 </body>
 </html>
