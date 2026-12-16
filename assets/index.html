@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="86">
+<meta name="content-version" content="87">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -341,12 +341,16 @@ const TEST_LEVELS=[
   {name:"Vortex", rings:[".o..$.##", "#.#o#.$.", "........", "....#..@"], spin:{ring:3,mode:'time'}},
   // a ✦ target rides on the turning ring; a moon parked on it turns with it and stays on target
   {name:"Carousel", rings:[".##.....", ".$...##$", ".o......", "#.@...o."], spin:{ring:3,mode:'move'}},
+  // two turning rings going opposite ways: ring 2 clockwise, ring 3 counter-clockwise
+  {name:"Gemini Gears", rings:[".#.#@#.#", "$$..o..$", ".....o..", "..#.o.#."], spin:{rings:[[2,1],[3,-1]],mode:'move'}, sol:"202123133202233200301321112000"}, // 30 moves
   // tutorial: a nearly empty practice chart; the step-by-step guide opens when it loads
   {name:"Primer",   rings:["...#....", "@.$..o.."], tutorial:true},
   // Shelved for now (see docs/design-notes.md). Uncomment to bring it back:
   // {name:"Maelstrom",rings:[".#...@.#", "..$.##.$", ".o......", "....o..."], spin:{ring:3,mode:'time'}},
 ];
 const MAIN=LEVELS.length, ALL=LEVELS.concat(TEST_LEVELS), isTest=i=>i>=MAIN;
+// test charts may carry their shortest solution (sol) for hints and the ✦ perfect check
+TEST_LEVELS.forEach((L,k)=>{if(L.sol)SOLUTIONS[MAIN+k]=L.sol});
 const SPIN_EVERY=1600, SPIN_MS=380;
 // Temporary: set to false to hide the debug menu before a real release.
 const DEBUG=true;
@@ -373,7 +377,7 @@ applyTheme(0);
 const cv=document.getElementById('c');let g=cv.getContext('2d');
 let W=0,H=0,DPR=1;
 let level=0,R,S,wall,target,moon,pr,ps,moves,pushes,won,lastDir=0,undo=[];
-let anim=null; let ANIM_MS=110; let spin=null, spinAnim=null, spinTimer=null, spinTurns=0; let usedUndo=false, usedHint=false;
+let anim=null; let ANIM_MS=110; let spin=null, spinR=[], spinAnim=null, spinTimer=null, spinTurns=0; let usedUndo=false, usedHint=false;
 let hint=null, toast=null, solving=null, cheated=false, autoSolved=false, perfectNow=false, coinPop=0;
 // Debug: unlimited coins (device-wide toggle). Spending is free while it's on; earned coins still count.
 const infCoins=()=>LS.get('orbitals.infCoins')=='1';
@@ -402,7 +406,7 @@ function load(i){
     if(ch=='@'||ch=='+'){pr=r;ps=s}}
   moves=pushes=0;won=false;undo=[];anim=null;lastDir=0;hint=null;stopSolve();cheated=false;autoSolved=false;usedUndo=false;usedHint=false;
   store.set('level',i);
-  spin=ALL[i].spin||null;spinAnim=null;spinTurns=0;if(spinTimer){clearInterval(spinTimer);spinTimer=null}
+  spin=ALL[i].spin||null;spinR=spin?(spin.rings||[[spin.ring,1]]):[];spinAnim=null;spinTurns=0;if(spinTimer){clearInterval(spinTimer);spinTimer=null}
   if(ALL[i].tutorial)setTimeout(()=>openTutorial(),250);
   else if(spin&&spin.mode=='move'&&!isTest(i)&&!store.get('seenCarousel',0)){store.set('seenCarousel',1);setTimeout(()=>openTutorial(CAROUSEL_TUT,'NEW'),250)}
   if(spin&&spin.mode=='time')spinTimer=setInterval(()=>{if(won||level!=i)return;spinStep(0)},SPIN_EVERY);
@@ -410,15 +414,17 @@ function load(i){
 }
 // Turn the spinning ring one sector clockwise, carrying its moons and the comet.
 // delay: start the animation after the move animation finishes.
+// A stage may have several turning rings (spin.rings: [[ring, dir], …], dir 1 clockwise, -1 counter-clockwise).
+const spinDir=r=>{for(const [q,d] of spinR)if(q==r)return d;return 0};
 function spinStep(delay){
-  const r=spin.ring,row=moon[r].slice(),trow=target[r].slice();for(let s=0;s<S;s++){moon[r][(s+1)%S]=row[s];target[r][(s+1)%S]=trow[s]}
-  if(pr==r)ps=(ps+1)%S;
-  if(anim&&anim.moon&&anim.moon.r==r)anim.moon.s=(anim.moon.s+1)%S;
-  if(hint&&hint.r==r)hint=null;
+  for(const [r,d] of spinR){const row=moon[r].slice(),trow=target[r].slice();for(let s=0;s<S;s++){moon[r][(s+d+S)%S]=row[s];target[r][(s+d+S)%S]=trow[s]}
+    if(pr==r)ps=(ps+d+S)%S;
+    if(anim&&anim.moon&&anim.moon.r==r)anim.moon.s=(anim.moon.s+d+S)%S;
+    if(hint&&hint.r==r)hint=null}
   spinTurns++;spinAnim={t0:performance.now()+delay};tick();
 }
 // how far (in sectors) something on ring r is still drawn behind its real spot while the ring turns
-const spinLag=r=>{if(!spinAnim||!spin||r!=spin.ring)return 0;const t=(performance.now()-spinAnim.t0)/SPIN_MS;return t>=1?0:-(1-Math.max(0,t))};
+const spinLag=r=>{const d=spinDir(r);if(!spinAnim||!d)return 0;const t=(performance.now()-spinAnim.t0)/SPIN_MS;return t>=1?0:-(1-Math.max(0,t))*d};
 const snap=()=>({pr,ps,moves,pushes,lastDir,moon:moon.map(a=>a.slice()),target:target.map(a=>a.slice())});
 function restore(st){({pr,ps,moves,pushes,lastDir}=st);moon=st.moon;target=st.target;won=false;anim=null;hint=null}
 // dir: 0 = +sector (clockwise on screen), 1 = -sector, 2 = outward, 3 = inward
@@ -447,11 +453,12 @@ function solve(limit,useRoute){
   for(let r=1;r<=R;r++)for(let s=0;s<S;s++)for(let d=0;d<4;d++){const [a,b]=stepCell(r,s,d);nb[idx(r,s)*4+d]=(a<1||a>R||blocked[idx(a,b)])?-1:idx(a,b)}
   const K=goal.length, B=128;
   // a ring that turns one sector after every move: shift what is on it
-  const SR=spin&&spin.mode=='move'?spin.ring:0, rot=c=>SR&&Math.floor(c/S)+1==SR?(SR-1)*S+(c%S+1)%S:c;
+  const rdir=new Int8Array(R+2);if(spin&&spin.mode=='move')for(const [q,d] of spinR)rdir[q]=d;
+  const SR=rdir.some(d=>d)?1:0, rot=c=>{const r=Math.floor(c/S)+1,d=rdir[r];return d?(r-1)*S+(c%S+d+S)%S:c};
   // state = player + sorted moons, packed as base-128 digits in one number
   const pack=(p,m)=>{let k=0;for(let i=K-1;i>=0;i--)k=k*B+m[i];return k*B+p};
   // targets on the turning ring move too, so the state also keeps how many turns have passed (phase)
-  const PH=SR&&goal.some(c=>Math.floor(c/S)+1==SR)?S:1, goalKs=[];
+  const PH=SR&&goal.some(c=>rdir[Math.floor(c/S)+1])?S:1, goalKs=[];
   for(let ph=0;ph<PH;ph++){const gm=goal.map(c=>{for(let j=0;j<ph;j++)c=rot(c);return c}).sort((a,b)=>a-b);let gk=0;for(let i=K-1;i>=0;i--)gk=gk*B+gm[i];goalKs.push(gk)}
   const goalK=goalKs[0];
   const m0=[];for(let r=1;r<=R;r++)for(let s=0;s<S;s++)if(moon[r][s])m0.push(idx(r,s));m0.sort((a,b)=>a-b);
@@ -461,9 +468,10 @@ function solve(limit,useRoute){
   // On a turning ring the route's states also carry the phase (turns since the stage began, mod S), so the
   // search's own phase (counted from now) is shifted by A, the turns already made, read off the targets.
   let A=0;const toAbs=k=>PH>1?Math.floor(k/PH)*PH+(A+k%PH)%PH:k;
-  if(useRoute&&SOLUTIONS[level]&&!isTest(level)){route=new Map();const L=LEVELS[level].rings;let p0=-1;let ms=[];
+  if(useRoute&&SOLUTIONS[level]){route=new Map();const L=ALL[level].rings;let p0=-1;let ms=[];
     for(let r=1;r<=R;r++)for(let s=0;s<S;s++){const ch=L[r-1][s];if(ch=='@'||ch=='+')p0=idx(r,s);if(ch=='$'||ch=='*')ms.push(idx(r,s))}
-    if(PH>1){const t0=L[SR-1].split('').map(ch=>'o*+'.includes(ch));for(A=0;A<S;A++)if(t0.every((v,s)=>v==target[SR][(s+A)%S]))break;if(A==S)route=null}
+    if(PH>1){let t0=[];for(let r=1;r<=R;r++)for(let s=0;s<S;s++)if('o*+'.includes(L[r-1][s]))t0.push(idx(r,s));const now=goal.slice().sort((a,b)=>a-b).join();
+      for(A=0;A<S;A++){if(t0.slice().sort((a,b)=>a-b).join()==now)break;t0=t0.map(rot)}if(A==S)route=null}
     const sol=SOLUTIONS[level];
     for(let j=0;route&&j<=sol.length;j++){ms.sort((a,b)=>a-b);route.set(pack(p0,ms)*PH+j%PH,j);if(j==sol.length)break;
       const d=+sol[j],n=nb[p0*4+d],hi=ms.indexOf(n);if(hi>=0)ms[hi]=nb[n*4+d];p0=n;if(SR){p0=rot(p0);ms=ms.map(rot)}}
@@ -643,7 +651,7 @@ function draw(){
   g.strokeStyle=GOLD;g.lineWidth=1;
   for(let r=1;r<=R;r++){g.beginPath();g.arc(cx,cy,radius(r),0,7);g.stroke()}
   // the spinning ring: a second thin line and small ticks that turn with it
-  if(spin){const r=spin.ring,rr=radius(r);g.lineWidth=0.6;g.beginPath();g.arc(cx,cy,rr-gap*0.14,0,7);g.stroke();g.beginPath();g.arc(cx,cy,rr+gap*0.14,0,7);g.stroke();
+  for(const [r] of spinR){const rr=radius(r);g.lineWidth=0.6;g.beginPath();g.arc(cx,cy,rr-gap*0.14,0,7);g.stroke();g.beginPath();g.arc(cx,cy,rr+gap*0.14,0,7);g.stroke();
     g.lineWidth=1.4;const off=spinLag(r);
     for(let s=0;s<S;s++){const a=angle(s+0.5+off),i0=rr-gap*0.14,i1=rr+gap*0.14;
       g.beginPath();g.moveTo(cx+i0*Math.cos(a),cy+i0*Math.sin(a));g.lineTo(cx+i1*Math.cos(a),cy+i1*Math.sin(a));g.stroke()}
@@ -1045,7 +1053,7 @@ function openDbg(){
   // jump to any stage: pick a galaxy, then one of its stages
   const gs=document.getElementById('dbgGal'),ss=document.getElementById('dbgStage'),nG=Math.ceil(LEVELS.length/PER_GALAXY);
   gs.innerHTML=Array.from({length:nG},(_,g)=>'<option value="'+g+'">Galaxy '+roman(g+1)+'</option>').join('')+'<option value="test">Test galaxy</option>';
-  const fillStages=()=>{if(gs.value=='test'){ss.innerHTML=TEST_LEVELS.map((L,k)=>'<option value="'+(MAIN+k)+'">Test '+(k+1)+' · '+L.name+(L.tutorial?' (tutorial)':L.spin.mode=='move'?' (turns per move)':' (turns on its own)')+'</option>').join('');return}const g=+gs.value;let h='';for(let k=0;k<PER_GALAXY;k++){const i=g*PER_GALAXY+k;if(i>=LEVELS.length)break;
+  const fillStages=()=>{if(gs.value=='test'){ss.innerHTML=TEST_LEVELS.map((L,k)=>'<option value="'+(MAIN+k)+'">Test '+(k+1)+' · '+L.name+(L.tutorial?' (tutorial)':L.spin.rings?' (two rings, opposite ways)':L.spin.mode=='move'?' (turns per move)':' (turns on its own)')+'</option>').join('');return}const g=+gs.value;let h='';for(let k=0;k<PER_GALAXY;k++){const i=g*PER_GALAXY+k;if(i>=LEVELS.length)break;
     h+='<option value="'+i+'">Stage '+(k+1)+' · '+LEVELS[i].name+'</option>'}ss.innerHTML=h};
   gs.value=isTest(level)?'test':Math.floor(level/PER_GALAXY);fillStages();ss.value=level;
   gs.onchange=fillStages;

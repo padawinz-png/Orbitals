@@ -33,6 +33,7 @@ Every term the game uses, with a one-line meaning.
   - Gyra: the ring turns per move.
   - Vortex: the ring turns on its own.
   - Carousel: a target rides a ring that turns per move.
+  - Gemini Gears: two turning rings going opposite ways (ring 2 clockwise, ring 3 counter-clockwise), each carrying a target.
   - Maelstrom: shelved.
 - **Unlocked**: the stages you can play. Solving a stage opens the next one.
 
