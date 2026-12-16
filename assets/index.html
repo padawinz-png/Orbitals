@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="23">
+<meta name="content-version" content="24">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -69,6 +69,18 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 @keyframes burst{from{transform:translate(0,-50%) scale(.4);opacity:1}to{transform:translate(var(--dx),calc(-50% + var(--dy))) scale(1.2);opacity:0}}
 #ach .top{margin:0 2px 14px}#ach .bar.big{height:10px;border-radius:5px}#ach .bar i{transition:width .4s}#ach .tn{text-align:center;font-size:12px;color:#d9b56a;margin-top:5px}
 #ach .close{display:block;width:100%;margin-top:6px;padding:10px;font:14px Georgia,serif;background:#d9b56a;color:#101b33;border:0;border-radius:6px}
+#shop{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,10,22,.75)}
+#shop .box{background:#101b33;border:1.5px solid #d9b56a;border-radius:12px;padding:16px;width:min(330px,88vw);max-height:84vh;overflow:auto;color:#efe3c2;font:14px Georgia,serif}
+#shop h3{margin:0;color:#d9b56a;font-weight:normal;font-size:20px;text-align:center}
+#shop .bal{display:flex;align-items:center;justify-content:center;gap:8px;margin:6px 0 14px;color:#d9b56a;font-size:18px}
+#shop .coin{display:inline-block;width:14px;height:14px;border-radius:50%;background:#d9b56a;box-shadow:inset 0 0 0 2.5px #d9b56a,inset 0 0 0 3.5px #101b33}
+#shop .it{display:flex;align-items:center;gap:12px;padding:12px 10px;border:1px solid rgba(217,181,106,.3);border-radius:10px;margin-bottom:8px}
+#shop .ic{flex:none;width:38px;height:38px;border-radius:50%;border:1.5px solid #d9b56a;display:flex;align-items:center;justify-content:center;color:#d9b56a;font-size:17px}
+#shop .t{color:#d9b56a;font-size:15px}#shop .d{font-size:12px;color:rgba(239,227,194,.8);margin-top:2px}
+#shop .buy{flex:none;display:flex;align-items:center;gap:6px;padding:8px 12px;font:bold 14px Georgia,serif;background:#d9b56a;color:#101b33;border:0;border-radius:16px}
+#shop .buy .coin{box-shadow:inset 0 0 0 2.5px #101b33,inset 0 0 0 3.5px #d9b56a;background:#101b33}
+#shop .buy:disabled{background:rgba(217,181,106,.25);color:rgba(239,227,194,.5)}
+#shop .close{display:block;width:100%;margin-top:6px;padding:10px;font:14px Georgia,serif;background:#d9b56a;color:#101b33;border:0;border-radius:6px}
 </style>
 </head>
 <body>
@@ -98,6 +110,11 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <div class="top"><div class="bar big"><i id="achTopBar"></i></div><div class="tn" id="achTopN"></div></div>
 <div id="achList"></div>
 <button class="close" id="achClose">Close</button>
+</div></div>
+<div id="shop"><div class="box">
+<h3>Shop</h3><div class="bal"><span class="coin"></span><span id="shopBal"></span></div>
+<div id="shopList"></div>
+<button class="close" id="shopClose">Close</button>
 </div></div>
 <div id="ad"><div class="box" id="adBox"></div></div>
 <div id="upd"><span id="updText"></span><button id="updBtn"></button></div>
@@ -195,7 +212,7 @@ let level=0,R,S,wall,target,moon,pr,ps,moves,pushes,won,lastDir=0,undo=[];
 let anim=null; const ANIM_MS=110; let hint=null, toast=null, solving=null, cheated=false, autoSolved=false, perfectNow=false, coinPop=0;
 const coins=()=>store.get('coins',0);
 function addCoins(n){store.set('coins',coins()+n)}
-let cx,cy,sunR,gap; let btns=[], dbgBtn=null, lbBtn=null, achBtn=null;
+let cx,cy,sunR,gap; let btns=[], dbgBtn=null, lbBtn=null, achBtn=null, shopBtn=null;
 // ---- player profiles (local). Player 0 keeps the original save keys.
 const LS={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let players=JSON.parse(LS.get('orbitals.players')||'null')||[{id:0,name:'Player 1'}];
@@ -396,6 +413,12 @@ function draw(){
     g.beginPath();g.arc(ix,ay,ir,0,7);g.stroke();
     g.beginPath();g.moveTo(ix-5,ay-10);g.lineTo(ix-1,ay-2);g.moveTo(ix+5,ay-10);g.lineTo(ix+1,ay-2);g.stroke();
     g.beginPath();g.arc(ix,ay+3,5.5,0,7);g.fill();g.fillStyle=NAVY;g.beginPath();g.arc(ix,ay+3,2.2,0,7);g.fill();
+    // shop icon: a small bag with a coin, below the achievements icon
+    {const sy2=ay+42;shopBtn=[ix-ir,sy2-ir,ix+ir,sy2+ir];g.strokeStyle=GOLD;g.lineWidth=1.2;
+      g.beginPath();g.arc(ix,sy2,ir,0,7);g.stroke();
+      g.beginPath();g.moveTo(ix-6.5,sy2-3);g.lineTo(ix+6.5,sy2-3);g.lineTo(ix+5,sy2+8);g.lineTo(ix-5,sy2+8);g.closePath();g.stroke();
+      g.beginPath();g.arc(ix,sy2-3,3.5,Math.PI,0);g.stroke();
+      g.fillStyle=GOLD;g.beginPath();g.arc(ix,sy2+2.6,2.4,0,7);g.fill()}
     if(achToClaim()){g.fillStyle=CREAM;g.beginPath();g.arc(ix+ir-3,ay-ir+3,3.5,0,7);g.fill()}}
   // orbits & rays
   g.strokeStyle=GOLD;g.lineWidth=1;
@@ -502,7 +525,11 @@ function roman(n){let o='';for(const [v,sy] of [[50,'L'],[40,'XL'],[10,'X'],[9,'
 // ---- input
 let down=null;
 cv.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY]});
-cv.addEventListener('pointerup',e=>{if(!down)return;const x=e.clientX,y=e.clientY,dx=x-down[0],dy=y-down[1];down=null;
+// A quick tap fires a 'click' right after pointerup. If that tap opened a pop-up, the click
+// would land on it and close it again, so clicks that follow a canvas tap are ignored.
+let swallowClickUntil=0;
+document.addEventListener('click',e=>{if(performance.now()<swallowClickUntil){e.stopPropagation();e.preventDefault()}},true);
+cv.addEventListener('pointerup',e=>{swallowClickUntil=performance.now()+450;if(!down)return;const x=e.clientX,y=e.clientY,dx=x-down[0],dy=y-down[1];down=null;
   if(Math.hypot(dx,dy)<18||won){onTap(x,y);return}
   const a=angle(ps),rx=Math.cos(a),ry=Math.sin(a),radial=dx*rx+dy*ry,tang=-dx*ry+dy*rx;
   if(Math.abs(radial)>Math.abs(tang))tryMove(radial>0?2:3);else tryMove(tang>0?0:1)});
@@ -511,7 +538,8 @@ function onTap(x,y){
   for(const [nx,ny,i,open] of galaxyNodes)if(Math.hypot(x-nx,y-ny)<16){if(open&&i!=level)load(i);return}
   if(dbgBtn&&x>=dbgBtn[0]-4&&x<=dbgBtn[2]+8&&y>=dbgBtn[1]-10&&y<=dbgBtn[3]+10){openDbg();return}
   if(lbBtn&&x>=lbBtn[0]-8&&x<=lbBtn[2]+8&&y>=lbBtn[1]-8&&y<=lbBtn[3]+6){openLb();return}
-  if(achBtn&&x>=achBtn[0]-8&&x<=achBtn[2]+8&&y>=achBtn[1]-6&&y<=achBtn[3]+8){openAch();return}
+  if(achBtn&&x>=achBtn[0]-8&&x<=achBtn[2]+8&&y>=achBtn[1]-6&&y<=achBtn[3]+6){openAch();return}
+  if(shopBtn&&x>=shopBtn[0]-8&&x<=shopBtn[2]+8&&y>=shopBtn[1]-6&&y<=shopBtn[3]+8){openShop();return}
   if(won){load(level<LEVELS.length-1?level+1:0);return}
   let best=gap*0.6,bd=-1;
   for(let d=0;d<4;d++){const [nr,ns]=stepCell(pr,ps,d);if(nr<1||nr>R)continue;
@@ -698,6 +726,28 @@ function claimAch(id){
 }
 document.getElementById('achClose').onclick=()=>{achEl.style.display='none';draw()};
 achEl.addEventListener('click',e=>{if(e.target==achEl){achEl.style.display='none';draw()}});
+// ---- shop (per player coins)
+const shopEl=document.getElementById('shop');
+const SHOP=[
+  {id:'hint',icon:'✦',name:'Hint refill',desc:()=>'Get this chart\'s hint back.',price:5,
+   can:()=>hintUsed(level),why:'Hint still available',buy:()=>store.set('hint'+level,0)},
+  {id:'undo',icon:'↶',name:'Undo refill',desc:()=>'Back to 3 undos on this chart.',price:3,
+   can:()=>undosLeft(level)<UNDOS,why:'Undos already full',buy:()=>store.set('undo'+level,0)},
+  {id:'trail',icon:'☄',name:'Comet trails',desc:()=>'New tail styles for your comet.',price:0,soon:true},
+];
+function renderShop(){
+  document.getElementById('shopBal').textContent=coins()+' coins';
+  document.getElementById('shopList').innerHTML=SHOP.map(it=>{
+    const ok=!it.soon&&it.can()&&coins()>=it.price;
+    const note=it.soon?'Coming soon':!it.can()?it.why:coins()<it.price?'Not enough coins':'';
+    return '<div class="it"><div class="ic">'+it.icon+'</div><div style="flex:1"><div class="t">'+it.name+'</div><div class="d">'+it.desc()+(note?'<br><i>'+note+'</i>':'')+'</div></div>'+
+      (it.soon?'':'<button class="buy" data-id="'+it.id+'"'+(ok?'':' disabled')+'><span class="coin"></span>'+it.price+'</button>')+'</div>'}).join('');
+  document.querySelectorAll('#shop .buy').forEach(b=>b.onclick=()=>{const it=SHOP.find(x=>x.id==b.dataset.id);
+    if(!it.can()||coins()<it.price)return;addCoins(-it.price);it.buy();coinPop=performance.now();renderShop();draw();showToast(it.name+' bought',2000)});
+}
+function openShop(){renderShop();shopEl.style.display='flex'}
+document.getElementById('shopClose').onclick=()=>{shopEl.style.display='none';draw()};
+shopEl.addEventListener('click',e=>{if(e.target==shopEl){shopEl.style.display='none';draw()}});
 load(Math.min(store.get('level',0),LEVELS.length-1));
 resize();
 checkAchievements(); // e.g. players who already met a lowered goal
