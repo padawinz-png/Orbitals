@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="117">
+<meta name="content-version" content="118">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -2983,15 +2983,16 @@ const setting=k=>LS.get('orbitals.set.'+k)!='0';
 function openCustom(){renderCustom();customEl.style.display='flex'}
 function renderCustom(){
   const eq=equippedTrail(),el=document.getElementById('customTrails');
-  el.innerHTML=ownedFirst(byPrice(TRAILS),trailOwned).map(([t,i])=>{const own=trailOwned(t.id),on=eq==t.id;
+  // only what you own is listed; a link at the end goes to the shop for more
+  el.innerHTML=byPrice(TRAILS).filter(([t])=>trailOwned(t.id)).map(([t,i])=>{const own=trailOwned(t.id),on=eq==t.id;
     return '<div class="it'+(on?' on':'')+(own?'':' locked')+'"><canvas class="pv" data-t="'+t.id+'" width="192" height="120"></canvas><div style="flex:1"><div class="t">'+t.name+(trailIsNew(t.id)?' <b class="newdot"></b>':'')+'</div><div class="d">'+(own?(on?'Equipped':'Owned'):t.special?'Claim the Dark Star achievement':'In the shop · '+t.price+' coins')+'</div></div>'+
-      (own?'<button class="eq" data-i="'+i+'"'+(on?' disabled':'')+'>'+(on?'✓':'Equip')+'</button>':t.special?'<button class="eq" disabled>Locked</button>':'<button class="eq shopgo">Shop</button>')+'</div>'}).join('');
+      (own?'<button class="eq" data-i="'+i+'"'+(on?' disabled':'')+'>'+(on?'✓':'Equip')+'</button>':t.special?'<button class="eq" disabled>Locked</button>':'<button class="eq shopgo">Shop</button>')+'</div>'}).join('')+'<div class="d" style="grid-column:1/-1;text-align:center;margin:6px 0 2px">'+byPrice(TRAILS).filter(([t])=>trailOwned(t.id)).length+' of '+byPrice(TRAILS).length+' trails owned. <button class="eq shopgo" style="display:inline-block;width:auto;margin-left:6px">Shop</button></div>';
   el.querySelectorAll('.eq[data-i]').forEach(b=>b.onclick=()=>{store.set('trailEq',+b.dataset.i);store.set('trailNew.'+TRAILS[+b.dataset.i].id,0);draw();renderCustom();showToast(TRAILS[+b.dataset.i].name+' equipped',1800)});
   el.querySelectorAll('.shopgo').forEach(b=>b.onclick=()=>{customEl.style.display='none';openShop();setTimeout(()=>document.getElementById('trailList').scrollIntoView({block:'start'}),30)});
   const eh=equippedHead(),hl=document.getElementById('customHeads');
-  hl.innerHTML=ownedFirst(byPrice(HEADS),headOwned).map(([h,i])=>{const own=headOwned(h.id),on=eh==h.id;
+  hl.innerHTML=byPrice(HEADS).filter(([h])=>headOwned(h.id)).map(([h,i])=>{const own=headOwned(h.id),on=eh==h.id;
     return '<div class="it'+(on?' on':'')+(own?'':' locked')+'"><canvas class="pv" data-h="'+h.id+'" width="192" height="120"></canvas><div style="flex:1"><div class="t">'+h.name+(headIsNew(h.id)?' <b class="newdot"></b>':'')+'</div><div class="d">'+(own?(on?'Equipped':'Owned'):h.special?'Claim the Dark Star achievement':'In the shop · '+h.price+' coins')+'</div></div>'+
-      (own?'<button class="eq" data-h="'+i+'"'+(on?' disabled':'')+'>'+(on?'✓':'Equip')+'</button>':h.special?'<button class="eq" disabled>Locked</button>':'<button class="eq shopgoh">Shop</button>')+'</div>'}).join('');
+      (own?'<button class="eq" data-h="'+i+'"'+(on?' disabled':'')+'>'+(on?'✓':'Equip')+'</button>':h.special?'<button class="eq" disabled>Locked</button>':'<button class="eq shopgoh">Shop</button>')+'</div>'}).join('')+'<div class="d" style="grid-column:1/-1;text-align:center;margin:6px 0 2px">'+byPrice(HEADS).filter(([h])=>headOwned(h.id)).length+' of '+byPrice(HEADS).length+' comets owned. <button class="eq shopgoh" style="display:inline-block;width:auto;margin-left:6px">Shop</button></div>';
   hl.querySelectorAll('.eq[data-h]').forEach(b=>b.onclick=()=>{const i=+b.dataset.h;store.set('headEq',i);store.set('headNew.'+HEADS[i].id,0);draw();renderCustom();showToast(HEADS[i].name+' equipped',1800)});
   hl.querySelectorAll('.shopgoh').forEach(b=>b.onclick=()=>{customEl.style.display='none';openShop();setTimeout(()=>document.getElementById('headList').scrollIntoView({block:'start'}),30)});
   hl.classList.add('gridv');el.classList.add('gridv'); // grid is the only view
