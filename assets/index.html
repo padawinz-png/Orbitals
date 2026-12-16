@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="90">
+<meta name="content-version" content="91">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -201,7 +201,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <button data-a="unpremium">Remove unlimited undos (test)</button>
 <button data-a="unowntrails">Unown all trails and comets</button>
 <button data-a="infcoins" id="dbgCoins">Unlimited coins: off</button>
-<div class="jump"><select id="dbgGal"></select><select id="dbgStage"></select><button id="dbgGo">Go</button></div>
+<button id="dbgPick">Jump to stage…</button>
 <button data-a="close" class="close">Close</button>
 </div></div>
 <div id="lb"><div class="box">
@@ -245,7 +245,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <button class="close">Close</button>
 </div></div>
 <div id="stages"><div class="box"><button class="xbtn" aria-label="Close">×</button>
-<h3>Stages</h3><div class="sub" id="stagesSub"></div>
+<h3 id="stagesTitle">Stages</h3><div class="sub" id="stagesSub"></div>
 <div id="stagesList"></div>
 <div class="key"><span><b class="dot"></b>open</span><span><b class="dot solved"></b>solved</span><span><b class="dot perfect"></b>perfect</span></div>
 <button class="close">Close</button>
@@ -1160,13 +1160,7 @@ function openDbg(){
   let app='browser';try{if(window.Android)app='app v'+Android.apkVersion()}catch(e){}
   document.getElementById('dbgInfo').textContent='Version '+verName(+cv)+' · '+app+' · '+(isTest(level)?'test stage '+(level-MAIN+1):'stage '+(level+1)+' of '+LEVELS.length)+' · unlocked up to '+(unlocked+1);
   // jump to any stage: pick a galaxy, then one of its stages
-  const gs=document.getElementById('dbgGal'),ss=document.getElementById('dbgStage'),nG=Math.ceil(LEVELS.length/PER_GALAXY);
-  gs.innerHTML=Array.from({length:nG},(_,g)=>'<option value="'+g+'">Galaxy '+roman(g+1)+'</option>').join('')+Array.from({length:NTG},(_,t)=>'<option value="test'+(t+1)+'">Test galaxy'+(t?' '+roman(t+1):'')+'</option>').join('');
-  const fillStages=()=>{if(gs.value.startsWith('test')){ss.innerHTML=testIdx(+gs.value.slice(4)).map((i,k)=>{const L=ALL[i];return '<option value="'+i+'">Test '+(k+1)+' · '+L.name+(L.tutorial?' (tutorial)':!L.spin?'':L.spin.rings?' (two rings, opposite ways)':L.spin.mode=='move'?' (turns per move)':' (turns on its own)')+'</option>'}).join('');return}const g=+gs.value;let h='';for(let k=0;k<PER_GALAXY;k++){const i=g*PER_GALAXY+k;if(i>=LEVELS.length)break;
-    h+='<option value="'+i+'">Stage '+(k+1)+' · '+LEVELS[i].name+'</option>'}ss.innerHTML=h};
-  gs.value=isTest(level)?'test'+testGal(level):Math.floor(level/PER_GALAXY);fillStages();ss.value=level;
-  gs.onchange=fillStages;
-  document.getElementById('dbgGo').onclick=()=>{closeDbg();load(+ss.value)};
+  document.getElementById('dbgPick').onclick=()=>{closeDbg();openStages(true)};
   document.getElementById('dbgCoins').textContent='Unlimited coins: '+(infCoins()?'on':'off');
   dbg.style.display='flex'}
 function closeDbg(){dbg.style.display='none'}
@@ -1625,17 +1619,24 @@ function renderSettings(){
 document.getElementById('setManage').onclick=()=>{settingsEl.style.display='none';openLb();setTimeout(()=>document.getElementById('lbPlayers').scrollIntoView({block:'center'}),30)};
 settingsEl.querySelector('.close').onclick=()=>hide(settingsEl);
 settingsEl.addEventListener('click',e=>{if(e.target==settingsEl)hide(settingsEl)});
-function openStages(){
+// dbg: the debug menu's version of this screen: every stage can be picked, and the test galaxies are listed too
+function openStages(dbg){
   const nG=Math.ceil(LEVELS.length/PER_GALAXY);let h='',solvedN=0;
   for(let gi=0;gi<nG;gi++){const base=gi*PER_GALAXY;if(base>unlocked&&gi>0&&base-1>unlocked){}
     let done=0;for(let k=0;k<PER_GALAXY;k++)if(store.get('solved'+(base+k),0))done++;solvedN+=done;
     h+='<h4>GALAXY '+roman(gi+1)+'<small>'+THEMES[gi%THEMES.length].name+' · '+done+'/'+PER_GALAXY+'</small></h4><div class="grid">';
-    for(let k=0;k<PER_GALAXY&&base+k<LEVELS.length;k++){const i=base+k,open=stageOpen(i),sol=store.get('solved'+i,0),per=store.get('perfect'+i,0);
+    for(let k=0;k<PER_GALAXY&&base+k<LEVELS.length;k++){const i=base+k,open=dbg||stageOpen(i),sol=store.get('solved'+i,0),per=store.get('perfect'+i,0);
       const cls=['st',!open?'locked':per?'perfect':sol?'solved':'',i==level?'cur':''].join(' ');
       h+='<button class="'+cls+'" data-i="'+i+'" title="'+LEVELS[i].name+'"'+(open?'':' disabled')+'>'+(open?i+1:'·')+'</button>'}
     h+='</div>'}
+  if(dbg)for(let t=1;t<=NTG;t++){const ids=testIdx(t);
+    h+='<h4>'+testName(t)+'<small>'+ids.map(i=>ALL[i].name).join(', ')+'</small></h4><div class="grid">';
+    ids.forEach((i,k)=>{const sol=store.get('solved'+i,0),per=store.get('perfect'+i,0);
+      h+='<button class="'+['st',per?'perfect':sol?'solved':'',i==level?'cur':''].join(' ')+'" data-i="'+i+'" title="'+ALL[i].name+'">'+(k+1)+'</button>'});
+    h+='</div>'}
   document.getElementById('stagesList').innerHTML=h;
-  document.getElementById('stagesSub').textContent=solvedN+' of '+LEVELS.length+' stages solved';
+  document.getElementById('stagesTitle').textContent=dbg?'Jump to stage':'Stages';
+  document.getElementById('stagesSub').textContent=dbg?'Debug: every stage is open':solvedN+' of '+LEVELS.length+' stages solved';
   document.querySelectorAll('#stages .st').forEach(b=>b.onclick=()=>{stagesEl.style.display='none';load(+b.dataset.i)});
   stagesEl.style.display='flex';
   const cur=document.querySelector('#stages .st.cur');if(cur)cur.scrollIntoView({block:'center'});
