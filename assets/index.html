@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="82">
+<meta name="content-version" content="83">
 <meta name="min-app-version" content="2">
 <title>Orbitals</title>
 <style>
@@ -1226,7 +1226,7 @@ const ACHIEVEMENTS=[
   {id:'curator',icon:'❖',name:'Curator',desc:'Every 10 comets you own.',step:10,
    tiers:Math.floor(HEADS.filter(h=>h.price).length/10),reward:15,progress:()=>HEADS.filter(h=>h.price&&headOwned(h.id)).length},
   // one-time; its reward is the Dark Star comet and trail instead of coins
-  {id:SPECIAL,icon:'◉',name:'Dark Star',desc:'Own every buyable trail and comet.',goal:buyableCount(),prize:'Dark Star comet and trail',
+  {id:SPECIAL,icon:'◉',name:'Dark Star',desc:'Own every buyable trail and comet.',goal:buyableCount(),prize:'Dark Star set',
    progress:()=>buyableOwned(store)},
   {id:'galaxies',icon:'✺',name:'Galaxy Voyager',desc:'Every 5 galaxies you complete.',step:5,tiers:Math.floor(Math.ceil(LEVELS.length/PER_GALAXY)/5),reward:25,progress:galaxiesDone},
 ];
@@ -1268,8 +1268,8 @@ function renderAch(){
       foot=(r>=a.tiers?'<div class="n">'+(done?'All ranks claimed ✓':'All ranks reached')+'</div>':'<div class="n">'+progTxt+' to '+a.name+' '+roman(r+1)+'</div>')+
         (pend?'<button class="claim" data-id="'+a.id+'">Claim '+a.name+' '+roman(cl+1)+' · '+a.reward+' coins</button>'+(pend>1?'<div class="n">'+pend+' ranks ready</div>':''):'')}
     else{const n=Math.min(a.progress(),a.goal),st=store.get('ach.'+a.id,0);done=st==2;bar=100*n/a.goal;
-      head='<span style="color:#d9b56a">Reward: '+(a.prize||a.reward+' coins')+'</span>';
-      foot=st==2?'<div class="n">Claimed ✓</div>':st==1?'<div class="n">Reached!</div><button class="claim" data-id="'+a.id+'">Claim</button>':'<div class="n">'+n+' / '+a.goal+'</div>'}
+      head='<span style="color:#d9b56a">'+(a.prize?'Unlocks the '+a.prize:'Reward: '+a.reward+' coins')+'</span>';
+      foot=st==2?'<div class="n">Claimed ✓</div>':st==1?'<div class="n">Reached!</div><button class="claim" data-id="'+a.id+'">Claim</button>':a.prize?'':'<div class="n">'+n+' / '+a.goal+'</div>'}
     const html='<div class="a'+(done?' done':'')+'" id="a_'+a.id+'"><div class="medal">'+a.icon+'</div><div style="flex:1"><div class="t">'+title+'</div><div class="d">'+a.desc+'<br>'+head+'</div>'+
       '<div class="bar"><i style="width:'+bar+'%"></i></div>'+foot+'</div></div>';
     return {html,idx,bar,grp:pend?0:done?2:1}})
