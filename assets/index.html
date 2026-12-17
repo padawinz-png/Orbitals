@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="195">
+<meta name="content-version" content="196">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -230,6 +230,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 #gift .castep{display:flex;align-items:center;gap:8px;margin:4px 0}#gift .castep span{flex:1}#gift .castep button{width:40px;height:34px;padding:0;margin:0;font-size:20px;border:1px solid var(--uL);background:transparent;color:var(--uL);border-radius:6px}#gift .castep b{width:52px;text-align:center;font-weight:normal;color:var(--uL);font-size:15px}
 #gift .catext{white-space:pre-line;font-size:11px;opacity:.75;margin:4px 0;user-select:text;-webkit-user-select:text}#gift .carow{display:flex;gap:6px}#gift .carow button{padding:7px;font-size:13px;margin:0}
 #gift #giftBtns{display:flex;gap:6px}#gift #giftBtns button{flex:1}
+#gift #sndTest{display:none;position:absolute;inset:0;z-index:5;background:var(--uB);border-radius:12px;padding:16px;overflow-y:auto;text-align:left}#gift #sndTest h3,#gift #sndTest .step{text-align:center}#gift #sndTest .castep button{width:48px}
 #gift .gmute{position:absolute;top:48px;right:10px;width:32px;height:32px;padding:0;margin:0;border-radius:50%;border:1px solid rgba(var(--uLr),.6);background:transparent;color:var(--uL);font:15px/1 Georgia,serif}
 #gift .gtier{display:flex;gap:6px;justify-content:center;margin:2px 0 8px;flex-wrap:wrap}#gift .gtier button{width:auto;padding:4px 10px;font-size:12px;margin:0;border:1px solid rgba(var(--uLr),.5);background:transparent;color:var(--uC);border-radius:14px}#gift .gtier button.on{border-color:var(--uL);color:var(--uL);background:rgba(var(--uLr),.15)}
 #shop .done{padding:12px;border:1px dashed rgba(var(--uLr),.35);border-radius:10px;text-align:center;color:rgba(var(--uCr),.7);font-size:13px;margin-bottom:8px}
@@ -316,7 +317,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <div class="step" id="nsStep">NEW IN THE SHOP</div><h3 id="nsTitle"></h3><div id="nsList"></div>
 <button class="next" id="nsShop">Open the shop</button><button class="close" id="nsClose">Continue</button>
 </div></div>
-<div id="gift"><div class="box" style="position:relative"><button class="gmute" id="giftMute" aria-label="Sound on or off"></button><button class="glv" id="giftPrev" aria-label="Previous gift level">‹</button><button class="glv" id="giftNextLv" aria-label="Next gift level" style="left:auto;right:10px">›</button>
+<div id="gift"><div class="box" style="position:relative"><button class="gmute" id="giftMute" aria-label="Sound on or off"></button><button class="gmute" id="giftSndTest" aria-label="Sound test" title="Sound test" style="right:48px">♫</button><div id="sndTest"></div><button class="glv" id="giftPrev" aria-label="Previous gift level">‹</button><button class="glv" id="giftNextLv" aria-label="Next gift level" style="left:auto;right:10px">›</button>
 <div class="step" id="giftStep">STAR CACHE</div><h3>Open the cache</h3><div id="giftLv"></div><canvas id="giftCv" width="900" height="786"></canvas><div id="giftDbg" style="display:none"></div><div id="giftRes"></div>
 <div id="giftBtns"><button class="next" id="giftGo"></button><button class="next" id="giftGo10" style="display:none"></button></div><button class="close" id="giftClose">Close</button>
 </div></div>
@@ -4675,7 +4676,7 @@ function renderGiftDbg(){const el=document.getElementById('giftDbg');el.style.di
   el.querySelectorAll('[data-cs]').forEach(b=>b.onclick=e=>{e.stopPropagation();LS.set('orbitals.cache.t'+giftTier+'.style',b.dataset.cs);renderGiftDbg()});
   document.getElementById('caCopy').onclick=e=>{e.stopPropagation();copyText(caText())};
   document.getElementById('caReset').onclick=e=>{e.stopPropagation();for(const k of [...Object.keys(CA),'style'])LS.set('orbitals.cache.t'+giftTier+'.'+k,k=='style'?'0':String(CA[k][2]));renderGiftDbg()}}
-function openGift(debug){showMute();giftDebug=!!debug;giftSpin=null;document.getElementById('giftRes').style.display=giftDebug?'none':''; // test window: no text above Close
+function openGift(debug){showMute();document.getElementById('sndTest').style.display='none';giftDebug=!!debug;giftSpin=null;document.getElementById('giftRes').style.display=giftDebug?'none':''; // test window: no text above Close
   {const go=document.getElementById('giftBtns');if(giftDebug)document.getElementById('giftDbg').before(go);else document.getElementById('giftRes').after(go)} // test window: open button above the controls
   document.getElementById('giftStep').textContent=giftDebug?'STAR CACHE · TEST':'STAR CACHE';renderGiftDbg();renderGift();giftEl.style.display='flex';const me=++giftLoop;
   let last=0;const lp=now=>{if(giftEl.style.display!='flex'||me!=giftLoop)return;now=now||performance.now();
@@ -4810,37 +4811,55 @@ function showMute(){document.getElementById('giftMute').textContent=cacheSound()
 document.getElementById('giftMute').onclick=e=>{e.stopPropagation();LS.set('orbitals.set.cacheSound',cacheSound()?'0':'1');showMute();if(!cacheSound())stopCacheSfx()};
 function audio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return null}}if(AC.state=='suspended')AC.resume();return AC}
 function stopCacheSfx(){if(sfxBus){const b=sfxBus;sfxBus=null;try{b.gain.setTargetAtTime(0,AC.currentTime,0.03);setTimeout(()=>b.disconnect(),300)}catch(e){}}}
-function cacheSfx(an){stopCacheSfx();if(!cacheSound())return;const A=audio();if(!A)return;const T0=A.currentTime+0.03;
-  const bus=A.createGain();bus.gain.value=0.55;const comp=A.createDynamicsCompressor();bus.connect(comp);comp.connect(A.destination);sfxBus=bus;
+// sound kit: tone and noise helpers that schedule on a bus, T0 = when time 0 is
+function sfxKit(){const A=audio();if(!A)return null;const T0=A.currentTime+0.03,bus=A.createGain();bus.gain.value=0.55;const comp=A.createDynamicsCompressor();bus.connect(comp);comp.connect(A.destination);
   const tone=(f,t,d,type,v,att=0.005,f2)=>{const o=A.createOscillator(),g2=A.createGain();o.type=type;o.frequency.setValueAtTime(f,T0+t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,T0+t+d);
     g2.gain.setValueAtTime(0.0001,T0+t);g2.gain.exponentialRampToValueAtTime(v,T0+t+att);g2.gain.exponentialRampToValueAtTime(0.0001,T0+t+d);o.connect(g2);g2.connect(bus);o.start(T0+t);o.stop(T0+t+d+0.05)};
   const nbuf=A.createBuffer(1,A.sampleRate,A.sampleRate),nd=nbuf.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
   const noise=(t,d,v,f1,f2,q=1.2)=>{const n=A.createBufferSource();n.buffer=nbuf;n.loop=true;const bp=A.createBiquadFilter();bp.type='bandpass';bp.Q.value=q;bp.frequency.setValueAtTime(f1,T0+t);bp.frequency.exponentialRampToValueAtTime(f2,T0+t+d);
     const g2=A.createGain();g2.gain.setValueAtTime(0.0001,T0+t);g2.gain.exponentialRampToValueAtTime(v,T0+t+Math.min(0.08,d/3));g2.gain.exponentialRampToValueAtTime(0.0001,T0+t+d);n.connect(bp);bp.connect(g2);g2.connect(bus);n.start(T0+t);n.stop(T0+t+d+0.05)};
+  return {A,T0,bus,tone,noise}}
+const CHIME_SCALE=[523.25,587.33,659.25,783.99,880,1046.5,1174.7,1318.5];
+// Every Star Cache sound by name. Each has a list of variants (only one each for now); later more variants can be
+// added and picked in the sound test window (orbitals.sfx.<id> = chosen variant).
+const SFX={
+  shake:{name:'Chest shakes',v:[(k,t,d=0.5)=>{for(let i=0;i<5;i++){const u=t+0.05+i*d/5;k.noise(u,0.07,0.22+i*0.05,300,180,2);k.tone(95+i*6,u,0.09,'triangle',0.18)}}]},
+  open:{name:'Lid opens',v:[(k,t)=>{k.noise(t,0.45,0.35,500,3500,0.8);k.tone(523,t+0.05,0.5,'sine',0.12);k.tone(784,t+0.1,0.6,'sine',0.08)}]},
+  build:{name:'Build-up',v:[(k,t,end,best=0)=>{const A=k.A,T0=k.T0,d=Math.max(0.3,end-t),o=A.createOscillator(),o2=A.createOscillator(),lfo=A.createOscillator(),lg=A.createGain(),g2=A.createGain(),lp=A.createBiquadFilter();
+    const f0=180,f1=f0*Math.pow(2,(10+best*3)/12);o.type='triangle';o2.type='sawtooth';o.frequency.setValueAtTime(f0,T0+t);o.frequency.exponentialRampToValueAtTime(f1,T0+end);
+    o2.frequency.setValueAtTime(f0/2*1.01,T0+t);o2.frequency.exponentialRampToValueAtTime(f1/2*1.01,T0+end);
+    lp.type='lowpass';lp.frequency.setValueAtTime(500,T0+t);lp.frequency.exponentialRampToValueAtTime(1400+best*600,T0+end);
+    lfo.frequency.setValueAtTime(4,T0+t);lfo.frequency.linearRampToValueAtTime(9+best*3,T0+end);lg.gain.value=0.035;lfo.connect(lg);lg.connect(g2.gain);
+    g2.gain.setValueAtTime(0.0001,T0+t);g2.gain.exponentialRampToValueAtTime(0.06+best*0.015,T0+end);g2.gain.exponentialRampToValueAtTime(0.0001,T0+end+0.35);
+    o.connect(lp);o2.connect(lp);lp.connect(g2);g2.connect(k.bus);for(const x of [o,o2,lfo]){x.start(T0+t);x.stop(T0+end+0.4)}
+    if(best>=3)k.noise(t+d*0.4,d*0.6+0.2,0.05+best*0.02,2000,9000,0.7)}]},
+  tick:{name:'Spill tick',v:[(k,t)=>k.tone(1300+Math.random()*1300,t,0.05,'sine',0.05)]},
+  small:{name:'Small pull (open 10)',v:[(k,t,r=0)=>k.tone(900+r*250,t,0.12,'sine',0.06)]},
+  chime:{name:'Pull chime',v:[(k,t,b,fx)=>{k.tone(b,t,0.5+fx*0.15,'sine',0.22,0.004);k.tone(b*2,t,0.25,'triangle',0.05);
+    if(fx>=1)k.tone(b*1.5,t+0.06,0.45,'sine',0.14);
+    if(fx>=2)k.tone(b*2,t+0.12,0.55,'sine',0.12);
+    if(fx>=3){k.tone(b*1.25,t,0.9,'sine',0.12);k.tone(b*3,t+0.18,0.7,'sine',0.07);k.noise(t,0.6,0.12,4000,9000,0.8)}
+    if(fx>=4){k.tone(65,t,0.9,'sine',0.35,0.01,40);k.noise(t,0.25,0.25,150,60,1);for(let i=0;i<6;i++)k.tone(b*Math.pow(2,i/3),t+0.2+i*0.07,0.6,'sine',0.07);k.noise(t+0.1,1.4,0.1,6000,12000,0.6)}}]}};
+const sfx=(id,...a)=>{const S=SFX[id],i=Math.min(S.v.length-1,+(LS.get('orbitals.sfx.'+id)||0));S.v[i](...a)};
+function cacheSfx(an){stopCacheSfx();if(!cacheSound())return;const k=sfxKit();if(!k)return;sfxBus=k.bus;
   const best=Math.max(0,...an.pulls.map(p=>p.fx)),end=Math.max(...an.pulls.map(p=>p.ft));
-  // shake: a few wooden knocks, then the lid whooshes open
-  for(let i=0;i<5;i++){const t=0.05+i*an.OPEN/5;noise(t,0.07,0.22+i*0.05,300,180,2);tone(95+i*6,t,0.09,'triangle',0.18)}
-  noise(an.OPEN,0.45,0.35,500,3500,0.8);tone(523,an.OPEN+0.05,0.5,'sine',0.12);tone(784,an.OPEN+0.1,0.6,'sine',0.08);
-  // build-up: a rising hum with a quickening wobble, higher and busier when a lucky pull is coming
-  {const d=Math.max(0.3,end-an.OPEN),o=A.createOscillator(),o2=A.createOscillator(),lfo=A.createOscillator(),lg=A.createGain(),g2=A.createGain(),lp=A.createBiquadFilter();
-   const f0=180,f1=f0*Math.pow(2,(10+best*3)/12);o.type='triangle';o2.type='sawtooth';o.frequency.setValueAtTime(f0,T0+an.OPEN);o.frequency.exponentialRampToValueAtTime(f1,T0+end);
-   o2.frequency.setValueAtTime(f0/2*1.01,T0+an.OPEN);o2.frequency.exponentialRampToValueAtTime(f1/2*1.01,T0+end);
-   lp.type='lowpass';lp.frequency.setValueAtTime(500,T0+an.OPEN);lp.frequency.exponentialRampToValueAtTime(1400+best*600,T0+end);
-   lfo.frequency.setValueAtTime(4,T0+an.OPEN);lfo.frequency.linearRampToValueAtTime(9+best*3,T0+end);lg.gain.value=0.035;lfo.connect(lg);lg.connect(g2.gain);
-   g2.gain.setValueAtTime(0.0001,T0+an.OPEN);g2.gain.exponentialRampToValueAtTime(0.06+best*0.015,T0+end);g2.gain.exponentialRampToValueAtTime(0.0001,T0+end+0.35);
-   o.connect(lp);o2.connect(lp);lp.connect(g2);g2.connect(bus);for(const x of [o,o2,lfo]){x.start(T0+an.OPEN);x.stop(T0+end+0.4)}
-   if(best>=3)noise(an.OPEN+d*0.4,d*0.6+0.2,0.05+best*0.02,2000,9000,0.7)}
-  // ticks: little glassy pops as the cosmetics fly out (at most 40)
-  const sp=an.spill.slice(0,40);for(const p of sp)tone(1300+Math.random()*1300,p.t0,0.05,'sine',0.05);
+  sfx('shake',k,0,an.OPEN);sfx('open',k,an.OPEN);sfx('build',k,an.OPEN,end,best);
+  for(const p of an.spill.slice(0,40))sfx('tick',k,p.t0);       // at most 40 ticks
   // a chime for each pull, climbing as they lock in; luckier pulls get more notes, a bass boom and a shimmer tail
-  const scale=[523.25,587.33,659.25,783.99,880,1046.5,1174.7,1318.5];
-  let ck=0;if(an.ML==3)an.pulls.forEach(p=>tone(900+p.it.r*250,p.ft,0.12,'sine',0.06));
-  an.pulls.forEach((p,k)=>{if(an.ML==3&&!p.best)return;const t=an.ML==3?p.revealT:p.ft,fx=p.fx;if(an.ML!=3&&p.quiet&&fx<3){tone(900+p.it.r*250,t,0.12,'sine',0.06);return}const b=scale[Math.min(scale.length-1,ck++)];
-    tone(b,t,0.5+fx*0.15,'sine',0.22,0.004);tone(b*2,t,0.25,'triangle',0.05);
-    if(fx>=1)tone(b*1.5,t+0.06,0.45,'sine',0.14);
-    if(fx>=2)tone(b*2,t+0.12,0.55,'sine',0.12);
-    if(fx>=3){tone(b*1.25,t,0.9,'sine',0.12);tone(b*3,t+0.18,0.7,'sine',0.07);noise(t,0.6,0.12,4000,9000,0.8)}
-    if(fx>=4){tone(65,t,0.9,'sine',0.35,0.01,40);noise(t,0.25,0.25,150,60,1);for(let i=0;i<6;i++)tone(b*Math.pow(2,i/3),t+0.2+i*0.07,0.6,'sine',0.07);noise(t+0.1,1.4,0.1,6000,12000,0.6)}})}
+  let ck=0;if(an.ML==3)an.pulls.forEach(p=>sfx('small',k,p.ft,p.it.r));
+  an.pulls.forEach(p=>{if(an.ML==3&&!p.best)return;const t=an.ML==3?p.revealT:p.ft;if(an.ML!=3&&p.quiet&&p.fx<3){sfx('small',k,t,p.it.r);return}sfx('chime',k,t,CHIME_SCALE[Math.min(CHIME_SCALE.length-1,ck++)],p.fx)})}
+// sound test window: play each Star Cache sound on its own
+const SND_TESTS=[['shake','Chest shakes',k=>sfx('shake',k,0,0.5)],['open','Lid opens',k=>sfx('open',k,0)],
+  ['build','Build-up (everyday)',k=>sfx('build',k,0,2.5,0)],['build','Build-up (very lucky)',k=>sfx('build',k,0,2.5,4)],
+  ['tick','Spill ticks',k=>{for(let i=0;i<14;i++)sfx('tick',k,i*0.09+Math.random()*0.05)}],['small','Small pull (open 10)',k=>{for(let r=0;r<5;r++)sfx('small',k,r*0.18,r)}],
+  ...['everyday','sparkles','pop','rays','very lucky'].map((n,fx)=>['chime','Pull chime: '+n,k=>sfx('chime',k,0,CHIME_SCALE[2],fx)]),
+  ['chime','Five pulls in a row',k=>[0,0,1,2,4].forEach((fx,i)=>sfx('chime',k,i*0.5,CHIME_SCALE[i],fx))]];
+function openSndTest(){const el=document.getElementById('sndTest');el.style.display='block';
+  el.innerHTML='<div class="step">STAR CACHE</div><h3>Sound test</h3>'+SND_TESTS.map(([id,n],i)=>'<div class="castep"><span>'+n+(SFX[id].v.length>1?' <i>· sound '+(+(LS.get('orbitals.sfx.'+id)||0)+1)+' of '+SFX[id].v.length+'</i>':'')+'</span><button data-snd="'+i+'">▶</button></div>').join('')+
+    '<div class="nm"><span>More sounds to choose from can be added here later</span></div><button class="close" id="sndClose">Back</button>';
+  el.querySelectorAll('[data-snd]').forEach(b=>b.onclick=e=>{e.stopPropagation();stopCacheSfx();const k=sfxKit();if(!k)return;sfxBus=k.bus;SND_TESTS[+b.dataset.snd][2](k)});
+  document.getElementById('sndClose').onclick=e=>{e.stopPropagation();stopCacheSfx();el.style.display='none'}}
+document.getElementById('giftSndTest').onclick=e=>{e.stopPropagation();openSndTest()};
 document.getElementById('giftGo10').onclick=()=>{if(giftSpin&&!giftSpin.done)return;giftSpin=null;startGift(10)};
 document.getElementById('giftGo').onclick=()=>{if(giftSpin&&giftSpin.done&&giftSpin.test){startGift(giftSpin.n||1);return} // Again repeats the same count (1 or 10)
   if(giftSpin&&giftSpin.done){hide(giftEl);showToast(giftSpin.total+' shards added. Upgrade trails in Inventory',2500);return}startGift()};
