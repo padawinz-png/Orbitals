@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="202">
+<meta name="content-version" content="203">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -2701,10 +2701,10 @@ const sparkle=(x,y,s,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(x,y-s);g.quadrati
 const face=(x,y,s,c)=>{g.fillStyle=c||'#2a2433';circ(x-s*0.32,y,s*0.11);g.fill();circ(x+s*0.32,y,s*0.11);g.fill();g.strokeStyle=c||'#2a2433';g.lineWidth=Math.max(0.8,s*0.08);g.lineCap='round';g.beginPath();g.arc(x,y+s*0.12,s*0.16,0.15*Math.PI,0.85*Math.PI);g.stroke();g.lineCap='butt'};
 const cheeks=(x,y,s)=>{g.fillStyle='rgba(255,110,140,.45)';circ(x-s*0.55,y+s*0.2,s*0.12);g.fill();circ(x+s*0.55,y+s*0.2,s*0.12);g.fill()};
 const band=(r,w,col)=>{g.strokeStyle=col;g.lineWidth=w;circ(cx,cy,radius(r));g.stroke()};
-const hx=h=>{const n=parseInt(h.slice(1),16);return (n>>16)+','+((n>>8)&255)+','+(n&255)},mk=a=>{const p=a.pal,f=a.fx;return {name:a.name,bg:p.bg,bgTop:p.bg,line:p.line,light:p.light,dim:p.dim,shade:p.shade,neb:['rgba(0,0,0,0)','rgba(0,0,0,0)','rgba(0,0,0,0)'],particle:f[0],pcolor:f[1],drift:[f[2],f[3]],shoot:hx(p.light),art:a}};
+const hx=h=>{const n=parseInt(h.slice(1),16);return (n>>16)+','+((n>>8)&255)+','+(n&255)},mk=a=>{const p=a.pal,f=a.fx;return {name:a.name,fill:a.fill,bg:p.bg,bgTop:p.bg,line:p.line,light:p.light,dim:p.dim,shade:p.shade,neb:['rgba(0,0,0,0)','rgba(0,0,0,0)','rgba(0,0,0,0)'],particle:f[0],pcolor:f[1],drift:[f[2],f[3]],shoot:hx(p.light),art:a}};
 const A=[
 // P1 Jelly Sort: squishy jelly cubes on candy rings, the "oddly satisfying" look
-{name:'Jelly Sort',idea:'Squishy glossy jelly cubes on pastel candy rings; a giant smiling jelly sun',fx:['dot','#ffffff',0.1,-0.35],
+{name:'Jelly Sort',fill:'#ffffff',idea:'Squishy glossy jelly cubes on pastel candy rings; a giant smiling jelly sun',fx:['dot','#ffffff',0.1,-0.35],
  pal:{bg:'#fde3f0',line:'#b0307a',light:'#5a1f4a',dim:'rgba(176,48,122,.3)',shade:'#7a4fd0'},
  bg(){vbg([[0,'#ffd9ec'],[0.55,'#f3e2ff'],[1,'#cfe8ff']]);const r=rnd(211);for(let i=0;i<34;i++){const x=r()*W,y=r()*H,s=3+r()*14;g.fillStyle=['rgba(255,255,255,.55)','rgba(255,95,162,.14)','rgba(54,198,255,.14)','rgba(150,110,255,.12)'][i%4];circ(x,y,s);g.fill();if(i%4==0){g.fillStyle='rgba(255,255,255,.8)';circ(x-s*0.35,y-s*0.35,s*0.22);g.fill()}}},
  sun(sr){const s=sunR*0.92;g.fillStyle='rgba(122,79,208,.18)';ell(cx,cy+s*0.9,s*0.9,s*0.22);g.fill();const q=g.createRadialGradient(cx-s*0.35,cy-s*0.4,s*0.1,cx,cy,s*1.1);q.addColorStop(0,'#ffe0f0');q.addColorStop(1,'#ff5fa2');g.fillStyle=q;g.beginPath();g.moveTo(cx-s,cy+s*0.75);g.quadraticCurveTo(cx-s*1.05,cy-s*1.05,cx,cy-s);g.quadraticCurveTo(cx+s*1.05,cy-s*1.05,cx+s,cy+s*0.75);g.quadraticCurveTo(cx,cy+s*0.95,cx-s,cy+s*0.75);g.fill();g.fillStyle='rgba(255,255,255,.6)';ell(cx-s*0.4,cy-s*0.5,s*0.25,s*0.12,-0.5);g.fill();face(cx,cy+s*0.05,s*0.55,'#5a1f4a');cheeks(cx,cy+s*0.05,s*0.6)},
@@ -2713,7 +2713,7 @@ const A=[
  rock(x,y,k,seed){const m=k*0.82;g.fillStyle='#8f6be0';rr(x-m,y-m*0.8,m*2,m*1.8,m*0.35);g.fill();g.fillStyle='#c4a9ff';rr(x-m,y-m,m*2,m*1.5,m*0.35);g.fill();g.fillStyle='rgba(255,255,255,.45)';rr(x-m*0.75,y-m*0.82,m*0.6,m*0.22,m*0.1);g.fill()},
  target(x,y,k){const m=k*0.95;g.fillStyle='rgba(69,196,106,.18)';rr(x-m,y-m,m*2,m*2,m*0.5);g.fill();g.strokeStyle='#45c46a';g.lineWidth=Math.max(1,k*0.14);g.setLineDash([k*0.35,k*0.25]);rr(x-m,y-m,m*2,m*2,m*0.5);g.stroke();g.setLineDash([]);g.fillStyle='#45c46a';star(x,y,k*0.42,5,0.45);g.fill()}},
 // P2 Cat Café: a sleepy cat sun in its basket, yarn-ball moons, wicker-basket targets
-{name:'Cat Café',idea:'A warm cat café: sleepy cat curled in a basket, yarn-ball moons, wicker baskets, potted plants',fx:['petal','#ffb07a',0.25,0.45],
+{name:'Cat Café',fill:'#fff8ee',idea:'A warm cat café: sleepy cat curled in a basket, yarn-ball moons, wicker baskets, potted plants',fx:['petal','#ffb07a',0.25,0.45],
  pal:{bg:'#f6e2c6',line:'#8a4b24',light:'#4a2a14',dim:'rgba(138,75,36,.3)',shade:'#e57f24'},
  bg(){vbg([[0,'#f9e9d2'],[0.7,'#f3dcbb'],[1,'#e2b98a']]);g.fillStyle='rgba(206,150,95,.18)';for(let y=0;y<H*0.78;y+=46)for(let x=((y/46)%2)*30;x<W;x+=60){rr(x,y,54,40,6);g.fill()}
    g.fillStyle='#ecc89c';g.fillRect(0,H*0.9,W,H*0.1);g.strokeStyle='rgba(120,70,30,.18)';g.lineWidth=1.2;for(let x=0;x<W;x+=58){g.beginPath();g.moveTo(x,H*0.9);g.lineTo(x,H);g.stroke()}
@@ -2728,7 +2728,7 @@ const A=[
  rock(x,y,k,seed){const m=k*0.8;g.fillStyle='#c0603a';g.beginPath();g.moveTo(x-m*0.7,y);g.lineTo(x+m*0.7,y);g.lineTo(x+m*0.5,y+m*0.95);g.lineTo(x-m*0.5,y+m*0.95);g.fill();g.fillStyle='#d97a50';g.fillRect(x-m*0.8,y-m*0.12,m*1.6,m*0.28);g.fillStyle='#5fae4a';for(const [a,b,s] of [[-0.35,-0.45,0.42],[0.35,-0.5,0.4],[0,-0.85,0.45]]){circ(x+a*m,y+b*m,s*m);g.fill()}g.fillStyle='#7cc85e';circ(x-m*0.15,y-m*0.75,m*0.18);g.fill()},
  target(x,y,k){const m=k*0.95;g.fillStyle='#b57a45';ell(x,y+m*0.2,m*1.05,m*0.8);g.fill();g.fillStyle='#d79b5e';ell(x,y,m*1.05,m*0.72);g.fill();g.fillStyle='#7a4a24';ell(x,y,m*0.7,m*0.42);g.fill();g.strokeStyle='rgba(122,74,36,.5)';g.lineWidth=1;for(let a=-0.8;a<=0.8;a+=0.32){g.beginPath();g.moveTo(x+a*m,y+m*0.5);g.lineTo(x+a*m,y+m*0.9);g.stroke()}g.fillStyle='#ffd166';star(x,y,k*0.3,5,0.45);g.fill()}},
 // P3 Tiny Kitchen: a fried-egg sun, donut moons rolling onto plates
-{name:'Tiny Kitchen',idea:'A cheerful kitchen: sunny-side-up egg sun in a pan, donut moons, plate targets, pepper-pot asteroids',fx:['dot','#ffffff',0,-0.6],
+{name:'Tiny Kitchen',fill:'#ffffff',idea:'A cheerful kitchen: sunny-side-up egg sun in a pan, donut moons, plate targets, pepper-pot asteroids',fx:['dot','#ffffff',0,-0.6],
  pal:{bg:'#fff1dc',line:'#c23b3b',light:'#5a2020',dim:'rgba(194,59,59,.3)',shade:'#2f8fc9'},
  bg(){g.fillStyle='#fff4e0';g.fillRect(0,0,W,H);g.fillStyle='#ffe2b8';const s=34;for(let y=0;y<H;y+=s)for(let x=0;x<W;x+=s)if(((x+y)/s)%2==0)g.fillRect(x,y,s,s);g.fillStyle='rgba(239,75,75,.1)';const r=rnd(213);for(let i=0;i<9;i++){circ(r()*W,r()*H,14+r()*14);g.fill()}},
  sun(sr){const s=sunR*0.95;g.fillStyle='#3b3f48';g.save();g.translate(cx,cy);g.rotate(0.6);rr(s*0.85,-s*0.12,s*0.9,s*0.24,s*0.1);g.restore();g.fill();circ(cx,cy,s);g.fillStyle='#3b3f48';g.fill();g.fillStyle='#565c68';circ(cx,cy,s*0.86);g.fill();
@@ -2739,7 +2739,7 @@ const A=[
  rock(x,y,k,seed){const m=k*1.05,c=seed%2<1?'#ffffff':'#3b3f48';g.fillStyle='rgba(0,0,0,.12)';ell(x,y+m*0.9,m*0.6,m*0.15);g.fill();g.fillStyle=c;rr(x-m*0.5,y-m*0.35,m,m*1.25,m*0.3);g.fill();g.strokeStyle='#9aa7b8';g.lineWidth=1;g.stroke();g.fillStyle='#c4cfdb';g.beginPath();g.arc(x,y-m*0.35,m*0.5,Math.PI,0);g.fill();g.fillStyle=c=='#ffffff'?'#3b3f48':'#fff';for(const [a,b] of [[-0.15,-0.55],[0.12,-0.6],[0,-0.48]]){circ(x+a*m,y+b*m,m*0.05);g.fill()}},
  target(x,y,k){const m=k*1.0;g.fillStyle='rgba(0,0,0,.08)';ell(x,y+m*0.18,m*1.1,m*0.85);g.fill();g.fillStyle='#ffffff';ell(x,y,m*1.1,m*0.82);g.fill();g.strokeStyle='#d9dee5';g.lineWidth=1;g.stroke();g.strokeStyle='#2f8fc9';g.lineWidth=1.4;ell(x,y,m*0.78,m*0.56);g.stroke();g.fillStyle='#c23b3b';star(x,y,k*0.3,5,0.45);g.fill()}},
 // P4 Cozy Farm: sunflower sun, dirt-track rings, hay-bale moons, little red barns
-{name:'Cozy Farm',idea:'A sunny farm: sunflower sun, dirt-track rings through the field, hay-bale moons, red barn targets, berry bushes',fx:['petal','#ffe36a',0.5,0.3],
+{name:'Cozy Farm',fill:'#fffbea',idea:'A sunny farm: sunflower sun, dirt-track rings through the field, hay-bale moons, red barn targets, berry bushes',fx:['petal','#ffe36a',0.5,0.3],
  pal:{bg:'#a7dd78',line:'#2f6b2a',light:'#20401c',dim:'rgba(47,107,42,.32)',shade:'#d04a3a'},
  bg(){vbg([[0,'#9fdcff'],[0.17,'#d2f2ff'],[0.18,'#9dd56e'],[1,'#6dbb4e']]);g.fillStyle='#fff';for(const [x,y] of [[W*0.12,H*0.06],[W*0.7,H*0.09]]){circ(x,y,14);g.fill();circ(x+16,y-6,18);g.fill();circ(x+34,y,13);g.fill()}
    g.fillStyle='#8cc95f';g.beginPath();g.moveTo(0,H*0.2);for(let x=0;x<=W;x+=8)g.lineTo(x,H*0.19+Math.sin(x/60)*8);g.lineTo(W,H*0.26);g.lineTo(0,H*0.26);g.fill();
@@ -2750,7 +2750,7 @@ const A=[
  rock(x,y,k,seed){const m=k*0.85;g.fillStyle='#3f8f3a';for(const [a,b,s] of [[-0.45,0.1,0.55],[0.45,0.1,0.55],[0,-0.3,0.62]]){circ(x+a*m,y+b*m,s*m);g.fill()}g.fillStyle='#57a94c';circ(x-m*0.15,y-m*0.4,m*0.3);g.fill();g.fillStyle='#e2344a';for(const [a,b] of [[-0.4,0.05],[0.3,-0.2],[0.1,0.35],[0.55,0.25]]){circ(x+a*m,y+b*m,m*0.11);g.fill()}},
  target(x,y,k){const m=k*0.95;g.fillStyle='#d04a3a';g.fillRect(x-m*0.75,y-m*0.3,m*1.5,m*1.05);g.fillStyle='#b23b2e';g.beginPath();g.moveTo(x-m*0.95,y-m*0.25);g.lineTo(x,y-m*0.95);g.lineTo(x+m*0.95,y-m*0.25);g.fill();g.fillStyle='#fff';g.fillRect(x-m*0.38,y-m*0.02,m*0.76,m*0.77);g.fillStyle='#7a2c22';g.fillRect(x-m*0.3,y+m*0.05,m*0.6,m*0.7);g.strokeStyle='#fff';g.lineWidth=Math.max(1,m*0.08);g.beginPath();g.moveTo(x-m*0.3,y+m*0.05);g.lineTo(x+m*0.3,y+m*0.75);g.moveTo(x+m*0.3,y+m*0.05);g.lineTo(x-m*0.3,y+m*0.75);g.stroke()}},
 // P5 Spooky Manor: a bubbling cauldron sun, jack-o'-lantern moons that light up on glowing runes
-{name:'Spooky Manor',idea:'Cute-spooky night: moonlit manor sky, bubbling cauldron sun, jack-o\'-lantern moons that light up on glowing rune circles, tombstones',fx:['ember','#9dffcf',0.1,-0.5],
+{name:'Spooky Manor',fill:'#2b1748',idea:'Cute-spooky night: moonlit manor sky, bubbling cauldron sun, jack-o\'-lantern moons that light up on glowing rune circles, tombstones',fx:['ember','#9dffcf',0.1,-0.5],
  pal:{bg:'#1e1236',line:'#ffb43c',light:'#f4ecff',dim:'rgba(255,180,60,.35)',shade:'#7dffc8'},
  bg(){vbg([[0,'#2b1748'],[1,'#120a22']]);const r=rnd(215);g.fillStyle='rgba(255,255,255,.75)';for(let i=0;i<60;i++){circ(r()*W,r()*H*0.7,r()*1.2+0.3);g.fill()}
    g.fillStyle='#fff3c4';circ(W*0.11,H*0.25,18);g.fill();g.fillStyle='#2b1748';circ(W*0.11+7,H*0.25-4,15);g.fill();
@@ -3083,7 +3083,8 @@ function drawFrame(){
   g.clearRect(0,0,W,H);
   const UIP=uiPal();setPal(UIP); // header, icons and frame in UI colours; the board below in the galaxy's
   // neutral UI: soft graphite plates keep the header and buttons readable on any backdrop
-  const plate=UIP!==T;if(plate){g.globalAlpha=0.82;g.fillStyle=NAVY;rrect(14,14,W-28,92,10);g.fill();for(const y of [130,172,214]){g.beginPath();g.arc(W-38,y,18,0,7);g.fill()}if(DEBUG){rrect(W-73,239,70,24,12);g.fill()}g.globalAlpha=1}
+  const plate=UIP!==T,UF=T.fill; // UF: themes with a solid UI fill (bright themes) put filled plates behind the header, icons and buttons
+  if(plate||UF){g.globalAlpha=UF?0.92:0.82;g.fillStyle=UF||NAVY;rrect(14,14,W-28,92,UF?14:10);g.fill();for(const y of [130,172,214]){g.beginPath();g.arc(W-38,y,UF?16:18,0,7);g.fill()}if(UF){g.beginPath();g.arc(38,130,16,0,7);g.fill()}if(DEBUG){rrect(W-73,239,70,24,12);g.fill()}g.globalAlpha=1}
   const top=114,bottom=H-92;
   cx=W/2;cy=(top+bottom)/2;
   const maxR=Math.min(W/2-14,(bottom-top)/2);
@@ -3192,7 +3193,7 @@ function drawFrame(){
   g.textAlign='center';g.font=(W<380?13:15)+'px Georgia,serif';
   for(let i=0;i<NB;i++){const x0=18+i*bw+3,x1=18+(i+1)*bw-3;btns.push([x0,by,x1,by+46]);
     const en=i==0||i==4?true:i==1?(uLeft==0||undo.length>0):i==2?(hUsed||!won):true;
-    g.strokeStyle=g.fillStyle=en?GOLD:DIM;g.lineWidth=1.2;rrect(x0,by,x1-x0,46,6);g.stroke();
+    if(UF){g.fillStyle=UF;rrect(x0,by,x1-x0,46,10);g.fill()}g.strokeStyle=g.fillStyle=en?GOLD:DIM;g.lineWidth=UF?1.6:1.2;rrect(x0,by,x1-x0,46,UF?10:6);g.stroke();
     g.fillText(labels[i],(x0+x1)/2,by+28);
     if((i==1&&uLeft==0)||(i==2&&hUsed))drawAdBadge(x1,by);
     else if(i==1)drawCountBadge(x1,by,uLeft==Infinity?'∞':uLeft);else if(i==2)drawCountBadge(x1,by,1);
@@ -3201,7 +3202,7 @@ function drawFrame(){
   galJump=[];if(!isTest(level)){const gl=Math.floor(level/PER_GALAXY),NG=Math.ceil(LEVELS.length/PER_GALAXY),jy=by-36,jw=74;
     g.font='13px Georgia,serif';
     [[18+3,-1,'‹ '+roman((gl-1+NG)%NG+1)],[W-18-3-jw,1,roman((gl+1)%NG+1)+' ›']].forEach(([x0,d,lab])=>{galJump.push([x0,jy,x0+jw,jy+28,d]);
-      if(plate){g.globalAlpha=0.82;g.fillStyle=NAVY;rrect(x0,jy,jw,28,14);g.fill();g.globalAlpha=1}
+      if(plate||UF){g.globalAlpha=UF?1:0.82;g.fillStyle=UF||NAVY;rrect(x0,jy,jw,28,14);g.fill();g.globalAlpha=1}
       g.strokeStyle=g.fillStyle=GOLD;g.lineWidth=1;rrect(x0,jy,jw,28,14);g.stroke();g.textAlign='center';g.fillText(lab,x0+jw/2,jy+18.5)})}
   if(won&&t>=1&&!galEndStage(level)){const test=isTest(level),bh=146,last=!test&&level==LEVELS.length-1,galEnd=!test&&(level+1)%PER_GALAXY==0;
     g.globalAlpha=0.9;g.fillStyle=NAVY;g.fillRect(30,cy-bh/2,W-60,bh);g.globalAlpha=1;
