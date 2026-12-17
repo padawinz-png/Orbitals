@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="145">
+<meta name="content-version" content="146">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -23,6 +23,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 #dbg .lv{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}#dbg .lv button{margin:0}#dbg .lv button{text-align:center;padding:10px 0}
 #dbg .jump{display:flex;gap:6px;margin:6px 0}#dbg select{flex:1;min-width:0;padding:9px 6px;font:14px Georgia,serif;background:var(--uB2);color:var(--uC);border:1px solid var(--uL);border-radius:6px}#dbg .jump button{width:auto;margin:0;padding:9px 14px;text-align:center;background:var(--uL);color:var(--uB)}
 #dbg .stats{display:grid;grid-template-columns:1fr auto;gap:5px 12px;margin:2px 0 8px;padding:10px 12px;border:1px solid rgba(var(--uLr),.4);border-radius:6px}#dbg .stats b{color:var(--uL);font-weight:normal;text-align:right}#dbg .stats i{grid-column:1/3;color:rgba(var(--uLr),.6);font-size:12px;margin-top:-4px}
+#dbg .oddsc{margin:8px 0;padding:8px 10px;border:1px solid rgba(var(--uLr),.4);border-radius:6px;font-size:13px}#dbg .oddsc b{float:right;color:var(--uL);font-weight:normal}#dbg .oddsc input{width:100%;margin:6px 0 2px;accent-color:var(--uL)}#dbg .oddsc .d{display:block;font-size:11px;color:rgba(var(--uCr),.65)}
 #dbg .close{text-align:center;background:var(--uL);color:var(--uB)}
 #ad{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,10,22,.75)}
 #ad .box{background:var(--uB);border:1.5px solid var(--uL);border-radius:12px;padding:22px 18px 16px;width:min(300px,84vw);color:var(--uC);font:15px Georgia,serif;text-align:center}
@@ -79,6 +80,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 #gift .step{font-size:11px;letter-spacing:.12em;color:rgba(var(--uLr),.7)}#gift h3{margin:4px 0 10px;color:var(--uL);font-weight:normal;font-size:22px}
 #gift canvas{position:static;display:block;width:100%;height:auto;aspect-ratio:300/262;margin:0 0 4px}
 #gift .bar{height:7px;border:1px solid rgba(var(--uLr),.5);border-radius:5px;overflow:hidden;margin:3px 0}#gift .bar i{display:block;height:100%;background:var(--uL)}#gift .odds{display:flex;justify-content:space-between;gap:4px;white-space:nowrap;font-size:clamp(8.5px,2.7vw,11px);margin:0 0 6px;color:rgba(var(--uCr),.75)}#gift .odds b{font-weight:normal}
+#gift .glv{position:absolute;top:10px;left:10px;width:32px;height:32px;padding:0;margin:0;border-radius:50%;border:1px solid var(--uL);background:transparent;color:var(--uL);font:18px/1 Georgia,serif}
 #gift .nm{margin:2px 0;font-size:13px;min-height:1.3em}#gift .nm b{color:var(--uL);font-weight:normal}#gift .nm span{color:rgba(var(--uCr),.7);font-style:italic}
 #gift button{width:100%;padding:11px;font:15px Georgia,serif;border-radius:6px;margin-top:6px}#gift .next{border:0;background:var(--uL);color:var(--uB)}#gift .close{background:transparent;border:1px solid var(--uL);color:var(--uL)}#gift button:disabled{opacity:.4}
 #trUp{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,10,22,.78)}
@@ -239,6 +241,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <button class="xbtn" aria-label="Close">×</button><h3>Debug menu</h3><div class="sub" id="dbgInfo"></div>
 <button data-a="buzztest">Test vibration</button>
 <button data-a="giftnow">Gift ready now</button>
+<div class="oddsc">Gift odds scale <b id="oddsVal"></b><input type="range" id="oddsScale" min="0" max="200" step="5"><span class="d">Scales every gift level's Sparks–Ascended odds; Shimmer takes the rest. 100% = as designed.</span></div>
 <button id="dbgStatsBtn">Game stats</button>
 <div id="dbgStats" style="display:none"></div>
 <button data-a="checkupd">Check for update now</button>
@@ -312,7 +315,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <div class="step" id="nsStep">NEW IN THE SHOP</div><h3 id="nsTitle"></h3><div id="nsList"></div>
 <button class="next" id="nsShop">Open the shop</button><button class="close" id="nsClose">Continue</button>
 </div></div>
-<div id="gift"><div class="box">
+<div id="gift"><div class="box" style="position:relative"><button class="glv" id="giftPrev" aria-label="Previous gift level">‹</button><button class="glv" id="giftNextLv" aria-label="Next gift level" style="left:auto;right:10px">›</button>
 <div class="step">GIFT</div><h3>Shard roulette</h3><div id="giftLv"></div><canvas id="giftCv" width="900" height="786"></canvas><div id="giftRes"></div>
 <button class="next" id="giftGo"></button><button class="close" id="giftClose">Close</button>
 </div></div>
@@ -3062,7 +3065,9 @@ function button(i){
 
 // ---- temporary debug menu
 const dbg=document.getElementById('dbg');
-function openDbg(){
+const oddsEl=document.getElementById('oddsScale'),oddsShow=()=>{const v=store.get('oddsScale',100);oddsEl.value=v;document.getElementById('oddsVal').textContent=v+'%'};
+oddsEl.addEventListener('input',()=>{store.set('oddsScale',+oddsEl.value);oddsShow()});
+function openDbg(){oddsShow();
   const cv=document.querySelector('meta[name=content-version]').content;
   let app='browser';try{if(window.Android)app='app v'+Android.apkVersion()}catch(e){}
   document.getElementById('dbgInfo').textContent='Version '+verName(+cv)+' · '+app+' · '+(isTest(level)?'test stage '+(level-MAIN+1):'stage '+(level+1)+' of '+LEVELS.length)+' · unlocked up to '+(unlocked+1);
@@ -3676,8 +3681,12 @@ const RARITY=[{L:2,col:null},{L:3,col:'#6fb0ff'},{L:4,col:'#c48bff'},{L:5,col:'#
 const GIFT_ODDS=[[100,0,0,0,0],[92,6,2,0,0],[86,9,4,1,0],[80,12,5,2,1],[74,15,7,3,1],[68,18,9,4,1],[62,20,11,5,2],[56,22,13,6,3],[50,24,15,7,4],[44,26,17,8,5]];
 const giftXpNeed=l=>10*l; // XP from level l to l+1: 10, 20, ... 90 (450 in all to reach level 10)
 function giftLevel(){let xp=store.get('giftXp',0),l=1;while(l<GIFT_ODDS.length&&xp>=giftXpNeed(l)){xp-=giftXpNeed(l);l++}return {l,xp,need:l<GIFT_ODDS.length?giftXpNeed(l):0}}
-function rollRarity(l){let x=Math.random()*100;const o=GIFT_ODDS[l-1];for(let r=0;r<o.length;r++){if(x<o[r])return r;x-=o[r]}return 0}
-function giftLvHtml(){const L=giftLevel(),o=GIFT_ODDS[L.l-1];
+// debug: one overall scale on the rarer odds (Sparks to Ascended) of every gift level; Shimmer gets what's left
+const oddsScale=()=>store.get('oddsScale',100)/100;
+function giftOdds(l){const b=GIFT_ODDS[l-1],k=oddsScale();let rest=b.slice(1).map(v=>Math.round(v*k*10)/10);const sum=rest.reduce((a,v)=>a+v,0);if(sum>100)rest=rest.map(v=>Math.round(v*100/sum*10)/10);
+  return [Math.max(0,Math.round((100-rest.reduce((a,v)=>a+v,0))*10)/10),...rest]}
+function rollRarity(l){let x=Math.random()*100;const o=giftOdds(l);for(let r=0;r<o.length;r++){if(x<o[r])return r;x-=o[r]}return 0}
+function giftLvHtml(){const L=giftLevel(),o=giftOdds(L.l);
   return '<div class="nm" style="margin:0"><b>Gift level '+L.l+'</b> <span>· '+(L.need?L.xp+' / '+L.need+' XP':'max level')+'</span></div><div class="bar"><i style="width:'+(L.need?L.xp/L.need*100:100)+'%"></i></div>'+
     '<div class="odds">'+RARITY.map((r,i)=>'<span><b style="color:'+(r.col||'inherit')+'">'+r.name+'</b> '+o[i]+'%</span>').join('')+'</div>'}
 function giftPool(){const own=TRAILS.filter(t=>trailUpgradable(t)&&trailOwned(t.id));const p=own.filter(t=>trailLv(t.id)<TRAIL_MAX_LV);return p.length?p:own}
@@ -3743,6 +3752,10 @@ function drawGift(){const saved=g;g=giftCv.getContext('2d');g.setTransform(3,0,0
   g=saved}
 document.getElementById('giftGo').onclick=()=>{if(giftSpin&&giftSpin.done){hide(giftEl);showToast(giftSpin.total+' shards added. Upgrade trails in Inventory',2500);return}startGift()};
 document.getElementById('giftClose').onclick=()=>hide(giftEl);
+// testing: jump the gift level down or up (sets XP to the start of that level)
+const giftXpAt=l=>5*l*(l-1);
+for(const [bid,d] of [['giftPrev',-1],['giftNextLv',1]])document.getElementById(bid).onclick=e=>{e.stopPropagation();if(giftSpin&&!giftSpin.done)return;
+  const l=Math.min(GIFT_ODDS.length,Math.max(1,giftLevel().l+d));store.set('giftXp',giftXpAt(l));giftSpin=null;renderGift()};
 giftEl.addEventListener('click',e=>{if(e.target==giftEl)hide(giftEl)});
 // trail upgrade panel: now / next preview, shard progress, buy a shard, upgrade
 const tuEl=document.getElementById('trUp');let tuLoop=0,tuIdx=0;
