@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="166">
+<meta name="content-version" content="168">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -21,7 +21,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
  background:var(--uC);color:var(--uB);font:15px Georgia,serif;padding:10px 12px;border-radius:8px;box-shadow:0 2px 10px #0008}
 #upd button{font:bold 15px Georgia,serif;background:var(--uB);color:var(--uC);border:0;border-radius:6px;padding:9px 14px}
 #dbg{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,10,22,.7)}
-#dbg .box{background:var(--uB);border:1.5px solid var(--uL);border-radius:10px;padding:16px;width:min(320px,86vw);color:var(--uC);font:14px Georgia,serif;max-height:86vh;max-height:86dvh;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;box-sizing:border-box}
+#dbg .box{background:var(--uB);border:1.5px solid var(--uL);border-radius:10px;padding:16px;width:min(360px,92vw);color:var(--uC);font:14px Georgia,serif;max-height:86vh;max-height:86dvh;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;box-sizing:border-box}
 #dbg h3{margin:0 0 4px;color:var(--uL);font-weight:normal;font-size:19px}
 #dbg .sub{color:rgba(var(--uLr),.6);font-size:12px;margin-bottom:12px}
 #dbg button{display:block;width:100%;margin:6px 0;padding:10px;font:15px Georgia,serif;background:transparent;color:var(--uL);border:1px solid var(--uL);border-radius:6px;text-align:left}
@@ -30,6 +30,9 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 #dbg .stats{display:grid;grid-template-columns:1fr auto;gap:5px 12px;margin:2px 0 8px;padding:10px 12px;border:1px solid rgba(var(--uLr),.4);border-radius:6px}#dbg .stats b{color:var(--uL);font-weight:normal;text-align:right}#dbg .stats i{grid-column:1/3;color:rgba(var(--uLr),.6);font-size:12px;margin-top:-4px}
 #dbg .oddsc{margin:8px 0;padding:8px 10px;border:1px solid rgba(var(--uLr),.4);border-radius:6px;font-size:13px}#dbg .oddsc b{float:right;color:var(--uL);font-weight:normal}#dbg .oddsc input{width:100%;margin:6px 0 2px;accent-color:var(--uL)}#dbg .oddsc .d{display:block;font-size:11px;color:rgba(var(--uCr),.65)}
 #dbg .close{text-align:center;background:var(--uL);color:var(--uB)}
+#dbg h4{margin:12px 0 4px;color:rgba(var(--uLr),.7);font:12px Georgia,serif;letter-spacing:.08em;text-transform:uppercase;font-weight:normal}
+#dbg .dg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}#dbg .dg button{margin:0;padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;text-align:center;font-size:12px;line-height:1.2;min-height:70px}
+#dbg .dg i{font-style:normal;font-size:22px;line-height:1}#dbg .dg b{font-weight:normal}#dbg .dg button.warn{border-color:#d86a5a;color:#ffb0a0}#dbg .dg button:active{background:rgba(var(--uLr),.15)}
 #ad{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,10,22,.75)}
 #ad .box{background:var(--uB);border:1.5px solid var(--uL);border-radius:12px;padding:22px 18px 16px;width:min(300px,84vw);color:var(--uC);font:15px Georgia,serif;text-align:center}
 #ad .icon{display:inline-flex;align-items:center;gap:5px;background:var(--uC);color:var(--uB);border-radius:12px;padding:3px 10px;font:bold 12px Georgia,serif}
@@ -244,23 +247,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <canvas id="c"></canvas>
 <div id="dbg"><div class="box">
 <button class="xbtn" aria-label="Close">×</button><h3>Debug menu</h3><div class="sub" id="dbgInfo"></div>
-<button data-a="buzztest">Test vibration</button>
-<button data-a="giftnow">Gift ready now</button>
-<div class="oddsc">Gift odds scale <b id="oddsVal"></b><input type="range" id="oddsScale" min="0" max="200" step="5"><span class="d">Scales every gift level's Sparks–Ascended odds; Shimmer takes the rest. 100% = as designed.</span></div>
-<button id="dbgStatsBtn">Game stats</button>
-<div id="dbgStats" style="display:none"></div>
-<button data-a="checkupd">Check for update now</button>
-<button data-a="complete">Complete this stage</button>
-<button data-a="autosolve">Auto-solve (watch the solution)</button>
-<button data-a="givehint">Refill this stage's hint and undos</button>
-<button data-a="galdone">Play galaxy-complete animation</button>
-<button data-a="resettut">Show new-mechanic popups again</button>
-<button data-a="unlock">Unlock everything</button>
-<button data-a="reset">Reset all progress</button>
-<button data-a="unpremium">Remove unlimited undos (test)</button>
-<button data-a="unowntrails">Unown all trails and comets</button>
-<button data-a="infcoins" id="dbgCoins">Unlimited coins: off</button>
-<button id="dbgPick">Jump to a test stage…</button>
+<h4>This stage</h4><div class="dg"><button data-a="complete"><i>✓</i><span>Complete stage</span></button><button data-a="autosolve"><i>▶</i><span>Auto-solve</span></button><button data-a="givehint"><i>✦</i><span>Refill hint & undos</span></button><button id="dbgPick"><i>⌖</i><span>Test stages</span></button><button data-a="galdone"><i>✺</i><span>Galaxy-complete anim</span></button><button data-a="resettut"><i>?</i><span>Mechanic popups again</span></button></div><h4>Unlocks & coins</h4><div class="dg"><button data-a="unlock"><i>✷</i><span>Unlock everything</span></button><button data-a="infcoins" id="dbgCoins"><i>◎</i><span><b id="dbgCoinsL">Unlimited coins: off</b></span></button><button data-a="giftnow"><i>❖</i><span>Gift ready now</span></button></div><div class="oddsc">Gift odds scale <b id="oddsVal"></b><input type="range" id="oddsScale" min="0" max="200" step="5"><span class="d">Scales every gift level's Sparks–Ascended odds; Shimmer takes the rest. 100% = as designed.</span></div><h4>Resets</h4><div class="dg"><button data-a="reset" class="warn"><i>⟲</i><span>Reset all progress</span></button><button data-a="unowntrails" class="warn"><i>☄</i><span>Reset cosmetics</span></button><button data-a="unpremium" class="warn"><i>∞</i><span>Remove unlimited undos</span></button></div><h4>Device & info</h4><div class="dg"><button data-a="buzztest"><i>〰</i><span>Test vibration</span></button><button data-a="checkupd"><i>⇣</i><span>Check for update</span></button><button id="dbgStatsBtn"><i>▤</i><span>Game stats</span></button></div><div id="dbgStats" style="display:none"></div>
 <button data-a="close" class="close">Close</button>
 </div></div>
 <div id="lb"><div class="box">
@@ -3907,18 +3894,18 @@ function openDbg(){oddsShow();
   document.getElementById('dbgInfo').textContent='Version '+verName(+cv)+' · '+app+' · '+(isTest(level)?'test stage '+(level-MAIN+1):'stage '+(level+1)+' of '+LEVELS.length)+' · unlocked up to '+(unlocked+1);
   // jump to any stage: pick a galaxy, then one of its stages
   document.getElementById('dbgPick').onclick=()=>{closeDbg();openStages(true)};
-  document.getElementById('dbgCoins').textContent='Unlimited coins: '+(infCoins()?'on':'off');
+  document.getElementById('dbgCoinsL').textContent='Unlimited coins: '+(infCoins()?'on':'off');
   dbg.style.display='flex'}
 function closeDbg(){dbg.style.display='none'}
 // Game stats: how much content the game holds (totals, not what this player owns)
 function gameStats(){const heads=HEADS.length,trails=TRAILS.filter(t=>!t.retired).length,uniq=LEVELS.slice(0,REAL_STAGES).filter(L=>!L.placeholder).length;
   const row=(k,v,n)=>'<span>'+k+'</span><b>'+v.toLocaleString()+'</b>'+(n?'<i>'+n+'</i>':'');
-  return row('Comets',heads,HEADS.filter(h=>h.price).length+' in the shop')+row('Trails',trails,TRAILS.filter(t=>t.price&&!t.retired).length+' in the shop')+
+  return row('Comets',heads,HEADS.filter(h=>h.price).length+' in the shop')+row('Trails',trails,TRAILS.filter(t=>t.price&&!t.retired).length+' in the shop')+row('Orbits',ORBITS.length)+
     row('Themes',THEMES.length)+row('Galaxies',GALAXY_COUNT,NTG+' test galaxies besides')+row('Stages',LEVELS.length,uniq+' unique, the rest are placeholders · '+TEST_LEVELS.length+' test stages')}
 document.getElementById('dbgStatsBtn').onclick=e=>{e.stopPropagation();const el=document.getElementById('dbgStats'),open=el.style.display=='none';
   if(open){el.className='stats';el.innerHTML=gameStats()}el.style.display=open?'grid':'none'};
 document.querySelectorAll('.xbtn').forEach(x=>x.onclick=e=>{e.stopPropagation();x.closest('.box').querySelector('.close').click()});
-dbg.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if(e.target==dbg){closeDbg();return}if(!a)return;closeDbg();
+dbg.addEventListener('click',e=>{const bt=e.target.closest&&e.target.closest('[data-a]'),a=bt&&bt.dataset.a;if(e.target==dbg){closeDbg();return}if(!a)return;closeDbg();
   if(a=='checkupd')checkUpdateNow();
   else if(a=='giftnow'){store.set('giftNext',0);draw();showToast('Gift is ready',1500)}
   else if(a=='buzztest'){const v=appVer(),has=window.Android&&Android.haptic;
@@ -3930,10 +3917,10 @@ dbg.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if
   else if(a=='galdone'){closeDbg();openGalaxyDone(true)}
   else if(a=='resettut'){TUT_FLAGS.forEach(f=>store.set(f,0));closeDbg();load(level)}
   else if(a=='givehint'){resetAids(level);draw();showToast('Hint and undos refilled')}
-  else if(a=='unowntrails'){store.set('orbitEq',0);ORBITS.forEach(o=>{store.set('orbit.'+o.id,0);store.set('orbitNew.'+o.id,0)});TRAILS.forEach(t=>{store.set('trail.'+t.id,0);store.set('trailNew.'+t.id,0)});store.set('trailEq',0);store.set('ach.'+SPECIAL,0);HEADS.forEach(h=>{store.set('head.'+h.id,0);store.set('headNew.'+h.id,0)});store.set('headEq',0);draw();showToast('All trails and comets removed. Classic equipped.')}
+  else if(a=='unowntrails'){wipePlayer(isCosmeticKey);showToast('Cosmetics reset');setTimeout(()=>location.reload(),600)}
   else if(a=='infcoins'){LS.set('orbitals.infCoins',infCoins()?'0':'1');coinPop=performance.now();draw();showToast(infCoins()?'Unlimited coins on':'Unlimited coins off')}
   else if(a=='unpremium'){LS.set('orbitals.premiumUndo','0');draw();showToast('Unlimited undos removed')}
-  else if(a=='reset'){unlocked=0;store.set('unlocked',0);store.set('unlockAll',0);LEVELS.forEach((L,i)=>{resetAids(i);store.set('solved'+i,0)});store.set('totalMoves',0);store.set('coins',0);LEVELS.forEach((L,i)=>{store.set('perfect'+i,0);store.set('gentle'+i,0);store.set('steady'+i,0);store.set('nohint'+i,0)});store.set('totalPushes',0);store.set('trailEq',0);store.set('trailOff',0);TRAILS.forEach(t=>{store.set('trail.'+t.id,0);store.set('trailNew.'+t.id,0)});store.set('headEq',0);store.set('ach.'+SPECIAL,0);HEADS.forEach(h=>{store.set('head.'+h.id,0);store.set('headNew.'+h.id,0)});store.set('orbitEq',0);ORBITS.forEach(o=>{store.set('orbit.'+o.id,0);store.set('orbitNew.'+o.id,0)});ACHIEVEMENTS.forEach(a=>{store.set('ach.'+a.id,0);store.set('ach.'+a.id+'.claimed',0);store.set('ach.'+a.id+'.seen',0)});load(0);showToast('Progress reset')}});
+  else if(a=='reset'){wipePlayer(()=>true);showToast('All progress reset');setTimeout(()=>location.reload(),600)}});
 
 // ---- updates (called by the app)
 const upd=document.getElementById('upd');
@@ -4349,6 +4336,15 @@ function stageTuts(i){const A=ALL[i],out=[],sp=A.spin,j=A.rings.join('');
   if(A.lanes)out.push(['seenLanes',[MECH_TUT.lanes]]);
   if(j.includes('H'))out.push(['seenHeavy',[MECH_TUT.heavy]]);
   return out}
+// Debug resets. Device-wide keys (players list, settings, stage order, the unlimited-undo purchase) are never touched.
+const DEVICE_KEYS=['players','player','stageOrder','finales','infCoins','premiumUndo'];
+const COSMETIC_ACH=['trailblazer','shards','upgrades','ascended','curator','orbiter','darkstar'];
+const isCosmeticKey=k=>/^(trail|head|orbit)(\.|Eq$|New\.|Lv\.|Shard\.|Use\.|Off$)/.test(k)||/^neutralShard\./.test(k)||k=='themePick'||
+  /^ach\.(trailLv\d+|[a-zA-Z0-9]+)(\.claimed|\.seen)?$/.test(k)&&COSMETIC_ACH.concat(['trailLv2','trailLv3','trailLv4','trailLv5']).includes(k.split('.')[1]);
+function wipePlayer(match){const pre=pfx(playerId),keys=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(pre))keys.push(k)}}catch(e){}
+  for(const k of keys){const rest=k.slice(pre.length);if(playerId==0&&(DEVICE_KEYS.includes(rest)||rest.startsWith('set.')||/^p\d+\./.test(rest)))continue;
+    if(!match(rest))continue;try{localStorage.removeItem(k)}catch(e){}LSmem.delete(k)}
+  LSmem.clear();storeRev++;themeCache=null;achCache=null}
 const TUT_FLAGS=['seenCarousel','seenTimeSpin','seenWorm','seenWormPairs','seenTwin','seenLanes','seenHeavy'];
 let tutI=0,tutCards=TUT,tutLabel='TUTORIAL';const tutEl=document.getElementById('tut');
 function openTutorial(cards,label){tutCards=cards||TUT;tutLabel=label||'TUTORIAL';tutI=0;renderTut();tutEl.style.display='flex'}
