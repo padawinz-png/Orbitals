@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="150">
+<meta name="content-version" content="151">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -2043,7 +2043,8 @@ let players=JSON.parse(LS.get('orbitals.players')||'null')||[{id:0,name:'Player 
 let playerId=+(LS.get('orbitals.player')||0); if(!players.some(p=>p.id==playerId))playerId=players[0].id;
 const pfx=id=>id==0?'orbitals.':'orbitals.p'+id+'.';
 const storeFor=id=>({get(k,d){const v=LS.get(pfx(id)+k);return v==null?d:+v},set(k,v){LS.set(pfx(id)+k,v)}});
-const store={get:(k,d)=>storeFor(playerId).get(k,d),set:(k,v)=>{themeCache=null;achCache=null;storeFor(playerId).set(k,v)}};
+let storeRev=0; // goes up on every save, so results worked out from saved data can be reused until something changes
+const store={get:(k,d)=>storeFor(playerId).get(k,d),set:(k,v)=>{themeCache=null;achCache=null;storeRev++;storeFor(playerId).set(k,v)}};
 const savePlayers=()=>{LS.set('orbitals.players',JSON.stringify(players));LS.set('orbitals.player',playerId)};
 // One-time move of every player's per-stage progress to the new stage order (tutorial first).
 (function migrateStageOrder(){if(LS.get('orbitals.stageOrder')=='2')return;const keys=['solved','perfect','gentle','steady','nohint','hint','undo'];
@@ -2991,7 +2992,8 @@ const trailShowLv=id=>{const l=trailLv(id),u=store.get('trailUse.'+id,0);return 
 // shards belong to a level: a Sparks shard counts toward Lv 3 only (trailShard.<id>.<level>)
 function migrateShard(id){const o=store.get('trailShard.'+id,0);if(!o)return;store.set('trailShard.'+id,0);let left=o; // old shards had no level: fill the next levels in order
   for(let L=trailLv(id)+1;L<=TRAIL_MAX_LV&&left>0;L++){const k='trailShard.'+id+'.'+L,cur=store.get(k,0),put=L==TRAIL_MAX_LV?left:Math.min(left,Math.max(0,2*L-1-cur));store.set(k,cur+put);left-=put}}
-const shardAt=(id,L)=>{migrateShard(id);return store.get('trailShard.'+id+'.'+L,0)};
+const shardMig=new Set(); // old-format shards are converted once per trail and player
+const shardAt=(id,L)=>{const mk=playerId+':'+id;if(!shardMig.has(mk)){shardMig.add(mk);migrateShard(id)}return store.get('trailShard.'+id+'.'+L,0)};
 const addShard=(id,L,n)=>store.set('trailShard.'+id+'.'+L,shardAt(id,L)+n);
 const trailShards=id=>trailLv(id)>=TRAIL_MAX_LV?0:shardAt(id,trailLv(id)+1); // shards for the next level
 // neutral shards: from gifts when no trail can use the rolled level; each has a level and can be put on any trail for that level
@@ -3311,14 +3313,19 @@ const need=(a,k)=>a.thresholds?a.thresholds[k-1]:a.step*k;
 const tiersReached=a=>{const p=a.progress();let r=0;while(r<a.tiers&&p>=need(a,r+1))r++;return r};
 const toClaim=a=>isTiered(a)?tiersReached(a)-store.get('ach.'+a.id+'.claimed',0):(store.get('ach.'+a.id,0)==1?1:0);
 const isComplete=a=>isTiered(a)?tiersReached(a)>=a.tiers:store.get('ach.'+a.id,0)>=1;
+let achChecked='';
 function checkAchievements(){
+  if(achChecked===storeRev+'|'+playerId+'|'+unlocked)return; // nothing saved since the last check
   migrateAch();
   for(const a of ACHIEVEMENTS){
     if(isTiered(a)){const r=tiersReached(a),seen=store.get('ach.'+a.id+'.seen',0);
       if(r>seen){store.set('ach.'+a.id+'.seen',r);setTimeout(()=>showToast(a.name+' '+roman(r)+' reached. Claim '+a.reward+' coins!',3500),600)}
       continue}
     if(store.get('ach.'+a.id,0))continue;
-    if(a.progress()>=a.goal){store.set('ach.'+a.id,1);setTimeout(()=>showToast('Achievement reached: '+a.name+'. Claim it!',3500),600)}}}
+    if(a.progress()>=a.goal){store.set('ach.'+a.id,1);setTimeout(()=>showToast('Achievement reached: '+a.name+'. Claim it!',3500),600)}}
+  achChecked=storeRev+'|'+playerId+'|'+unlocked}
+// each achievement's progress is worked out once per save, not on every check or screen draw
+for(const a of ACHIEVEMENTS){const f=a.progress;a.progress=()=>{const k=storeRev+'|'+playerId+'|'+unlocked;if(a._k!==k){a._k=k;a._v=f()}return a._v}}
 // cached until anything is saved (the HUD asks every frame, and each check walks every stage)
 var achCache=null;
 const achToClaim=()=>{if(achCache&&achCache.p===playerId)return achCache.v;migrateAch();return (achCache={p:playerId,v:ACHIEVEMENTS.some(a=>toClaim(a)>0)}).v};
@@ -3736,7 +3743,7 @@ function startGift(){if(!giftReady()||giftSpin)return;const pool=upTrails(),L0=g
     if(L==1){x.prog=shardAt(x.id,1);if(x.prog>=UNLOCK_SHARDS&&!trailOwned(x.id)){addShard(x.id,1,-UNLOCK_SHARDS);store.set('trail.'+x.id,1);store.set('trailNew.'+x.id,1);x.unlocked=true}}}
   store.set('giftXp',store.get('giftXp',0)+total);const L1=giftLevel().l;
   store.set('giftNext',Date.now()+GIFT_COOLDOWN);giftSpin={t0:performance.now(),res,reels,done:false,total,up:L1>L0?L1:0};renderGift();checkAchievements();draw()}
-function drawGift(){const saved=g;g=giftCv.getContext('2d');g.setTransform(3,0,0,3,0,0);const W=300,H=262;g.clearRect(0,0,W,H);
+function drawGift(){const gp=giftPool();const saved=g;g=giftCv.getContext('2d');g.setTransform(3,0,0,3,0,0);const W=300,H=262;g.clearRect(0,0,W,H);
   const now=performance.now(),mid=W/2;
   for(let r=0;r<GIFT_N;r++){const y=GR.top+r*GR.RH,rl=giftSpin?giftSpin.reels[r]:null;
     let off;if(rl){const t=Math.min(1,Math.max(0,((now-giftSpin.t0)/1000-0)/(GR.DUR+GR.STAG*r))),e=1-Math.pow(1-t,3.2);
@@ -3744,7 +3751,7 @@ function drawGift(){const saved=g;g=giftCv.getContext('2d');g.setTransform(3,0,0
     else off=((now/1000*20)%GR.TW);
     g.save();g.beginPath();g.rect(0,y,W,GR.TH);g.clip();
     const i0=Math.floor(off/GR.TW);
-    for(let i=i0;i<i0+Math.ceil(W/GR.TW)+2;i++){const x=i*GR.TW-off;const gp=giftPool(),cell=rl?rl.strip[i]||rl.strip[0]:{id:(gp[((i%gp.length)+gp.length)%gp.length]||TRAILS[0]).id,r:[0,0,1,0,0,2,0,1,4,3][((i*7+r*3)%10+10)%10]},id=cell.id,RC=RARITY[cell.r].col;
+    for(let i=i0;i<i0+Math.ceil(W/GR.TW)+2;i++){const x=i*GR.TW-off;const cell=rl?rl.strip[i]||rl.strip[0]:{id:(gp[((i%gp.length)+gp.length)%gp.length]||TRAILS[0]).id,r:[0,0,1,0,0,2,0,1,4,3][((i*7+r*3)%10+10)%10]},id=cell.id,RC=RARITY[cell.r].col;
       const won=rl&&giftSpin.done&&i==GR.HIT;
       g.fillStyle=won?'rgba(240,210,140,.16)':NAVY;rrect(x+2,y+1,GR.TW-4,GR.TH-2,6);g.fill();
       if(RC){g.globalAlpha=0.14;g.fillStyle=RC;g.fill();g.globalAlpha=1}
