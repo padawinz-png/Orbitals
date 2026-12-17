@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="162">
+<meta name="content-version" content="163">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -255,7 +255,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <button data-a="givehint">Refill this stage's hint and undos</button>
 <button data-a="galdone">Play galaxy-complete animation</button>
 <button data-a="resettut">Show new-mechanic popups again</button>
-<button data-a="unlock">Unlock all stages and themes</button>
+<button data-a="unlock">Unlock everything</button>
 <button data-a="reset">Reset all progress</button>
 <button data-a="unpremium">Remove unlimited undos (test)</button>
 <button data-a="unowntrails">Unown all trails and comets</button>
@@ -3877,7 +3877,7 @@ dbg.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if
     showToast(!window.Android?'Browser: vibration only where the browser allows it':!has?'App v'+v+' can\'t vibrate. Install app v5: tap Download on the update banner.':(v<5?'App v'+v+': if you felt nothing, install app v5.':'Vibration sent (app v'+v+').')+(setting('haptics')?'':' Moves won\'t vibrate: the Vibration setting is off.'),4500)}
   else if(a=='complete')completeNow();
   else if(a=='autosolve'){load(level);autoSolve()}
-  else if(a=='unlock'){unlocked=LEVELS.length-1;store.set('unlocked',unlocked);store.set('unlockAll',1);for(let t=1;t<THEMES.length;t++)store.set('themeKnown.'+t,1);draw();showToast('All stages and themes unlocked')}
+  else if(a=='unlock'){unlocked=LEVELS.length-1;store.set('unlocked',unlocked);store.set('unlockAll',1);for(let t=1;t<THEMES.length;t++)store.set('themeKnown.'+t,1);TRAILS.forEach(t=>{if(t.id!='classic'&&t.id!=SPECIAL&&!t.retired)store.set('trail.'+t.id,1);if(trailUpgradable(t))store.set('trailLv.'+t.id,TRAIL_MAX_LV)});HEADS.forEach(h=>{if(h.id!='classic'&&h.id!=SPECIAL)store.set('head.'+h.id,1)});store.set('ach.'+SPECIAL,2);draw();if(typeof renderCustom=='function')renderCustom();checkAchievements();showToast('Everything unlocked: stages, themes, all trails at max level and all comets')}
   else if(a=='galdone'){closeDbg();openGalaxyDone(true)}
   else if(a=='resettut'){TUT_FLAGS.forEach(f=>store.set(f,0));closeDbg();load(level)}
   else if(a=='givehint'){resetAids(level);draw();showToast('Hint and undos refilled')}
