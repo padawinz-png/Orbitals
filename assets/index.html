@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="189">
+<meta name="content-version" content="190">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -4655,14 +4655,14 @@ const CA={spd:[0.3,3,1,0.1,'Spill speed','×'],cnt:[5,80,24,1,'Spill amount','']
 const caGet=(k,t=giftTier)=>{let v=parseFloat(LS.get('orbitals.cache.t'+t+'.'+k));if(isNaN(v))v=parseFloat(LS.get('orbitals.cache.'+k));return isNaN(v)?CA[k][2]:v};
 let giftDebug=false; // the test window: every cache type, unlimited, nothing is saved
 function caText(){return 'Cache settings:\n'+GIFT_TIERS.map((G,t)=>G.name+': style '+CSTYLES[cacheStyle(t)]+', '+Object.keys(CA).map(k=>CA[k][4].toLowerCase()+' '+caGet(k,t)+CA[k][5]).join(', ')).join('\n')}
-function copyText(t){const done=()=>showToast('Settings copied',1500),fb=()=>{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();ok?done():showToast('Couldn\'t copy: press and hold the text to copy it',2500)};
+function copyText(t){const done=()=>showToast('Settings copied',1500),fb=()=>{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();ok?done():showToast('Couldn\'t copy on this device',2500)};
   try{navigator.clipboard.writeText(t).then(done,fb)}catch(e){fb()}}
 function renderGiftDbg(){const el=document.getElementById('giftDbg');el.style.display=giftDebug?'':'none';if(!giftDebug)return;
   // big − / + buttons instead of sliders, so each setting can be set precisely
   el.innerHTML='<div class="nm"><b style="color:'+GIFT_TIERS[giftTier].hex+'">'+GIFT_TIERS[giftTier].name+' cache settings</b></div>'+Object.keys(CA).map(k=>{const [,,,,name,u]=CA[k];
     return '<div class="castep"><span>'+name+'</span><button data-cd="'+k+'" data-dir="-1">−</button><b>'+caGet(k)+u+'</b><button data-cd="'+k+'" data-dir="1">+</button></div>'}).join('')+
     '<div class="gtier" style="justify-content:flex-start;margin:4px 0">'+CSTYLE_SHOWN.map(i=>'<button data-cs="'+i+'"'+(i==cacheStyle()?' class="on"':'')+'>'+CSTYLES[i]+'</button>').join('')+'</div>'+
-        '<div class="catext">'+caText()+'</div><div class="carow"><button class="close" id="caCopy">Copy settings</button><button class="close" id="caReset">Reset this cache</button></div>';
+        '<div class="carow"><button class="close" id="caCopy">Copy settings</button><button class="close" id="caReset">Reset this cache</button></div>';
   el.querySelectorAll('[data-cd]').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.dataset.cd,[mn,mx,,st]=CA[k],v=Math.round((caGet(k)+st*(+b.dataset.dir))/st)*st;
     LS.set('orbitals.cache.t'+giftTier+'.'+k,String(+Math.min(mx,Math.max(mn,v)).toFixed(2)));renderGiftDbg()});
   el.querySelectorAll('[data-cs]').forEach(b=>b.onclick=e=>{e.stopPropagation();LS.set('orbitals.cache.t'+giftTier+'.style',b.dataset.cs);renderGiftDbg()});
