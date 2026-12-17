@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="154">
+<meta name="content-version" content="155">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -909,6 +909,21 @@ null
 }
 </script>
 <script>
+// ---- cheap glow. Canvas shadowBlur is very slow on phones, so it is never used for real: setting it records the blur,
+// and fill/stroke then draw two faint, wide strokes in shadowColor under the shape instead. save/restore keep it too.
+(function(){const P=CanvasRenderingContext2D.prototype,d=Object.getOwnPropertyDescriptor(P,'shadowBlur');if(!d||P.__cheapGlow)return;P.__cheapGlow=1;
+  Object.defineProperty(P,'shadowBlur',{get(){return this.__gb||0},set(v){this.__gb=+v||0;d.set.call(this,0)},configurable:true});
+  const sv=P.save,rs=P.restore,st=P.stroke,fl=P.fill,fr=P.fillRect,sr=P.strokeRect;
+  P.save=function(){(this.__gs||(this.__gs=[])).push(this.__gb||0);return sv.call(this)};
+  P.restore=function(){if(this.__gs&&this.__gs.length)this.__gb=this.__gs.pop();return rs.call(this)};
+  function glow(c,draw,base){if(!(c.__gb>0))return;const m=c.getTransform(),sc=Math.hypot(m.a,m.b)||1,b=c.__gb/sc; // blur is in pixels, line width isn't
+    const a=c.globalAlpha,lw=c.lineWidth,ss=c.strokeStyle;c.strokeStyle=c.shadowColor;
+    c.globalAlpha=a*0.14;c.lineWidth=base+b*0.8;draw();c.globalAlpha=a*0.24;c.lineWidth=base+b*0.35;draw();c.globalAlpha=a;c.lineWidth=lw;c.strokeStyle=ss}
+  const pathArg=args=>args[0]&&typeof args[0]=='object'?[args[0]]:[];
+  P.stroke=function(...a){glow(this,()=>st.apply(this,pathArg(a)),this.lineWidth);return st.apply(this,a)};
+  P.fill=function(...a){glow(this,()=>st.apply(this,pathArg(a)),0);return fl.apply(this,a)};
+  P.fillRect=function(x,y,w,h){glow(this,()=>sr.call(this,x,y,w,h),0);return fr.call(this,x,y,w,h)};
+  P.strokeRect=function(x,y,w,h){glow(this,()=>sr.call(this,x,y,w,h),this.lineWidth);return sr.call(this,x,y,w,h)}})();
 const STAGE_DATA=JSON.parse(document.getElementById('stageData').textContent);
 // ---- Levels: rings listed inner to outer.
 // # asteroid, $ moon, o target, * moon on target, @ comet, + comet on target
