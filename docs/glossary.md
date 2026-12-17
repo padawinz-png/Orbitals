@@ -16,7 +16,8 @@ Every term the game uses, with a one-line meaning.
 - **Clockwise / counter-clockwise**: moving along a ring.
 - **Outward / inward**: moving to the next ring out or in, within the same sector.
 - **Turning ring**: a ring drawn with a double line and ticks. It carries along everything on it: moons, the comet and targets.
-- **Carousel stage**: a stage with a turning ring that carries a ✦ target. From Galaxy II on, the last stage of every galaxy is one. The first time a player meets one, a short two-card intro explains it.
+- **Carousel stage**: a stage with a turning ring (a carousel) that moves one sector after every move, carrying what is on it. The first time a player meets one, a short two-card intro explains it.
+- **Galaxy finales**: the 5th stage of each galaxy uses mechanics. Galaxy I has a carousel, II heavy moons, III twin moons; Galaxies IV–XX alternate the first carousel finales with two-mechanic mixes, XXI–LX mix two mechanics, LXI–CXX three, CXXI–CC four (two carousels turning opposite ways, wormholes with carousels, and so on). When a stage has two wormhole pairs, the second pair is light blue with two dots in the middle. Finale names hint at the main mechanic: Wheel (carousel), Gears (two carousels), Gate/Gates (wormholes), Twins, Anchor (heavy moons).
 - **Turns per move**: a turning ring that steps one sector after each of your moves.
 - **Turns on its own**: a turning ring that steps one sector every 1.6 seconds.
 
