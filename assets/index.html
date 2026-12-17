@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="168">
+<meta name="content-version" content="169">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -3917,10 +3917,10 @@ dbg.addEventListener('click',e=>{const bt=e.target.closest&&e.target.closest('[d
   else if(a=='galdone'){closeDbg();openGalaxyDone(true)}
   else if(a=='resettut'){TUT_FLAGS.forEach(f=>store.set(f,0));closeDbg();load(level)}
   else if(a=='givehint'){resetAids(level);draw();showToast('Hint and undos refilled')}
-  else if(a=='unowntrails'){wipePlayer(isCosmeticKey);showToast('Cosmetics reset');setTimeout(()=>location.reload(),600)}
+  else if(a=='unowntrails'){wipePlayer(isCosmeticKey);showToast('Cosmetics reset');setTimeout(restartGame,600)}
   else if(a=='infcoins'){LS.set('orbitals.infCoins',infCoins()?'0':'1');coinPop=performance.now();draw();showToast(infCoins()?'Unlimited coins on':'Unlimited coins off')}
   else if(a=='unpremium'){LS.set('orbitals.premiumUndo','0');draw();showToast('Unlimited undos removed')}
-  else if(a=='reset'){wipePlayer(()=>true);showToast('All progress reset');setTimeout(()=>location.reload(),600)}});
+  else if(a=='reset'){wipePlayer(()=>true);showToast('All progress reset');setTimeout(restartGame,600)}});
 
 // ---- updates (called by the app)
 const upd=document.getElementById('upd');
@@ -4341,6 +4341,8 @@ const DEVICE_KEYS=['players','player','stageOrder','finales','infCoins','premium
 const COSMETIC_ACH=['trailblazer','shards','upgrades','ascended','curator','orbiter','darkstar'];
 const isCosmeticKey=k=>/^(trail|head|orbit)(\.|Eq$|New\.|Lv\.|Shard\.|Use\.|Off$)/.test(k)||/^neutralShard\./.test(k)||k=='themePick'||
   /^ach\.(trailLv\d+|[a-zA-Z0-9]+)(\.claimed|\.seen)?$/.test(k)&&COSMETIC_ACH.concat(['trailLv2','trailLv3','trailLv4','trailLv5']).includes(k.split('.')[1]);
+// the app shows the page with loadDataWithBaseURL, where location.reload() can't bring it back: ask the app to load it again
+function restartGame(){try{if(window.Android&&Android.reload){Android.reload();return}}catch(e){}location.reload()}
 function wipePlayer(match){const pre=pfx(playerId),keys=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(pre))keys.push(k)}}catch(e){}
   for(const k of keys){const rest=k.slice(pre.length);if(playerId==0&&(DEVICE_KEYS.includes(rest)||rest.startsWith('set.')||/^p\d+\./.test(rest)))continue;
     if(!match(rest))continue;try{localStorage.removeItem(k)}catch(e){}LSmem.delete(k)}
