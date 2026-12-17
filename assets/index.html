@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="169">
+<meta name="content-version" content="170">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -2960,7 +2960,7 @@ function checkWin(){
   // test charts give no coins, unlocks or achievement progress
   if(isTest(level)){store.set('solved'+level,1);if(!cheated)resetAids(level);return}
   // 1 coin the first time each chart is solved (replays don't pay again)
-  if(!store.get('solved'+level,0)){addCoins(1);coinPop=performance.now();if(level==0)setTimeout(()=>showToast('Classic trail unlocked: your comet now leaves a trail',3200),700)}
+  if(!store.get('solved'+level,0)){addCoins(1);coinPop=performance.now();if(level==0)whenFree(showTrailUnlocked,1100)}
   store.set('solved'+level,1);
   setTimeout(checkAchievements,0);
   // a perfect orbit: solved in the fewest moves possible (debug auto-solve counts, Complete doesn't)
@@ -4708,7 +4708,16 @@ function renderTrailPick(){const t=TRAILS[tpIdx],lv=trailLv(t.id),cur=trailShowL
 document.getElementById('tpClose').onclick=()=>hide(tpEl);
 tpEl.addEventListener('click',e=>{if(e.target==tpEl)hide(tpEl)});
 const nsEl=document.getElementById('newShop');let nsLoop=0;
-function showNewShop(gal,preview){let k;
+// wait until no other pop-up is open, then run fn
+function whenFree(fn,delay){setTimeout(function tryIt(){if(popupOpen())setTimeout(tryIt,400);else fn()},delay||0)}
+// first stage solved: the Classic trail is now yours (same window as the galaxy rewards)
+function showTrailUnlocked(){if(!trailOwned('classic'))return;
+  document.getElementById('nsStep').textContent='UNLOCKED';document.getElementById('nsTitle').textContent='Your comet has a trail';
+  document.getElementById('nsList').innerHTML='<canvas width="900" height="330" data-k="trail" data-id="classic"></canvas><div class="nm"><b>Classic</b> <span>· new trail · equipped</span></div>';
+  const go=document.getElementById('nsShop');go.textContent='See your trails';go.onclick=()=>{nsEl.style.display='none';customTab='trails';openCustom()};
+  nsEl.style.display='flex';const me=++nsLoop;
+  const lp=()=>{if(nsEl.style.display!='flex'||me!=nsLoop)return;nsEl.querySelectorAll('canvas').forEach(c=>drawBigPreview(c,'classic',equippedHead(),0,{lv:1}));requestAnimationFrame(lp)};lp()}
+function showNewShop(gal,preview){let k;document.getElementById('nsStep').textContent='NEW IN THE SHOP';{const go=document.getElementById('nsShop');go.textContent='Open the shop';go.onclick=()=>{nsEl.style.display='none';openShop()}}
   if(preview)k=SHOP_STARTER+gal;
   else{const rel=shopReleased(),seen=Math.max(SHOP_STARTER,store.get('shopSeen',SHOP_STARTER));if(rel<=seen)return;store.set('shopSeen',rel);k=rel-1}
   const h=shopQueue(HEADS)[k],t=shopQueue(TRAILS)[k],o=shopQueue(ORBITS)[k];if(!h&&!t&&!o)return;
