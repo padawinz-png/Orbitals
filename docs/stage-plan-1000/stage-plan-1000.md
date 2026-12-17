@@ -1,109 +1,211 @@
-# Stage plan: 1000 stages (plan only, nothing generated)
+# Stage plan: 1000 stages in 200 galaxies (plan only, nothing generated)
 
-Every galaxy grows from 5 slots to 10: 9 stages and the finale (still a placeholder from galaxy XI on).
-The 4 existing stages keep their order; 5 new ones go before, between and after them.
-Each new stage aims for the midpoint of its two neighbours' fewest moves (±6%), using the smaller neighbour's ring and sector count.
-Galaxy I: Primer (tutorial) stays stage 1. Stage numbers: galaxy N holds stages 10N-9 to 10N, its finale is 10N.
+- Galaxies stay at 4 stages + finale. 1000 slots = 200 galaxies.
+- Old galaxy g becomes galaxies 2g−1 and 2g: its 4 stages alternate with 4 new ones, so the 400 new stages are spread evenly through the whole game.
+- Each new stage aims for the midpoint of the old stage before it and the one after it (±6%), with the smaller one's rings and sectors.
+- Finales: galaxy 2g keeps old galaxy g's finale (real for I–X, placeholders after). Galaxy 2g−1 gets a new finale placeholder (100 new placeholders).
+- Themes: galaxies 1–107 keep the theme of the same number; 108–200 show the original theme (Antique Chart) as a placeholder.
+- Old stages get new numbers, so saved progress will need a one-time conversion when this is built.
 
-| Galaxy | Existing stages (moves) | New stages (target moves) | Avg |
-|---|---|---|---|
-| 1 | 4, 13, 30, 39 | 6, 8, 22, 34, 45 | 22 |
-| 2 | 51, 32, 44, 50 | 45, 42, 38, 47, 52 | 45 |
-| 3 | 53, 45, 49, 55 | 52, 49, 47, 52, 56 | 51 |
-| 4 | 58, 50, 55, 57 | 56, 54, 52, 56, 60 | 55 |
-| 5 | 63, 55, 58, 65 | 60, 59, 56, 62, 68 | 61 |
-| 6 | 72, 57, 65, 72 | 68, 64, 61, 68, 76 | 67 |
-| 7 | 79, 65, 73, 81 | 76, 72, 69, 77, 84 | 75 |
-| 8 | 87, 73, 80, 89 | 84, 80, 76, 84, 92 | 83 |
-| 9 | 96, 81, 89, 97 | 92, 88, 85, 93, 102 | 91 |
-| 10 | 107, 87, 96, 107 | 102, 97, 92, 102, 113 | 100 |
-| 11 | 119, 90, 99, 108 | 113, 104, 94, 104, 114 | 105 |
-| 12 | 120, 90, 100, 110 | 114, 105, 95, 105, 116 | 106 |
-| 13 | 122, 90, 100, 111 | 116, 106, 95, 106, 116 | 107 |
-| 14 | 121, 93, 102, 113 | 116, 107, 98, 108, 119 | 109 |
-| 15 | 125, 93, 104, 114 | 119, 109, 98, 109, 120 | 110 |
-| 16 | 126, 95, 103, 114 | 120, 110, 99, 108, 120 | 111 |
-| 17 | 125, 94, 106, 115 | 120, 110, 100, 110, 121 | 111 |
-| 18 | 127, 94, 107, 117 | 121, 110, 100, 112, 122 | 112 |
-| 19 | 127, 97, 106, 118 | 122, 112, 102, 112, 124 | 113 |
-| 20 | 129, 98, 107, 119 | 124, 114, 102, 113, 124 | 114 |
-| 21 | 129, 96, 109, 119 | 124, 112, 102, 114, 125 | 114 |
-| 22 | 131, 98, 109, 119 | 125, 114, 104, 114, 126 | 116 |
-| 23 | 132, 99, 110, 121 | 126, 116, 104, 116, 127 | 117 |
-| 24 | 133, 98, 109, 121 | 127, 116, 104, 115, 126 | 117 |
-| 25 | 132, 99, 110, 123 | 126, 116, 104, 116, 129 | 117 |
-| 26 | 135, 101, 112, 123 | 129, 118, 106, 118, 129 | 119 |
-| 27 | 135, 100, 112, 123 | 129, 118, 106, 118, 130 | 119 |
-| 28 | 136, 100, 112, 123 | 130, 118, 106, 118, 130 | 119 |
-| 29 | 136, 102, 114, 124 | 130, 119, 108, 119, 131 | 120 |
-| 30 | 138, 101, 115, 125 | 131, 120, 108, 120, 130 | 121 |
-| 31 | 136, 102, 114, 124 | 130, 119, 108, 119, 130 | 120 |
-| 32 | 137, 103, 115, 126 | 130, 120, 109, 120, 132 | 121 |
-| 33 | 138, 102, 115, 125 | 132, 120, 108, 120, 132 | 121 |
-| 34 | 138, 105, 116, 127 | 132, 122, 110, 122, 134 | 123 |
-| 35 | 141, 103, 117, 126 | 134, 122, 110, 122, 134 | 123 |
-| 36 | 141, 105, 116, 129 | 134, 123, 110, 122, 135 | 124 |
-| 37 | 141, 105, 117, 127 | 135, 123, 111, 122, 134 | 124 |
-| 38 | 142, 105, 116, 129 | 134, 124, 110, 122, 136 | 124 |
-| 39 | 143, 105, 116, 129 | 136, 124, 110, 122, 135 | 124 |
-| 40 | 141, 105, 118, 131 | 135, 123, 112, 124, 137 | 125 |
-| 41 | 143, 105, 117, 130 | 137, 124, 111, 124, 136 | 125 |
-| 42 | 143, 108, 119, 129 | 136, 126, 114, 124, 136 | 126 |
-| 43 | 143, 107, 120, 131 | 136, 125, 114, 126, 138 | 127 |
-| 44 | 145, 106, 120, 130 | 138, 126, 113, 125, 138 | 127 |
-| 45 | 145, 109, 121, 131 | 138, 127, 115, 126, 138 | 128 |
-| 46 | 144, 109, 120, 132 | 138, 126, 114, 126, 138 | 127 |
-| 47 | 144, 108, 119, 133 | 138, 126, 114, 126, 140 | 128 |
-| 48 | 146, 109, 120, 134 | 140, 128, 114, 127, 140 | 129 |
-| 49 | 146, 109, 121, 133 | 140, 128, 115, 127, 139 | 129 |
-| 50 | 145, 108, 121, 132 | 139, 126, 114, 126, 139 | 128 |
-| 51 | 146, 108, 122, 135 | 139, 127, 115, 128, 141 | 129 |
-| 52 | 147, 110, 122, 134 | 141, 128, 116, 128, 140 | 130 |
-| 53 | 146, 111, 123, 135 | 140, 128, 117, 129, 141 | 130 |
-| 54 | 147, 109, 123, 135 | 141, 128, 116, 129, 141 | 130 |
-| 55 | 147, 111, 123, 136 | 141, 129, 117, 130, 142 | 131 |
-| 56 | 147, 110, 122, 135 | 142, 128, 116, 128, 142 | 130 |
-| 57 | 149, 110, 124, 134 | 142, 130, 117, 129, 141 | 131 |
-| 58 | 148, 112, 123, 137 | 141, 130, 118, 130, 143 | 131 |
-| 59 | 149, 111, 123, 135 | 143, 130, 117, 129, 142 | 131 |
-| 60 | 149, 111, 124, 137 | 142, 130, 118, 130, 144 | 132 |
-| 61 | 150, 113, 124, 136 | 144, 132, 118, 130, 143 | 132 |
-| 62 | 150, 112, 124, 138 | 143, 131, 118, 131, 144 | 132 |
-| 63 | 151, 112, 124, 136 | 144, 132, 118, 130, 143 | 132 |
-| 64 | 150, 112, 124, 137 | 143, 131, 118, 130, 144 | 132 |
-| 65 | 152, 114, 124, 137 | 144, 133, 119, 130, 144 | 133 |
-| 66 | 151, 113, 126, 137 | 144, 132, 120, 132, 145 | 133 |
-| 67 | 153, 114, 124, 137 | 145, 134, 119, 130, 144 | 133 |
-| 68 | 152, 114, 125, 137 | 144, 133, 120, 131, 144 | 133 |
-| 69 | 151, 114, 127, 138 | 144, 132, 120, 132, 145 | 134 |
-| 70 | 152, 112, 125, 139 | 145, 132, 118, 132, 146 | 133 |
-| 71 | 152, 114, 125, 140 | 146, 133, 120, 132, 146 | 134 |
-| 72 | 152, 114, 127, 138 | 146, 133, 120, 132, 145 | 134 |
-| 73 | 152, 113, 127, 139 | 145, 132, 120, 133, 146 | 134 |
-| 74 | 152, 114, 127, 141 | 146, 133, 120, 134, 147 | 135 |
-| 75 | 153, 115, 128, 139 | 147, 134, 122, 134, 146 | 135 |
-| 76 | 153, 114, 126, 140 | 146, 134, 120, 133, 147 | 135 |
-| 77 | 154, 116, 128, 141 | 147, 135, 122, 134, 148 | 136 |
-| 78 | 155, 115, 127, 140 | 148, 135, 121, 134, 148 | 136 |
-| 79 | 156, 116, 129, 141 | 148, 136, 122, 135, 148 | 137 |
-| 80 | 155, 116, 127, 140 | 148, 136, 122, 134, 147 | 136 |
-| 81 | 154, 114, 129, 142 | 147, 134, 122, 136, 149 | 136 |
-| 82 | 156, 116, 127, 141 | 149, 136, 122, 134, 148 | 137 |
-| 83 | 155, 116, 129, 140 | 148, 136, 122, 134, 148 | 136 |
-| 84 | 156, 117, 129, 141 | 148, 136, 123, 135, 148 | 137 |
-| 85 | 156, 115, 130, 141 | 148, 136, 122, 136, 148 | 137 |
-| 86 | 155, 115, 128, 141 | 148, 135, 122, 134, 148 | 136 |
-| 87 | 155, 117, 130, 141 | 148, 136, 124, 136, 150 | 137 |
-| 88 | 158, 116, 129, 143 | 150, 137, 122, 136, 150 | 138 |
-| 89 | 156, 117, 130, 143 | 150, 136, 124, 136, 150 | 138 |
-| 90 | 157, 117, 129, 143 | 150, 137, 123, 136, 150 | 138 |
-| 91 | 156, 116, 129, 142 | 150, 136, 122, 136, 149 | 137 |
-| 92 | 156, 117, 129, 144 | 149, 136, 123, 136, 152 | 138 |
-| 93 | 159, 118, 131, 143 | 152, 138, 124, 137, 150 | 139 |
-| 94 | 158, 117, 130, 145 | 150, 138, 124, 138, 152 | 139 |
-| 95 | 158, 117, 132, 143 | 152, 138, 124, 138, 150 | 139 |
-| 96 | 157, 119, 131, 143 | 150, 138, 125, 137, 150 | 139 |
-| 97 | 158, 117, 130, 143 | 150, 138, 124, 136, 151 | 139 |
-| 98 | 159, 118, 132, 145 | 151, 138, 125, 138, 152 | 140 |
-| 99 | 158, 117, 132, 143 | 152, 138, 124, 138, 152 | 139 |
-| 100 | 160, 117, 131, 145 | 152, 138, 124, 138, 148 | 139 |
+| Galaxy | Stages (old name or new, fewest moves) |
+|---|---|
+| 1 | Primer 4, new 6, Prima 13, new 22 |
+| 2 | Secunda 30, new 34, Tertia 39, new 45 |
+| 3 | Quinta 51, new 42, Sexta 32, new 38 |
+| 4 | Septima 44, new 47, Octava 50, new 52 |
+| 5 | Nona 53, new 49, Aquila 45, new 47 |
+| 6 | Lyra 49, new 52, Draco 55, new 56 |
+| 7 | Hydra 58, new 54, Cygnus 50, new 52 |
+| 8 | Lepus 55, new 56, Corvus 57, new 60 |
+| 9 | Crater 63, new 59, Pavo 55, new 56 |
+| 10 | Grus 58, new 62, Indus 65, new 68 |
+| 11 | Tucana 72, new 64, Volans 57, new 61 |
+| 12 | Norma 65, new 68, Pyxis 72, new 76 |
+| 13 | Fornax 79, new 72, Dorado 65, new 69 |
+| 14 | Mensa 73, new 77, Octans 81, new 84 |
+| 15 | Pictor 87, new 80, Scutum 73, new 76 |
+| 16 | Vela 80, new 84, Carina 89, new 92 |
+| 17 | Puppis 96, new 88, Columba 81, new 85 |
+| 18 | Lupus 89, new 93, Cetus 97, new 102 |
+| 19 | Aries 107, new 97, Gemini 87, new 92 |
+| 20 | Cancer 96, new 102, Leo 107, new 113 |
+| 21 | Virgo 119, new 104, Vega 90, new 94 |
+| 22 | Altair 99, new 104, Deneb 108, new 114 |
+| 23 | Rigel 120, new 105, Sirius 90, new 95 |
+| 24 | Procyon 100, new 105, Capella 110, new 116 |
+| 25 | Arcturus 122, new 106, Spica 90, new 95 |
+| 26 | Antares 100, new 106, Regulus 111, new 116 |
+| 27 | Pollux 121, new 107, Castor 93, new 98 |
+| 28 | Aldebaran 102, new 108, Betelgeuse 113, new 119 |
+| 29 | Bellatrix 125, new 109, Mintaka 93, new 98 |
+| 30 | Alnilam 104, new 109, Alnitak 114, new 120 |
+| 31 | Saiph 126, new 110, Mira 95, new 99 |
+| 32 | Polaris 103, new 108, Thuban 114, new 120 |
+| 33 | Alcor 125, new 110, Mizar 94, new 100 |
+| 34 | Dubhe 106, new 110, Merak 115, new 121 |
+| 35 | Phecda 127, new 110, Megrez 94, new 100 |
+| 36 | Alioth 107, new 112, Alkaid 117, new 122 |
+| 37 | Algol 127, new 112, Mirfak 97, new 102 |
+| 38 | Hamal 106, new 112, Sheratan 118, new 124 |
+| 39 | Mesarthim 129, new 114, Menkar 98, new 102 |
+| 40 | Diphda 107, new 113, Fomalhaut 119, new 124 |
+| 41 | Achernar 129, new 112, Canopus 96, new 102 |
+| 42 | Hadar 109, new 114, Mimosa 119, new 125 |
+| 43 | Acrux 131, new 114, Gacrux 98, new 104 |
+| 44 | Shaula 109, new 114, Sargas 119, new 126 |
+| 45 | Nunki 132, new 116, Kaus 99, new 104 |
+| 46 | Ascella 110, new 116, Albireo 121, new 127 |
+| 47 | Sadr 133, new 116, Gienah 98, new 104 |
+| 48 | Enif 109, new 115, Markab 121, new 126 |
+| 49 | Scheat 132, new 116, Algenib 99, new 104 |
+| 50 | Alpheratz 110, new 116, Mirach 123, new 129 |
+| 51 | Almach 135, new 118, Schedar 101, new 106 |
+| 52 | Caph 112, new 118, Ruchbah 123, new 129 |
+| 53 | Segin 135, new 118, Navi 100, new 106 |
+| 54 | Errai 112, new 118, Alderamin 123, new 130 |
+| 55 | Alfirk 136, new 118, Kochab 100, new 106 |
+| 56 | Pherkad 112, new 118, Eltanin 123, new 130 |
+| 57 | Rastaban 136, new 119, Kuma 102, new 108 |
+| 58 | Grumium 114, new 119, Nodus 124, new 131 |
+| 59 | Edasich 138, new 120, Vindemiatrix 101, new 108 |
+| 60 | Porrima 115, new 120, Zavijava 125, new 130 |
+| 61 | Zaniah 136, new 119, Heze 102, new 108 |
+| 62 | Syrma 114, new 119, Zubenelgenubi 124, new 130 |
+| 63 | Zubeneschamali 137, new 120, Brachium 103, new 109 |
+| 64 | Alphecca 115, new 120, Nusakan 126, new 132 |
+| 65 | Izar 138, new 120, Muphrid 102, new 108 |
+| 66 | Seginus 115, new 120, Nekkar 125, new 132 |
+| 67 | Cor 138, new 122, Chara 105, new 110 |
+| 68 | Tania 116, new 122, Alula 127, new 134 |
+| 69 | Talitha 141, new 122, Adhafera 103, new 110 |
+| 70 | Algieba 117, new 122, Zosma 126, new 134 |
+| 71 | Chertan 141, new 123, Denebola 105, new 110 |
+| 72 | Alterf 116, new 122, Rasalas 129, new 135 |
+| 73 | Subra 141, new 123, Acubens 105, new 111 |
+| 74 | Asellus 117, new 122, Tegmine 127, new 134 |
+| 75 | Alhena 142, new 124, Mebsuta 105, new 110 |
+| 76 | Mekbuda 116, new 122, Propus 129, new 136 |
+| 77 | Tejat 143, new 124, Wasat 105, new 110 |
+| 78 | Alzirr 116, new 122, Elnath 129, new 135 |
+| 79 | Menkalinan 141, new 123, Hassaleh 105, new 112 |
+| 80 | Saclateni 118, new 124, Haedus 131, new 137 |
+| 81 | Almaaz 143, new 124, Aspidiske 105, new 111 |
+| 82 | Miaplacidus 117, new 124, Suhail 130, new 136 |
+| 83 | Markeb 143, new 126, Naos 108, new 114 |
+| 84 | Tureis 119, new 124, Regor 129, new 136 |
+| 85 | Alsephina 143, new 125, Atria 107, new 114 |
+| 86 | Peacock 120, new 126, Alnair 131, new 138 |
+| 87 | Ankaa 145, new 126, Sabik 106, new 113 |
+| 88 | Rasalhague 120, new 125, Cebalrai 130, new 138 |
+| 89 | Marfik 145, new 127, Yed 109, new 115 |
+| 90 | Unukalhai 121, new 126, Kornephoros 131, new 138 |
+| 91 | Sarin 144, new 126, Maasym 109, new 114 |
+| 92 | Sulafat 120, new 126, Sheliak 132, new 138 |
+| 93 | Aladfar 144, new 126, Albaldah 108, new 114 |
+| 94 | Arkab 119, new 126, Rukbat 133, new 140 |
+| 95 | Terebellum 146, new 128, Dabih 109, new 114 |
+| 96 | Algedi 120, new 127, Nashira 134, new 140 |
+| 97 | Sadalmelik 146, new 128, Sadalsuud 109, new 115 |
+| 98 | Ancha 121, new 127, Situla 133, new 139 |
+| 99 | Skat 145, new 126, Albali 108, new 114 |
+| 100 | Biham 121, new 126, Homam 132, new 139 |
+| 101 | Matar 146, new 127, Sadalbari 108, new 115 |
+| 102 | Salm 122, new 128, Baham 135, new 141 |
+| 103 | Kitalpha 147, new 128, Sualocin 110, new 116 |
+| 104 | Rotanev 122, new 128, Okab 134, new 140 |
+| 105 | Tarazed 146, new 128, Alshain 111, new 117 |
+| 106 | Libertas 123, new 129, Anser 135, new 141 |
+| 107 | Alcyone 147, new 128, Maia 109, new 116 |
+| 108 | Electra 123, new 129, Taygeta 135, new 141 |
+| 109 | Merope 147, new 129, Celaeno 111, new 117 |
+| 110 | Sterope 123, new 130, Atlas 136, new 142 |
+| 111 | Pleione 147, new 128, Ain 110, new 116 |
+| 112 | Hyadum 122, new 128, Chamukuy 135, new 142 |
+| 113 | Tabit 149, new 130, Alheka 110, new 117 |
+| 114 | Meissa 124, new 129, Hatysa 134, new 141 |
+| 115 | Rigil 148, new 130, Toliman 112, new 118 |
+| 116 | Proxima 123, new 130, Agena 137, new 143 |
+| 117 | Menkent 149, new 130, Alnasl 111, new 117 |
+| 118 | Polis 123, new 129, Nanto 135, new 142 |
+| 119 | Fang 149, new 130, Iklil 111, new 118 |
+| 120 | Larawag 124, new 130, Xamidimura 137, new 144 |
+| 121 | Pipirima 150, new 132, Lesath 113, new 118 |
+| 122 | Jabbah 124, new 130, Graffias 136, new 143 |
+| 123 | Acrab 150, new 131, Paikauhale 112, new 118 |
+| 124 | Alniyat 124, new 131, Zubenhakrabi 138, new 144 |
+| 125 | Kraz 151, new 132, Alchiba 112, new 118 |
+| 126 | Algorab 124, new 130, Minkar 136, new 143 |
+| 127 | Alkes 150, new 131, Labrum 112, new 118 |
+| 128 | Alphard 124, new 130, Ukdah 137, new 144 |
+| 129 | Felis 152, new 133, Praecipua 114, new 119 |
+| 130 | Alrescha 124, new 130, Torcular 137, new 144 |
+| 131 | Kullat 151, new 132, Fumalsamakah 113, new 120 |
+| 132 | Revati 126, new 132, Lilii 137, new 145 |
+| 133 | Bharani 153, new 134, Botein 114, new 119 |
+| 134 | Rana 124, new 130, Zaurak 137, new 144 |
+| 135 | Azha 152, new 133, Acamar 114, new 120 |
+| 136 | Angetenar 125, new 131, Cursa 137, new 144 |
+| 137 | Beid 151, new 132, Keid 114, new 120 |
+| 138 | Theemin 127, new 132, Sceptrum 138, new 145 |
+| 139 | Arneb 152, new 132, Nihal 112, new 118 |
+| 140 | Phact 125, new 132, Wazn 139, new 146 |
+| 141 | Furud 152, new 133, Mirzam 114, new 120 |
+| 142 | Unurgunite 125, new 132, Kaffaljidhma 140, new 146 |
+| 143 | Errakis 152, new 133, Azelfafage 114, new 120 |
+| 144 | Fawaris 127, new 132, Alruba 138, new 145 |
+| 145 | Giausar 152, new 132, Tais 113, new 120 |
+| 146 | Altais 127, new 133, Dziban 139, new 146 |
+| 147 | Aldhibah 152, new 133, Alsafi 114, new 120 |
+| 148 | Arrakis 127, new 134, Batentaban 141, new 147 |
+| 149 | Chalawan 153, new 134, Intercrus 115, new 122 |
+| 150 | Muscida 128, new 134, Alkaphrah 139, new 146 |
+| 151 | Taiyangshou 153, new 134, Merga 114, new 120 |
+| 152 | Xuange 126, new 133, Princeps 140, new 147 |
+| 153 | Alkalurops 154, new 135, Ceginus 116, new 122 |
+| 154 | Gemma 128, new 134, Marsic 141, new 148 |
+| 155 | Rutilicus 155, new 135, Cujam 115, new 121 |
+| 156 | Atik 127, new 134, Menkib 140, new 148 |
+| 157 | Misam 156, new 136, Capulus 116, new 122 |
+| 158 | Gorgonea 129, new 135, Miram 141, new 148 |
+| 159 | Alamak 155, new 136, Nembus 116, new 122 |
+| 160 | Adhil 127, new 134, Titawin 140, new 147 |
+| 161 | Veritate 154, new 134, Sadachbia 114, new 122 |
+| 162 | Lucilinburhuz 129, new 136, Hoedus 142, new 149 |
+| 163 | Mahasim 156, new 136, Kabdhilinan 116, new 122 |
+| 164 | Elkurud 127, new 134, Lucida 141, new 148 |
+| 165 | Meleph 155, new 136, Shama 116, new 122 |
+| 166 | Ogma 129, new 134, Anadolu 140, new 148 |
+| 167 | Sansuna 156, new 136, Achird 117, new 123 |
+| 168 | Fulu 129, new 135, Castula 141, new 148 |
+| 169 | Marfak 156, new 136, Felixvarela 115, new 122 |
+| 170 | Tevel 130, new 136, Bosona 141, new 148 |
+| 171 | Petra 155, new 135, Hunor 115, new 122 |
+| 172 | Magor 128, new 134, Bibha 141, new 148 |
+| 173 | Nushagak 155, new 136, Formosa 117, new 124 |
+| 174 | Tuiren 130, new 136, Inquill 141, new 150 |
+| 175 | Dingolay 158, new 137, Dombay 116, new 122 |
+| 176 | Cervantes 129, new 136, Mago 143, new 150 |
+| 177 | Ayeyarwady 156, new 136, Uklun 117, new 124 |
+| 178 | Pincoya 130, new 136, Sika 143, new 150 |
+| 179 | Aldulfin 157, new 137, Alsciaukat 117, new 123 |
+| 180 | Amadioha 129, new 136, Anetlhuila 143, new 150 |
+| 181 | Arcalis 156, new 136, Ashkhur 116, new 122 |
+| 182 | Atakoraka 129, new 136, Axolotl 142, new 149 |
+| 183 | Baekdu 156, new 136, Belel 117, new 123 |
+| 184 | Bubup 129, new 136, Buna 144, new 152 |
+| 185 | Citala 159, new 138, Cocibolca 118, new 124 |
+| 186 | Dalim 131, new 137, Diya 143, new 150 |
+| 187 | Dofida 158, new 138, Emiw 117, new 124 |
+| 188 | Funi 130, new 138, Gakyid 145, new 152 |
+| 189 | Haik 158, new 138, Halla 117, new 124 |
+| 190 | Hoggar 132, new 138, Horna 143, new 150 |
+| 191 | Illyrian 157, new 138, Imai 119, new 125 |
+| 192 | Intan 131, new 137, Irena 143, new 150 |
+| 193 | Itonda 158, new 138, Kalausi 117, new 124 |
+| 194 | Kamuy 130, new 136, Karaka 143, new 151 |
+| 195 | Kaewkosin 159, new 138, Kang 118, new 125 |
+| 196 | Lerna 132, new 138, Liesma 145, new 152 |
+| 197 | Macondo 158, new 138, Malmok 117, new 124 |
+| 198 | Mazaalai 132, new 138, Mouhoun 143, new 152 |
+| 199 | Mpingo 160, new 138, Muspelheim 117, new 124 |
+| 200 | Nahn 131, new 138, Natasha 145, new 147 |
