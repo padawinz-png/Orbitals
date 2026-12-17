@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="160">
+<meta name="content-version" content="161">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -3641,6 +3641,31 @@ const C5H={
 const PT={"rainbow": 120, "cranes": 90, "bats": 70, "kite": 80, "seeds": 70, "inksplats": 60, "suits": 80, "moonlets": 110, "wave": 100, "fireworks": 130, "warp": 140, "puzzle": 80, "candy": 70, "tadpoles": 60},PH={"donut": 60, "kitty": 80, "football": 60, "beacon": 110, "robot": 100, "ghost": 70, "apple": 90, "bomb": 80, "lightbulb": 90, "yarn": 60, "fishbowl": 110, "balloon": 100, "rocket": 120, "citrus": 50, "pinwheel": 70, "eightball": 80, "pyramid": 130};
 for(const id in PT)TRAILS.push({id:'c5_'+id,...C5T[id],price:PT[id]});
 for(const id in PH)HEADS.push({id:'c5_'+id,...C5H[id],price:PH[id]});
+})();
+// ---- Sixth set (approved in the concept picker, round 7): 4 trails. Ids start with c6_ so they never clash.
+(()=>{const TAU=Math.PI*2,circ=(x,y,r)=>{g.beginPath();g.arc(x,y,Math.max(0,r),0,TAU)},line=(a,b,c,d)=>{g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke()};
+const P=(x,y,tx,ty,d,o)=>[x+tx*d-ty*o,y+ty*d+tx*o];
+const rot=(x,y,a,fn)=>{g.save();g.translate(x,y);g.rotate(a);fn();g.restore()};
+const star=(x,y,r,n,inr)=>{g.beginPath();for(let i=0;i<n*2;i++){const a=-Math.PI/2+i*Math.PI/n,rr=i%2?r*(inr||0.45):r;g.lineTo(x+rr*Math.cos(a),y+rr*Math.sin(a))}g.closePath()};
+const R=(i,j)=>{const v=Math.sin(i*127.1+j*311.7)*43758.5453;return v-Math.floor(v)};
+const back=(tx,ty)=>Math.atan2(-ty,-tx);
+const ell=(x,y,rx,ry,a)=>{g.beginPath();g.ellipse(x,y,Math.max(0,rx),Math.max(0,ry),a||0,0,TAU)};
+const poly=pts=>{g.beginPath();pts.forEach(([a,b],i)=>i?g.lineTo(a,b):g.moveTo(a,b));g.closePath()};
+const along=(x,y,tx,ty,k,tm,n,gap,start,wob,fn)=>{for(let i=n-1;i>=0;i--){const d=k*(start+i*gap),o=Math.sin(tm*2+i*1.3)*k*wob,[px,py]=P(x,y,tx,ty,d,o);const f=1-i/(n+1)*0.75;g.globalAlpha=f;fn(px,py,i,f)}g.globalAlpha=1};
+const flow=(x,y,tx,ty,k,tm,n,spd,len,spread,fn)=>{for(let i=0;i<n;i++){const ph=(tm*spd+i/n)%1,[px,py]=P(x,y,tx,ty,k*(0.8+ph*len),(R(i,1)-0.5)*spread*k*(0.3+ph));g.globalAlpha=1-ph*0.85;fn(px,py,i,ph)}g.globalAlpha=1};
+const ball=(x,y,r,c1,c2)=>{const gr=g.createRadialGradient(x-r*0.35,y-r*0.35,r*0.08,x,y,r);gr.addColorStop(0,c1);gr.addColorStop(1,c2);g.fillStyle=gr;circ(x,y,r);g.fill()};
+const shine=(x,y,r)=>{g.fillStyle='rgba(255,255,255,.55)';ell(x-r*0.38,y-r*0.42,r*0.22,r*0.11,-0.7);g.fill()};
+const eyes=(x,y,r,sp,sz,col)=>{g.fillStyle=col||'#1a1a1a';for(const s of [-1,1]){circ(x+s*r*sp,y,r*sz);g.fill()}g.fillStyle='#fff';for(const s of [-1,1]){circ(x+s*r*sp-r*sz*0.3,y-r*sz*0.3,r*sz*0.35);g.fill()}};
+const blush=(x,y,r,sp)=>{g.fillStyle='rgba(255,130,150,.45)';for(const s of [-1,1]){ell(x+s*r*sp,y,r*0.13,r*0.08);g.fill()}};
+const smile=(x,y,r,w,col)=>{g.strokeStyle=col||'#1a1a1a';g.lineWidth=r*0.07;g.lineCap='round';g.beginPath();g.arc(x,y,r*w,0.25,Math.PI-0.25);g.stroke();g.lineCap='butt'};
+const C6T={
+ hummingbirds:{name:'Hummingbirds',desc:'Tiny emerald hummingbirds hovering in your wake.',draw(x,y,tx,ty,k,tm){const a=back(tx,ty);along(x,y,tx,ty,k,tm,3,1.6,1.4,0.4,(px,py,i)=>rot(px,py+Math.sin(tm*5+i)*k*0.1,a,()=>{const s=k*0.32;g.fillStyle='#2ac08a';ell(0,0,s,s*0.45);g.fill();g.fillStyle='#ff4a7a';ell(s*0.35,s*0.15,s*0.25,s*0.18);g.fill();g.strokeStyle='#1a1a1a';g.lineWidth=1;line(s*0.9,0,s*1.6,-s*0.05);g.fillStyle='rgba(200,255,230,.6)';const f=Math.sin(tm*60+i);ell(-s*0.1,-s*0.6*f,s*0.55,s*0.18,-0.4);g.fill();g.fillStyle='#1a6a4a';poly([[-s*0.9,0],[-s*1.5,-s*0.3],[-s*1.5,s*0.3]]);g.fill()}))}},
+ ducklings:{name:'Ducklings',desc:'A row of fluffy ducklings following their leader.',draw(x,y,tx,ty,k,tm){const a=back(tx,ty);along(x,y,tx,ty,k,tm,5,0.85,1.2,0.08,(px,py,i)=>{const s=k*0.24,b=Math.abs(Math.sin(tm*6+i))*k*0.08;rot(px,py-b,Math.cos(a)<0?Math.PI:0,()=>{g.fillStyle='#ffd84a';ell(0,0,s,s*0.7);g.fill();circ(s*0.7,-s*0.6,s*0.45);g.fill();g.fillStyle='#ff9a2a';poly([[s*1.1,-s*0.6],[s*1.5,-s*0.5],[s*1.1,-s*0.4]]);g.fill();g.fillStyle='#1a1a1a';circ(s*0.85,-s*0.72,s*0.08);g.fill()})})}},
+ lilypads:{name:'Lily Pads',desc:'Lily pads and a pink bloom floating in your wake.',draw(x,y,tx,ty,k,tm){along(x,y,tx,ty,k,tm,5,0.95,1.1,0.3,(px,py,i)=>{const s=k*(0.32-i*0.02),r0=i*1.3+tm*0.3;g.fillStyle=i%2?'#4aa05a':'#5ab86a';g.beginPath();g.moveTo(px,py);g.arc(px,py,s,r0+0.3,r0+TAU-0.1);g.closePath();g.fill();g.strokeStyle='#3a803a';g.lineWidth=0.6;for(let j=0;j<5;j++){const a=r0+0.6+j*1.1;line(px,py,px+Math.cos(a)*s*0.85,py+Math.sin(a)*s*0.85)}if(i==1){g.fillStyle='#ffa8c8';for(let j=0;j<6;j++){const a=j*TAU/6;ell(px+Math.cos(a)*s*0.25,py+Math.sin(a)*s*0.25,s*0.28,s*0.12,a);g.fill()}g.fillStyle='#ffe07a';circ(px,py,s*0.12);g.fill()}})}},
+ ivy:{name:'Ivy Vine',desc:'A curling vine sprouting heart-shaped leaves.',draw(x,y,tx,ty,k,tm){g.strokeStyle='#3a7a3a';g.lineWidth=1.4;g.beginPath();const pts=[];for(let i=0;i<=40;i++){const u=i/40,[px,py]=P(x,y,tx,ty,k*(0.6+u*5),Math.sin(u*12-tm*1.5)*k*0.3);pts.push([px,py]);i?g.lineTo(px,py):g.moveTo(px,py)}g.stroke();for(let i=3;i<40;i+=4){const [px,py]=pts[i],s=k*0.22*(1-i/60),a=(i/4%2?1:-1)*0.9+Math.sin(tm+i)*0.2;rot(px,py,a+back(tx,ty),()=>{g.fillStyle=i%8?'#4aa04a':'#6ac05a';g.beginPath();g.moveTo(0,0);g.bezierCurveTo(s*0.5,-s*1.4,s*1.8,-s*0.2,0,s*0.0+s*1.4*0);g.bezierCurveTo(s*1.6,s*0.6,s*0.6,s*1.4,0,0);g.fill()})}}},
+};
+const PT={"hummingbirds": 110, "ducklings": 80, "lilypads": 90, "ivy": 90};
+for(const id in PT)TRAILS.push({id:'c6_'+id,...C6T[id],price:PT[id]});
 })();
 const headOwned=id=>id=='classic'||(id==SPECIAL?specialOwned(store):store.get('head.'+id,0)==1);
 const headFor=pid=>{const st=storeFor(pid),h=HEADS[st.get('headEq',0)];return h&&(h.id=='classic'||(h.id==SPECIAL?specialOwned(st):st.get('head.'+h.id,0)==1))?h.id:'classic'};
