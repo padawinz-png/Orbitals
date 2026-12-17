@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="174">
+<meta name="content-version" content="175">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -4258,39 +4258,30 @@ function renderShop(){showShopTab();
   renderTrails();
 }
 // the shop sells gifts, not trails or shards. Three classes: the rarer the gift, the better its odds of rare shards.
-// Star Cache picture, drawn like the rest of the chart: thin engraved lines in the theme's own colours on the night sky.
-// Rarity shows in the gem on the lid, the orbits around the cache and the moons riding them (Common 1 ring, Rare 2 + a moon, Epic 3 + two moons).
-function drawGiftBox(c,t){const G=GIFT_TIERS[t],saved=g;g=c.getContext('2d');const W=c.width;g.setTransform(W/100,0,0,W/100,0,0);g.clearRect(0,0,100,100);
-  const tm=setting('trailAnim')?performance.now()/1000:0,cx=50,cy=56,acc=G.hex;
-  // orbits: dashed engraved ellipses, tilted like the board's rings
-  g.lineWidth=0.7;g.setLineDash([1.6,2.2]);
-  const rings=[[40,15],[45,19],[48,24]].slice(0,t);rings.forEach(([rx,ry],i)=>{g.strokeStyle=i==t-1&&t>1?acc:DIM;g.globalAlpha=i==t-1&&t>1?0.75:0.9;g.beginPath();g.ellipse(cx,cy+4,rx,ry,-0.18,0,Math.PI*2);g.stroke()});
-  g.setLineDash([]);g.globalAlpha=1;
-  const moon=(i,front)=>{const [rx,ry]=rings[i],a=tm*(0.5+i*0.15)+i*2.1,s=Math.sin(a);if((s>0)!=front)return;const ct=Math.cos(-0.18),st=Math.sin(-0.18),ex=Math.cos(a)*rx,ey=s*ry,px=cx+ex*ct-ey*st,py=cy+4+ex*st+ey*ct;
-    g.fillStyle=CREAM;g.beginPath();g.arc(px,py,2.6,0,Math.PI*2);g.fill();g.strokeStyle=GOLD;g.lineWidth=0.6;g.stroke();g.fillStyle=SHADE;g.globalAlpha=0.5;g.beginPath();g.arc(px+0.8,py+0.5,1.6,0,Math.PI*2);g.fill();g.globalAlpha=1};
-  const moons=t==3?[1,2]:t==2?[1]:[];moons.forEach(i=>moon(i,false));
-  // the cache: a small domed chest, outlined in the chart's line colour
-  const x0=30,x1=70,y0=50,y1=74,ly=40;
-  g.fillStyle=NAVY;g.strokeStyle=GOLD;g.lineWidth=1.1;
-  g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y0);g.lineTo(x1-1.5,y1);g.lineTo(x0+1.5,y1);g.closePath();g.fill();g.stroke();
-  g.beginPath();g.moveTo(x0-1,y0);g.bezierCurveTo(x0-1,ly-2,x1+1,ly-2,x1+1,y0);g.closePath();g.fill();g.stroke();
-  // engraved bands and corner rivets
-  g.lineWidth=0.6;g.strokeStyle=DIM;g.beginPath();g.moveTo(x0+1,y0+3);g.lineTo(x1-1,y0+3);g.moveTo(x0+2,y1-3);g.lineTo(x1-2,y1-3);g.stroke();
-  g.beginPath();g.moveTo(39,y0);g.bezierCurveTo(39,ly+2.5,39,ly+1,40,ly+0.6);g.moveTo(61,y0);g.bezierCurveTo(61,ly+2.5,61,ly+1,60,ly+0.6);g.stroke();
-  g.beginPath();g.moveTo(39,y0);g.lineTo(39.4,y1);g.moveTo(61,y0);g.lineTo(60.6,y1);g.stroke();
-  g.fillStyle=GOLD;for(const [px,py] of [[x0+3,y0+6],[x1-3,y0+6],[x0+3.5,y1-6],[x1-3.5,y1-6]]){g.beginPath();g.arc(px,py,0.8,0,Math.PI*2);g.fill()}
-  // lock plate: the four-point compass star of the board's targets
-  g.fillStyle=NAVY;g.strokeStyle=GOLD;g.lineWidth=0.8;g.beginPath();g.arc(50,y0+2,5.2,0,Math.PI*2);g.fill();g.stroke();
-  const star=(x,y,r,col)=>{g.fillStyle=col;g.beginPath();for(let k=0;k<8;k++){const a=k*Math.PI/4-Math.PI/2,rr=k%2?r*0.28:r;g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}g.closePath();g.fill()};
-  star(50,y0+2,3.8,t>1?acc:CREAM);
-  // the gem on the dome, in the rarity's colour, with a slow twinkle for Rare and Epic
-  const gy=ly+3.5,tw=t>1?0.75+0.25*Math.sin(tm*2.2+t):1;
-  g.globalAlpha=tw;g.fillStyle=acc;g.beginPath();g.moveTo(50,gy-3.4);g.lineTo(52.8,gy);g.lineTo(50,gy+3.4);g.lineTo(47.2,gy);g.closePath();g.fill();g.globalAlpha=1;
-  g.strokeStyle=GOLD;g.lineWidth=0.6;g.stroke();
-  if(t==3){g.globalAlpha=0.35+0.35*Math.sin(tm*2.2);star(50,gy,7,acc);g.globalAlpha=1}
-  moons.forEach(i=>moon(i,true));
-  // a few small stars in the sky around it, more for rarer caches
-  const ss=[[16,22],[84,26],[20,82],[82,80],[50,12],[12,52]].slice(0,t*2);ss.forEach(([px,py],i)=>{g.globalAlpha=0.55+0.45*Math.sin(tm*1.6+i*1.9);star(px,py,1.8,i%2?CREAM:acc)});g.globalAlpha=1;
+// Star Cache picture, drawn like the rest of the chart: thin engraved lines in the theme's own colours.
+// The chest is a flat-lidded strongbox; rarer caches evolve: Common plain, Rare gains wings of light and a gem,
+// Epic is gilded with wings and halo rings above it.
+function drawGiftBox(c,tier){const G=GIFT_TIERS[tier],t=Math.max(0,tier-1),saved=g;g=c.getContext('2d');const W=c.width;g.setTransform(W/100,0,0,W/100,0,0);g.clearRect(0,0,100,100);
+  const tm=setting('trailAnim')?performance.now()/1000:0,col=G.hex,TAU=Math.PI*2;
+  const ln=(w,cc)=>{g.lineWidth=w;g.strokeStyle=cc||GOLD};
+  const dot=(x,y,r,cc)=>{g.fillStyle=cc||GOLD;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()};
+  const star=(x,y,r,cc,pts=4,inn=0.3)=>{g.fillStyle=cc;g.beginPath();for(let k=0;k<pts*2;k++){const a=k*Math.PI/pts-Math.PI/2,rr=k%2?r*inn:r;g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}g.closePath();g.fill()};
+  const glow=(x,y,r,a)=>{const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,col);q.addColorStop(1,'rgba(0,0,0,0)');g.globalAlpha=a;g.fillStyle=q;g.fillRect(x-r,y-r,r*2,r*2);g.globalAlpha=1};
+  const wing=(x,y,s,dir)=>{const f=Math.sin(tm*2.4)*0.08;ln(0.8);for(let i=0;i<3;i++){g.beginPath();g.moveTo(x,y+i*2.2);g.quadraticCurveTo(x+dir*s*0.6,y-s*(0.5+f)+i*2,x+dir*s*(1-i*0.18),y-s*(0.2+f)+i*3);g.stroke()}};
+  const gem=(x,y,s)=>{g.globalAlpha=0.75+0.25*Math.sin(tm*2.2+t);g.fillStyle=col;g.beginPath();g.moveTo(x,y-s);g.lineTo(x+s*0.8,y);g.lineTo(x,y+s);g.lineTo(x-s*0.8,y);g.closePath();g.fill();g.globalAlpha=1;ln(0.6);g.stroke()};
+  // sky stars, more for rarer caches
+  [[14,18],[86,22],[16,84],[86,82],[50,9],[9,50]].slice(0,2+t*2).forEach(([x,y],i)=>{g.globalAlpha=0.55+0.45*Math.sin(tm*1.6+i*1.9);star(x,y,1.6+(i%2)*0.6,i%2?CREAM:col)});g.globalAlpha=1;
+  const x0=30,x1=70,y0=58,y1=80,lh=6,bob=t==2?Math.sin(tm*1.8)*1.2:0;
+  if(t>=1){wing(x0-1,y0+3,16,-1);wing(x1+1,y0+3,16,1)}
+  if(t==2){glow(50,40,26,0.4);ln(0.9,col);g.beginPath();g.ellipse(50,38+bob,14,4,0,0,TAU);g.stroke();ln(0.6);g.beginPath();g.ellipse(50,33+bob,9,2.6,0,0,TAU);g.stroke()}
+  // the strongbox: body, flat lid, engraved bands and the compass-star lock
+  g.fillStyle=t==2?'rgba(240,210,140,.12)':NAVY;if(t==2){g.save();g.fillStyle=NAVY;g.fillRect(x0,y0-lh,x1-x0,y1-y0+lh);g.restore()}
+  ln(1.1);g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y0);g.lineTo(x1-1.2,y1);g.lineTo(x0+1.2,y1);g.closePath();g.fill();g.stroke();
+  g.beginPath();g.moveTo(x0-1,y0);g.lineTo(x0,y0-lh);g.lineTo(x1,y0-lh);g.lineTo(x1+1,y0);g.closePath();g.fill();g.stroke();
+  ln(0.6,DIM);g.beginPath();g.moveTo(x0+1,y0+3);g.lineTo(x1-1,y0+3);g.moveTo(x0+2,y1-3);g.lineTo(x1-2,y1-3);g.moveTo(40,y0);g.lineTo(40,y1);g.moveTo(60,y0);g.lineTo(60,y1);g.stroke();
+  (t?[[x0+3,y0+6],[x1-3,y0+6],[x0+3.5,y1-6],[x1-3.5,y1-6],[50,y1-6]]:[[x0+3,y0+6],[x1-3,y0+6]]).forEach(([x,y])=>dot(x,y,0.8));
+  g.fillStyle=NAVY;ln(0.8);g.beginPath();g.arc(50,y0+4,t?5:4.4,0,TAU);g.fill();g.stroke();star(50,y0+4,(t?5:4.4)*0.72,t?col:CREAM);
+  if(t>0)gem(50,y0-lh-3.5,2.6+t*0.6);
   g=saved}
 // the shop sells gifts, not cosmetics. Three classes: the rarer the gift, the better its odds of rare shards.
 function renderTrails(){
