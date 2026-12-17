@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="172">
+<meta name="content-version" content="173">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -223,7 +223,9 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 #headList .t,#trailList .t{font-size:12px;line-height:1.2}#headList .d,#trailList .d{display:none}
 #shop #headList .buy,#shop #trailList .buy{padding:4px 10px;font-size:12px;align-self:center}
 #headList .done,#trailList .done{grid-column:1/-1;margin:0}
-#trailList .gf{grid-column:1/-1;flex-direction:row;text-align:left;padding:10px;gap:10px}#trailList .gf .d{display:block}#trailList .gf .t{font-size:15px}
+#shop h4.gifth{margin:6px 0 8px;font-weight:normal;color:var(--uL);font-size:17px;text-align:center}
+#trailList .gf{padding:8px 4px 10px;border-width:1.5px}#trailList .gf canvas.gbx{position:static;width:100%;max-width:110px;margin:0 auto;height:auto;aspect-ratio:1;display:block}
+#trailList .gf .t{font-size:14px}#trailList .gf .odd{font-size:11px;opacity:.8;line-height:1.3}#trailList .gf .own{font-size:11px;font-style:italic;color:var(--uL)}
 #gift .gtier{display:flex;gap:6px;justify-content:center;margin:2px 0 8px;flex-wrap:wrap}#gift .gtier button{width:auto;padding:4px 10px;font-size:12px;margin:0;border:1px solid rgba(var(--uLr),.5);background:transparent;color:var(--uC);border-radius:14px}#gift .gtier button.on{border-color:var(--uL);color:var(--uL);background:rgba(var(--uLr),.15)}
 #shop .done{padding:12px;border:1px dashed rgba(var(--uLr),.35);border-radius:10px;text-align:center;color:rgba(var(--uCr),.7);font-size:13px;margin-bottom:8px}
 #shop .eq:disabled{border-color:rgba(var(--uLr),.35);color:rgba(var(--uCr),.6)}
@@ -250,7 +252,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <canvas id="c"></canvas>
 <div id="dbg"><div class="box">
 <button class="xbtn" aria-label="Close">×</button><h3>Debug menu</h3><div class="sub" id="dbgInfo"></div>
-<h4>This stage</h4><div class="dg"><button data-a="complete"><i>✓</i><span>Complete stage</span></button><button data-a="autosolve"><i>▶</i><span>Auto-solve</span></button><button data-a="givehint"><i>✦</i><span>Refill hint & undos</span></button><button id="dbgPick"><i>⌖</i><span>Test stages</span></button><button data-a="galdone"><i>✺</i><span>Galaxy-complete anim</span></button><button data-a="resettut"><i>?</i><span>Mechanic popups again</span></button></div><h4>Unlocks & coins</h4><div class="dg"><button data-a="unlock"><i>✷</i><span>Unlock everything</span></button><button data-a="infcoins" id="dbgCoins"><i>◎</i><span><b id="dbgCoinsL">Unlimited coins: off</b></span></button><button data-a="giftnow"><i>❖</i><span>Gift ready now</span></button><button data-a="giftcd"><i>◷</i><span><b id="dbgCdL">Gift cooldown: none</b></span></button></div><div class="oddsc">Gift odds scale <b id="oddsVal"></b><input type="range" id="oddsScale" min="0" max="200" step="5"><span class="d">Scales every gift level's Sparks–Ascended odds; Shimmer takes the rest. 100% = as designed.</span></div><h4>Resets</h4><div class="dg"><button data-a="reset" class="warn"><i>⟲</i><span>Reset all progress</span></button><button data-a="unowntrails" class="warn"><i>☄</i><span>Reset cosmetics</span></button><button data-a="unpremium" class="warn"><i>∞</i><span>Remove unlimited undos</span></button></div><h4>Device & info</h4><div class="dg"><button data-a="buzztest"><i>〰</i><span>Test vibration</span></button><button data-a="checkupd"><i>⇣</i><span>Check for update</span></button><button id="dbgStatsBtn"><i>▤</i><span>Game stats</span></button></div><div id="dbgStats" style="display:none"></div>
+<h4>This stage</h4><div class="dg"><button data-a="complete"><i>✓</i><span>Complete stage</span></button><button data-a="autosolve"><i>▶</i><span>Auto-solve</span></button><button data-a="givehint"><i>✦</i><span>Refill hint & undos</span></button><button id="dbgPick"><i>⌖</i><span>Test stages</span></button><button data-a="galdone"><i>✺</i><span>Travel animation</span></button><button data-a="resettut"><i>?</i><span>Mechanic popups again</span></button></div><h4>Unlocks & coins</h4><div class="dg"><button data-a="unlock"><i>✷</i><span>Unlock everything</span></button><button data-a="infcoins" id="dbgCoins"><i>◎</i><span><b id="dbgCoinsL">Unlimited coins: off</b></span></button><button data-a="giftnow"><i>❖</i><span>Gift ready now</span></button><button data-a="giftcd"><i>◷</i><span><b id="dbgCdL">Gift cooldown: none</b></span></button></div><div class="oddsc">Gift odds scale <b id="oddsVal"></b><input type="range" id="oddsScale" min="0" max="200" step="5"><span class="d">Scales every gift level's Sparks–Ascended odds; Shimmer takes the rest. 100% = as designed.</span></div><h4>Resets</h4><div class="dg"><button data-a="reset" class="warn"><i>⟲</i><span>Reset all progress</span></button><button data-a="unowntrails" class="warn"><i>☄</i><span>Reset cosmetics</span></button><button data-a="unpremium" class="warn"><i>∞</i><span>Remove unlimited undos</span></button></div><h4>Device & info</h4><div class="dg"><button data-a="buzztest"><i>〰</i><span>Test vibration</span></button><button data-a="checkupd"><i>⇣</i><span>Check for update</span></button><button id="dbgStatsBtn"><i>▤</i><span>Game stats</span></button></div><div id="dbgStats" style="display:none"></div>
 <button data-a="close" class="close">Close</button>
 </div></div>
 <div id="lb"><div class="box">
@@ -271,8 +273,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <button class="xbtn" aria-label="Close">×</button><h3>Shop</h3><div class="bal"><span class="coin"></span><span id="shopBal"></span></div>
 <div id="premium"></div>
 <div id="shopList"></div>
-<div class="ctabs" id="shopTabs"><button data-st="heads" class="on">Comets</button><button data-st="trails">Trails</button><button data-st="orbits">Orbits</button></div>
-<div id="headList"></div><div id="trailList" style="display:none"></div><div id="orbitList" style="display:none"></div>
+<h4 class="gifth">Gifts</h4><div id="headList" style="display:none"></div><div id="trailList"></div><div id="orbitList" style="display:none"></div>
 <button class="close" id="shopClose">Close</button>
 </div></div>
 <div id="custom"><div class="box"><button class="xbtn" aria-label="Close">×</button>
@@ -4243,9 +4244,7 @@ function renderPremium(step){
 }
 // shop: comets and trails sit in two tabs, like the Comet screen
 let shopTab='heads';
-function showShopTab(){document.querySelectorAll('#shopTabs button').forEach(b=>b.classList.toggle('on',b.dataset.st==shopTab));
-  document.getElementById('headList').style.display=shopTab=='heads'?'':'none';document.getElementById('trailList').style.display=shopTab=='trails'?'':'none';document.getElementById('orbitList').style.display=shopTab=='orbits'?'':'none'}
-document.querySelectorAll('#shopTabs button').forEach(b=>b.onclick=()=>{shopTab=b.dataset.st;showShopTab()});
+function showShopTab(){} // the shop has no cosmetic tabs any more: it sells gifts only
 function renderShop(){showShopTab();
   renderPremium();
   document.getElementById('shopBal').textContent=coinText()+' coins';
@@ -4259,12 +4258,31 @@ function renderShop(){showShopTab();
   renderTrails();
 }
 // the shop sells gifts, not trails or shards. Three classes: the rarer the gift, the better its odds of rare shards.
+// gift box picture: the rarer the gift, the more it glows (rays, sparkles, gold bow)
+function drawGiftBox(c,t){const G=GIFT_TIERS[t],x=c.getContext('2d'),W=c.width,tm=setting('trailAnim')?performance.now()/1000:0;x.setTransform(W/100,0,0,W/100,0,0);x.clearRect(0,0,100,100);
+  const col=G.hex,cx=50,cy=56;
+  if(t>=2){x.save();x.translate(cx,cy-2);x.rotate(tm*0.4);const n=t==3?12:8;for(let i=0;i<n;i++){x.rotate(Math.PI*2/n);const gr=x.createLinearGradient(0,0,0,-48);gr.addColorStop(0,col+'aa');gr.addColorStop(1,col+'00');x.fillStyle=gr;x.beginPath();x.moveTo(-4,0);x.lineTo(0,-48);x.lineTo(4,0);x.closePath();x.fill()}x.restore()}
+  const gl=x.createRadialGradient(cx,cy,4,cx,cy,44);gl.addColorStop(0,col+(t==1?'40':'70'));gl.addColorStop(1,col+'00');x.fillStyle=gl;x.fillRect(0,0,100,100);
+  const bob=Math.sin(tm*2+t)*1.5*(t>=2?1:0.4);x.save();x.translate(0,bob);
+  // box, lid, ribbon, bow
+  const body=x.createLinearGradient(26,50,74,84);body.addColorStop(0,col);body.addColorStop(1,shade(col,-0.35));x.fillStyle=body;rr(x,28,50,44,32,3);x.fill();
+  const lid=x.createLinearGradient(24,40,76,52);lid.addColorStop(0,shade(col,0.2));lid.addColorStop(1,col);x.fillStyle=lid;rr(x,24,40,52,12,3);x.fill();
+  const rb=t==3?'#ffd75a':t==2?'#ffffff':'#c9a24a';x.fillStyle=rb;x.fillRect(46,40,8,42);x.fillRect(24,44,52,4);
+  x.strokeStyle=rb;x.lineWidth=4;x.lineCap='round';x.beginPath();x.ellipse(42,35,8,5,-0.5,0,Math.PI*2);x.stroke();x.beginPath();x.ellipse(58,35,8,5,0.5,0,Math.PI*2);x.stroke();x.fillStyle=rb;x.beginPath();x.arc(50,38,4,0,Math.PI*2);x.fill();
+  x.fillStyle='rgba(255,255,255,.25)';x.fillRect(30,52,4,28);x.restore();
+  // sparkles
+  const ns=t==1?2:t==2?5:9;for(let i=0;i<ns;i++){const a=i*2.4+tm*0.6,r=30+((i*13)%14),px=cx+Math.cos(a)*r,py=cy-4+Math.sin(a)*r*0.85,s=(1.5+(i%3))*(0.6+0.4*Math.sin(tm*3+i*1.7));
+    x.fillStyle=i%2?'#ffffff':col;x.beginPath();x.moveTo(px,py-s*2);x.lineTo(px+s*0.5,py-s*0.5);x.lineTo(px+s*2,py);x.lineTo(px+s*0.5,py+s*0.5);x.lineTo(px,py+s*2);x.lineTo(px-s*0.5,py+s*0.5);x.lineTo(px-s*2,py);x.lineTo(px-s*0.5,py-s*0.5);x.closePath();x.fill()}
+  function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+  function shade(h,k){const n=parseInt(h.slice(1),16);let r=n>>16,g2=n>>8&255,b=n&255;const f=v=>Math.max(0,Math.min(255,Math.round(k<0?v*(1+k):v+(255-v)*k)));return 'rgb('+f(r)+','+f(g2)+','+f(b)+')'}}
+// the shop sells gifts, not cosmetics. Three classes: the rarer the gift, the better its odds of rare shards.
 function renderTrails(){
-  const el=document.getElementById('trailList');
-  el.innerHTML=GIFT_TIERS.slice(1).map((G,i)=>{const t=i+1,n=giftsHeld(t);
-    return '<div class="it gf"><div class="ic" style="border-color:'+G.col+';color:'+G.col+'">'+G.icon+'</div><div style="flex:1"><div class="t" style="color:'+G.col+'">'+G.name+' gift</div><div class="d">'+G.desc+(n?'<br><i>You have '+n+' unopened</i>':coins()<G.price?'<br><i>Not enough coins</i>':'')+'</div></div>'+
+  const el=document.getElementById('trailList'),gl=giftLevel().l;
+  el.innerHTML=GIFT_TIERS.slice(1).map((G,i)=>{const t=i+1,n=giftsHeld(t),rare=100-giftOdds(gl,t)[0];
+    return '<div class="it gf" style="border-color:'+G.hex+'"><canvas class="gbx" data-g="'+t+'" width="200" height="200"></canvas><div class="t" style="color:'+G.hex+'">'+G.name+'</div><div class="odd">'+rare+'% rare shards</div>'+(n?'<div class="own">'+n+' unopened</div>':'')+
       '<button class="buy gb" data-g="'+t+'"'+(coins()>=G.price?'':' disabled')+'><span class="coin"></span>'+G.price+'</button></div>'}).join('')+
-    '<div class="done"><i>Gifts spin 5 shards for your trails. Whole trails come from galaxy rewards: each galaxy you complete gives you one</i></div>';
+    '<div class="done"><i>Each gift spins 5 shards for your trails. Comets, trails and orbits come from galaxy rewards.</i></div>';
+  el.querySelectorAll('canvas.gbx').forEach(c=>drawGiftBox(c,+c.dataset.g));
   el.querySelectorAll('.gb').forEach(b=>b.onclick=()=>{const t=+b.dataset.g,G=GIFT_TIERS[t];if(coins()<G.price)return;
     addCoins(-G.price);store.set('gifts.'+t,giftsHeld(t)+1);coinPop=performance.now();draw();shopEl.style.display='none';giftTier=t;openGift()});
   renderHeads();
@@ -4276,7 +4294,7 @@ function renderNextReward(el,arr,key,kind,attr){const r=nextReward(arr,key);
   el.querySelectorAll('canvas.pv').forEach(drawPv)}
 function renderOrbits(){renderNextReward(document.getElementById('orbitList'),ORBITS,'orbit','orbit','o')}
 function renderHeads(){renderOrbits();renderNextReward(document.getElementById('headList'),HEADS,'head','comet','h')}
-function drawTrailPreviews(){
+function drawTrailPreviews(){document.querySelectorAll('#trailList canvas.gbx').forEach(c=>drawGiftBox(c,+c.dataset.g));
   document.querySelectorAll('#trailList canvas.pv,#headList canvas.pv,#orbitList canvas.pv').forEach(drawPv)}
 // Idle trail animation: redraw ~20 times a second, only while the page is visible and nothing else is
 // animating. With a pop-up open the board is paused; the shop animates just its previews.
@@ -4583,8 +4601,8 @@ const giftEl=document.getElementById('gift'),giftCv=document.getElementById('gif
 const RARITY=[{L:2,col:null},{L:3,col:'#6fb0ff'},{L:4,col:'#c48bff'},{L:5,col:'#ffcf4a'},{L:6,col:'#ff6f91'}].map(r=>({...r,n:1,name:TRAIL_LV_NAMES[r.L-1]}));
 const GIFT_ODDS=[[100,0,0,0,0],[96,3,1,0,0],[93,5,2,0,0],[89,7,3,1,0],[86,9,4,1,0],[82,10,5,2,1],[79,12,6,2,1],[77,13,7,2,1],[73,15,8,3,1],[68,17,9,4,2],[66,18,10,4,2],[63,19,11,5,2],[59,21,12,5,3],[56,22,13,6,3],[53,23,14,7,3],[49,25,15,7,4],[45,26,17,8,4],[41,27,18,9,5],[38,29,19,9,5],[34,30,20,10,6]];
 // gift classes: 0 is the free gift; bought gifts multiply the odds of the rarer shards (prices to be rescaled)
-const GIFT_TIERS=[{name:'Free',lv:0,mult:1,col:'var(--uC)',icon:'◇'},{name:'Common',lv:2,mult:1,price:30,col:'#e8dcc0',icon:'◆',desc:'Better odds than the free gift: like a gift 2 levels higher.'},
-  {name:'Rare',lv:5,mult:1.5,price:80,col:'#6fb0ff',icon:'◆',desc:'Good odds of rare shards: 5 gift levels higher, then 1.5× the rare odds.'},{name:'Epic',lv:10,mult:2.5,price:200,col:'#c48bff',icon:'◆',desc:'The best odds: 10 gift levels higher, then 2.5× the rare odds.'}];
+const GIFT_TIERS=[{name:'Free',lv:0,mult:1,col:'var(--uC)',icon:'◇'},{name:'Common',lv:2,mult:1,price:30,col:'#7fd48a',hex:'#7fd48a',icon:'◆',desc:'Better odds than the free gift: like a gift 2 levels higher.'},
+  {name:'Rare',lv:5,mult:1.5,price:80,col:'#6fb0ff',hex:'#6fb0ff',icon:'◆',desc:'Good odds of rare shards: 5 gift levels higher, then 1.5× the rare odds.'},{name:'Epic',lv:10,mult:2.5,price:200,col:'#c48bff',hex:'#c48bff',icon:'◆',desc:'The best odds: 10 gift levels higher, then 2.5× the rare odds.'}];
 const giftsHeld=t=>store.get('gifts.'+t,0);let giftTier=0;
 const giftXpNeed=l=>10*l; // XP from level l to l+1: 10, 20, ... 190 (1,900 in all to reach level 20)
 function giftLevel(){let xp=store.get('giftXp',0),l=1;while(l<GIFT_ODDS.length&&xp>=giftXpNeed(l)){xp-=giftXpNeed(l);l++}return {l,xp,need:l<GIFT_ODDS.length?giftXpNeed(l):0}}
@@ -4724,14 +4742,15 @@ function showNewShop(gal,preview){let got;
   if(!got.length)return;
   document.getElementById('nsStep').textContent=preview?'PREVIEW · NEXT REWARDS':'GALAXY COMPLETE';
   document.getElementById('nsTitle').textContent='Galaxy '+roman(gal+1)+' rewards';
-  const isEq=(kind,i)=>kind=='comet'?store.get('headEq',0)==i:kind=='trail'?!store.get('trailOff',0)&&store.get('trailEq',0)==i:store.get('orbitEq',0)==i+1;
-  const it=([kind,x,i])=>'<canvas width="900" height="330" data-k="'+kind+'" data-id="'+x.id+'"></canvas><div class="nm"><b>'+x.name+'</b> <span>· new '+kind+'</span>'+(preview?'':'<button class="nseq" data-k="'+kind+'" data-i="'+i+'"'+(isEq(kind,i)?' disabled>Equipped':'>Equip')+'</button>')+'</div>';
+  const LIST={comet:HEADS,trail:TRAILS,orbit:ORBITS},isEq=(kind,i)=>{const id=LIST[kind][i].id;return kind=='comet'?equippedHead()==id:kind=='trail'?equippedTrail()==id:equippedOrbit()==id};
+  const it=([kind,x,i])=>'<canvas width="900" height="330" data-k="'+kind+'" data-id="'+x.id+'"></canvas><div class="nm"><b>'+x.name+'</b> <span>· new '+kind+'</span>'+(preview?'':'<button class="nseq" data-k="'+kind+'" data-i="'+i+'"'+'>'+(isEq(kind,i)?'Unequip':'Equip')+'</button>')+'</div>';
   document.getElementById('nsList').innerHTML=got.map(it).join('');
-  nsEl.querySelectorAll('.nseq').forEach(b=>b.onclick=()=>{const kind=b.dataset.k,i=+b.dataset.i;
-    if(kind=='comet'){store.set('headEq',i);store.set('headNew.'+HEADS[i].id,0)}
-    else if(kind=='trail'){store.set('trailOff',0);store.set('trailEq',i);store.set('trailNew.'+TRAILS[i].id,0)}
-    else{store.set('orbitEq',i+1);store.set('orbitNew.'+ORBITS[i].id,0)}
-    b.disabled=true;b.textContent='Equipped';draw();showToast(({comet:HEADS,trail:TRAILS,orbit:ORBITS})[kind][i].name+' equipped',1600)});
+  // each button switches between Equip and Unequip (unequip = back to the Classic comet, no trail, no orbit)
+  nsEl.querySelectorAll('.nseq').forEach(b=>b.onclick=()=>{const kind=b.dataset.k,i=+b.dataset.i,on=isEq(kind,i),nm=LIST[kind][i].name;
+    if(kind=='comet'){store.set('headEq',on?Math.max(0,HEADS.findIndex(h=>h.id=='classic')):i);store.set('headNew.'+HEADS[i].id,0)}
+    else if(kind=='trail'){if(on)store.set('trailOff',1);else{store.set('trailOff',0);store.set('trailEq',i)}store.set('trailNew.'+TRAILS[i].id,0)}
+    else{store.set('orbitEq',on?0:i+1);store.set('orbitNew.'+ORBITS[i].id,0)}
+    b.textContent=isEq(kind,i)?'Unequip':'Equip';draw();showToast(nm+(on?' unequipped':' equipped'),1600)});
   nsEl.style.display='flex';const me=++nsLoop;
   const lp=()=>{if(nsEl.style.display!='flex'||me!=nsLoop)return;
     nsEl.querySelectorAll('canvas').forEach(c=>drawBigPreview(c,c.dataset.k=='trail'?c.dataset.id:c.dataset.k=='orbit'?'none':'classic',c.dataset.k=='comet'?c.dataset.id:'classic',0,{lv:1,orbit:c.dataset.k=='orbit'?c.dataset.id:undefined}));requestAnimationFrame(lp)};lp()}
