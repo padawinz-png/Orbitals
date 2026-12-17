@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="183">
+<meta name="content-version" content="184">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -4670,7 +4670,7 @@ function openGift(debug){giftDebug=!!debug;giftSpin=null;document.getElementById
 function renderGift(tickOnly){if(!giftDebug&&giftTier&&!giftsHeld(giftTier)&&!giftSpin)giftTier=0;if(!tickOnly){document.getElementById('giftLv').innerHTML=giftLvHtml();document.querySelectorAll('#giftLv [data-gt]').forEach(b=>b.onclick=e=>{e.stopPropagation();if(giftSpin&&!giftSpin.done)return;giftTier=+b.dataset.gt;giftSpin=null;renderGift()})}const ready=giftDebug||(giftTier?giftsHeld(giftTier)>0:giftReady()),go=document.getElementById('giftGo'),res=document.getElementById('giftRes');
   if(giftSpin&&!giftSpin.done){go.disabled=true;go.textContent='Opening…';res.innerHTML='<div class="nm"><span>Five shards for your trails</span></div>';return}
   if(giftSpin){
-    res.innerHTML=giftSpin.res.map(x=>{const R=RARITY[x.r];if(x.L==1)return '<div class="nm"><b>+1 '+TRAILS.find(t=>t.id==x.id).name+' · Unlock shard</b> <span>· '+(x.unlocked?'</span><b style="color:var(--uL)">trail unlocked!</b>':x.prog+' / '+UNLOCK_SHARDS+' to unlock</span>')+'</div>';return '<div class="nm"><b'+(R.col?' style="color:'+R.col+'"':'')+'>+1 '+(x.neutral?'Neutral':TRAILS.find(t=>t.id==x.id).name)+' · '+R.name+' shard</b> <span>· '+(x.neutral?'any trail, ':'')+'for Lv '+R.L+'</span></div>'}).join('')+
+    res.innerHTML=(giftSpin.test?[]:giftSpin.res).map(x=>{const R=RARITY[x.r];if(x.L==1)return '<div class="nm"><b>+1 '+TRAILS.find(t=>t.id==x.id).name+' · Unlock shard</b> <span>· '+(x.unlocked?'</span><b style="color:var(--uL)">trail unlocked!</b>':x.prog+' / '+UNLOCK_SHARDS+' to unlock</span>')+'</div>';return '<div class="nm"><b'+(R.col?' style="color:'+R.col+'"':'')+'>+1 '+(x.neutral?'Neutral':TRAILS.find(t=>t.id==x.id).name)+' · '+R.name+' shard</b> <span>· '+(x.neutral?'any trail, ':'')+'for Lv '+R.L+'</span></div>'}).join('')+
       '<div class="nm"><span>'+(giftSpin.test?'Test pull: nothing was saved':'+'+giftSpin.total+' XP'+(giftSpin.up?' · Cache level '+giftSpin.up+'!':''))+'</span></div>';
     go.disabled=false;go.textContent=giftSpin.test?'Again':'Collect';return}
   if(tickOnly&&ready)return;
