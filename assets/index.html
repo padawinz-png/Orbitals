@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="199">
+<meta name="content-version" content="200">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -4674,7 +4674,7 @@ function renderGiftDbg(){const el=document.getElementById('giftDbg');el.style.di
   el.querySelectorAll('[data-cs]').forEach(b=>b.onclick=e=>{e.stopPropagation();LS.set('orbitals.cache.t'+giftTier+'.style',b.dataset.cs);renderGiftDbg()});
   document.getElementById('caCopy').onclick=e=>{e.stopPropagation();copyText(caText())};
   document.getElementById('caReset').onclick=e=>{e.stopPropagation();for(const k of [...Object.keys(CA),'style'])LS.set('orbitals.cache.t'+giftTier+'.'+k,k=='style'?'0':String(CA[k][2]));renderGiftDbg()}}
-function openGift(debug){showMute();document.getElementById('sndTest').style.display='none';giftDebug=!!debug;giftSpin=null;document.getElementById('giftRes').style.display=giftDebug?'none':''; // test window: no text above Close
+function openGift(debug){showMute();tokCache.clear();document.getElementById('sndTest').style.display='none';giftDebug=!!debug;giftSpin=null;document.getElementById('giftRes').style.display=giftDebug?'none':''; // test window: no text above Close
   {const go=document.getElementById('giftBtns');if(giftDebug)document.getElementById('giftDbg').before(go);else document.getElementById('giftRes').after(go)} // test window: open button above the controls
   document.getElementById('giftStep').textContent=giftDebug?'STAR CACHE · TEST':'STAR CACHE';renderGiftDbg();renderGift();giftEl.style.display='flex';const me=++giftLoop;
   let last=0;const lp=now=>{if(giftEl.style.display!='flex'||me!=giftLoop)return;now=now||performance.now();
@@ -4683,13 +4683,13 @@ function openGift(debug){showMute();document.getElementById('sndTest').style.dis
     if(giftSpin&&!giftSpin.done&&(performance.now()-giftSpin.t0)/1000>giftSpin.D+0.1){giftSpin.done=true;renderGift()}
     if(!giftSpin)renderGift(true);requestAnimationFrame(lp)};lp()}
 function renderGift(tickOnly){if(!giftDebug&&giftTier&&!giftsHeld(giftTier)&&!giftSpin)giftTier=0;if(!tickOnly){document.getElementById('giftLv').innerHTML=giftLvHtml();document.querySelectorAll('#giftLv [data-gt]').forEach(b=>b.onclick=e=>{e.stopPropagation();if(giftSpin&&!giftSpin.done)return;giftTier=+b.dataset.gt;giftSpin=null;renderGiftDbg();renderGift()})}const ready=giftDebug||(giftTier?giftsHeld(giftTier)>0:giftReady()),go=document.getElementById('giftGo'),res=document.getElementById('giftRes');
-  {const g10=document.getElementById('giftGo10'),can=giftTier>0&&(giftDebug||giftsHeld(giftTier)>=10);g10.style.display=can&&!giftSpin?'':'none';g10.textContent='Open 10'+(giftDebug?' (test)':'')}
+  {const g10=document.getElementById('giftGo10'),can=giftTier>0&&(giftDebug||giftsHeld(giftTier)>=10);g10.style.display=can&&(!giftSpin||giftSpin.done)?'':'none';g10.textContent='Open 10'+(giftDebug?' (test)':'')}
   if(giftSpin&&!giftSpin.done){go.disabled=true;go.textContent='Opening…';res.innerHTML='<div class="nm"><span>Five shards for your trails</span></div>';return}
   if(giftSpin){
     res.innerHTML=(giftSpin.test?[]:giftSpin.res.length>GIFT_N?[]:giftSpin.res).map(x=>{const R=RARITY[x.r];if(x.L==1)return '<div class="nm"><b>+1 '+TRAILS.find(t=>t.id==x.id).name+' · Unlock shard</b> <span>· '+(x.unlocked?'</span><b style="color:var(--uL)">trail unlocked!</b>':x.prog+' / '+UNLOCK_SHARDS+' to unlock</span>')+'</div>';return '<div class="nm"><b'+(R.col?' style="color:'+R.col+'"':'')+'>+1 '+(x.neutral?'Neutral':TRAILS.find(t=>t.id==x.id).name)+' · '+R.name+' shard</b> <span>· '+(x.neutral?'any trail, ':'')+'for Lv '+R.L+'</span></div>'}).join('')+
       (giftSpin.res.length>GIFT_N&&!giftSpin.test?'<div class="nm"><b>'+RARITY.map((R,r)=>[R,giftSpin.res.filter(x=>x.r==r).length]).filter(([,n])=>n).map(([R,n])=>R.name+' ×'+n).join(' · ')+'</b></div>'+(giftSpin.res.some(x=>x.unlocked)?'<div class="nm"><b>Unlocked: '+giftSpin.res.filter(x=>x.unlocked).map(x=>TRAILS.find(t=>t.id==x.id).name).join(', ')+'</b></div>':''):'')+
       '<div class="nm"><span>'+(giftSpin.test?'':'+'+giftSpin.total+' XP'+(giftSpin.up?' · Cache level '+giftSpin.up+'!':''))+'</span></div>';
-    go.disabled=false;go.textContent=giftSpin.test?(giftSpin.n>1?'Again ×10':'Again'):'Collect';return}
+    go.disabled=false;go.textContent=ready?'Open 1'+(giftDebug?' (test)':''):'Collect';return} // when done: open 1 more or 10 more (two buttons), else collect
   if(tickOnly&&ready)return;
   res.innerHTML='<div class="nm"><span>'+(ready?'Open it for 5 random shards. 3 Shimmer shards for a trail you don\'t own unlock it':'Next free cache in '+fmtWait(store.get('giftNext',0)-Date.now()))+'</span></div>';
   go.disabled=!ready;go.textContent=ready?'Open '+(giftTier?GIFT_TIERS[giftTier].name+' cache':'free cache')+(giftDebug?' (test)':''):'Come back later'}
@@ -4745,21 +4745,24 @@ function cacheAnim(res,pick,T,multi){let D=Math.max(1.5,caGet('dur',T))+(multi?2
   return {t0:performance.now(),D:Math.max(D,f1+0.4,t2?t2+0.45+4*0.4+0.9:0),OPEN,spill,pulls,tier:T,buzzed:0,st,multi:!!multi,ML,t2,shakeAmp:caGet('shakeAmp',T)}}
 const CMULTI=['Grid','Best five','Stacks','Grid, then best five'],cacheMulti=()=>3; // open 10 always shows Grid, then best five (the others stay in the code)
 const CSTYLES=['Fountain','Burst','Geyser','Spiral','Cascade'],CSTYLE_SHOWN=[0,2,3],cacheStyle=(t=giftTier)=>{const v=+(LS.get('orbitals.cache.t'+t+'.style')||LS.get('orbitals.cache.style')||0);return CSTYLE_SHOWN.includes(v)?v:0}; // Burst and Cascade are switched off
-const giftChestCv=document.createElement('canvas');giftChestCv.width=giftChestCv.height=420;
+const tokCache=new Map(),giftChestCv=document.createElement('canvas');giftChestCv.width=giftChestCv.height=420;
 function drawGift(){const saved=g;g=giftCv.getContext('2d');g.setTransform(3,0,0,3,0,0);const W=300,H=262;g.clearRect(0,0,W,H);
   const sp=giftSpin,now=performance.now(),u=sp?(now-sp.t0)/1000:0,tier=sp?sp.tier:giftTier,MY=228;
   const pos=(p,t)=>{const d=t-p.t0;if(sp.st==3){const a=p.a0+p.w*d,r=8+p.grow*d;return [150+Math.cos(a)*r,MY-p.rise*d+Math.sin(a)*r*0.35,p.spin*d]}
     return [p.x+p.vx*d,MY+p.vy*d+0.5*p.gr*d*d,p.spin*d]};
   const RCOL=x=>RARITY[x.r].col||GOLD;
-  const token=(x,y,r,it,rot,al,frozen)=>{g.save();g.globalAlpha=al;g.translate(x,y);
-    if(frozen){const q=g.createRadialGradient(0,0,r*0.6,0,0,r*1.9);q.addColorStop(0,RCOL(it));q.addColorStop(1,'rgba(0,0,0,0)');g.globalAlpha=al*0.45;g.fillStyle=q;g.beginPath();g.arc(0,0,r*1.9,0,Math.PI*2);g.fill();g.globalAlpha=al}
-    g.fillStyle=NAVY;g.beginPath();g.arc(0,0,r,0,Math.PI*2);g.fill();g.strokeStyle=RCOL(it);g.lineWidth=frozen?1.6:1;g.stroke();
-    g.rotate(rot*0.15);g.beginPath();g.arc(0,0,r-1,0,Math.PI*2);g.clip();
-    if(it.neutral){const s=r*0.55;g.fillStyle=RCOL(it);g.beginPath();g.moveTo(0,-s);g.lineTo(s*0.62,0);g.lineTo(0,s);g.lineTo(-s*0.62,0);g.closePath();g.fill()}
-    else drawCometAt(r*0.28,-r*0.12,-0.85,0.53,r*0.5,it.id,'classic',1);
-    g.restore()};
+  // tokens are drawn once into a small picture and reused (drawing a comet with its trail every frame was slow)
+  const token=(x,y,r,it,rot,al,frozen)=>{const key=it.id+'|'+(it.neutral?1:0)+'|'+it.r+'|'+(frozen?1:0);let c=tokCache.get(key);
+    if(!c){const R=14,pad=frozen?R*1.9:R+1,S=3;c=document.createElement('canvas');c.width=c.height=Math.ceil(pad*2*S);c.pad=pad;const sv=g;g=c.getContext('2d');g.setTransform(S,0,0,S,pad*S,pad*S);
+      if(frozen){const q=g.createRadialGradient(0,0,R*0.6,0,0,R*1.9);q.addColorStop(0,RCOL(it));q.addColorStop(1,'rgba(0,0,0,0)');g.globalAlpha=0.45;g.fillStyle=q;g.beginPath();g.arc(0,0,R*1.9,0,Math.PI*2);g.fill();g.globalAlpha=1}
+      g.fillStyle=NAVY;g.beginPath();g.arc(0,0,R,0,Math.PI*2);g.fill();g.strokeStyle=RCOL(it);g.lineWidth=frozen?1.6:1;g.stroke();
+      g.beginPath();g.arc(0,0,R-1,0,Math.PI*2);g.clip();
+      if(it.neutral){const s=R*0.55;g.fillStyle=RCOL(it);g.beginPath();g.moveTo(0,-s);g.lineTo(s*0.62,0);g.lineTo(0,s);g.lineTo(-s*0.62,0);g.closePath();g.fill()}
+      else drawCometAt(R*0.28,-R*0.12,-0.85,0.53,R*0.5,it.id,'classic',1);
+      g=sv;if(tokCache.size>600)tokCache.clear();tokCache.set(key,c)}
+    g.save();g.globalAlpha=al;g.translate(x,y);if(rot)g.rotate(rot*0.15);const sc=r/14;g.drawImage(c,-c.pad*sc,-c.pad*sc,c.pad*2*sc,c.pad*2*sc);g.restore()};
   // the chest, drawn by the shop's cache picture; it shakes before it opens
-  const op=sp?Math.min(1,Math.max(0,(u-sp.OPEN)/0.25)):0,shake=sp&&u<sp.OPEN?Math.sin(u*70)*2.2*(sp.shakeAmp??1)*(u/sp.OPEN):0;
+  const op=sp?Math.min(1,Math.max(0,(u-sp.OPEN)/0.25)):0,shake=sp&&u<sp.OPEN+0.7?Math.sin(u*70)*2.2*(sp.shakeAmp??1)*(u<sp.OPEN?u/sp.OPEN:Math.pow(1-(u-sp.OPEN)/0.7,2)):0; // builds up, then dies down after the lid opens
   // the chest (lid included) first, then the spilled cosmetics coming out of it, then the chest's front again
   // over them so they rise from inside the box, and the frozen pulls on top
   drawGiftBox(giftChestCv,tier,{open:op,lid:1});g.drawImage(giftChestCv,80+shake,147,140,140);
@@ -4859,7 +4862,8 @@ function openSndTest(){const el=document.getElementById('sndTest');el.style.disp
   document.getElementById('sndClose').onclick=e=>{e.stopPropagation();stopCacheSfx();el.style.display='none'}}
 document.getElementById('giftSndTest').onclick=e=>{e.stopPropagation();openSndTest()};
 document.getElementById('giftGo10').onclick=()=>{if(giftSpin&&!giftSpin.done)return;giftSpin=null;startGift(10)};
-document.getElementById('giftGo').onclick=()=>{if(giftSpin&&giftSpin.done&&giftSpin.test){startGift(giftSpin.n||1);return} // Again repeats the same count (1 or 10)
+document.getElementById('giftGo').onclick=()=>{const more=giftDebug||(giftTier?giftsHeld(giftTier)>0:giftReady());
+  if(giftSpin&&giftSpin.done&&more){giftSpin=null;startGift(1);return}
   if(giftSpin&&giftSpin.done){hide(giftEl);showToast(giftSpin.total+' shards added. Upgrade trails in Inventory',2500);return}startGift()};
 document.getElementById('giftClose').onclick=()=>{stopCacheSfx();hide(giftEl)};
 // testing: jump the gift level down or up (sets XP to the start of that level)
