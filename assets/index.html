@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="164">
+<meta name="content-version" content="166">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -281,15 +281,15 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <button class="xbtn" aria-label="Close">×</button><h3>Shop</h3><div class="bal"><span class="coin"></span><span id="shopBal"></span></div>
 <div id="premium"></div>
 <div id="shopList"></div>
-<div class="ctabs" id="shopTabs"><button data-st="heads" class="on">Comets</button><button data-st="trails">Trails</button></div>
-<div id="headList"></div><div id="trailList" style="display:none"></div>
+<div class="ctabs" id="shopTabs"><button data-st="heads" class="on">Comets</button><button data-st="trails">Trails</button><button data-st="orbits">Orbits</button></div>
+<div id="headList"></div><div id="trailList" style="display:none"></div><div id="orbitList" style="display:none"></div>
 <button class="close" id="shopClose">Close</button>
 </div></div>
 <div id="custom"><div class="box"><button class="xbtn" aria-label="Close">×</button>
 <h3>Your comet</h3><div class="sub">Customize how your comet looks</div>
 <canvas class="big" id="customPv" width="900" height="330"></canvas>
-<div class="ctabs"><button data-ct="heads">Comet</button><button data-ct="trails">Trails</button><button data-ct="themes">Themes</button></div>
-<div id="customHeads"></div><div id="customTrails"></div><div id="customThemes"></div>
+<div class="ctabs"><button data-ct="heads">Comet</button><button data-ct="trails">Trails</button><button data-ct="orbits">Orbits</button><button data-ct="themes">Themes</button></div>
+<div id="customHeads"></div><div id="customTrails"></div><div id="customOrbits"></div><div id="customThemes"></div>
 <button class="close">Close</button>
 </div></div>
 <div id="settings"><div class="box"><button class="xbtn" aria-label="Close">×</button>
@@ -2973,7 +2973,7 @@ function checkWin(){
   // test charts give no coins, unlocks or achievement progress
   if(isTest(level)){store.set('solved'+level,1);if(!cheated)resetAids(level);return}
   // 1 coin the first time each chart is solved (replays don't pay again)
-  if(!store.get('solved'+level,0)){addCoins(1);coinPop=performance.now()}
+  if(!store.get('solved'+level,0)){addCoins(1);coinPop=performance.now();if(level==0)setTimeout(()=>showToast('Classic trail unlocked: your comet now leaves a trail',3200),700)}
   store.set('solved'+level,1);
   setTimeout(checkAchievements,0);
   // a perfect orbit: solved in the fewest moves possible (debug auto-solve counts, Complete doesn't)
@@ -3222,7 +3222,7 @@ function drawMoon(x,y,k,on){if(T.art)return T.art.moon(x,y,k,on);const m=k*0.85;
   if(on){g.lineWidth=1.6;g.beginPath();g.ellipse(x,y,k*1.45,k*0.45,0,0,7);g.stroke()}}
 function drawComet(r,s,k){const x=sx(r,s),y=sy(r,s),a=angle(s),rx=Math.cos(a),ry=Math.sin(a),txv=-ry,tyv=rx;
   let tx,ty; if(lastDir==0){tx=-txv;ty=-tyv}else if(lastDir==1){tx=txv;ty=tyv}else if(lastDir==2){tx=-rx;ty=-ry}else{tx=rx;ty=ry}
-  drawCometAt(x,y,tx,ty,k,equippedTrail(),undefined,trailShowLv(equippedTrail()))}
+  drawCometAt(x,y,tx,ty,k,equippedTrail(),undefined,trailShowLv(equippedTrail()),equippedOrbit())}
 // ---- comet trails. tx,ty: unit vector pointing back along the tail.
 // Prices are scaled so that buying every cosmetic takes roughly 1,000 stages of play (stage coins plus
 // automatic achievements, excluding Perfect Orbits, Steady Hand and Lone Navigator).
@@ -3706,9 +3706,57 @@ const C6T={
 const PT={"hummingbirds": 110, "ducklings": 80, "lilypads": 90, "ivy": 90, "starfish": 60, "satellites": 60, "saturnlets": 60, "pulsar": 130, "minigalaxies": 130, "photons": 60, "paperchain": 60, "balloons": 60, "beads": 60, "paperclips": 60, "playingcards": 60, "stamps": 80, "filmstrip": 60, "flashes": 60, "speechbubbles": 60, "questionmarks": 60, "abcblocks": 60, "macarons": 60, "gumballs": 60, "jellybeans": 60, "gingerbread": 80, "thunderclouds": 60, "blueflame": 130, "glitter": 60, "glitch": 60, "synthgrid": 130, "molecules": 60, "fairydust": 60, "swallows": 80, "sandstream": 60, "dustdevil": 60, "cometpups": 60, "comicpow": 60, "holofoil": 130, "plasma": 130, "silkscarf": 60, "fishingline": 80, "toytrain": 80, "ribbondancer": 60};
 for(const id in PT)TRAILS.push({id:'c6_'+id,...C6T[id],price:PT[id]});
 })();
+const ORBITS=[];
+// ---- Orbits: cosmetics that circle the comet. draw(x,y,k,tm,layer): layer 0 = the far side (drawn before the comet), 1 = the near side.
+(()=>{const TAU=Math.PI*2,circ=(x,y,r)=>{g.beginPath();g.arc(x,y,Math.max(0,r),0,TAU)};
+const ell=(x,y,rx,ry,a)=>{g.beginPath();g.ellipse(x,y,Math.max(0,rx),Math.max(0,ry),a||0,0,TAU)};
+const star=(x,y,r,n,inr)=>{g.beginPath();for(let i=0;i<n*2;i++){const a=-Math.PI/2+i*Math.PI/n,rr=i%2?r*(inr||0.45):r;g.lineTo(x+rr*Math.cos(a),y+rr*Math.sin(a))}g.closePath()};
+const heart=(x,y,s)=>{g.beginPath();g.moveTo(x,y+s*0.9);g.bezierCurveTo(x-s*1.3,y,x-s*0.7,y-s*1.0,x,y-s*0.35);g.bezierCurveTo(x+s*0.7,y-s*1.0,x+s*1.3,y,x,y+s*0.9);g.closePath()};
+const R=(i,j)=>{const v=Math.sin(i*127.1+j*311.7)*43758.5453;return v-Math.floor(v)};
+const TILT=-0.32;const OS=1.6; // drawn at k*OS so the little things read at game size
+// n things on a tilted ellipse; fn(px,py,i,d,a) with d = depth scale (0.7 far .. 1 near); only those on this layer's side
+const ring=(x,y,k,tm,layer,n,spd,rx,ry,tilt,fn,off)=>{const ct=Math.cos(tilt),st=Math.sin(tilt);for(let i=0;i<n;i++){const a=tm*spd+i*TAU/n+(off||0),c=Math.cos(a),s=Math.sin(a);if((s>0)!=(layer==1))continue;
+  const ex=c*rx*k,ey=s*ry*k;fn(x+ex*ct-ey*st,y+ex*st+ey*ct,i,0.82+0.18*s,a)}};
+// half of a tilted ellipse: far half on layer 0, near half on layer 1
+const half=(x,y,rx,ry,tilt,layer)=>{g.beginPath();g.ellipse(x,y,Math.max(0,rx),Math.max(0,ry),tilt,layer?0:Math.PI,layer?Math.PI:TAU)};
+const ball=(x,y,r,c1,c2)=>{const gr=g.createRadialGradient(x-r*0.35,y-r*0.35,r*0.08,x,y,r);gr.addColorStop(0,c1);gr.addColorStop(1,c2);g.fillStyle=gr;circ(x,y,r);g.fill()};
+const glow=(x,y,r,c)=>{const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,c);gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;circ(x,y,r);g.fill()};
+const O={
+ moonlet:{name:'Moonlet',desc:'One small grey moon keeping you company.',draw(x,y,k,tm,L){ring(x,y,k,tm,L,1,1.4,0.84,0.31,TILT,(px,py,i,d)=>{ball(px,py,k*0.2*d,'#f4f0e6','#8a8a98');g.fillStyle='rgba(60,60,80,.35)';circ(px+k*0.05*d,py+k*0.03,k*0.05*d);g.fill()})}},
+ twinmoons:{name:'Twin Moons',desc:'A pale moon and a rusty one, chasing each other.',draw(x,y,k,tm,L){ring(x,y,k,tm,L,2,1.1,0.87,0.31,TILT,(px,py,i,d)=>ball(px,py,k*(i?0.15:0.2)*d,i?'#ffc89a':'#f4f0e6',i?'#b8603a':'#8a8a98'))}},
+ saturn:{name:'Planet Ring',desc:'A wide banded ring, like a gas giant wears.',draw(x,y,k,tm,L){for(const [r,w,c] of [[0.72,0.07,'rgba(232,200,144,.85)'],[0.83,0.05,'rgba(200,160,110,.75)'],[0.93,0.035,'rgba(240,220,180,.6)']]){g.strokeStyle=c;g.lineWidth=k*w;half(x,y,k*r,k*r*0.34,TILT,L);g.stroke()}}},
+ dustring:{name:'Dust Ring',desc:'A sparkling band of tiny dust grains.',draw(x,y,k,tm,L){ring(x,y,k,tm,L,34,0.5,0.84,0.26,TILT,(px,py,i,d)=>{g.globalAlpha=(0.4+0.6*R(i,2))*d;g.fillStyle=i%3?'#e8dcc0':'#ffffff';circ(px+(R(i,1)-0.5)*k*0.12,py+(R(i,3)-0.5)*k*0.08,k*(0.025+R(i,4)*0.035));g.fill()});g.globalAlpha=1}},
+ electrons:{name:'Electron Shells',desc:'Three glowing paths with an electron racing round each.',draw(x,y,k,tm,L){for(let j=0;j<3;j++){const t=TILT+j*Math.PI/3;g.strokeStyle='rgba(120,220,255,.45)';g.lineWidth=k*0.035;half(x,y,k*0.84,k*0.24,t,L);g.stroke();
+   ring(x,y,k,tm,L,1,2.2+j*0.3,0.84,0.24,t,(px,py,i,d)=>{glow(px,py,k*0.22,'rgba(140,230,255,.8)');g.fillStyle='#e8fbff';circ(px,py,k*0.07*d);g.fill()},j*2)}}},
+ satellite:{name:'Satellite',desc:'A tiny satellite with blue solar panels.',draw(x,y,k,tm,L){ring(x,y,k,tm,L,1,1.2,0.91,0.34,TILT,(px,py,i,d,a)=>{const s=k*0.13*d;g.save();g.translate(px,py);g.rotate(a*0.5);g.fillStyle='#3a6ae8';g.fillRect(-s*3,-s*0.6,s*1.8,s*1.2);g.fillRect(s*1.2,-s*0.6,s*1.8,s*1.2);g.strokeStyle='rgba(255,255,255,.4)';g.lineWidth=0.5;g.strokeRect(-s*3,-s*0.6,s*1.8,s*1.2);g.strokeRect(s*1.2,-s*0.6,s*1.8,s*1.2);g.fillStyle='#d8d8e0';g.fillRect(-s*1.1,-s,s*2.2,s*2);g.fillStyle='#ffd04a';circ(0,0,s*0.4);g.fill();g.restore()})}},
+ fireflies:{name:'Fireflies',desc:'Little lights blinking as they drift round you.',draw(x,y,k,tm,L){ring(x,y,k,tm,L,6,0.7,0.81,0.34,TILT,(px,py,i,d)=>{const b=0.35+0.65*Math.max(0,Math.sin(tm*3+i*2.1));const yy=py+Math.sin(tm*2+i)*k*0.12;g.globalAlpha=b;glow(px,yy,k*0.3,'rgba(220,255,120,.7)');g.fillStyle='#f4ffb0';circ(px,yy,k*0.06*d);g.fill();g.globalAlpha=1})}},
+ hearts:{name:'Hearts',desc:'Pink hearts circling like a crush.',draw(x,y,k,tm,L){ring(x,y,k,tm,L,4,0.9,0.84,0.31,TILT,(px,py,i,d)=>{const p=1+0.12*Math.sin(tm*5+i);g.fillStyle=i%2?'#ff6a9a':'#ff9ac0';heart(px,py,k*0.16*d*p);g.fill()})}},
+ goldstars:{name:'Gold Stars',desc:'Three spinning gold stars, top of the class.',draw(x,y,k,tm,L){ring(x,y,k,tm,L,3,1,0.87,0.31,TILT,(px,py,i,d)=>{g.save();g.translate(px,py);g.rotate(tm*2+i);g.fillStyle='#ffd04a';star(0,0,k*0.2*d,5,0.45);g.fill();g.fillStyle='rgba(255,255,255,.5)';star(-k*0.03,-k*0.03,k*0.08*d,5,0.45);g.fill();g.restore()})}},
+ bubbles:{name:'Bubbles',desc:'Soap bubbles bobbing round in a ring.',draw(x,y,k,tm,L){ring(x,y,k,tm,L,5,0.6,0.84,0.31,TILT,(px,py,i,d)=>{const r=k*(0.12+0.06*R(i,1))*d,yy=py+Math.sin(tm*2.5+i*1.7)*k*0.08;g.strokeStyle='rgba(200,240,255,.8)';g.lineWidth=0.8;circ(px,yy,r);g.stroke();g.fillStyle='rgba(180,220,255,.15)';g.fill();g.fillStyle='rgba(255,255,255,.8)';circ(px-r*0.35,yy-r*0.35,r*0.22);g.fill()})}},
+ petals:{name:'Cherry Petals',desc:'Blossom petals twirling around you.',draw(x,y,k,tm,L){ring(x,y,k,tm,L,7,0.55,0.81,0.34,TILT,(px,py,i,d)=>{g.save();g.translate(px,py+Math.sin(tm*2+i)*k*0.1);g.rotate(tm*1.5+i*1.3);g.fillStyle=i%2?'#ffc8dc':'#ffa8c8';g.beginPath();g.ellipse(0,0,k*0.12*d,k*0.07*d,0,0,TAU);g.fill();g.restore()})}},
+ snowflakes:{name:'Snowflakes',desc:'Slow-turning snowflakes in a frosty ring.',draw(x,y,k,tm,L){ring(x,y,k,tm,L,5,0.5,0.87,0.31,TILT,(px,py,i,d)=>{const s=k*0.17*d;g.save();g.translate(px,py);g.rotate(tm*0.8+i);g.strokeStyle='#e8f6ff';g.lineWidth=Math.max(0.6,k*0.03);for(let j=0;j<6;j++){g.rotate(Math.PI/3);g.beginPath();g.moveTo(0,0);g.lineTo(0,-s);g.moveTo(0,-s*0.55);g.lineTo(-s*0.25,-s*0.8);g.moveTo(0,-s*0.55);g.lineTo(s*0.25,-s*0.8);g.stroke()}g.restore()})}},
+ embers:{name:'Embers',desc:'Hot sparks swirling up and around.',draw(x,y,k,tm,L){ring(x,y,k,tm,L,10,1.3,0.78,0.31,TILT,(px,py,i,d)=>{const f=0.5+0.5*Math.sin(tm*7+i*3);glow(px,py,k*0.2,'rgba(255,140,40,'+(0.4+0.4*f)+')');g.fillStyle=f>0.5?'#fff0a0':'#ff9a3a';circ(px,py,k*0.05*d);g.fill()})}},
+ crystals:{name:'Crystal Shards',desc:'Floating violet crystals catching the light.',draw(x,y,k,tm,L){ring(x,y,k,tm,L,4,0.7,0.87,0.31,TILT,(px,py,i,d)=>{const s=k*0.2*d;g.save();g.translate(px,py);g.rotate(Math.sin(tm+i)*0.4);g.fillStyle='#b88aff';g.beginPath();g.moveTo(0,-s);g.lineTo(s*0.45,0);g.lineTo(0,s*0.8);g.lineTo(-s*0.45,0);g.closePath();g.fill();g.fillStyle='#e8d8ff';g.beginPath();g.moveTo(0,-s);g.lineTo(s*0.45,0);g.lineTo(0,0);g.closePath();g.fill();g.restore()})}},
+ runes:{name:'Runes',desc:'Glowing glyphs circling like a spell.',draw(x,y,k,tm,L){const gl=['ᚠ','ᚱ','ᛟ','ᚷ','ᛉ','ᚹ'];ring(x,y,k,tm,L,6,0.45,0.87,0.31,TILT,(px,py,i,d)=>{g.globalAlpha=0.8+0.2*Math.sin(tm*2+i);glow(px,py,k*0.28,'rgba(120,230,255,.35)');g.fillStyle='#bff6ff';g.font='bold '+Math.round(k*0.42*d)+'px serif';g.textAlign='center';g.textBaseline='middle';g.fillText(gl[i],px,py);g.globalAlpha=1})}},
+ notes:{name:'Music Notes',desc:'A little tune going round and round.',draw(x,y,k,tm,L){ring(x,y,k,tm,L,4,0.8,0.87,0.31,TILT,(px,py,i,d)=>{const s=k*0.16*d,yy=py+Math.sin(tm*4+i*1.6)*k*0.1;g.fillStyle=['#ffd04a','#5ad0ff','#ff8ab8','#8ae07a'][i];g.strokeStyle=g.fillStyle;g.lineWidth=Math.max(0.8,s*0.25);g.beginPath();g.ellipse(px,yy,s*0.55,s*0.4,-0.4,0,TAU);g.fill();g.beginPath();g.moveTo(px+s*0.48,yy);g.lineTo(px+s*0.48,yy-s*1.6);g.lineTo(px+s*1.1,yy-s*1.2);g.stroke()})}},
+ halo:{name:'Halo',desc:'A shining golden halo floating overhead.',draw(x,y,k,tm,L){const hy=y-k*0.5+Math.sin(tm*2)*k*0.03;g.strokeStyle='rgba(255,230,140,.35)';g.lineWidth=k*0.11;half(x,hy,k*0.36,k*0.1,0,L);g.stroke();g.strokeStyle='#ffe08a';g.lineWidth=k*0.045;half(x,hy,k*0.36,k*0.1,0,L);g.stroke()}},
+ butterflies:{name:'Butterflies',desc:'Two butterflies fluttering in circles.',draw(x,y,k,tm,L){ring(x,y,k,tm,L,2,0.8,0.84,0.34,TILT,(px,py,i,d)=>{const s=k*0.17*d,f=Math.abs(Math.sin(tm*10+i*2)),yy=py+Math.sin(tm*3+i)*k*0.1;g.fillStyle=i?'#5ad0ff':'#ffb040';for(const sd of [-1,1]){g.beginPath();g.ellipse(px+sd*s*0.55*f,yy-s*0.2,s*0.6*f+0.3,s*0.55,sd*0.4,0,TAU);g.fill();g.beginPath();g.ellipse(px+sd*s*0.4*f,yy+s*0.4,s*0.4*f+0.2,s*0.35,-sd*0.3,0,TAU);g.fill()}g.fillStyle='#2a1a1a';g.fillRect(px-0.6,yy-s*0.6,1.2,s*1.2)})}},
+ minicomets:{name:'Mini Comets',desc:'Two baby comets with tails of their own.',draw(x,y,k,tm,L){ring(x,y,k,tm,L,2,1.5,0.91,0.31,TILT,(px,py,i,d,a)=>{const ct=Math.cos(TILT),st=Math.sin(TILT),vx=-Math.sin(a)*0.91,vy=Math.cos(a)*0.31,tx=-(vx*ct-vy*st),ty=-(vx*st+vy*ct),n=Math.hypot(tx,ty)||1;
+   const gr=g.createLinearGradient(px,py,px+tx/n*k*0.5,py+ty/n*k*0.5);gr.addColorStop(0,'rgba(255,240,200,.8)');gr.addColorStop(1,'rgba(255,240,200,0)');g.strokeStyle=gr;g.lineWidth=k*0.1*d;g.lineCap='round';g.beginPath();g.moveTo(px,py);g.lineTo(px+tx/n*k*0.5,py+ty/n*k*0.5);g.stroke();g.lineCap='butt';ball(px,py,k*0.1*d,'#ffffff','#ffd890')})}},
+ gems:{name:'Rainbow Gems',desc:'Six cut gems, one of every colour.',draw(x,y,k,tm,L){const cs=['#ff4a5a','#ffa040','#ffe04a','#4ae07a','#4ab4ff','#a86aff'];ring(x,y,k,tm,L,6,0.6,0.87,0.31,TILT,(px,py,i,d)=>{const s=k*0.13*d;g.fillStyle=cs[i];g.beginPath();for(let j=0;j<6;j++){const a=j*Math.PI/3;g.lineTo(px+Math.cos(a)*s,py+Math.sin(a)*s)}g.closePath();g.fill();g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.moveTo(px-s*0.5,py-s*0.85);g.lineTo(px+s*0.5,py-s*0.85);g.lineTo(px,py);g.closePath();g.fill()})}},
+};
+const PO={"moonlet":40,"twinmoons":60,"saturn":90,"dustring":70,"electrons":120,"satellite":80,"fireflies":70,"hearts":50,"goldstars":60,"bubbles":50,"petals":60,"snowflakes":70,"embers":80,"crystals":90,"runes":100,"notes":60,"halo":110,"butterflies":80,"minicomets":130,"gems":100};
+for(const id in O)ORBITS.push({id,...O[id],price:PO[id]});
+})();
+const orbitOwned=id=>store.get('orbit.'+id,0)==1;
+const equippedOrbit=()=>{const o=ORBITS[store.get('orbitEq',0)-1];return o&&orbitOwned(o.id)?o.id:'none'};
+const orbitIsNew=id=>store.get('orbitNew.'+id,0)==1&&orbitOwned(id);
+const anyNewOrbit=()=>ORBITS.some(o=>orbitIsNew(o.id));
+const orbitInShop=id=>{const q=shopQueue(ORBITS),k=q.findIndex(([o])=>o.id==id);return k>=0&&k<shopReleased()};
+const drawOrbit=(x,y,k,oid,layer)=>{if(!oid||oid=='none')return;const o=ORBITS.find(o=>o.id==oid);if(!o)return;const A=g.globalAlpha;g.save();o.draw(x,y,k*1.6,setting('trailAnim')?performance.now()/1000:0.7,layer);g.restore();g.globalAlpha=A};
 const headOwned=id=>id=='classic'||(id==SPECIAL?specialOwned(store):store.get('head.'+id,0)==1);
 const headFor=pid=>{const st=storeFor(pid),h=HEADS[st.get('headEq',0)];return h&&(h.id=='classic'||(h.id==SPECIAL?specialOwned(st):st.get('head.'+h.id,0)==1))?h.id:'classic'};
-const trailFor=pid=>{const st=storeFor(pid),t=TRAILS[st.get('trailEq',0)];if(st.get('trailOff',0))return 'none';return t&&!t.retired&&(t.id=='classic'||(t.id==SPECIAL?specialOwned(st):st.get('trail.'+t.id,0)==1))?t.id:'classic'};
+const trailFor=pid=>{const st=storeFor(pid),t=TRAILS[st.get('trailEq',0)];if(st.get('trailOff',0))return 'none';return t&&!t.retired&&(t.id=='classic'?classicOpen(st):(t.id==SPECIAL?specialOwned(st):st.get('trail.'+t.id,0)==1))?t.id:classicOpen(st)?'classic':'none'};
 const equippedHead=()=>{const h=HEADS[store.get('headEq',0)];return h&&headOwned(h.id)?h.id:'classic'};
 const headIsNew=id=>store.get('headNew.'+id,0)==1&&headOwned(id);
 const anyNewHead=()=>HEADS.some(h=>headIsNew(h.id));
@@ -3723,8 +3771,9 @@ const shopReleased=()=>SHOP_STARTER+galaxiesDone();
 const headInShop=id=>{const q=shopQueue(HEADS),k=q.findIndex(([h])=>h.id==id);return k>=0&&k<shopReleased()};
 const trailInShop=id=>{const q=shopQueue(TRAILS),k=q.findIndex(([t])=>t.id==id);return k>=0&&k<shopReleased()};
 const byPrice=arr=>arr.map((x,i)=>[x,i]).filter(([x])=>!x.retired).sort((a,b)=>(a[0].special?1e9:a[0].price)-(b[0].special?1e9:b[0].price)||a[1]-b[1]);
-const trailOwned=id=>id=='classic'||(id==SPECIAL?specialOwned(store):store.get('trail.'+id,0)==1&&!TRAILS.find(t=>t.id==id)?.retired);
-const equippedTrail=()=>{if(store.get('trailOff',0))return 'none';const id=TRAILS[store.get('trailEq',0)]?TRAILS[store.get('trailEq',0)].id:'classic';return trailOwned(id)?id:'classic'};
+const classicOpen=st=>st.get('solved0',0)==1||st.get('unlockAll',0)==1; // the Classic trail comes with the first solved stage
+const trailOwned=id=>id=='classic'?classicOpen(store):(id==SPECIAL?specialOwned(store):store.get('trail.'+id,0)==1&&!TRAILS.find(t=>t.id==id)?.retired);
+const equippedTrail=()=>{if(store.get('trailOff',0))return 'none';const id=TRAILS[store.get('trailEq',0)]?TRAILS[store.get('trailEq',0)].id:'classic';return trailOwned(id)?id:trailOwned('classic')?'classic':'none'};
 // a soft pale star (the theme's light tint) with a dark edge, so it reads apart from the rings in any theme
 function brightStar(x,y,k){g.beginPath();for(let i=0;i<8;i++){const a=-Math.PI/2+i*Math.PI/4,rr=i%2?k*0.3:k;
   i?g.lineTo(x+rr*Math.cos(a),y+rr*Math.sin(a)):g.moveTo(x+rr*Math.cos(a),y+rr*Math.sin(a))}g.closePath();
@@ -3802,11 +3851,11 @@ function drawTrailUp(x,y,tx,ty,k,id,lv,back){if(!(lv>1))return;const A=g.globalA
       g.globalAlpha=A;g.strokeStyle=GOLD;g.lineWidth=0.8*Math.max(0.6,k/24);g.setLineDash([2,3]);g.lineDashOffset=-tm*8;g.beginPath();
       g.moveTo(-k*0.6,-k*0.75);g.quadraticCurveTo(-k*3.5,-k*0.2,-k*6.4,-k*0.15);g.moveTo(-k*0.6,k*0.75);g.quadraticCurveTo(-k*3.5,k*0.2,-k*6.4,k*0.15);g.stroke();g.setLineDash([]);g.lineDashOffset=0}}
   g.restore();g.globalAlpha=A}
-function drawCometAt(x,y,tx,ty,k,id,hid,lv){const A=g.globalAlpha;drawTrailUp(x,y,tx,ty,k,id,lv,true);drawTrail(x,y,tx,ty,k,id);g.globalAlpha=A;
-  const h=HEADS.find(h=>h.id==(hid||equippedHead()))||HEADS[0];h.draw(x,y,k,setting('trailAnim')?performance.now()/1000:0.7);g.globalAlpha=A;drawTrailUp(x,y,tx,ty,k,id,lv,false)}
+function drawCometAt(x,y,tx,ty,k,id,hid,lv,oid){const A=g.globalAlpha;drawOrbit(x,y,k,oid,0);drawTrailUp(x,y,tx,ty,k,id,lv,true);drawTrail(x,y,tx,ty,k,id);g.globalAlpha=A;
+  const h=HEADS.find(h=>h.id==(hid||equippedHead()))||HEADS[0];h.draw(x,y,k,setting('trailAnim')?performance.now()/1000:0.7);g.globalAlpha=A;drawTrailUp(x,y,tx,ty,k,id,lv,false);drawOrbit(x,y,k,oid,1)}
 // small shop / Comet-screen previews: data-t = a trail (shown with the plain head), data-h = a comet head
 function drawPv(c){const saved=g;g=c.getContext('2d');g.setTransform(3,0,0,3,0,0);g.fillStyle=NAVY;g.fillRect(0,0,64,40);
-  if(c.dataset.h)drawCometAt(42,20,-1,0,14,'classic',c.dataset.h);else drawCometAt(48,13,-0.85,0.53,9,c.dataset.t,'classic',+c.dataset.lv||1);g=saved}
+  if(c.dataset.o)drawCometAt(32,20,-1,0,12,'none','classic',1,c.dataset.o);else if(c.dataset.h)drawCometAt(42,20,-1,0,14,'classic',c.dataset.h);else drawCometAt(48,13,-0.85,0.53,9,c.dataset.t,'classic',+c.dataset.lv||1);g=saved}
 
 function roman(n){let o='';for(const [v,sy] of [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']])while(n>=v){o+=sy;n-=v}return o}
 
@@ -3877,14 +3926,14 @@ dbg.addEventListener('click',e=>{const a=e.target.dataset&&e.target.dataset.a;if
     showToast(!window.Android?'Browser: vibration only where the browser allows it':!has?'App v'+v+' can\'t vibrate. Install app v5: tap Download on the update banner.':(v<5?'App v'+v+': if you felt nothing, install app v5.':'Vibration sent (app v'+v+').')+(setting('haptics')?'':' Moves won\'t vibrate: the Vibration setting is off.'),4500)}
   else if(a=='complete')completeNow();
   else if(a=='autosolve'){load(level);autoSolve()}
-  else if(a=='unlock'){unlocked=LEVELS.length-1;store.set('unlocked',unlocked);store.set('unlockAll',1);for(let t=1;t<THEMES.length;t++)store.set('themeKnown.'+t,1);TRAILS.forEach(t=>{if(t.id!='classic'&&t.id!=SPECIAL&&!t.retired)store.set('trail.'+t.id,1);if(trailUpgradable(t))store.set('trailLv.'+t.id,TRAIL_MAX_LV)});HEADS.forEach(h=>{if(h.id!='classic'&&h.id!=SPECIAL)store.set('head.'+h.id,1)});store.set('ach.'+SPECIAL,2);draw();if(typeof renderCustom=='function')renderCustom();checkAchievements();showToast('Everything unlocked: stages, themes, all trails at max level and all comets')}
+  else if(a=='unlock'){unlocked=LEVELS.length-1;store.set('unlocked',unlocked);store.set('unlockAll',1);for(let t=1;t<THEMES.length;t++)store.set('themeKnown.'+t,1);TRAILS.forEach(t=>{if(t.id!='classic'&&t.id!=SPECIAL&&!t.retired)store.set('trail.'+t.id,1);if(trailUpgradable(t))store.set('trailLv.'+t.id,TRAIL_MAX_LV)});HEADS.forEach(h=>{if(h.id!='classic'&&h.id!=SPECIAL)store.set('head.'+h.id,1)});ORBITS.forEach(o=>store.set('orbit.'+o.id,1));store.set('ach.'+SPECIAL,2);draw();if(typeof renderCustom=='function')renderCustom();checkAchievements();showToast('Everything unlocked: stages, themes, all trails at max level, all comets and orbits')}
   else if(a=='galdone'){closeDbg();openGalaxyDone(true)}
   else if(a=='resettut'){TUT_FLAGS.forEach(f=>store.set(f,0));closeDbg();load(level)}
   else if(a=='givehint'){resetAids(level);draw();showToast('Hint and undos refilled')}
-  else if(a=='unowntrails'){TRAILS.forEach(t=>{store.set('trail.'+t.id,0);store.set('trailNew.'+t.id,0)});store.set('trailEq',0);store.set('ach.'+SPECIAL,0);HEADS.forEach(h=>{store.set('head.'+h.id,0);store.set('headNew.'+h.id,0)});store.set('headEq',0);draw();showToast('All trails and comets removed. Classic equipped.')}
+  else if(a=='unowntrails'){store.set('orbitEq',0);ORBITS.forEach(o=>{store.set('orbit.'+o.id,0);store.set('orbitNew.'+o.id,0)});TRAILS.forEach(t=>{store.set('trail.'+t.id,0);store.set('trailNew.'+t.id,0)});store.set('trailEq',0);store.set('ach.'+SPECIAL,0);HEADS.forEach(h=>{store.set('head.'+h.id,0);store.set('headNew.'+h.id,0)});store.set('headEq',0);draw();showToast('All trails and comets removed. Classic equipped.')}
   else if(a=='infcoins'){LS.set('orbitals.infCoins',infCoins()?'0':'1');coinPop=performance.now();draw();showToast(infCoins()?'Unlimited coins on':'Unlimited coins off')}
   else if(a=='unpremium'){LS.set('orbitals.premiumUndo','0');draw();showToast('Unlimited undos removed')}
-  else if(a=='reset'){unlocked=0;store.set('unlocked',0);store.set('unlockAll',0);LEVELS.forEach((L,i)=>{resetAids(i);store.set('solved'+i,0)});store.set('totalMoves',0);store.set('coins',0);LEVELS.forEach((L,i)=>{store.set('perfect'+i,0);store.set('gentle'+i,0);store.set('steady'+i,0);store.set('nohint'+i,0)});store.set('totalPushes',0);store.set('trailEq',0);store.set('trailOff',0);TRAILS.forEach(t=>{store.set('trail.'+t.id,0);store.set('trailNew.'+t.id,0)});store.set('headEq',0);store.set('ach.'+SPECIAL,0);HEADS.forEach(h=>{store.set('head.'+h.id,0);store.set('headNew.'+h.id,0)});ACHIEVEMENTS.forEach(a=>{store.set('ach.'+a.id,0);store.set('ach.'+a.id+'.claimed',0);store.set('ach.'+a.id+'.seen',0)});load(0);showToast('Progress reset')}});
+  else if(a=='reset'){unlocked=0;store.set('unlocked',0);store.set('unlockAll',0);LEVELS.forEach((L,i)=>{resetAids(i);store.set('solved'+i,0)});store.set('totalMoves',0);store.set('coins',0);LEVELS.forEach((L,i)=>{store.set('perfect'+i,0);store.set('gentle'+i,0);store.set('steady'+i,0);store.set('nohint'+i,0)});store.set('totalPushes',0);store.set('trailEq',0);store.set('trailOff',0);TRAILS.forEach(t=>{store.set('trail.'+t.id,0);store.set('trailNew.'+t.id,0)});store.set('headEq',0);store.set('ach.'+SPECIAL,0);HEADS.forEach(h=>{store.set('head.'+h.id,0);store.set('headNew.'+h.id,0)});store.set('orbitEq',0);ORBITS.forEach(o=>{store.set('orbit.'+o.id,0);store.set('orbitNew.'+o.id,0)});ACHIEVEMENTS.forEach(a=>{store.set('ach.'+a.id,0);store.set('ach.'+a.id+'.claimed',0);store.set('ach.'+a.id+'.seen',0)});load(0);showToast('Progress reset')}});
 
 // ---- updates (called by the app)
 const upd=document.getElementById('upd');
@@ -4076,6 +4125,7 @@ const ACHIEVEMENTS=[
   {id:'upgrades',icon:'△',name:'Trail Smith',desc:'Upgrade trails, one level at a time.',thresholds:[1,5,10,25,50,100,150,200,TRAIL_UPS_MAX],tiers:9,reward:10,progress:upgradesMade},
   ...TRAIL_LV_NAMES.slice(1,-1).map((nm,j)=>({id:'trailLv'+(j+2),icon:'✶',name:nm+' Collection',desc:'Trails at level '+(j+2)+' or higher.',thresholds:oneThenFive(upTrails().length),tiers:oneThenFive(upTrails().length).length,reward:10+5*j,progress:()=>trailsAtLv(j+2)})),
   {id:'ascended',icon:'✷',name:'Fully Ascended',desc:'Trails upgraded to the top level ('+TRAIL_MAX_LV+').',thresholds:oneThenFive(upTrails().length),tiers:oneThenFive(upTrails().length).length,reward:30,progress:()=>trailsAtLv(TRAIL_MAX_LV)},
+  {id:'orbiter',icon:'◌',name:'Orbit Collector',desc:'Every 5 orbits you own.',step:5,tiers:Math.floor(ORBITS.filter(o=>o.price).length/5),reward:15,progress:()=>ORBITS.filter(o=>orbitOwned(o.id)).length},
   {id:'curator',icon:'❖',name:'Curator',desc:'Every 10 comets you own.',step:10,
    tiers:Math.floor(HEADS.filter(h=>h.price).length/10),reward:15,progress:()=>HEADS.filter(h=>h.price&&headOwned(h.id)).length},
   // one-time; its reward is the Dark Star comet and trail instead of coins
@@ -4193,7 +4243,7 @@ function renderPremium(step){
 // shop: comets and trails sit in two tabs, like the Comet screen
 let shopTab='heads';
 function showShopTab(){document.querySelectorAll('#shopTabs button').forEach(b=>b.classList.toggle('on',b.dataset.st==shopTab));
-  document.getElementById('headList').style.display=shopTab=='heads'?'':'none';document.getElementById('trailList').style.display=shopTab=='trails'?'':'none'}
+  document.getElementById('headList').style.display=shopTab=='heads'?'':'none';document.getElementById('trailList').style.display=shopTab=='trails'?'':'none';document.getElementById('orbitList').style.display=shopTab=='orbits'?'':'none'}
 document.querySelectorAll('#shopTabs button').forEach(b=>b.onclick=()=>{shopTab=b.dataset.st;showShopTab()});
 function renderShop(){showShopTab();
   renderPremium();
@@ -4225,7 +4275,15 @@ const own=trailOwned(t.id),on=eq==t.id;
     addCoins(-t.price);store.set('trail.'+t.id,1);store.set('trailNew.'+t.id,1);coinPop=performance.now();renderShop();draw();showToast(t.name+' bought',2000);checkAchievements()});
   renderHeads();
 }
-function renderHeads(){
+function renderOrbits(){const el=document.getElementById('orbitList');
+  el.innerHTML=byPrice(ORBITS).map(([o,i])=>{if(orbitOwned(o.id)||!orbitInShop(o.id))return '';
+    return '<div class="it"><canvas class="pv" data-o="'+o.id+'" width="192" height="120"></canvas><div style="flex:1"><div class="t">'+o.name+'</div><div class="d">'+o.desc+(coins()<o.price?'<br><i>Not enough coins</i>':'')+'</div></div><button class="buy ob" data-i="'+i+'"'+(coins()>=o.price?'':' disabled')+'><span class="coin"></span>'+o.price+'</button></div>'}).join('');
+  if(!el.innerHTML.trim())el.innerHTML='<div class="done">'+(shopReleased()<shopQueue(ORBITS).length?'Complete a galaxy to bring a new orbit to the shop':'✦ All orbits collected')+'</div>';
+  else if(shopReleased()<shopQueue(ORBITS).length)el.innerHTML+='<div class="done"><i>Each galaxy you complete brings a new orbit</i></div>';
+  el.querySelectorAll('canvas.pv').forEach(drawPv);
+  el.querySelectorAll('.ob').forEach(b=>b.onclick=()=>{const o=ORBITS[+b.dataset.i];if(orbitOwned(o.id)||coins()<o.price)return;
+    addCoins(-o.price);store.set('orbit.'+o.id,1);store.set('orbitNew.'+o.id,1);coinPop=performance.now();renderShop();draw();showToast(o.name+' bought. Equip it under Your comet → Orbits.',2400);checkAchievements()})}
+function renderHeads(){renderOrbits();
   const eq=equippedHead(),el=document.getElementById('headList');
   el.innerHTML=byPrice(HEADS).map(([h,i])=>{if(h.id=='classic'||h.special||headOwned(h.id)||!headInShop(h.id))return ''; // bought comets leave the shop
 const own=headOwned(h.id),on=eq==h.id;
@@ -4239,7 +4297,7 @@ const own=headOwned(h.id),on=eq==h.id;
     addCoins(-h.price);store.set('head.'+h.id,1);store.set('headNew.'+h.id,1);coinPop=performance.now();renderShop();draw();showToast(h.name+' bought',2000);checkAchievements()});
 }
 function drawTrailPreviews(){
-  document.querySelectorAll('#trailList canvas.pv,#headList canvas.pv').forEach(drawPv)}
+  document.querySelectorAll('#trailList canvas.pv,#headList canvas.pv,#orbitList canvas.pv').forEach(drawPv)}
 // Idle trail animation: redraw ~20 times a second, only while the page is visible and nothing else is
 // animating. With a pop-up open the board is paused; the shop animates just its previews.
 const popupOpen=()=>['newShop','pcard','tut','dbg','lb','ach','shop','ad','custom','settings','stages'].some(id=>getComputedStyle(document.getElementById(id)).display!='none');
@@ -4250,7 +4308,7 @@ let lastTrailFrame=0;
   if(!setting('trailAnim'))return;
   if(shopEl.style.display=='flex'){drawTrailPreviews();return}
   // Comet screen: only the big preview animates; the grid items stay still (drawn once in renderCustom)
-  if(customEl.style.display=='flex'){drawBigPreview(document.getElementById('customPv'),equippedTrail(),equippedHead());return}
+  if(customEl.style.display=='flex'){drawBigPreview(document.getElementById('customPv'),equippedTrail(),equippedHead(),0,{orbit:equippedOrbit()});return}
   if(pcEl.style.display=='flex'){drawPlayerCard();return}
   if(popupOpen()||anim||spinAnim||solving)return;
   draw()})(0);
@@ -4430,12 +4488,21 @@ function renderCustom(){
       (own?'<button class="eq" data-h="'+i+'"'+(on?' disabled':'')+'>'+(on?'✓':'Equip')+'</button>':h.special?'<button class="eq" disabled>Locked</button>':'<button class="eq shopgoh">Shop</button>')+'</div>'}).join('')+'<div class="d" style="grid-column:1/-1;text-align:center;margin:6px 0 2px">'+byPrice(HEADS).filter(([h])=>headOwned(h.id)).length+' of '+byPrice(HEADS).length+' comets owned. <button class="eq shopgoh" style="display:inline-block;width:auto;margin-left:6px">Shop</button></div>';
   hl.querySelectorAll('.eq[data-h]').forEach(b=>b.onclick=()=>{const i=+b.dataset.h;store.set('headEq',i);store.set('headNew.'+HEADS[i].id,0);draw();renderCustom();showToast(HEADS[i].name+' equipped',1800)});
   hl.querySelectorAll('.shopgoh').forEach(b=>b.onclick=()=>{customEl.style.display='none';openShop();setTimeout(()=>document.getElementById('headList').scrollIntoView({block:'start'}),30)});
+  const eo=equippedOrbit(),ol=document.getElementById('customOrbits'),ooff=eo=='none';
+  ol.innerHTML='<div class="it'+(ooff?' on':'')+'"><canvas class="pv" data-o="none" width="192" height="120"></canvas><div style="flex:1"><div class="t">No orbit</div><div class="d">'+(ooff?'Equipped':'Just the comet')+'</div></div><button class="eq" data-oo="1"'+(ooff?' disabled':'')+'>'+(ooff?'✓':'Equip')+'</button></div>'+
+    byPrice(ORBITS).filter(([o])=>orbitOwned(o.id)).map(([o,i])=>{const on=eo==o.id;return '<div class="it'+(on?' on':'')+'"><canvas class="pv" data-o="'+o.id+'" width="192" height="120"></canvas><div style="flex:1"><div class="t">'+o.name+(orbitIsNew(o.id)?' <b class="newdot"></b>':'')+'</div><div class="d">'+(on?'Equipped':'Owned')+'</div></div>'+
+      (on?'<button class="eq unq" data-oo="1">Unequip</button>':'<button class="eq" data-o="'+i+'">Equip</button>')+'</div>'}).join('')+
+    '<div class="d" style="grid-column:1/-1;text-align:center;margin:6px 0 2px">'+ORBITS.filter(o=>orbitOwned(o.id)).length+' of '+ORBITS.length+' orbits owned. Orbits circle your comet. <button class="eq shopgoo" style="display:inline-block;width:auto;margin-left:6px">Shop</button></div>';
+  ol.querySelectorAll('.eq[data-oo]').forEach(b=>b.onclick=()=>{store.set('orbitEq',0);draw();renderCustom();showToast('Orbit removed',1800)});
+  ol.querySelectorAll('.eq[data-o]').forEach(b=>b.onclick=()=>{const i=+b.dataset.o;store.set('orbitEq',i+1);store.set('orbitNew.'+ORBITS[i].id,0);draw();renderCustom();showToast(ORBITS[i].name+' equipped',1800)});
+  ol.querySelectorAll('.shopgoo').forEach(b=>b.onclick=()=>{customEl.style.display='none';shopTab='orbits';openShop()});
+  ol.classList.add('gridv');
   hl.classList.add('gridv');el.classList.add('gridv'); // grid is the only view
   // Comet / Trails tabs: show one list at a time; a dot marks a tab with something newly bought
-  const tab=customTab,tl=document.getElementById('customThemes');hl.style.display=tab=='heads'?'':'none';el.style.display=tab=='trails'?'':'none';tl.style.display=tab=='themes'?'':'none';
+  const tab=customTab,tl=document.getElementById('customThemes');hl.style.display=tab=='heads'?'':'none';el.style.display=tab=='trails'?'':'none';ol.style.display=tab=='orbits'?'':'none';tl.style.display=tab=='themes'?'':'none';
   if(tab=='themes')renderThemes(tl);
   document.querySelectorAll('#custom .ctabs button').forEach(b=>{const t=b.dataset.ct;b.classList.toggle('on',t==tab);
-    b.innerHTML=({heads:'Comet',trails:'Trails',themes:'Themes'})[t]+((t=='heads'?anyNewHead():t=='trails'?anyNewTrail():anyNewTheme())?'<b class="newdot"></b>':'')});
+    b.innerHTML=({heads:'Comet',trails:'Trails',orbits:'Orbits',themes:'Themes'})[t]+((t=='heads'?anyNewHead():t=='trails'?anyNewTrail():t=='orbits'?anyNewOrbit():anyNewTheme())?'<b class="newdot"></b>':'')});
   if(tab=='themes'){for(let i=1;i<THEMES.length;i++)if(themeIsNew(i))store.set('themeSeen.'+i,1)}
   drawCustomPreviews()}
 // Themes tab: "Follow the galaxy" first, then every unlocked theme in galaxy order
@@ -4476,8 +4543,9 @@ function cachedPv(c,key,paint){const hit=pvCache.get(key);const x=c.getContext('
 function drawCustomPreviews(){
   const vis=sel=>[...document.querySelectorAll(sel)].filter(c=>c.offsetParent); // only the open tab
   vis('#customTrails canvas.pv,#customHeads canvas.pv').forEach(c=>cachedPv(c,(c.dataset.h?'h:'+c.dataset.h:'t:'+c.dataset.t+':'+(c.dataset.lv||1))+':'+T.name,drawPv));
+  vis('#customOrbits canvas.pv').forEach(drawPv);
   vis('#customThemes canvas.pv').forEach(c=>{const th=+c.dataset.th;cachedPv(c,'th:'+th+(th<0?':'+(isTest(level)?0:Math.floor(level/PER_GALAXY)):''),()=>drawThemeThumb(c,th))});
-  drawBigPreview(document.getElementById('customPv'),equippedTrail(),equippedHead())}
+  drawBigPreview(document.getElementById('customPv'),equippedTrail(),equippedHead(),0,{orbit:equippedOrbit()})}
 // large animated comet preview: themed particles streaming past, the orbit arc, then the comet
 // ---- galaxy complete: a celebration card, then the comet flies off to the next galaxy
 const gdEl=document.getElementById('galDone');let gdFly=null,gdNext=0;const gdA=document.createElement('canvas'),gdB=document.createElement('canvas');gdA.width=gdB.width=900;gdA.height=gdB.height=330;
@@ -4495,13 +4563,13 @@ function openGalaxyDone(preview){const gal=isTest(level)?0:Math.floor(level/PER_
   const go=document.getElementById('gdGo');go.disabled=false;go.textContent='Travel to next galaxy';
   gdEl.style.display='flex';const pv=document.getElementById('gdPv'),ng=(gal+1)%NG;let arrived=false;
   const lp=()=>{if(gdEl.style.display!='flex')return;const tr=equippedTrail(),hd=equippedHead();
-    if(!gdFly){drawBigPreview(pv,tr,hd);requestAnimationFrame(lp);return}
+    if(!gdFly){drawBigPreview(pv,tr,hd,0,{orbit:equippedOrbit()});requestAnimationFrame(lp);return}
     const u=(performance.now()-gdFly)/1000,p=Math.min(1,u/GD.out),e=Math.pow(p,2.4),mix=smooth((u-GD.mixA)/(GD.mixB-GD.mixA));
     // old galaxy: comet slowly gathers speed, drifts up and away and shrinks into the distance
-    if(mix<1)drawBigPreview(gdA,tr,hd,0,{extra:7*Math.pow(p,3.2),warp:smooth(p*1.3),comet:[225+e*250,55-e*28,22*(1-0.6*e),1-smooth((p-0.7)/0.3)]});
+    if(mix<1)drawBigPreview(gdA,tr,hd,0,{orbit:equippedOrbit(),extra:7*Math.pow(p,3.2),warp:smooth(p*1.3),comet:[225+e*250,55-e*28,22*(1-0.6*e),1-smooth((p-0.7)/0.3)]});
     // new galaxy: the warp streaks slow back down and the comet glides in from the left
     const q=Math.max(0,Math.min(1,(u-GD.inA)/(GD.inB-GD.inA))),ea=1-Math.pow(1-q,3);
-    if(mix>0)withTheme(ng,()=>drawBigPreview(gdB,tr,hd,0,{extra:-5*Math.pow(1-mix,2),warp:1-smooth((u-GD.mixA)/(GD.inB-GD.mixA)),comet:u<GD.inA?null:[-30+ea*255,85-ea*30,22*(0.5+0.5*ea),smooth(q*3)]}));
+    if(mix>0)withTheme(ng,()=>drawBigPreview(gdB,tr,hd,0,{orbit:equippedOrbit(),extra:-5*Math.pow(1-mix,2),warp:1-smooth((u-GD.mixA)/(GD.inB-GD.mixA)),comet:u<GD.inA?null:[-30+ea*255,85-ea*30,22*(0.5+0.5*ea),smooth(q*3)]}));
     const c=pv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;
     if(mix<1)c.drawImage(gdA,0,0);if(mix>0){c.globalAlpha=mix;c.drawImage(gdB,0,0);c.globalAlpha=1}
     if(!arrived&&u>=GD.inA){arrived=true;const th=THEMES[themeOf(ng)];document.getElementById('gdStep').textContent='ARRIVING';document.getElementById('gdTitle').textContent='Galaxia '+roman(ng+1);
@@ -4645,13 +4713,13 @@ const nsEl=document.getElementById('newShop');let nsLoop=0;
 function showNewShop(gal,preview){let k;
   if(preview)k=SHOP_STARTER+gal;
   else{const rel=shopReleased(),seen=Math.max(SHOP_STARTER,store.get('shopSeen',SHOP_STARTER));if(rel<=seen)return;store.set('shopSeen',rel);k=rel-1}
-  const h=shopQueue(HEADS)[k],t=shopQueue(TRAILS)[k];if(!h&&!t)return;
+  const h=shopQueue(HEADS)[k],t=shopQueue(TRAILS)[k],o=shopQueue(ORBITS)[k];if(!h&&!t&&!o)return;
   document.getElementById('nsTitle').textContent='Galaxy '+roman(gal+1)+' rewards';
   const it=(x,kind)=>'<canvas width="900" height="330" data-k="'+kind+'" data-id="'+x.id+'"></canvas><div class="nm"><b>'+x.name+'</b> <span>· new '+kind+' · '+x.price+' coins</span></div>';
-  document.getElementById('nsList').innerHTML=(h?it(h[0],'comet'):'')+(t?it(t[0],'trail'):'');
+  document.getElementById('nsList').innerHTML=(h?it(h[0],'comet'):'')+(t?it(t[0],'trail'):'')+(o?it(o[0],'orbit'):'');
   nsEl.style.display='flex';const me=++nsLoop;
   const lp=()=>{if(nsEl.style.display!='flex'||me!=nsLoop)return;
-    nsEl.querySelectorAll('canvas').forEach(c=>drawBigPreview(c,c.dataset.k=='trail'?c.dataset.id:'classic',c.dataset.k=='comet'?c.dataset.id:'classic',0,{lv:1}));requestAnimationFrame(lp)};lp()}
+    nsEl.querySelectorAll('canvas').forEach(c=>drawBigPreview(c,c.dataset.k=='trail'?c.dataset.id:c.dataset.k=='orbit'?'none':'classic',c.dataset.k=='comet'?c.dataset.id:'classic',0,{lv:1,orbit:c.dataset.k=='orbit'?c.dataset.id:undefined}));requestAnimationFrame(lp)};lp()}
 document.getElementById('nsClose').onclick=()=>hide(nsEl);
 document.getElementById('nsShop').onclick=()=>{nsEl.style.display='none';openShop()};
 nsEl.addEventListener('click',e=>{if(e.target==nsEl)hide(nsEl)});
@@ -4667,9 +4735,9 @@ function drawBigPreview(c,trailId,headId,fly,opt){opt=opt||{};const lv=opt.lv||(
   g.globalAlpha=1;
   // the orbit arc the comet rides along, drawn over the particles
   g.strokeStyle=DIM;g.lineWidth=1;g.beginPath();g.arc(150,420,370,Math.PI*1.25,Math.PI*1.75);g.stroke();
-  if(opt.comet!==undefined){if(opt.comet&&opt.comet[3]>0){g.globalAlpha=opt.comet[3];drawCometAt(opt.comet[0],opt.comet[1],-1,0,opt.comet[2],trailId,headId,lv);g.globalAlpha=1}}
-  else if(fly){const e=fly*fly;g.globalAlpha=Math.max(0,1-fly*0.9);drawCometAt(225+e*230,55-e*30,-1,0,22*(1-0.45*fly),trailId,headId,lv);g.globalAlpha=1}
-  else drawCometAt(225,55,-1,0,22,trailId,headId,lv);g=saved}
+  if(opt.comet!==undefined){if(opt.comet&&opt.comet[3]>0){g.globalAlpha=opt.comet[3];drawCometAt(opt.comet[0],opt.comet[1],-1,0,opt.comet[2],trailId,headId,lv,opt.orbit);g.globalAlpha=1}}
+  else if(fly){const e=fly*fly;g.globalAlpha=Math.max(0,1-fly*0.9);drawCometAt(225+e*230,55-e*30,-1,0,22*(1-0.45*fly),trailId,headId,lv,opt.orbit);g.globalAlpha=1}
+  else drawCometAt(225,55,-1,0,22,trailId,headId,lv,opt.orbit);g=saved}
 customEl.querySelector('.close').onclick=()=>hide(customEl);
 customEl.addEventListener('click',e=>{if(e.target==customEl)hide(customEl)});
 function openSettings(){renderSettings();settingsEl.style.display='flex'}
@@ -4728,7 +4796,7 @@ checkAchievements(); // e.g. players who already met a lowered goal
     g.fillStyle=GOLD;g.beginPath();g.arc(150,150,26,0,7);g.fill();g.strokeStyle=GOLD;g.lineWidth=1.4;
     for(let i=0;i<12;i++){const a=i*Math.PI/6+t*0.2;g.beginPath();g.moveTo(150+Math.cos(a)*33,150+Math.sin(a)*33);g.lineTo(150+Math.cos(a)*(i%2?40:46),150+Math.sin(a)*(i%2?40:46));g.stroke()}
     drawMoon(150+Math.cos(-t*0.35+2)*70,150+Math.sin(-t*0.35+2)*70,9,false);
-    const a=t*0.9,cx2=150+Math.cos(a)*115,cy2=150+Math.sin(a)*115;drawCometAt(cx2,cy2,Math.sin(a),-Math.cos(a),11,equippedTrail(),equippedHead(),trailShowLv(equippedTrail()));
+    const a=t*0.9,cx2=150+Math.cos(a)*115,cy2=150+Math.sin(a)*115;drawCometAt(cx2,cy2,Math.sin(a),-Math.cos(a),11,equippedTrail(),equippedHead(),trailShowLv(equippedTrail()),equippedOrbit());
     g=saved;requestAnimationFrame(anim)})(t0);
   // the work list: the same keys drawCustomPreviews uses
   const jobs=[],mk=()=>{const c=document.createElement('canvas');c.width=192;c.height=120;return c};
