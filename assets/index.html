@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="159">
+<meta name="content-version" content="160">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -78,7 +78,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 #ach .a{position:relative}
 #ach .spark{position:absolute;left:31px;top:50%;color:var(--uC);font-size:14px;pointer-events:none;animation:burst .9s ease-out forwards}
 @keyframes burst{from{transform:translate(0,-50%) scale(.4);opacity:1}to{transform:translate(var(--dx),calc(-50% + var(--dy))) scale(1.2);opacity:0}}
-#ach .top{margin:0 2px 14px}#ach .bar.big{height:10px;border-radius:5px}#ach .bar i{transition:width .4s}#ach .tn{text-align:center;font-size:12px;color:var(--uL);margin-top:5px}
+#ach .top{margin:0 2px 14px}#ach .claim.all{display:block;margin:10px auto 0}#ach .top{position:relative}#ach .top .spark{left:50%;top:auto;bottom:14px}#ach .bar.big{height:10px;border-radius:5px}#ach .bar i{transition:width .4s}#ach .tn{text-align:center;font-size:12px;color:var(--uL);margin-top:5px}
 #ach .close{display:block;width:100%;margin-top:6px;padding:10px;font:14px Georgia,serif;background:var(--uL);color:var(--uB);border:0;border-radius:6px}
 #gift{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,10,22,.78)}
 #gift .box{background:var(--uB);border:1.5px solid var(--uL);border-radius:12px;padding:16px;width:min(340px,92vw);color:var(--uC);font:14px Georgia,serif;text-align:center}
@@ -273,7 +273,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 </div></div>
 <div id="ach"><div class="box">
 <button class="xbtn" aria-label="Close">×</button><h3>Achievements</h3><div class="sub" id="achSub"></div>
-<div class="top"><div class="bar big"><i id="achTopBar"></i></div><div class="tn" id="achTopN"></div></div>
+<div class="top"><div class="bar big"><i id="achTopBar"></i></div><div class="tn" id="achTopN"></div><button class="claim all" id="achAll" style="display:none"></button></div>
 <div id="achList"></div>
 <button class="close" id="achClose">Close</button>
 </div></div>
@@ -4076,7 +4076,21 @@ function renderAch(){
   document.getElementById('achSub').textContent=me;
   document.getElementById('achTopBar').style.width=(100*comp/tot)+'%';
   document.getElementById('achTopN').textContent=comp+' / '+tot+' completed'+(pend?' · '+pend+' to claim':'');
-  document.querySelectorAll('#ach .claim').forEach(b=>b.onclick=()=>claimAch(b.dataset.id));
+  document.querySelectorAll('#ach .claim[data-id]').forEach(b=>b.onclick=()=>claimAch(b.dataset.id));
+  // more than one reward waiting: one button takes them all
+  const ab=document.getElementById('achAll');ab.style.display=pend>1?'block':'none';
+  if(pend>1){const coins=ACHIEVEMENTS.reduce((n,a)=>n+(a.prize?0:toClaim(a)*(a.reward||0)),0);ab.textContent='Claim all ('+pend+')'+(coins?' · '+coins+' coins':'');ab.onclick=claimAllAch}
+}
+function claimAllAch(){let coins=0,n=0;const prizes=[];
+  for(const a of ACHIEVEMENTS){let k=toClaim(a);while(k-->0){n++;
+    if(isTiered(a))store.set('ach.'+a.id+'.claimed',store.get('ach.'+a.id+'.claimed',0)+1);else store.set('ach.'+a.id,2);
+    if(a.prize){prizes.push(a.prize);if(a.id==SPECIAL){store.set('trailNew.'+SPECIAL,1);store.set('headNew.'+SPECIAL,1)}}else coins+=a.reward||0}}
+  if(!n)return;if(coins){addCoins(coins);coinPop=performance.now()}renderAch();draw();
+  showToast(n+' rewards claimed'+(coins?': +'+coins+' coins':'')+(prizes.length?' · ✦ '+prizes.join(', ')+' unlocked':''),3200);
+  const top=document.getElementById('achAll').parentNode;
+  for(let i=0;i<18;i++){const sp=document.createElement('span');sp.className='spark';sp.textContent=i%2?'✦':'✧';
+    const ang=i/18*6.283,r=50+Math.random()*40;sp.style.setProperty('--dx',Math.cos(ang)*r+'px');sp.style.setProperty('--dy',Math.sin(ang)*r+'px');
+    top.appendChild(sp);setTimeout(()=>sp.remove(),950)}
 }
 function claimAch(id){
   const a=ACHIEVEMENTS.find(x=>x.id==id);if(toClaim(a)<=0)return;
