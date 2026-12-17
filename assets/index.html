@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="157">
+<meta name="content-version" content="158">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -4195,8 +4195,11 @@ const CAROUSEL_TUT=[
 // first-time popups for the newer mechanics (one card each, shown the first time a stage has the mechanic)
 const MECH_TUT={
   timeSpin:{t:'A ring that turns by itself',p:'The ring drawn with a double line turns one sector every moment, whether you move or not. Everything on it rides along: moons, your comet and ✦ targets.',pic:'turnT'},
-  worm:{t:'Wormholes',p:'Two swirls are linked. Push a moon into one and it pops out of the other. A moon sitting on a swirl blocks it. Your comet just flies over them.',pic:'worm'},
-  twin:{t:'Twin moons',p:'Twin moons wear a small companion. Push one twin and the other moves the same way, if it has room. If it is blocked, it stays put.',pic:'twin'},
+  worm:{t:'Wormholes',p:'Two swirls are linked. Push a moon into one and it pops out of the other. Your comet just flies over them.',pic:'worm'},
+  worm2:{t:'A blocked swirl',p:'A moon sitting on a swirl blocks it: nothing can be pushed in at the other end until that moon moves away.',pic:'wormBlock'},
+  wormPairs:{t:'Two wormhole pairs',p:'Some charts have two pairs of swirls. Each swirl only leads to its partner: the gold pair (one dot) and the blue pair (two dots).',pic:'wormPairs'},
+  twin:{t:'Twin moons',p:'Twin moons wear a small companion. Push one twin and the other moves the same way.',pic:'twin'},
+  twin2:{t:'A blocked twin',p:'If the other twin has no room to move, it stays put. Only the twin you pushed moves.',pic:'twinBlock'},
   lanes:{t:'Locked lanes',p:'Barred lanes between two rings block your comet and moons. Put a moon on the ✦ marked with a key and every barred lane opens. Move it off and they shut again.',pic:'lanes'},
   heavy:{t:'Heavy moons',p:'Heavy moons have a second outer ring. You can roll them along their ring, but you can\'t push them in or out to another ring.',pic:'heavy'},
 };
@@ -4204,12 +4207,13 @@ const MECH_TUT={
 function stageTuts(i){const A=ALL[i],out=[],sp=A.spin,j=A.rings.join('');
   if(sp&&sp.mode=='move')out.push(['seenCarousel',CAROUSEL_TUT]);
   if(sp&&sp.mode=='time')out.push(['seenTimeSpin',[MECH_TUT.timeSpin]]);
-  if(A.worm||A.worms)out.push(['seenWorm',[MECH_TUT.worm]]);
-  if(j.includes('T'))out.push(['seenTwin',[MECH_TUT.twin]]);
+  if(A.worm||A.worms)out.push(['seenWorm',[MECH_TUT.worm,MECH_TUT.worm2]]);
+  if(A.worms&&A.worms.length>1)out.push(['seenWormPairs',[MECH_TUT.wormPairs]]);
+  if(j.includes('T'))out.push(['seenTwin',[MECH_TUT.twin,MECH_TUT.twin2]]);
   if(A.lanes)out.push(['seenLanes',[MECH_TUT.lanes]]);
   if(j.includes('H'))out.push(['seenHeavy',[MECH_TUT.heavy]]);
   return out}
-const TUT_FLAGS=['seenCarousel','seenTimeSpin','seenWorm','seenTwin','seenLanes','seenHeavy'];
+const TUT_FLAGS=['seenCarousel','seenTimeSpin','seenWorm','seenWormPairs','seenTwin','seenLanes','seenHeavy'];
 let tutI=0,tutCards=TUT,tutLabel='TUTORIAL';const tutEl=document.getElementById('tut');
 function openTutorial(cards,label){tutCards=cards||TUT;tutLabel=label||'TUTORIAL';tutI=0;renderTut();tutEl.style.display='flex'}
 function closeTutorial(){tutEl.style.display='none';draw()}
@@ -4278,16 +4282,41 @@ function drawTutPic(kind){
     else{drawCometAt(cell(1)+e*44,y1,-1,0,k,'classic','classic');drawMoonKind(cell(2)+e*44,y1,k,1,false);drawMoonKind(cell(3)+e*44,y2,k,1,false);
       g.strokeStyle=CREAM;g.globalAlpha=0.5;g.setLineDash([3,4]);g.beginPath();g.moveTo(cell(2)+e*44,y1);g.lineTo(cell(3)+e*44,y2);g.stroke();g.setLineDash([]);g.globalAlpha=1;
       if(e<0.05){arrow(cell(2)+22,y1-20,cell(3)+4,y1-20);arrow(cell(3)+22,y2+22,cell(4)+4,y2+22)}}}
-  else if(kind=='lanes'){const y1=34,y2=94;track(y1,0,w);track(y2,0,w);
-    // left: key ✦ empty, lane barred; right: moon on the key ✦, lane open
-    drawTarget(cell(0)+10,y1,k);drawKeyGlyph(cell(0)+10+k*1.3,y1-k*1.1,k);g.strokeStyle=DIM;g.lineWidth=1;g.beginPath();g.moveTo(cell(1)+10,y1);g.lineTo(cell(1)+10,y2);g.moveTo(cell(5),y1);g.lineTo(cell(5),y2);g.stroke();
-    drawLaneBars(cell(1)+10,mid+4,true,k,true,5);cross(cell(1)+32,mid+4);
-    g.strokeStyle=GOLD;g.lineWidth=0.8;g.beginPath();g.moveTo(w/2,8);g.lineTo(w/2,h-8);g.stroke();
-    drawTarget(cell(3)+10,y1,k);drawMoon(cell(3)+10,y1,k,true);drawKeyGlyph(cell(3)+10+k*1.3,y1-k*1.1,k);drawLaneBars(cell(5),mid+4,true,k,false,5);
-    drawCometAt(cell(5),y1,0,-1,k,'classic','classic');arrow(cell(5)+18,y1+8,cell(5)+18,y2-8)}
-  else if(kind=='heavy'){track(mid-14,0,w);track(mid+40,0,w);drawCometAt(cell(1),mid-14,-1,0,k,'classic','classic');drawMoonKind(cell(2),mid-14,k,2,false);
-    arrow(cell(2)+22,mid-14,cell(3)+2,mid-14);drawCometAt(cell(4),mid-38,0,-1,k*0.85,'classic','classic');drawMoonKind(cell(4),mid-14,k,2,false);
-    g.strokeStyle=DIM;g.lineWidth=1.2;g.setLineDash([3,3]);g.beginPath();g.moveTo(cell(4),mid+4);g.lineTo(cell(4),mid+28);g.stroke();g.setLineDash([]);cross(cell(4)+20,mid+18)}
+  else if(kind=='lanes'){const y1=34,y2=94,t=TT(4.4);track(y1,0,w);track(y2,0,w);
+    // a moon is pushed onto the key ✦, the bars open, the comet flies through; then it all resets
+    const e=ramp(t,0.5,1.1),open=e>0.98,dn=ramp(t,1.6,2.4),fade=1-ramp(t,3.9,4.4);g.globalAlpha=fade;
+    drawTarget(cell(3),y1,k);drawKeyGlyph(cell(3)+k*1.3,y1-k*1.1,k);
+    drawMoon(cell(2)+44*e,y1,k,open);
+    g.strokeStyle=DIM;g.lineWidth=1;g.beginPath();g.moveTo(cell(5),y1+14);g.lineTo(cell(5),y2-14);g.stroke();
+    drawLaneBars(cell(5),mid+4,true,k,!open,5);
+    if(!open)drawCometAt(cell(1)+44*e,y1,-1,0,k,'classic','classic');
+    else{const cxp=cell(2)+(cell(5)-cell(2))*ramp(t,1.2,1.6);drawCometAt(cxp,y1+(y2-y1)*dn,dn>0?0:-1,dn>0?1:0,k,'classic','classic')}
+    g.fillStyle=CREAM;g.font='11px Georgia,serif';g.textAlign='center';g.fillText(open?'key ✦ covered: lanes open':'lanes barred until the key ✦ is covered',w/2,h-4);g.globalAlpha=1}
+  else if(kind=='heavy'){const t=TT(3.6),y1=mid-14,y2=mid+40;track(y1,0,w);track(y2,0,w);
+    // rolls along its ring, then a push toward the other ring does nothing
+    const e=ramp(t,0.3,0.9),bump=t>1.6&&t<2.6?Math.sin(Math.PI*Math.min(1,(t-1.6)/0.4))*5:0,down=t>1.4;
+    drawMoonKind(cell(2)+44*e,y1,k,2,false);
+    if(!down)drawCometAt(cell(1)+44*e,y1,-1,0,k,'classic','classic');
+    else drawCometAt(cell(3),y1-24+bump,0,1,k*0.85,'classic','classic');
+    if(down&&t>1.8&&t<3.2){g.strokeStyle=DIM;g.lineWidth=1.2;g.setLineDash([3,3]);g.beginPath();g.moveTo(cell(3),y1+18);g.lineTo(cell(3),y2-12);g.stroke();g.setLineDash([]);cross(cell(3)+22,mid+14)}
+    g.fillStyle=CREAM;g.font='11px Georgia,serif';g.textAlign='left';g.fillText(down?'…but never in or out':'rolls along its ring…',cell(4)-6,y1-18)}
+  else if(kind=='wormBlock'){const t=TT(3),y1=36,y2=90;track(y1,0,w);track(y2,0,w);drawSwirl(cell(3),y1,k,0);drawSwirl(cell(1),y2,k,1);
+    // a moon parked on the far swirl: the push into the near swirl bounces
+    drawMoon(cell(1),y2,k,false);const b=t>0.6&&t<1.8?Math.sin(Math.PI*Math.min(1,(t-0.6)/0.35))*6:0;
+    drawCometAt(cell(1)+b,y1,-1,0,k,'classic','classic');drawMoon(cell(2)+b*0.4,y1,k,false);if(t>0.8&&t<2.4)cross(cell(3),y1-22);
+    g.fillStyle=CREAM;g.font='11px Georgia,serif';g.textAlign='left';g.fillText('this end is taken',cell(1)+24,y2+26)}
+  else if(kind=='wormPairs'){const t=TT(3.2),y1=36,y2=90;track(y1,0,w);track(y2,0,w);
+    drawSwirl(cell(3),y1,k,0,0);drawSwirl(cell(5),y2,k,1,0);drawSwirl(cell(5),y1,k,0,1);drawSwirl(cell(0)+10,y2,k,1,1);
+    const e=ramp(t,0.9,1.35);
+    drawCometAt(cell(3)+e*44,y1,-1,0,k,'classic','classic');
+    if(e<0.5)drawMoon(cell(4)+e*88,y1,k*(1-e*1.6),false);else drawMoon(cell(0)+10,y2,k*Math.min(1,(e-0.5)*2+0.2),false);
+    g.strokeStyle=WORM_COLORS[1];g.lineWidth=1;g.setLineDash([3,3]);g.beginPath();g.moveTo(cell(5)-8,y1+14);g.quadraticCurveTo(w/2,mid+10,cell(0)+22,y2-12);g.stroke();g.setLineDash([]);
+    g.fillStyle=CREAM;g.font='11px Georgia,serif';g.textAlign='left';g.fillText('blue leads to blue',cell(1),y2+26)}
+  else if(kind=='twinBlock'){const t=TT(2.6),ph=Math.min(1,Math.max(0,(t-0.9)/0.45)),e=ph*ph*(3-2*ph),y1=36,y2=90;track(y1,0,w);track(y2,0,w);
+    drawCometAt(cell(1)+e*44,y1,-1,0,k,'classic','classic');drawMoonKind(cell(2)+e*44,y1,k,1,false);drawMoonKind(cell(3),y2,k,1,false);drawMoon(cell(4),y2,k,false);
+    g.strokeStyle=CREAM;g.globalAlpha=0.5;g.setLineDash([3,4]);g.beginPath();g.moveTo(cell(2)+e*44,y1);g.lineTo(cell(3),y2);g.stroke();g.setLineDash([]);g.globalAlpha=1;
+    if(e>0.3)cross(cell(3)+22,y2-20);
+    g.fillStyle=CREAM;g.font='11px Georgia,serif';g.textAlign='center';g.fillText('the other twin has no room: it stays put',w/2,h-3)}
   else if(kind=='win'){const t=TT(3),e=ramp(t,0.2,0.9),f=ramp(t,1.0,1.5)*(1-ramp(t,2.6,3));track(mid,0,w);drawTarget(cell(1),mid,k);drawTarget(cell(4),mid,k);
     // one moon already sits on its ✦; the comet, right behind the second moon, pushes it onto the last ✦
     drawMoon(cell(1),mid,k,true);drawMoon(cell(3)+44*e,mid,k,e>0.98);drawCometAt(cell(2)+44*e,mid,-1,0,k,'classic','classic');
