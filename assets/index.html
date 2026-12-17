@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="171">
+<meta name="content-version" content="172">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -250,7 +250,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <canvas id="c"></canvas>
 <div id="dbg"><div class="box">
 <button class="xbtn" aria-label="Close">×</button><h3>Debug menu</h3><div class="sub" id="dbgInfo"></div>
-<h4>This stage</h4><div class="dg"><button data-a="complete"><i>✓</i><span>Complete stage</span></button><button data-a="autosolve"><i>▶</i><span>Auto-solve</span></button><button data-a="givehint"><i>✦</i><span>Refill hint & undos</span></button><button id="dbgPick"><i>⌖</i><span>Test stages</span></button><button data-a="galdone"><i>✺</i><span>Galaxy-complete anim</span></button><button data-a="resettut"><i>?</i><span>Mechanic popups again</span></button></div><h4>Unlocks & coins</h4><div class="dg"><button data-a="unlock"><i>✷</i><span>Unlock everything</span></button><button data-a="infcoins" id="dbgCoins"><i>◎</i><span><b id="dbgCoinsL">Unlimited coins: off</b></span></button><button data-a="giftnow"><i>❖</i><span>Gift ready now</span></button></div><div class="oddsc">Gift odds scale <b id="oddsVal"></b><input type="range" id="oddsScale" min="0" max="200" step="5"><span class="d">Scales every gift level's Sparks–Ascended odds; Shimmer takes the rest. 100% = as designed.</span></div><h4>Resets</h4><div class="dg"><button data-a="reset" class="warn"><i>⟲</i><span>Reset all progress</span></button><button data-a="unowntrails" class="warn"><i>☄</i><span>Reset cosmetics</span></button><button data-a="unpremium" class="warn"><i>∞</i><span>Remove unlimited undos</span></button></div><h4>Device & info</h4><div class="dg"><button data-a="buzztest"><i>〰</i><span>Test vibration</span></button><button data-a="checkupd"><i>⇣</i><span>Check for update</span></button><button id="dbgStatsBtn"><i>▤</i><span>Game stats</span></button></div><div id="dbgStats" style="display:none"></div>
+<h4>This stage</h4><div class="dg"><button data-a="complete"><i>✓</i><span>Complete stage</span></button><button data-a="autosolve"><i>▶</i><span>Auto-solve</span></button><button data-a="givehint"><i>✦</i><span>Refill hint & undos</span></button><button id="dbgPick"><i>⌖</i><span>Test stages</span></button><button data-a="galdone"><i>✺</i><span>Galaxy-complete anim</span></button><button data-a="resettut"><i>?</i><span>Mechanic popups again</span></button></div><h4>Unlocks & coins</h4><div class="dg"><button data-a="unlock"><i>✷</i><span>Unlock everything</span></button><button data-a="infcoins" id="dbgCoins"><i>◎</i><span><b id="dbgCoinsL">Unlimited coins: off</b></span></button><button data-a="giftnow"><i>❖</i><span>Gift ready now</span></button><button data-a="giftcd"><i>◷</i><span><b id="dbgCdL">Gift cooldown: none</b></span></button></div><div class="oddsc">Gift odds scale <b id="oddsVal"></b><input type="range" id="oddsScale" min="0" max="200" step="5"><span class="d">Scales every gift level's Sparks–Ascended odds; Shimmer takes the rest. 100% = as designed.</span></div><h4>Resets</h4><div class="dg"><button data-a="reset" class="warn"><i>⟲</i><span>Reset all progress</span></button><button data-a="unowntrails" class="warn"><i>☄</i><span>Reset cosmetics</span></button><button data-a="unpremium" class="warn"><i>∞</i><span>Remove unlimited undos</span></button></div><h4>Device & info</h4><div class="dg"><button data-a="buzztest"><i>〰</i><span>Test vibration</span></button><button data-a="checkupd"><i>⇣</i><span>Check for update</span></button><button id="dbgStatsBtn"><i>▤</i><span>Game stats</span></button></div><div id="dbgStats" style="display:none"></div>
 <button data-a="close" class="close">Close</button>
 </div></div>
 <div id="lb"><div class="box">
@@ -3907,6 +3907,7 @@ function openDbg(){oddsShow();
   // jump to any stage: pick a galaxy, then one of its stages
   document.getElementById('dbgPick').onclick=()=>{closeDbg();openStages(true)};
   document.getElementById('dbgCoinsL').textContent='Unlimited coins: '+(infCoins()?'on':'off');
+  document.getElementById('dbgCdL').textContent='Gift cooldown: '+(giftCd24()?'24h':'none');
   dbg.style.display='flex'}
 function closeDbg(){dbg.style.display='none'}
 // Game stats: how much content the game holds (totals, not what this player owns)
@@ -3930,6 +3931,7 @@ dbg.addEventListener('click',e=>{const bt=e.target.closest&&e.target.closest('[d
   else if(a=='resettut'){TUT_FLAGS.forEach(f=>store.set(f,0));closeDbg();load(level)}
   else if(a=='givehint'){resetAids(level);draw();showToast('Hint and undos refilled')}
   else if(a=='unowntrails'){wipePlayer(isCosmeticKey);showToast('Cosmetics reset');setTimeout(restartGame,600)}
+  else if(a=='giftcd'){LS.set('orbitals.giftCd',giftCd24()?'0':'1');document.getElementById('dbgCdL').textContent='Gift cooldown: '+(giftCd24()?'24h':'none');draw();showToast(giftCd24()?'Gift cooldown: 24 hours':'Gift cooldown: none')}
   else if(a=='infcoins'){LS.set('orbitals.infCoins',infCoins()?'0':'1');coinPop=performance.now();draw();showToast(infCoins()?'Unlimited coins on':'Unlimited coins off')}
   else if(a=='unpremium'){LS.set('orbitals.premiumUndo','0');draw();showToast('Unlimited undos removed')}
   else if(a=='reset'){wipePlayer(()=>true);showToast('All progress reset');setTimeout(restartGame,600)}});
@@ -4328,7 +4330,7 @@ function stageTuts(i){const A=ALL[i],out=[],sp=A.spin,j=A.rings.join('');
   if(j.includes('H'))out.push(['seenHeavy',[MECH_TUT.heavy]]);
   return out}
 // Debug resets. Device-wide keys (players list, settings, stage order, the unlimited-undo purchase) are never touched.
-const DEVICE_KEYS=['players','player','stageOrder','finales','infCoins','premiumUndo'];
+const DEVICE_KEYS=['players','player','stageOrder','finales','infCoins','premiumUndo','giftCd'];
 const COSMETIC_ACH=['trailblazer','shards','upgrades','ascended','curator','orbiter','darkstar'];
 const isCosmeticKey=k=>/^(trail|head|orbit)(\.|Eq$|New\.|Lv\.|Shard\.|Use\.|Off$)/.test(k)||/^neutralShard\./.test(k)||k=='themePick'||
   /^ach\.(trailLv\d+|[a-zA-Z0-9]+)(\.claimed|\.seen)?$/.test(k)&&COSMETIC_ACH.concat(['trailLv2','trailLv3','trailLv4','trailLv5']).includes(k.split('.')[1]);
@@ -4571,8 +4573,10 @@ document.getElementById('gdGo').onclick=()=>{if(gdFly)return;gdFly=performance.n
 // A real completion grants and shows the rewards once (galReward counts galaxies already rewarded);
 // the debug preview always shows what the current galaxy brings.
 // ---- gift: once a day, five reels spin and each lands on a shard for one of your trails (not yet at max level)
-const GIFT_COOLDOWN=0,GIFT_N=5; // no timer for now (was 24h)
-const giftReady=()=>GIFT_COOLDOWN<=0||Date.now()>=store.get('giftNext',0);
+const GIFT_N=5;
+// debug toggle (device-wide): the free gift waits 24h between opens, or has no cooldown (default)
+const giftCd24=()=>LS.get('orbitals.giftCd')=='1',giftCooldown=()=>giftCd24()?24*3600e3:0;
+const giftReady=()=>giftCooldown()<=0||Date.now()>=store.get('giftNext',0);
 const giftEl=document.getElementById('gift'),giftCv=document.getElementById('giftCv');let giftSpin=null,giftLoop=0;
 // gift level: every shard you get from a gift is 1 XP. Higher levels raise the odds of rarer pulls, which give more shards
 // rarity = the trail level the shard is for (Lv 2 to Lv 6); every pull is one shard
@@ -4633,7 +4637,7 @@ function startGift(){const T=giftTier;if((T?giftsHeld(T)<1:!giftReady())||giftSp
   let total=0;for(const x of res){total++;const L=x.L;if(x.neutral){store.set('neutralShard.'+L,neutralAt(L)+1);continue}addShard(x.id,L,1);
     if(L==1){x.prog=shardAt(x.id,1);if(x.prog>=UNLOCK_SHARDS&&!trailOwned(x.id)){addShard(x.id,1,-UNLOCK_SHARDS);store.set('trail.'+x.id,1);store.set('trailNew.'+x.id,1);x.unlocked=true}}}
   store.set('giftXp',store.get('giftXp',0)+total);const L1=giftLevel().l;
-  if(!T)store.set('giftNext',Date.now()+GIFT_COOLDOWN);giftSpin={t0:performance.now(),res,reels,done:false,total,up:L1>L0?L1:0};renderGift();checkAchievements();draw()}
+  if(!T)store.set('giftNext',Date.now()+giftCooldown());giftSpin={t0:performance.now(),res,reels,done:false,total,up:L1>L0?L1:0};renderGift();checkAchievements();draw()}
 function drawGift(){const gp=giftPool();const saved=g;g=giftCv.getContext('2d');g.setTransform(3,0,0,3,0,0);const W=300,H=262;g.clearRect(0,0,W,H);
   const now=performance.now(),mid=W/2;
   for(let r=0;r<GIFT_N;r++){const y=GR.top+r*GR.RH,rl=giftSpin?giftSpin.reels[r]:null;
