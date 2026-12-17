@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="148">
+<meta name="content-version" content="149">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -3713,13 +3713,14 @@ function renderGift(tickOnly){if(!tickOnly)document.getElementById('giftLv').inn
 const UNLOCK_SHARDS=3; // Shimmer (common) shards that unlock a trail you don't own
 function startGift(){if(!giftReady()||giftSpin)return;const pool=upTrails(),L0=giftLevel().l,pick=()=>({id:pool[Math.floor(Math.random()*pool.length)].id,r:rollRarity(L0)});
   // the odds always apply. A pull is a shard for a trail that hasn't reached that level and still needs shards for it;
-  // if no trail can use that level, it becomes a neutral shard of the same level
+  // a neutral shard of the same level is one more option in the draw, like another trail (and the only one if no trail can use it)
   // Any trail can come up, owned or not. A common pull for a trail you don't own is an unlock shard (slot 1) until it has 3.
   const got={},has=(id,L)=>shardAt(id,L)+(got[id+'.'+L]||0),wants=(t,L)=>trailLv(t.id)<L&&has(t.id,L)<2*L-1,
     slot=(t,L)=>L==2&&!trailOwned(t.id)&&has(t.id,1)<UNLOCK_SHARDS?1:wants(t,L)?L:0;
   const res=[],reels=[];for(let i=0;i<GIFT_N;i++){const strip=[];for(let j=0;j<GR.TILES;j++)strip.push(pick());
     const r=rollRarity(L0),L=RARITY[r].L,c=pool.filter(t=>slot(t,L));let x;
-    if(c.length){const t=c[Math.floor(Math.random()*c.length)],sl=slot(t,L);got[t.id+'.'+sl]=(got[t.id+'.'+sl]||0)+1;x={id:t.id,r,L:sl}}else x={id:pool[0].id,r,L,neutral:true};
+    // neutral counts as one more trail in the draw, so it can always come up
+    const k=Math.floor(Math.random()*(c.length+1));if(k<c.length){const t=c[k],sl=slot(t,L);got[t.id+'.'+sl]=(got[t.id+'.'+sl]||0)+1;x={id:t.id,r,L:sl}}else x={id:pool[0].id,r,L,neutral:true};
     for(let j=0;j<GR.TILES;j++)if(j!=GR.HIT&&Math.random()<0.12)strip[j]={...strip[j],neutral:true};
     strip[GR.HIT]=x;res.push(x);reels.push({strip,jit:(Math.random()-0.5)*GR.TW*0.6,last:-1})}
   // shards are given now, so closing early can't lose them; each shard is 1 gift XP
