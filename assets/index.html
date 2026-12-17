@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="181">
+<meta name="content-version" content="182">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -227,6 +227,8 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 #trailList .gf{padding:8px 4px 10px;border-width:1.5px}#trailList .gf canvas.gbx{position:static;width:100%;max-width:130px;margin:0 auto;height:auto;aspect-ratio:1;display:block}
 #trailList .gf .t{font-size:14px}#trailList .gf .odd{font-size:11px;opacity:.8;line-height:1.3}#trailList .gf .own{font-size:11px;font-style:italic;color:var(--uL)}
 #gift #giftDbg{text-align:left;font-size:12px;margin:2px 0 6px}#gift #giftDbg label{display:flex;align-items:center;gap:8px;margin:3px 0}#gift #giftDbg label span{flex:0 0 120px}#gift #giftDbg input{flex:1;accent-color:var(--uL)}#gift .box{max-height:96vh;overflow-y:auto}#gift #giftDbg b{flex:0 0 42px;text-align:right;font-weight:normal;color:var(--uL)}
+#gift .castep{display:flex;align-items:center;gap:8px;margin:4px 0}#gift .castep span{flex:1}#gift .castep button{width:40px;height:34px;padding:0;margin:0;font-size:20px;border:1px solid var(--uL);background:transparent;color:var(--uL);border-radius:6px}#gift .castep b{width:52px;text-align:center;font-weight:normal;color:var(--uL);font-size:15px}
+#gift .catext{font-size:11px;opacity:.75;margin:4px 0;user-select:text;-webkit-user-select:text}#gift .carow{display:flex;gap:6px}#gift .carow button{padding:7px;font-size:13px;margin:0}
 #gift .gtier{display:flex;gap:6px;justify-content:center;margin:2px 0 8px;flex-wrap:wrap}#gift .gtier button{width:auto;padding:4px 10px;font-size:12px;margin:0;border:1px solid rgba(var(--uLr),.5);background:transparent;color:var(--uC);border-radius:14px}#gift .gtier button.on{border-color:var(--uL);color:var(--uL);background:rgba(var(--uLr),.15)}
 #shop .done{padding:12px;border:1px dashed rgba(var(--uLr),.35);border-radius:10px;text-align:center;color:rgba(var(--uCr),.7);font-size:13px;margin-bottom:8px}
 #shop .eq:disabled{border-color:rgba(var(--uLr),.35);color:rgba(var(--uCr),.6)}
@@ -4642,13 +4644,22 @@ const shardsToMax=id=>{let n=0;for(let L=trailLv(id)+1;L<=TRAIL_MAX_LV;L++)n+=Ma
 const giftNeedPool=()=>TRAILS.filter(t=>trailUpgradable(t)&&trailOwned(t.id)&&shardsToMax(t.id)>0);
 function fmtWait(ms){const m=Math.ceil(ms/60000),h=Math.floor(m/60);return h?h+'h '+(m%60)+'m':m+'m'}
 // chest-opening settings (device-wide, tuned in the debug Cache test window): spill speed, how many cosmetics spill out, total time
-const CA={spd:[0.3,3,1,0.05,'Spill speed','×'],cnt:[5,80,24,1,'Spill amount',''],dur:[1.5,12,4.5,0.1,'Pull duration','s'],first:[0.6,6,0.95,0.05,'First pull after','s']};
+const CA={spd:[0.3,3,1,0.1,'Spill speed','×'],cnt:[5,80,24,1,'Spill amount',''],dur:[1.5,12,4.5,0.25,'Pull duration','s'],first:[0.6,6,0.95,0.05,'First pull after','s']};
 const caGet=k=>{const v=parseFloat(LS.get('orbitals.cache.'+k));return isNaN(v)?CA[k][2]:v};
 let giftDebug=false; // the test window: every cache type, unlimited, nothing is saved
+function caText(){return 'Cache settings: style '+CSTYLES[cacheStyle()]+', '+Object.keys(CA).map(k=>CA[k][4].toLowerCase()+' '+caGet(k)+CA[k][5]).join(', ')}
+function copyText(t){const done=()=>showToast('Settings copied',1500),fb=()=>{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();ok?done():showToast('Couldn\'t copy: press and hold the text to copy it',2500)};
+  try{navigator.clipboard.writeText(t).then(done,fb)}catch(e){fb()}}
 function renderGiftDbg(){const el=document.getElementById('giftDbg');el.style.display=giftDebug?'':'none';if(!giftDebug)return;
-  el.innerHTML='<div class="nm"><b>Test window</b> <span>· unlimited caches, pulls are not saved</span></div>'+Object.keys(CA).map(k=>{const [mn,mx,,st,name,u]=CA[k];return '<label><span>'+name+'</span><input type="range" data-ca="'+k+'" min="'+mn+'" max="'+mx+'" step="'+st+'" value="'+caGet(k)+'"><b>'+caGet(k)+u+'</b></label>'}).join('')+'<div class="gtier" style="justify-content:flex-start;margin:4px 0">'+CSTYLES.map((n,i)=>'<button data-cs="'+i+'"'+(i==cacheStyle()?' class="on"':'')+'>'+n+'</button>').join('')+'</div><button class="close" id="caReset" style="padding:6px;font-size:13px">Reset to defaults</button>';
-  el.querySelectorAll('input[data-ca]').forEach(i=>i.oninput=()=>{LS.set('orbitals.cache.'+i.dataset.ca,i.value);i.nextElementSibling.textContent=i.value+CA[i.dataset.ca][5]});
+  // big − / + buttons instead of sliders, so each setting can be set precisely
+  el.innerHTML='<div class="nm"><b>Test window</b> <span>· unlimited caches, pulls are not saved</span></div>'+Object.keys(CA).map(k=>{const [,,,,name,u]=CA[k];
+    return '<div class="castep"><span>'+name+'</span><button data-cd="'+k+'" data-dir="-1">−</button><b>'+caGet(k)+u+'</b><button data-cd="'+k+'" data-dir="1">+</button></div>'}).join('')+
+    '<div class="gtier" style="justify-content:flex-start;margin:4px 0">'+CSTYLE_SHOWN.map(i=>'<button data-cs="'+i+'"'+(i==cacheStyle()?' class="on"':'')+'>'+CSTYLES[i]+'</button>').join('')+'</div>'+
+    '<div class="catext">'+caText()+'</div><div class="carow"><button class="close" id="caCopy">Copy settings</button><button class="close" id="caReset">Reset to defaults</button></div>';
+  el.querySelectorAll('[data-cd]').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.dataset.cd,[mn,mx,,st]=CA[k],v=Math.round((caGet(k)+st*(+b.dataset.dir))/st)*st;
+    LS.set('orbitals.cache.'+k,String(+Math.min(mx,Math.max(mn,v)).toFixed(2)));renderGiftDbg()});
   el.querySelectorAll('[data-cs]').forEach(b=>b.onclick=e=>{e.stopPropagation();LS.set('orbitals.cache.style',b.dataset.cs);renderGiftDbg()});
+  document.getElementById('caCopy').onclick=e=>{e.stopPropagation();copyText(caText())};
   document.getElementById('caReset').onclick=e=>{e.stopPropagation();for(const k in CA)LS.set('orbitals.cache.'+k,String(CA[k][2]));LS.set('orbitals.cache.style','0');renderGiftDbg()}}
 function openGift(debug){giftDebug=!!debug;giftSpin=null;document.getElementById('giftStep').textContent=giftDebug?'STAR CACHE · TEST':'STAR CACHE';renderGiftDbg();renderGift();giftEl.style.display='flex';const me=++giftLoop;
   let last=0;const lp=now=>{if(giftEl.style.display!='flex'||me!=giftLoop)return;now=now||performance.now();
@@ -4701,7 +4712,7 @@ function cacheAnim(res,pick,T){const spd=caGet('spd'),cnt=Math.round(caGet('cnt'
     const sl=k%2==0?k/2:N-1-(k-1)/2,a=Math.PI*(0.1+0.8*(N>1?sl/(N-1):0.5));p.ft=ft;p.sx=150-Math.cos(a)*112;p.sy=168-Math.sin(a)*112;pulls.push(p)});
   const spill=[];for(let i=0;i<cnt;i++)spill.push(launch(OPEN+0.05+win*(i/cnt)+Math.random()*0.08,pick()));
   return {t0:performance.now(),D:Math.max(D,f1+0.4),OPEN,spill,pulls,tier:T,buzzed:0,st}}
-const CSTYLES=['Fountain','Burst','Geyser','Spiral','Cascade'],cacheStyle=()=>Math.max(0,Math.min(4,+(LS.get('orbitals.cache.style')||0)));
+const CSTYLES=['Fountain','Burst','Geyser','Spiral','Cascade'],CSTYLE_SHOWN=[0,2,3],cacheStyle=()=>{const v=+(LS.get('orbitals.cache.style')||0);return CSTYLE_SHOWN.includes(v)?v:0}; // Burst and Cascade are switched off
 const giftChestCv=document.createElement('canvas');giftChestCv.width=giftChestCv.height=420;
 function drawGift(){const saved=g;g=giftCv.getContext('2d');g.setTransform(3,0,0,3,0,0);const W=300,H=262;g.clearRect(0,0,W,H);
   const sp=giftSpin,now=performance.now(),u=sp?(now-sp.t0)/1000:0,tier=sp?sp.tier:giftTier,MY=228;
