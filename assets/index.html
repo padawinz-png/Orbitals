@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="190">
+<meta name="content-version" content="191">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -4668,7 +4668,8 @@ function renderGiftDbg(){const el=document.getElementById('giftDbg');el.style.di
   el.querySelectorAll('[data-cs]').forEach(b=>b.onclick=e=>{e.stopPropagation();LS.set('orbitals.cache.t'+giftTier+'.style',b.dataset.cs);renderGiftDbg()});
   document.getElementById('caCopy').onclick=e=>{e.stopPropagation();copyText(caText())};
   document.getElementById('caReset').onclick=e=>{e.stopPropagation();for(const k of [...Object.keys(CA),'style'])LS.set('orbitals.cache.t'+giftTier+'.'+k,k=='style'?'0':String(CA[k][2]));renderGiftDbg()}}
-function openGift(debug){giftDebug=!!debug;giftSpin=null;{const go=document.getElementById('giftGo');if(giftDebug)document.getElementById('giftDbg').before(go);else document.getElementById('giftRes').after(go)} // test window: open button above the controls
+function openGift(debug){giftDebug=!!debug;giftSpin=null;document.getElementById('giftRes').style.display=giftDebug?'none':''; // test window: no text above Close
+  {const go=document.getElementById('giftGo');if(giftDebug)document.getElementById('giftDbg').before(go);else document.getElementById('giftRes').after(go)} // test window: open button above the controls
   document.getElementById('giftStep').textContent=giftDebug?'STAR CACHE · TEST':'STAR CACHE';renderGiftDbg();renderGift();giftEl.style.display='flex';const me=++giftLoop;
   let last=0;const lp=now=>{if(giftEl.style.display!='flex'||me!=giftLoop)return;now=now||performance.now();
     // full frame rate while the chest opens; idle at ~20 fps
