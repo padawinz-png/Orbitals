@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="146">
+<meta name="content-version" content="147">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -3678,8 +3678,8 @@ const giftEl=document.getElementById('gift'),giftCv=document.getElementById('gif
 // gift level: every shard you get from a gift is 1 XP. Higher levels raise the odds of rarer pulls, which give more shards
 // rarity = the trail level the shard is for (Lv 2 to Lv 6); every pull is one shard
 const RARITY=[{L:2,col:null},{L:3,col:'#6fb0ff'},{L:4,col:'#c48bff'},{L:5,col:'#ffcf4a'},{L:6,col:'#ff6f91'}].map(r=>({...r,n:1,name:TRAIL_LV_NAMES[r.L-1]}));
-const GIFT_ODDS=[[100,0,0,0,0],[92,6,2,0,0],[86,9,4,1,0],[80,12,5,2,1],[74,15,7,3,1],[68,18,9,4,1],[62,20,11,5,2],[56,22,13,6,3],[50,24,15,7,4],[44,26,17,8,5]];
-const giftXpNeed=l=>10*l; // XP from level l to l+1: 10, 20, ... 90 (450 in all to reach level 10)
+const GIFT_ODDS=[[100,0,0,0,0],[96,3,1,0,0],[93,5,2,0,0],[89,7,3,1,0],[86,9,4,1,0],[82,10,5,2,1],[79,12,6,2,1],[77,13,7,2,1],[73,15,8,3,1],[68,17,9,4,2],[66,18,10,4,2],[63,19,11,5,2],[59,21,12,5,3],[56,22,13,6,3],[53,23,14,7,3],[49,25,15,7,4],[45,26,17,8,4],[41,27,18,9,5],[38,29,19,9,5],[34,30,20,10,6]];
+const giftXpNeed=l=>10*l; // XP from level l to l+1: 10, 20, ... 190 (1,900 in all to reach level 20)
 function giftLevel(){let xp=store.get('giftXp',0),l=1;while(l<GIFT_ODDS.length&&xp>=giftXpNeed(l)){xp-=giftXpNeed(l);l++}return {l,xp,need:l<GIFT_ODDS.length?giftXpNeed(l):0}}
 // debug: one overall scale on the rarer odds (Sparks to Ascended) of every gift level; Shimmer gets what's left
 const oddsScale=()=>store.get('oddsScale',100)/100;
