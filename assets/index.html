@@ -5,11 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="151">
+<meta name="content-version" content="152">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
 :root{--uL:#d9b56a;--uB:#101b33;--uC:#efe3c2;--uB2:#0b1428;--uLr:217,181,106;--uCr:239,227,194}
+#title{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--uB);color:var(--uC);font:14px Georgia,serif;transition:opacity .45s}
+#title canvas{position:static;display:block;width:min(260px,70vw);height:auto;aspect-ratio:1}#title h1{margin:4px 0 2px;color:var(--uL);font-weight:normal;font-size:40px;letter-spacing:.18em}
+#title .sub{color:rgba(var(--uCr),.65);font-style:italic;margin-bottom:26px}#title .bar{width:min(240px,64vw);height:6px;border:1px solid rgba(var(--uLr),.5);border-radius:4px;overflow:hidden}
+#title .bar i{display:block;height:100%;width:0;background:var(--uL);transition:width .15s}#title .msg{margin-top:9px;font-size:12px;color:rgba(var(--uCr),.6);min-height:1.2em}
+#title .go{margin-top:6px;font-size:16px;color:var(--uL);letter-spacing:.08em;animation:tblink 1.6s ease-in-out infinite;display:none}@keyframes tblink{50%{opacity:.35}}
 html,body{margin:0;height:100%;background:var(--uB);overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
 canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 #upd{position:fixed;left:12px;right:12px;top:12px;display:none;align-items:center;justify-content:space-between;gap:10px;
@@ -3887,6 +3892,32 @@ shopEl.addEventListener('click',e=>{if(e.target==shopEl){shopEl.style.display='n
 load(Math.min(store.get('level',0),LEVELS.length-1));
 resize();
 checkAchievements(); // e.g. players who already met a lowered goal
+// ---- title and loading screen: pre-draws every Inventory picture you own (themes, trails, comets) into the cache,
+// so opening those tabs later doesn't stall. Tap to play once it's done.
+(function titleScreen(){const el=document.createElement('div');el.id='title';
+  el.innerHTML='<canvas width="600" height="600"></canvas><h1>ORBITALS</h1><div class="sub">push the moons into orbit</div><div class="bar"><i></i></div><div class="msg"></div><div class="go">Tap to play</div>';
+  document.body.appendChild(el);const cv=el.querySelector('canvas'),bar=el.querySelector('.bar i'),msg=el.querySelector('.msg'),go=el.querySelector('.go');
+  // a comet circling the sun on two orbits while it loads
+  let alive=true;const t0=performance.now();
+  (function anim(now){if(!alive)return;const saved=g;g=cv.getContext('2d');g.setTransform(2,0,0,2,0,0);g.clearRect(0,0,300,300);const t=(now-t0)/1000;
+    g.strokeStyle=DIM;g.lineWidth=1;for(const r of [70,115]){g.beginPath();g.arc(150,150,r,0,7);g.stroke()}
+    g.fillStyle=GOLD;g.beginPath();g.arc(150,150,26,0,7);g.fill();g.strokeStyle=GOLD;g.lineWidth=1.4;
+    for(let i=0;i<12;i++){const a=i*Math.PI/6+t*0.2;g.beginPath();g.moveTo(150+Math.cos(a)*33,150+Math.sin(a)*33);g.lineTo(150+Math.cos(a)*(i%2?40:46),150+Math.sin(a)*(i%2?40:46));g.stroke()}
+    drawMoon(150+Math.cos(-t*0.35+2)*70,150+Math.sin(-t*0.35+2)*70,9,false);
+    const a=t*0.9,cx2=150+Math.cos(a)*115,cy2=150+Math.sin(a)*115;drawCometAt(cx2,cy2,Math.sin(a),-Math.cos(a),11,equippedTrail(),equippedHead(),trailShowLv(equippedTrail()));
+    g=saved;requestAnimationFrame(anim)})(t0);
+  // the work list: the same keys drawCustomPreviews uses
+  const jobs=[],mk=()=>{const c=document.createElement('canvas');c.width=192;c.height=120;return c};
+  for(let i=-1;i<THEMES.length;i++)if(i<0||themeUnlocked(i))jobs.push(()=>{const c=mk();c.dataset.th=i;cachedPv(c,'th:'+i+(i<0?':'+(isTest(level)?0:Math.floor(level/PER_GALAXY)):''),()=>drawThemeThumb(c,i))});
+  for(const t of TRAILS)if(trailOwned(t.id))jobs.push(()=>{const c=mk();c.dataset.t=t.id;c.dataset.lv=trailShowLv(t.id);cachedPv(c,'t:'+t.id+':'+c.dataset.lv+':'+T.name,drawPv)});
+  for(const h of HEADS)if(headOwned(h.id))jobs.push(()=>{const c=mk();c.dataset.h=h.id;cachedPv(c,'h:'+h.id+':'+T.name,drawPv)});
+  let k=0;const N=jobs.length;
+  const step=()=>{const end=performance.now()+12;while(k<N&&performance.now()<end){try{jobs[k]()}catch(e){}k++}
+    bar.style.width=(N?k/N*100:100)+'%';msg.textContent='Loading your collection… '+k+' / '+N;
+    if(k<N){requestAnimationFrame(step);return}
+    setTimeout(()=>{msg.textContent='';el.querySelector('.bar').style.visibility='hidden';go.style.display='block';
+      el.onclick=()=>{el.style.opacity=0;setTimeout(()=>{alive=false;el.remove();draw()},450)}},Math.max(0,900-(performance.now()-t0)))};
+  requestAnimationFrame(step)})();
 </script>
 </body>
 </html>
