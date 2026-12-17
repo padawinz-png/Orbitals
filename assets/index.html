@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="192">
+<meta name="content-version" content="193">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -225,7 +225,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 #headList .done,#trailList .done{grid-column:1/-1;margin:0}
 #shop h4.gifth{margin:6px 0 8px;font-weight:normal;color:var(--uL);font-size:17px;text-align:center}
 #trailList .gf{padding:8px 4px 10px;border-width:1.5px}#trailList .gf canvas.gbx{position:static;width:100%;max-width:130px;margin:0 auto;height:auto;aspect-ratio:1;display:block}
-#trailList .gf .t{font-size:14px}#trailList .gf .odd{font-size:11px;opacity:.8;line-height:1.3}#trailList .gf .own{font-size:11px;font-style:italic;color:var(--uL)}
+#trailList .gf .t{font-size:14px}#shop #trailList .gf .g10{margin-top:4px;font-size:11px;padding:3px 8px}#trailList .gf .odd{font-size:11px;opacity:.8;line-height:1.3}#trailList .gf .own{font-size:11px;font-style:italic;color:var(--uL)}
 #gift #giftDbg{text-align:left;font-size:12px;margin:2px 0 6px}#gift #giftDbg label{display:flex;align-items:center;gap:8px;margin:3px 0}#gift #giftDbg label span{flex:0 0 120px}#gift #giftDbg input{flex:1;accent-color:var(--uL)}#gift .box{max-height:96vh;overflow-y:auto}#gift #giftDbg b{flex:0 0 42px;text-align:right;font-weight:normal;color:var(--uL)}
 #gift .castep{display:flex;align-items:center;gap:8px;margin:4px 0}#gift .castep span{flex:1}#gift .castep button{width:40px;height:34px;padding:0;margin:0;font-size:20px;border:1px solid var(--uL);background:transparent;color:var(--uL);border-radius:6px}#gift .castep b{width:52px;text-align:center;font-weight:normal;color:var(--uL);font-size:15px}
 #gift .catext{white-space:pre-line;font-size:11px;opacity:.75;margin:4px 0;user-select:text;-webkit-user-select:text}#gift .carow{display:flex;gap:6px}#gift .carow button{padding:7px;font-size:13px;margin:0}
@@ -4304,15 +4304,18 @@ function drawGiftBox(c,tier,opt){opt=opt||{};const G=GIFT_TIERS[tier],t=Math.max
   else{paint(lid);if(t>0)gem(50,y0-dh*0.95,2.6+t*0.6)}
   g=saved}
 // the shop sells gifts, not cosmetics. Three classes: the rarer the gift, the better its odds of rare shards.
+// 10 at once costs half a cache less than ten singles: price×10 − price/2
+const cachePrice=(t,n)=>{const p=GIFT_TIERS[t].price;return n==10?Math.round(p*10-p/2):p*n};
 function renderTrails(){
   const el=document.getElementById('trailList'),gl=giftLevel().l;
   el.innerHTML=GIFT_TIERS.slice(1).map((G,i)=>{const t=i+1,n=giftsHeld(t),rare=100-giftOdds(gl,t)[0];
     return '<div class="it gf" style="border-color:'+G.hex+'"><canvas class="gbx" data-g="'+t+'" width="200" height="200"></canvas><div class="t" style="color:'+G.hex+'">'+G.name+'</div><div class="odd">'+rare+'% rare shards</div>'+(n?'<div class="own">'+n+' unopened</div>':'')+
-      '<button class="buy gb" data-g="'+t+'"'+(coins()>=G.price?'':' disabled')+'><span class="coin"></span>'+G.price+'</button></div>'}).join('')+
-    '<div class="done"><i>Each Star Cache spins 5 shards for your trails. Comets, trails and orbits come from galaxy rewards.</i></div>';
+      '<button class="buy gb" data-g="'+t+'" data-n="1"'+(coins()>=G.price?'':' disabled')+'><span class="coin"></span>'+G.price+'</button>'+
+      '<button class="buy gb g10" data-g="'+t+'" data-n="10"'+(coins()>=cachePrice(t,10)?'':' disabled')+'>×10 <span class="coin"></span>'+cachePrice(t,10)+'</button></div>'}).join('')+
+    '<div class="done"><i>Each Star Cache holds 5 shards for your trails. Comets, trails and orbits come from galaxy rewards.</i></div>';
   el.querySelectorAll('canvas.gbx').forEach(c=>drawGiftBox(c,+c.dataset.g));
-  el.querySelectorAll('.gb').forEach(b=>b.onclick=()=>{const t=+b.dataset.g,G=GIFT_TIERS[t];if(coins()<G.price)return;
-    addCoins(-G.price);store.set('gifts.'+t,giftsHeld(t)+1);coinPop=performance.now();draw();shopEl.style.display='none';giftTier=t;openGift()});
+  el.querySelectorAll('.gb').forEach(b=>b.onclick=()=>{const t=+b.dataset.g,n=+b.dataset.n,pr=cachePrice(t,n);if(coins()<pr)return;
+    addCoins(-pr);store.set('gifts.'+t,giftsHeld(t)+n);if(n>1)showToast(n+' '+GIFT_TIERS[t].name+' caches bought',1800);coinPop=performance.now();draw();shopEl.style.display='none';giftTier=t;openGift()});
   renderHeads();
 }
 // comets and orbits: not for sale. The shop shows the one the next galaxy will give you.
