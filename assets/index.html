@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="149">
+<meta name="content-version" content="150">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -3573,7 +3573,7 @@ const hide=el=>{el.style.display='none';draw()};
 const setting=k=>LS.get('orbitals.set.'+k)!='0';
 // finger feedback: a tiny vibration on each move that goes through (app v4+ uses Android's haptic tick)
 function buzz(){if(!setting('haptics'))return;try{if(window.Android&&Android.haptic){Android.haptic();return}if(navigator.vibrate)navigator.vibrate(8)}catch(e){}}
-function openCustom(){renderCustom();customEl.style.display='flex'}
+function openCustom(){customEl.style.display='flex';renderCustom()}
 function renderCustom(){
   const eq=equippedTrail(),el=document.getElementById('customTrails');
   // only what you own is listed; a link at the end goes to the shop for more
@@ -3632,9 +3632,15 @@ function drawThemeThumbBody(th){T=th;NAVY=T.bg;GOLD=T.line;CREAM=T.light;DIM=T.d
   g.save();drawTarget(...at(2,2),k);g.restore();g.save();drawMoon(...at(1,6),k,false);g.restore();g.save();drawMoon(...at(3,1),k,false);g.restore();g.save();drawAsteroid(...at(2,5),k,0.37);g.restore()}
 let customTab='heads';
 document.querySelectorAll('#custom .ctabs button').forEach(b=>b.onclick=()=>{customTab=b.dataset.ct;renderCustom()});
+// the grid pictures don't animate, so each is drawn once and then copied from a cache
+const pvCache=new Map();
+function cachedPv(c,key,paint){const hit=pvCache.get(key);const x=c.getContext('2d');
+  if(hit&&hit.width==c.width&&hit.height==c.height){x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.drawImage(hit,0,0);return}
+  paint(c);const k=document.createElement('canvas');k.width=c.width;k.height=c.height;k.getContext('2d').drawImage(c,0,0);pvCache.set(key,k)}
 function drawCustomPreviews(){
-  document.querySelectorAll('#customTrails canvas.pv,#customHeads canvas.pv').forEach(drawPv);
-  document.querySelectorAll('#customThemes canvas.pv').forEach(c=>drawThemeThumb(c,+c.dataset.th));
+  const vis=sel=>[...document.querySelectorAll(sel)].filter(c=>c.offsetParent); // only the open tab
+  vis('#customTrails canvas.pv,#customHeads canvas.pv').forEach(c=>cachedPv(c,(c.dataset.h?'h:'+c.dataset.h:'t:'+c.dataset.t+':'+(c.dataset.lv||1))+':'+T.name,drawPv));
+  vis('#customThemes canvas.pv').forEach(c=>{const th=+c.dataset.th;cachedPv(c,'th:'+th+(th<0?':'+(isTest(level)?0:Math.floor(level/PER_GALAXY)):''),()=>drawThemeThumb(c,th))});
   drawBigPreview(document.getElementById('customPv'),equippedTrail(),equippedHead())}
 // large animated comet preview: themed particles streaming past, the orbit arc, then the comet
 // ---- galaxy complete: a celebration card, then the comet flies off to the next galaxy
@@ -3698,7 +3704,9 @@ const giftNeedPool=()=>TRAILS.filter(t=>trailUpgradable(t)&&trailOwned(t.id)&&sh
 function fmtWait(ms){const m=Math.ceil(ms/60000),h=Math.floor(m/60);return h?h+'h '+(m%60)+'m':m+'m'}
 const GR={TW:66,TH:44,RH:52,top:8,DUR:2.4,STAG:0.45,TILES:46,HIT:40};
 function openGift(){giftSpin=null;renderGift();giftEl.style.display='flex';const me=++giftLoop;
-  const lp=()=>{if(giftEl.style.display!='flex'||me!=giftLoop)return;drawGift();
+  let last=0;const lp=now=>{if(giftEl.style.display!='flex'||me!=giftLoop)return;now=now||performance.now();
+    // full frame rate only while the reels spin; idle reels drift at ~20 fps
+    const spinning=giftSpin&&!giftSpin.done;if(spinning||now-last>=50){last=now;drawGift()}
     if(giftSpin&&!giftSpin.done&&(performance.now()-giftSpin.t0)/1000>GR.DUR+GR.STAG*(GIFT_N-1)+0.15){giftSpin.done=true;renderGift()}
     if(!giftSpin)renderGift(true);requestAnimationFrame(lp)};lp()}
 function renderGift(tickOnly){if(!tickOnly)document.getElementById('giftLv').innerHTML=giftLvHtml();const ready=giftReady(),go=document.getElementById('giftGo'),res=document.getElementById('giftRes');
@@ -3763,7 +3771,7 @@ giftEl.addEventListener('click',e=>{if(e.target==giftEl)hide(giftEl)});
 // trail upgrade panel: now / next preview, shard progress, buy a shard, upgrade
 const tuEl=document.getElementById('trUp');let tuLoop=0,tuIdx=0;
 function openTrailUp(i){tuIdx=i;renderTrailUp();tuEl.style.display='flex';const me=++tuLoop;
-  const lp=()=>{if(tuEl.style.display!='flex'||me!=tuLoop)return;tuEl.querySelectorAll('canvas').forEach(c=>drawBigPreview(c,TRAILS[tuIdx].id,equippedHead(),0,{lv:+c.dataset.lv}));requestAnimationFrame(lp)};lp()}
+  let last=0;const lp=now=>{if(tuEl.style.display!='flex'||me!=tuLoop)return;now=now||performance.now();if(now-last<50){requestAnimationFrame(lp);return}last=now;tuEl.querySelectorAll('canvas').forEach(c=>drawBigPreview(c,TRAILS[tuIdx].id,equippedHead(),0,{lv:+c.dataset.lv}));requestAnimationFrame(lp)};lp()}
 function renderTrailUp(){const t=TRAILS[tuIdx],lv=trailLv(t.id),sh=trailShards(t.id),max=lv>=TRAIL_MAX_LV,need=max?0:shardsNeed(lv)
   document.getElementById('tuTitle').textContent=t.name;
   const pv=(l,lab)=>'<canvas width="900" height="330" data-lv="'+l+'"></canvas><div class="nm"><b>'+lab+' · Lv '+l+'</b> <span>· '+TRAIL_LV_NAMES[l-1]+'</span></div>';
@@ -3785,7 +3793,7 @@ tuEl.addEventListener('click',e=>{if(e.target==tuEl)hide(tuEl)});
 // trail look picker: tap a trail's picture in Inventory to choose any level you own
 const tpEl=document.getElementById('trPick');let tpLoop=0,tpIdx=0;
 function openTrailPick(i){tpIdx=i;renderTrailPick();tpEl.style.display='flex';const me=++tpLoop;
-  const lp=()=>{if(tpEl.style.display!='flex'||me!=tpLoop)return;tpEl.querySelectorAll('canvas').forEach(c=>drawBigPreview(c,TRAILS[tpIdx].id,equippedHead(),0,{lv:+c.dataset.lv}));requestAnimationFrame(lp)};lp()}
+  let last=0;const lp=now=>{if(tpEl.style.display!='flex'||me!=tpLoop)return;now=now||performance.now();if(now-last<50){requestAnimationFrame(lp);return}last=now;tpEl.querySelectorAll('canvas').forEach(c=>drawBigPreview(c,TRAILS[tpIdx].id,equippedHead(),0,{lv:+c.dataset.lv}));requestAnimationFrame(lp)};lp()}
 function renderTrailPick(){const t=TRAILS[tpIdx],lv=trailLv(t.id),cur=trailShowLv(t.id);document.getElementById('tpTitle').textContent=t.name;
   let h='';for(let l=1;l<=lv;l++)h+='<div data-l="'+l+'"'+(l==cur?' class="on"':'')+'><canvas width="900" height="330" data-lv="'+l+'"></canvas><div class="nm"><b>Lv '+l+'</b> <span>· '+TRAIL_LV_NAMES[l-1]+(l==cur?' ✓':'')+'</span></div></div>';
   // levels not reached yet: greyed preview with that level's shard progress; tapping opens the upgrade panel
