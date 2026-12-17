@@ -1,0 +1,8202 @@
+[
+ {
+  "galaxy": 1,
+  "slots": [
+   {
+    "new": true,
+    "target": 6,
+    "lo": 5,
+    "hi": 7,
+    "rings": 2,
+    "sectors": 8,
+    "slot": 1
+   },
+   {
+    "new": false,
+    "stage": "Primer",
+    "moves": 4,
+    "slot": 2
+   },
+   {
+    "new": true,
+    "target": 8,
+    "lo": 7,
+    "hi": 10,
+    "rings": 2,
+    "sectors": 8,
+    "slot": 3
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "moves": 13,
+    "slot": 4
+   },
+   {
+    "new": true,
+    "target": 22,
+    "lo": 20,
+    "hi": 23,
+    "rings": 2,
+    "sectors": 8,
+    "slot": 5
+   },
+   {
+    "new": false,
+    "stage": "Secunda",
+    "moves": 30,
+    "slot": 6
+   },
+   {
+    "new": true,
+    "target": 34,
+    "lo": 32,
+    "hi": 37,
+    "rings": 3,
+    "sectors": 8,
+    "slot": 7
+   },
+   {
+    "new": false,
+    "stage": "Tertia",
+    "moves": 39,
+    "slot": 8
+   },
+   {
+    "new": true,
+    "target": 45,
+    "lo": 42,
+    "hi": 48,
+    "rings": 3,
+    "sectors": 8,
+    "slot": 9
+   },
+   {
+    "new": false,
+    "stage": "Quarta",
+    "finale": true,
+    "placeholder": false,
+    "moves": 50,
+    "slot": 10
+   }
+  ]
+ },
+ {
+  "galaxy": 2,
+  "slots": [
+   {
+    "new": true,
+    "target": 45,
+    "lo": 42,
+    "hi": 48,
+    "rings": 4,
+    "sectors": 12,
+    "slot": 11
+   },
+   {
+    "new": false,
+    "stage": "Quinta",
+    "moves": 51,
+    "slot": 12
+   },
+   {
+    "new": true,
+    "target": 42,
+    "lo": 39,
+    "hi": 44,
+    "rings": 3,
+    "sectors": 8,
+    "slot": 13
+   },
+   {
+    "new": false,
+    "stage": "Sexta",
+    "moves": 32,
+    "slot": 14
+   },
+   {
+    "new": true,
+    "target": 38,
+    "lo": 35,
+    "hi": 41,
+    "rings": 3,
+    "sectors": 8,
+    "slot": 15
+   },
+   {
+    "new": false,
+    "stage": "Septima",
+    "moves": 44,
+    "slot": 16
+   },
+   {
+    "new": true,
+    "target": 47,
+    "lo": 44,
+    "hi": 50,
+    "rings": 3,
+    "sectors": 9,
+    "slot": 17
+   },
+   {
+    "new": false,
+    "stage": "Octava",
+    "moves": 50,
+    "slot": 18
+   },
+   {
+    "new": true,
+    "target": 52,
+    "lo": 48,
+    "hi": 55,
+    "rings": 4,
+    "sectors": 10,
+    "slot": 19
+   },
+   {
+    "new": false,
+    "stage": "Decima",
+    "finale": true,
+    "placeholder": false,
+    "moves": 55,
+    "slot": 20
+   }
+  ]
+ },
+ {
+  "galaxy": 3,
+  "slots": [
+   {
+    "new": true,
+    "target": 52,
+    "lo": 48,
+    "hi": 55,
+    "rings": 4,
+    "sectors": 10,
+    "slot": 21
+   },
+   {
+    "new": false,
+    "stage": "Nona",
+    "moves": 53,
+    "slot": 22
+   },
+   {
+    "new": true,
+    "target": 49,
+    "lo": 46,
+    "hi": 52,
+    "rings": 3,
+    "sectors": 10,
+    "slot": 23
+   },
+   {
+    "new": false,
+    "stage": "Aquila",
+    "moves": 45,
+    "slot": 24
+   },
+   {
+    "new": true,
+    "target": 47,
+    "lo": 44,
+    "hi": 50,
+    "rings": 3,
+    "sectors": 10,
+    "slot": 25
+   },
+   {
+    "new": false,
+    "stage": "Lyra",
+    "moves": 49,
+    "slot": 26
+   },
+   {
+    "new": true,
+    "target": 52,
+    "lo": 48,
+    "hi": 56,
+    "rings": 3,
+    "sectors": 10,
+    "slot": 27
+   },
+   {
+    "new": false,
+    "stage": "Draco",
+    "moves": 55,
+    "slot": 28
+   },
+   {
+    "new": true,
+    "target": 56,
+    "lo": 53,
+    "hi": 60,
+    "rings": 4,
+    "sectors": 10,
+    "slot": 29
+   },
+   {
+    "new": false,
+    "stage": "Orion",
+    "finale": true,
+    "placeholder": false,
+    "moves": 67,
+    "slot": 30
+   }
+  ]
+ },
+ {
+  "galaxy": 4,
+  "slots": [
+   {
+    "new": true,
+    "target": 56,
+    "lo": 53,
+    "hi": 60,
+    "rings": 4,
+    "sectors": 10,
+    "slot": 31
+   },
+   {
+    "new": false,
+    "stage": "Hydra",
+    "moves": 58,
+    "slot": 32
+   },
+   {
+    "new": true,
+    "target": 54,
+    "lo": 50,
+    "hi": 58,
+    "rings": 4,
+    "sectors": 10,
+    "slot": 33
+   },
+   {
+    "new": false,
+    "stage": "Cygnus",
+    "moves": 50,
+    "slot": 34
+   },
+   {
+    "new": true,
+    "target": 52,
+    "lo": 49,
+    "hi": 56,
+    "rings": 4,
+    "sectors": 10,
+    "slot": 35
+   },
+   {
+    "new": false,
+    "stage": "Lepus",
+    "moves": 55,
+    "slot": 36
+   },
+   {
+    "new": true,
+    "target": 56,
+    "lo": 52,
+    "hi": 60,
+    "rings": 4,
+    "sectors": 10,
+    "slot": 37
+   },
+   {
+    "new": false,
+    "stage": "Corvus",
+    "moves": 57,
+    "slot": 38
+   },
+   {
+    "new": true,
+    "target": 60,
+    "lo": 56,
+    "hi": 64,
+    "rings": 4,
+    "sectors": 12,
+    "slot": 39
+   },
+   {
+    "new": false,
+    "stage": "Ara",
+    "finale": true,
+    "placeholder": false,
+    "moves": 71,
+    "slot": 40
+   }
+  ]
+ },
+ {
+  "galaxy": 5,
+  "slots": [
+   {
+    "new": true,
+    "target": 60,
+    "lo": 56,
+    "hi": 64,
+    "rings": 4,
+    "sectors": 12,
+    "slot": 41
+   },
+   {
+    "new": false,
+    "stage": "Crater",
+    "moves": 63,
+    "slot": 42
+   },
+   {
+    "new": true,
+    "target": 59,
+    "lo": 55,
+    "hi": 63,
+    "rings": 4,
+    "sectors": 12,
+    "slot": 43
+   },
+   {
+    "new": false,
+    "stage": "Pavo",
+    "moves": 55,
+    "slot": 44
+   },
+   {
+    "new": true,
+    "target": 56,
+    "lo": 53,
+    "hi": 60,
+    "rings": 4,
+    "sectors": 12,
+    "slot": 45
+   },
+   {
+    "new": false,
+    "stage": "Grus",
+    "moves": 58,
+    "slot": 46
+   },
+   {
+    "new": true,
+    "target": 62,
+    "lo": 57,
+    "hi": 66,
+    "rings": 4,
+    "sectors": 12,
+    "slot": 47
+   },
+   {
+    "new": false,
+    "stage": "Indus",
+    "moves": 65,
+    "slot": 48
+   },
+   {
+    "new": true,
+    "target": 68,
+    "lo": 64,
+    "hi": 73,
+    "rings": 4,
+    "sectors": 12,
+    "slot": 49
+   },
+   {
+    "new": false,
+    "stage": "Musca",
+    "finale": true,
+    "placeholder": false,
+    "moves": 79,
+    "slot": 50
+   }
+  ]
+ },
+ {
+  "galaxy": 6,
+  "slots": [
+   {
+    "new": true,
+    "target": 68,
+    "lo": 64,
+    "hi": 73,
+    "rings": 4,
+    "sectors": 12,
+    "slot": 51
+   },
+   {
+    "new": false,
+    "stage": "Tucana",
+    "moves": 72,
+    "slot": 52
+   },
+   {
+    "new": true,
+    "target": 64,
+    "lo": 60,
+    "hi": 69,
+    "rings": 5,
+    "sectors": 10,
+    "slot": 53
+   },
+   {
+    "new": false,
+    "stage": "Volans",
+    "moves": 57,
+    "slot": 54
+   },
+   {
+    "new": true,
+    "target": 61,
+    "lo": 57,
+    "hi": 65,
+    "rings": 5,
+    "sectors": 10,
+    "slot": 55
+   },
+   {
+    "new": false,
+    "stage": "Norma",
+    "moves": 65,
+    "slot": 56
+   },
+   {
+    "new": true,
+    "target": 68,
+    "lo": 64,
+    "hi": 73,
+    "rings": 5,
+    "sectors": 10,
+    "slot": 57
+   },
+   {
+    "new": false,
+    "stage": "Pyxis",
+    "moves": 72,
+    "slot": 58
+   },
+   {
+    "new": true,
+    "target": 76,
+    "lo": 70,
+    "hi": 81,
+    "rings": 5,
+    "sectors": 10,
+    "slot": 59
+   },
+   {
+    "new": false,
+    "stage": "Caelum",
+    "finale": true,
+    "placeholder": false,
+    "moves": 88,
+    "slot": 60
+   }
+  ]
+ },
+ {
+  "galaxy": 7,
+  "slots": [
+   {
+    "new": true,
+    "target": 76,
+    "lo": 70,
+    "hi": 81,
+    "rings": 5,
+    "sectors": 10,
+    "slot": 61
+   },
+   {
+    "new": false,
+    "stage": "Fornax",
+    "moves": 79,
+    "slot": 62
+   },
+   {
+    "new": true,
+    "target": 72,
+    "lo": 67,
+    "hi": 77,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 63
+   },
+   {
+    "new": false,
+    "stage": "Dorado",
+    "moves": 65,
+    "slot": 64
+   },
+   {
+    "new": true,
+    "target": 69,
+    "lo": 64,
+    "hi": 74,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 65
+   },
+   {
+    "new": false,
+    "stage": "Mensa",
+    "moves": 73,
+    "slot": 66
+   },
+   {
+    "new": true,
+    "target": 77,
+    "lo": 72,
+    "hi": 82,
+    "rings": 4,
+    "sectors": 12,
+    "slot": 67
+   },
+   {
+    "new": false,
+    "stage": "Octans",
+    "moves": 81,
+    "slot": 68
+   },
+   {
+    "new": true,
+    "target": 84,
+    "lo": 78,
+    "hi": 90,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 69
+   },
+   {
+    "new": false,
+    "stage": "Sagitta",
+    "finale": true,
+    "placeholder": false,
+    "moves": 98,
+    "slot": 70
+   }
+  ]
+ },
+ {
+  "galaxy": 8,
+  "slots": [
+   {
+    "new": true,
+    "target": 84,
+    "lo": 78,
+    "hi": 90,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 71
+   },
+   {
+    "new": false,
+    "stage": "Pictor",
+    "moves": 87,
+    "slot": 72
+   },
+   {
+    "new": true,
+    "target": 80,
+    "lo": 75,
+    "hi": 85,
+    "rings": 4,
+    "sectors": 12,
+    "slot": 73
+   },
+   {
+    "new": false,
+    "stage": "Scutum",
+    "moves": 73,
+    "slot": 74
+   },
+   {
+    "new": true,
+    "target": 76,
+    "lo": 71,
+    "hi": 82,
+    "rings": 4,
+    "sectors": 12,
+    "slot": 75
+   },
+   {
+    "new": false,
+    "stage": "Vela",
+    "moves": 80,
+    "slot": 76
+   },
+   {
+    "new": true,
+    "target": 84,
+    "lo": 79,
+    "hi": 90,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 77
+   },
+   {
+    "new": false,
+    "stage": "Carina",
+    "moves": 89,
+    "slot": 78
+   },
+   {
+    "new": true,
+    "target": 92,
+    "lo": 86,
+    "hi": 99,
+    "rings": 4,
+    "sectors": 12,
+    "slot": 79
+   },
+   {
+    "new": false,
+    "stage": "Antlia",
+    "finale": true,
+    "placeholder": false,
+    "moves": 106,
+    "slot": 80
+   }
+  ]
+ },
+ {
+  "galaxy": 9,
+  "slots": [
+   {
+    "new": true,
+    "target": 92,
+    "lo": 86,
+    "hi": 99,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 81
+   },
+   {
+    "new": false,
+    "stage": "Puppis",
+    "moves": 96,
+    "slot": 82
+   },
+   {
+    "new": true,
+    "target": 88,
+    "lo": 83,
+    "hi": 94,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 83
+   },
+   {
+    "new": false,
+    "stage": "Columba",
+    "moves": 81,
+    "slot": 84
+   },
+   {
+    "new": true,
+    "target": 85,
+    "lo": 79,
+    "hi": 91,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 85
+   },
+   {
+    "new": false,
+    "stage": "Lupus",
+    "moves": 89,
+    "slot": 86
+   },
+   {
+    "new": true,
+    "target": 93,
+    "lo": 87,
+    "hi": 99,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 87
+   },
+   {
+    "new": false,
+    "stage": "Cetus",
+    "moves": 97,
+    "slot": 88
+   },
+   {
+    "new": true,
+    "target": 102,
+    "lo": 95,
+    "hi": 109,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 89
+   },
+   {
+    "new": false,
+    "stage": "Taurus",
+    "finale": true,
+    "placeholder": false,
+    "moves": 117,
+    "slot": 90
+   }
+  ]
+ },
+ {
+  "galaxy": 10,
+  "slots": [
+   {
+    "new": true,
+    "target": 102,
+    "lo": 95,
+    "hi": 109,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 91
+   },
+   {
+    "new": false,
+    "stage": "Aries",
+    "moves": 107,
+    "slot": 92
+   },
+   {
+    "new": true,
+    "target": 97,
+    "lo": 91,
+    "hi": 103,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 93
+   },
+   {
+    "new": false,
+    "stage": "Gemini",
+    "moves": 87,
+    "slot": 94
+   },
+   {
+    "new": true,
+    "target": 92,
+    "lo": 86,
+    "hi": 97,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 95
+   },
+   {
+    "new": false,
+    "stage": "Cancer",
+    "moves": 96,
+    "slot": 96
+   },
+   {
+    "new": true,
+    "target": 102,
+    "lo": 95,
+    "hi": 108,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 97
+   },
+   {
+    "new": false,
+    "stage": "Leo",
+    "moves": 107,
+    "slot": 98
+   },
+   {
+    "new": true,
+    "target": 113,
+    "lo": 106,
+    "hi": 120,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 99
+   },
+   {
+    "new": false,
+    "stage": "Libra",
+    "finale": true,
+    "placeholder": false,
+    "moves": 131,
+    "slot": 100
+   }
+  ]
+ },
+ {
+  "galaxy": 11,
+  "slots": [
+   {
+    "new": true,
+    "target": 113,
+    "lo": 106,
+    "hi": 120,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 101
+   },
+   {
+    "new": false,
+    "stage": "Virgo",
+    "moves": 119,
+    "slot": 102
+   },
+   {
+    "new": true,
+    "target": 104,
+    "lo": 98,
+    "hi": 111,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 103
+   },
+   {
+    "new": false,
+    "stage": "Vega",
+    "moves": 90,
+    "slot": 104
+   },
+   {
+    "new": true,
+    "target": 94,
+    "lo": 88,
+    "hi": 101,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 105
+   },
+   {
+    "new": false,
+    "stage": "Altair",
+    "moves": 99,
+    "slot": 106
+   },
+   {
+    "new": true,
+    "target": 104,
+    "lo": 97,
+    "hi": 110,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 107
+   },
+   {
+    "new": false,
+    "stage": "Deneb",
+    "moves": 108,
+    "slot": 108
+   },
+   {
+    "new": true,
+    "target": 114,
+    "lo": 107,
+    "hi": 121,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 109
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 110
+   }
+  ]
+ },
+ {
+  "galaxy": 12,
+  "slots": [
+   {
+    "new": true,
+    "target": 114,
+    "lo": 107,
+    "hi": 121,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 111
+   },
+   {
+    "new": false,
+    "stage": "Rigel",
+    "moves": 120,
+    "slot": 112
+   },
+   {
+    "new": true,
+    "target": 105,
+    "lo": 98,
+    "hi": 112,
+    "rings": 4,
+    "sectors": 12,
+    "slot": 113
+   },
+   {
+    "new": false,
+    "stage": "Sirius",
+    "moves": 90,
+    "slot": 114
+   },
+   {
+    "new": true,
+    "target": 95,
+    "lo": 89,
+    "hi": 101,
+    "rings": 4,
+    "sectors": 12,
+    "slot": 115
+   },
+   {
+    "new": false,
+    "stage": "Procyon",
+    "moves": 100,
+    "slot": 116
+   },
+   {
+    "new": true,
+    "target": 105,
+    "lo": 98,
+    "hi": 112,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 117
+   },
+   {
+    "new": false,
+    "stage": "Capella",
+    "moves": 110,
+    "slot": 118
+   },
+   {
+    "new": true,
+    "target": 116,
+    "lo": 109,
+    "hi": 123,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 119
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 120
+   }
+  ]
+ },
+ {
+  "galaxy": 13,
+  "slots": [
+   {
+    "new": true,
+    "target": 116,
+    "lo": 109,
+    "hi": 123,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 121
+   },
+   {
+    "new": false,
+    "stage": "Arcturus",
+    "moves": 122,
+    "slot": 122
+   },
+   {
+    "new": true,
+    "target": 106,
+    "lo": 99,
+    "hi": 113,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 123
+   },
+   {
+    "new": false,
+    "stage": "Spica",
+    "moves": 90,
+    "slot": 124
+   },
+   {
+    "new": true,
+    "target": 95,
+    "lo": 89,
+    "hi": 101,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 125
+   },
+   {
+    "new": false,
+    "stage": "Antares",
+    "moves": 100,
+    "slot": 126
+   },
+   {
+    "new": true,
+    "target": 106,
+    "lo": 99,
+    "hi": 112,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 127
+   },
+   {
+    "new": false,
+    "stage": "Regulus",
+    "moves": 111,
+    "slot": 128
+   },
+   {
+    "new": true,
+    "target": 116,
+    "lo": 109,
+    "hi": 123,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 129
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 130
+   }
+  ]
+ },
+ {
+  "galaxy": 14,
+  "slots": [
+   {
+    "new": true,
+    "target": 116,
+    "lo": 109,
+    "hi": 123,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 131
+   },
+   {
+    "new": false,
+    "stage": "Pollux",
+    "moves": 121,
+    "slot": 132
+   },
+   {
+    "new": true,
+    "target": 107,
+    "lo": 100,
+    "hi": 114,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 133
+   },
+   {
+    "new": false,
+    "stage": "Castor",
+    "moves": 93,
+    "slot": 134
+   },
+   {
+    "new": true,
+    "target": 98,
+    "lo": 91,
+    "hi": 104,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 135
+   },
+   {
+    "new": false,
+    "stage": "Aldebaran",
+    "moves": 102,
+    "slot": 136
+   },
+   {
+    "new": true,
+    "target": 108,
+    "lo": 101,
+    "hi": 114,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 137
+   },
+   {
+    "new": false,
+    "stage": "Betelgeuse",
+    "moves": 113,
+    "slot": 138
+   },
+   {
+    "new": true,
+    "target": 119,
+    "lo": 111,
+    "hi": 127,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 139
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 140
+   }
+  ]
+ },
+ {
+  "galaxy": 15,
+  "slots": [
+   {
+    "new": true,
+    "target": 119,
+    "lo": 111,
+    "hi": 127,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 141
+   },
+   {
+    "new": false,
+    "stage": "Bellatrix",
+    "moves": 125,
+    "slot": 142
+   },
+   {
+    "new": true,
+    "target": 109,
+    "lo": 102,
+    "hi": 116,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 143
+   },
+   {
+    "new": false,
+    "stage": "Mintaka",
+    "moves": 93,
+    "slot": 144
+   },
+   {
+    "new": true,
+    "target": 98,
+    "lo": 92,
+    "hi": 105,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 145
+   },
+   {
+    "new": false,
+    "stage": "Alnilam",
+    "moves": 104,
+    "slot": 146
+   },
+   {
+    "new": true,
+    "target": 109,
+    "lo": 102,
+    "hi": 116,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 147
+   },
+   {
+    "new": false,
+    "stage": "Alnitak",
+    "moves": 114,
+    "slot": 148
+   },
+   {
+    "new": true,
+    "target": 120,
+    "lo": 112,
+    "hi": 128,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 149
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 150
+   }
+  ]
+ },
+ {
+  "galaxy": 16,
+  "slots": [
+   {
+    "new": true,
+    "target": 120,
+    "lo": 112,
+    "hi": 128,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 151
+   },
+   {
+    "new": false,
+    "stage": "Saiph",
+    "moves": 126,
+    "slot": 152
+   },
+   {
+    "new": true,
+    "target": 110,
+    "lo": 103,
+    "hi": 118,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 153
+   },
+   {
+    "new": false,
+    "stage": "Mira",
+    "moves": 95,
+    "slot": 154
+   },
+   {
+    "new": true,
+    "target": 99,
+    "lo": 93,
+    "hi": 105,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 155
+   },
+   {
+    "new": false,
+    "stage": "Polaris",
+    "moves": 103,
+    "slot": 156
+   },
+   {
+    "new": true,
+    "target": 108,
+    "lo": 101,
+    "hi": 116,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 157
+   },
+   {
+    "new": false,
+    "stage": "Thuban",
+    "moves": 114,
+    "slot": 158
+   },
+   {
+    "new": true,
+    "target": 120,
+    "lo": 112,
+    "hi": 127,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 159
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 160
+   }
+  ]
+ },
+ {
+  "galaxy": 17,
+  "slots": [
+   {
+    "new": true,
+    "target": 120,
+    "lo": 112,
+    "hi": 127,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 161
+   },
+   {
+    "new": false,
+    "stage": "Alcor",
+    "moves": 125,
+    "slot": 162
+   },
+   {
+    "new": true,
+    "target": 110,
+    "lo": 102,
+    "hi": 117,
+    "rings": 4,
+    "sectors": 12,
+    "slot": 163
+   },
+   {
+    "new": false,
+    "stage": "Mizar",
+    "moves": 94,
+    "slot": 164
+   },
+   {
+    "new": true,
+    "target": 100,
+    "lo": 94,
+    "hi": 106,
+    "rings": 4,
+    "sectors": 12,
+    "slot": 165
+   },
+   {
+    "new": false,
+    "stage": "Dubhe",
+    "moves": 106,
+    "slot": 166
+   },
+   {
+    "new": true,
+    "target": 110,
+    "lo": 103,
+    "hi": 118,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 167
+   },
+   {
+    "new": false,
+    "stage": "Merak",
+    "moves": 115,
+    "slot": 168
+   },
+   {
+    "new": true,
+    "target": 121,
+    "lo": 113,
+    "hi": 129,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 169
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 170
+   }
+  ]
+ },
+ {
+  "galaxy": 18,
+  "slots": [
+   {
+    "new": true,
+    "target": 121,
+    "lo": 113,
+    "hi": 129,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 171
+   },
+   {
+    "new": false,
+    "stage": "Phecda",
+    "moves": 127,
+    "slot": 172
+   },
+   {
+    "new": true,
+    "target": 110,
+    "lo": 103,
+    "hi": 118,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 173
+   },
+   {
+    "new": false,
+    "stage": "Megrez",
+    "moves": 94,
+    "slot": 174
+   },
+   {
+    "new": true,
+    "target": 100,
+    "lo": 94,
+    "hi": 107,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 175
+   },
+   {
+    "new": false,
+    "stage": "Alioth",
+    "moves": 107,
+    "slot": 176
+   },
+   {
+    "new": true,
+    "target": 112,
+    "lo": 105,
+    "hi": 119,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 177
+   },
+   {
+    "new": false,
+    "stage": "Alkaid",
+    "moves": 117,
+    "slot": 178
+   },
+   {
+    "new": true,
+    "target": 122,
+    "lo": 114,
+    "hi": 130,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 179
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 180
+   }
+  ]
+ },
+ {
+  "galaxy": 19,
+  "slots": [
+   {
+    "new": true,
+    "target": 122,
+    "lo": 114,
+    "hi": 130,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 181
+   },
+   {
+    "new": false,
+    "stage": "Algol",
+    "moves": 127,
+    "slot": 182
+   },
+   {
+    "new": true,
+    "target": 112,
+    "lo": 105,
+    "hi": 119,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 183
+   },
+   {
+    "new": false,
+    "stage": "Mirfak",
+    "moves": 97,
+    "slot": 184
+   },
+   {
+    "new": true,
+    "target": 102,
+    "lo": 95,
+    "hi": 108,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 185
+   },
+   {
+    "new": false,
+    "stage": "Hamal",
+    "moves": 106,
+    "slot": 186
+   },
+   {
+    "new": true,
+    "target": 112,
+    "lo": 105,
+    "hi": 119,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 187
+   },
+   {
+    "new": false,
+    "stage": "Sheratan",
+    "moves": 118,
+    "slot": 188
+   },
+   {
+    "new": true,
+    "target": 124,
+    "lo": 116,
+    "hi": 131,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 189
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 190
+   }
+  ]
+ },
+ {
+  "galaxy": 20,
+  "slots": [
+   {
+    "new": true,
+    "target": 124,
+    "lo": 116,
+    "hi": 131,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 191
+   },
+   {
+    "new": false,
+    "stage": "Mesarthim",
+    "moves": 129,
+    "slot": 192
+   },
+   {
+    "new": true,
+    "target": 114,
+    "lo": 106,
+    "hi": 121,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 193
+   },
+   {
+    "new": false,
+    "stage": "Menkar",
+    "moves": 98,
+    "slot": 194
+   },
+   {
+    "new": true,
+    "target": 102,
+    "lo": 96,
+    "hi": 109,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 195
+   },
+   {
+    "new": false,
+    "stage": "Diphda",
+    "moves": 107,
+    "slot": 196
+   },
+   {
+    "new": true,
+    "target": 113,
+    "lo": 106,
+    "hi": 120,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 197
+   },
+   {
+    "new": false,
+    "stage": "Fomalhaut",
+    "moves": 119,
+    "slot": 198
+   },
+   {
+    "new": true,
+    "target": 124,
+    "lo": 116,
+    "hi": 132,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 199
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 200
+   }
+  ]
+ },
+ {
+  "galaxy": 21,
+  "slots": [
+   {
+    "new": true,
+    "target": 124,
+    "lo": 116,
+    "hi": 132,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 201
+   },
+   {
+    "new": false,
+    "stage": "Achernar",
+    "moves": 129,
+    "slot": 202
+   },
+   {
+    "new": true,
+    "target": 112,
+    "lo": 105,
+    "hi": 120,
+    "rings": 4,
+    "sectors": 12,
+    "slot": 203
+   },
+   {
+    "new": false,
+    "stage": "Canopus",
+    "moves": 96,
+    "slot": 204
+   },
+   {
+    "new": true,
+    "target": 102,
+    "lo": 96,
+    "hi": 109,
+    "rings": 4,
+    "sectors": 12,
+    "slot": 205
+   },
+   {
+    "new": false,
+    "stage": "Hadar",
+    "moves": 109,
+    "slot": 206
+   },
+   {
+    "new": true,
+    "target": 114,
+    "lo": 107,
+    "hi": 121,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 207
+   },
+   {
+    "new": false,
+    "stage": "Mimosa",
+    "moves": 119,
+    "slot": 208
+   },
+   {
+    "new": true,
+    "target": 125,
+    "lo": 117,
+    "hi": 133,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 209
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 210
+   }
+  ]
+ },
+ {
+  "galaxy": 22,
+  "slots": [
+   {
+    "new": true,
+    "target": 125,
+    "lo": 117,
+    "hi": 133,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 211
+   },
+   {
+    "new": false,
+    "stage": "Acrux",
+    "moves": 131,
+    "slot": 212
+   },
+   {
+    "new": true,
+    "target": 114,
+    "lo": 107,
+    "hi": 122,
+    "rings": 4,
+    "sectors": 12,
+    "slot": 213
+   },
+   {
+    "new": false,
+    "stage": "Gacrux",
+    "moves": 98,
+    "slot": 214
+   },
+   {
+    "new": true,
+    "target": 104,
+    "lo": 97,
+    "hi": 110,
+    "rings": 4,
+    "sectors": 12,
+    "slot": 215
+   },
+   {
+    "new": false,
+    "stage": "Shaula",
+    "moves": 109,
+    "slot": 216
+   },
+   {
+    "new": true,
+    "target": 114,
+    "lo": 107,
+    "hi": 121,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 217
+   },
+   {
+    "new": false,
+    "stage": "Sargas",
+    "moves": 119,
+    "slot": 218
+   },
+   {
+    "new": true,
+    "target": 126,
+    "lo": 117,
+    "hi": 134,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 219
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 220
+   }
+  ]
+ },
+ {
+  "galaxy": 23,
+  "slots": [
+   {
+    "new": true,
+    "target": 126,
+    "lo": 117,
+    "hi": 134,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 221
+   },
+   {
+    "new": false,
+    "stage": "Nunki",
+    "moves": 132,
+    "slot": 222
+   },
+   {
+    "new": true,
+    "target": 116,
+    "lo": 108,
+    "hi": 123,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 223
+   },
+   {
+    "new": false,
+    "stage": "Kaus",
+    "moves": 99,
+    "slot": 224
+   },
+   {
+    "new": true,
+    "target": 104,
+    "lo": 98,
+    "hi": 111,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 225
+   },
+   {
+    "new": false,
+    "stage": "Ascella",
+    "moves": 110,
+    "slot": 226
+   },
+   {
+    "new": true,
+    "target": 116,
+    "lo": 108,
+    "hi": 123,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 227
+   },
+   {
+    "new": false,
+    "stage": "Albireo",
+    "moves": 121,
+    "slot": 228
+   },
+   {
+    "new": true,
+    "target": 127,
+    "lo": 119,
+    "hi": 135,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 229
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 230
+   }
+  ]
+ },
+ {
+  "galaxy": 24,
+  "slots": [
+   {
+    "new": true,
+    "target": 127,
+    "lo": 119,
+    "hi": 135,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 231
+   },
+   {
+    "new": false,
+    "stage": "Sadr",
+    "moves": 133,
+    "slot": 232
+   },
+   {
+    "new": true,
+    "target": 116,
+    "lo": 108,
+    "hi": 123,
+    "rings": 4,
+    "sectors": 12,
+    "slot": 233
+   },
+   {
+    "new": false,
+    "stage": "Gienah",
+    "moves": 98,
+    "slot": 234
+   },
+   {
+    "new": true,
+    "target": 104,
+    "lo": 97,
+    "hi": 110,
+    "rings": 4,
+    "sectors": 12,
+    "slot": 235
+   },
+   {
+    "new": false,
+    "stage": "Enif",
+    "moves": 109,
+    "slot": 236
+   },
+   {
+    "new": true,
+    "target": 115,
+    "lo": 108,
+    "hi": 122,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 237
+   },
+   {
+    "new": false,
+    "stage": "Markab",
+    "moves": 121,
+    "slot": 238
+   },
+   {
+    "new": true,
+    "target": 126,
+    "lo": 118,
+    "hi": 135,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 239
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 240
+   }
+  ]
+ },
+ {
+  "galaxy": 25,
+  "slots": [
+   {
+    "new": true,
+    "target": 126,
+    "lo": 118,
+    "hi": 135,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 241
+   },
+   {
+    "new": false,
+    "stage": "Scheat",
+    "moves": 132,
+    "slot": 242
+   },
+   {
+    "new": true,
+    "target": 116,
+    "lo": 108,
+    "hi": 123,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 243
+   },
+   {
+    "new": false,
+    "stage": "Algenib",
+    "moves": 99,
+    "slot": 244
+   },
+   {
+    "new": true,
+    "target": 104,
+    "lo": 98,
+    "hi": 111,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 245
+   },
+   {
+    "new": false,
+    "stage": "Alpheratz",
+    "moves": 110,
+    "slot": 246
+   },
+   {
+    "new": true,
+    "target": 116,
+    "lo": 109,
+    "hi": 124,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 247
+   },
+   {
+    "new": false,
+    "stage": "Mirach",
+    "moves": 123,
+    "slot": 248
+   },
+   {
+    "new": true,
+    "target": 129,
+    "lo": 121,
+    "hi": 137,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 249
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 250
+   }
+  ]
+ },
+ {
+  "galaxy": 26,
+  "slots": [
+   {
+    "new": true,
+    "target": 129,
+    "lo": 121,
+    "hi": 137,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 251
+   },
+   {
+    "new": false,
+    "stage": "Almach",
+    "moves": 135,
+    "slot": 252
+   },
+   {
+    "new": true,
+    "target": 118,
+    "lo": 110,
+    "hi": 126,
+    "rings": 4,
+    "sectors": 12,
+    "slot": 253
+   },
+   {
+    "new": false,
+    "stage": "Schedar",
+    "moves": 101,
+    "slot": 254
+   },
+   {
+    "new": true,
+    "target": 106,
+    "lo": 100,
+    "hi": 113,
+    "rings": 4,
+    "sectors": 12,
+    "slot": 255
+   },
+   {
+    "new": false,
+    "stage": "Caph",
+    "moves": 112,
+    "slot": 256
+   },
+   {
+    "new": true,
+    "target": 118,
+    "lo": 110,
+    "hi": 125,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 257
+   },
+   {
+    "new": false,
+    "stage": "Ruchbah",
+    "moves": 123,
+    "slot": 258
+   },
+   {
+    "new": true,
+    "target": 129,
+    "lo": 121,
+    "hi": 137,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 259
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 260
+   }
+  ]
+ },
+ {
+  "galaxy": 27,
+  "slots": [
+   {
+    "new": true,
+    "target": 129,
+    "lo": 121,
+    "hi": 137,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 261
+   },
+   {
+    "new": false,
+    "stage": "Segin",
+    "moves": 135,
+    "slot": 262
+   },
+   {
+    "new": true,
+    "target": 118,
+    "lo": 110,
+    "hi": 125,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 263
+   },
+   {
+    "new": false,
+    "stage": "Navi",
+    "moves": 100,
+    "slot": 264
+   },
+   {
+    "new": true,
+    "target": 106,
+    "lo": 99,
+    "hi": 113,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 265
+   },
+   {
+    "new": false,
+    "stage": "Errai",
+    "moves": 112,
+    "slot": 266
+   },
+   {
+    "new": true,
+    "target": 118,
+    "lo": 110,
+    "hi": 125,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 267
+   },
+   {
+    "new": false,
+    "stage": "Alderamin",
+    "moves": 123,
+    "slot": 268
+   },
+   {
+    "new": true,
+    "target": 130,
+    "lo": 121,
+    "hi": 138,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 269
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 270
+   }
+  ]
+ },
+ {
+  "galaxy": 28,
+  "slots": [
+   {
+    "new": true,
+    "target": 130,
+    "lo": 121,
+    "hi": 138,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 271
+   },
+   {
+    "new": false,
+    "stage": "Alfirk",
+    "moves": 136,
+    "slot": 272
+   },
+   {
+    "new": true,
+    "target": 118,
+    "lo": 110,
+    "hi": 126,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 273
+   },
+   {
+    "new": false,
+    "stage": "Kochab",
+    "moves": 100,
+    "slot": 274
+   },
+   {
+    "new": true,
+    "target": 106,
+    "lo": 99,
+    "hi": 113,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 275
+   },
+   {
+    "new": false,
+    "stage": "Pherkad",
+    "moves": 112,
+    "slot": 276
+   },
+   {
+    "new": true,
+    "target": 118,
+    "lo": 110,
+    "hi": 125,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 277
+   },
+   {
+    "new": false,
+    "stage": "Eltanin",
+    "moves": 123,
+    "slot": 278
+   },
+   {
+    "new": true,
+    "target": 130,
+    "lo": 121,
+    "hi": 138,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 279
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 280
+   }
+  ]
+ },
+ {
+  "galaxy": 29,
+  "slots": [
+   {
+    "new": true,
+    "target": 130,
+    "lo": 121,
+    "hi": 138,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 281
+   },
+   {
+    "new": false,
+    "stage": "Rastaban",
+    "moves": 136,
+    "slot": 282
+   },
+   {
+    "new": true,
+    "target": 119,
+    "lo": 111,
+    "hi": 127,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 283
+   },
+   {
+    "new": false,
+    "stage": "Kuma",
+    "moves": 102,
+    "slot": 284
+   },
+   {
+    "new": true,
+    "target": 108,
+    "lo": 101,
+    "hi": 115,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 285
+   },
+   {
+    "new": false,
+    "stage": "Grumium",
+    "moves": 114,
+    "slot": 286
+   },
+   {
+    "new": true,
+    "target": 119,
+    "lo": 111,
+    "hi": 127,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 287
+   },
+   {
+    "new": false,
+    "stage": "Nodus",
+    "moves": 124,
+    "slot": 288
+   },
+   {
+    "new": true,
+    "target": 131,
+    "lo": 123,
+    "hi": 139,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 289
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 290
+   }
+  ]
+ },
+ {
+  "galaxy": 30,
+  "slots": [
+   {
+    "new": true,
+    "target": 131,
+    "lo": 123,
+    "hi": 139,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 291
+   },
+   {
+    "new": false,
+    "stage": "Edasich",
+    "moves": 138,
+    "slot": 292
+   },
+   {
+    "new": true,
+    "target": 120,
+    "lo": 112,
+    "hi": 127,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 293
+   },
+   {
+    "new": false,
+    "stage": "Vindemiatrix",
+    "moves": 101,
+    "slot": 294
+   },
+   {
+    "new": true,
+    "target": 108,
+    "lo": 101,
+    "hi": 115,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 295
+   },
+   {
+    "new": false,
+    "stage": "Porrima",
+    "moves": 115,
+    "slot": 296
+   },
+   {
+    "new": true,
+    "target": 120,
+    "lo": 112,
+    "hi": 128,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 297
+   },
+   {
+    "new": false,
+    "stage": "Zavijava",
+    "moves": 125,
+    "slot": 298
+   },
+   {
+    "new": true,
+    "target": 130,
+    "lo": 122,
+    "hi": 139,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 299
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 300
+   }
+  ]
+ },
+ {
+  "galaxy": 31,
+  "slots": [
+   {
+    "new": true,
+    "target": 130,
+    "lo": 122,
+    "hi": 139,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 301
+   },
+   {
+    "new": false,
+    "stage": "Zaniah",
+    "moves": 136,
+    "slot": 302
+   },
+   {
+    "new": true,
+    "target": 119,
+    "lo": 111,
+    "hi": 127,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 303
+   },
+   {
+    "new": false,
+    "stage": "Heze",
+    "moves": 102,
+    "slot": 304
+   },
+   {
+    "new": true,
+    "target": 108,
+    "lo": 101,
+    "hi": 115,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 305
+   },
+   {
+    "new": false,
+    "stage": "Syrma",
+    "moves": 114,
+    "slot": 306
+   },
+   {
+    "new": true,
+    "target": 119,
+    "lo": 111,
+    "hi": 127,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 307
+   },
+   {
+    "new": false,
+    "stage": "Zubenelgenubi",
+    "moves": 124,
+    "slot": 308
+   },
+   {
+    "new": true,
+    "target": 130,
+    "lo": 122,
+    "hi": 139,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 309
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 310
+   }
+  ]
+ },
+ {
+  "galaxy": 32,
+  "slots": [
+   {
+    "new": true,
+    "target": 130,
+    "lo": 122,
+    "hi": 139,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 311
+   },
+   {
+    "new": false,
+    "stage": "Zubeneschamali",
+    "moves": 137,
+    "slot": 312
+   },
+   {
+    "new": true,
+    "target": 120,
+    "lo": 112,
+    "hi": 128,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 313
+   },
+   {
+    "new": false,
+    "stage": "Brachium",
+    "moves": 103,
+    "slot": 314
+   },
+   {
+    "new": true,
+    "target": 109,
+    "lo": 102,
+    "hi": 116,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 315
+   },
+   {
+    "new": false,
+    "stage": "Alphecca",
+    "moves": 115,
+    "slot": 316
+   },
+   {
+    "new": true,
+    "target": 120,
+    "lo": 113,
+    "hi": 128,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 317
+   },
+   {
+    "new": false,
+    "stage": "Nusakan",
+    "moves": 126,
+    "slot": 318
+   },
+   {
+    "new": true,
+    "target": 132,
+    "lo": 124,
+    "hi": 140,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 319
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 320
+   }
+  ]
+ },
+ {
+  "galaxy": 33,
+  "slots": [
+   {
+    "new": true,
+    "target": 132,
+    "lo": 124,
+    "hi": 140,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 321
+   },
+   {
+    "new": false,
+    "stage": "Izar",
+    "moves": 138,
+    "slot": 322
+   },
+   {
+    "new": true,
+    "target": 120,
+    "lo": 112,
+    "hi": 128,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 323
+   },
+   {
+    "new": false,
+    "stage": "Muphrid",
+    "moves": 102,
+    "slot": 324
+   },
+   {
+    "new": true,
+    "target": 108,
+    "lo": 101,
+    "hi": 116,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 325
+   },
+   {
+    "new": false,
+    "stage": "Seginus",
+    "moves": 115,
+    "slot": 326
+   },
+   {
+    "new": true,
+    "target": 120,
+    "lo": 112,
+    "hi": 128,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 327
+   },
+   {
+    "new": false,
+    "stage": "Nekkar",
+    "moves": 125,
+    "slot": 328
+   },
+   {
+    "new": true,
+    "target": 132,
+    "lo": 123,
+    "hi": 140,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 329
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 330
+   }
+  ]
+ },
+ {
+  "galaxy": 34,
+  "slots": [
+   {
+    "new": true,
+    "target": 132,
+    "lo": 123,
+    "hi": 140,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 331
+   },
+   {
+    "new": false,
+    "stage": "Cor",
+    "moves": 138,
+    "slot": 332
+   },
+   {
+    "new": true,
+    "target": 122,
+    "lo": 114,
+    "hi": 129,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 333
+   },
+   {
+    "new": false,
+    "stage": "Chara",
+    "moves": 105,
+    "slot": 334
+   },
+   {
+    "new": true,
+    "target": 110,
+    "lo": 103,
+    "hi": 118,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 335
+   },
+   {
+    "new": false,
+    "stage": "Tania",
+    "moves": 116,
+    "slot": 336
+   },
+   {
+    "new": true,
+    "target": 122,
+    "lo": 114,
+    "hi": 129,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 337
+   },
+   {
+    "new": false,
+    "stage": "Alula",
+    "moves": 127,
+    "slot": 338
+   },
+   {
+    "new": true,
+    "target": 134,
+    "lo": 125,
+    "hi": 143,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 339
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 340
+   }
+  ]
+ },
+ {
+  "galaxy": 35,
+  "slots": [
+   {
+    "new": true,
+    "target": 134,
+    "lo": 125,
+    "hi": 143,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 341
+   },
+   {
+    "new": false,
+    "stage": "Talitha",
+    "moves": 141,
+    "slot": 342
+   },
+   {
+    "new": true,
+    "target": 122,
+    "lo": 114,
+    "hi": 130,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 343
+   },
+   {
+    "new": false,
+    "stage": "Adhafera",
+    "moves": 103,
+    "slot": 344
+   },
+   {
+    "new": true,
+    "target": 110,
+    "lo": 103,
+    "hi": 117,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 345
+   },
+   {
+    "new": false,
+    "stage": "Algieba",
+    "moves": 117,
+    "slot": 346
+   },
+   {
+    "new": true,
+    "target": 122,
+    "lo": 114,
+    "hi": 129,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 347
+   },
+   {
+    "new": false,
+    "stage": "Zosma",
+    "moves": 126,
+    "slot": 348
+   },
+   {
+    "new": true,
+    "target": 134,
+    "lo": 125,
+    "hi": 142,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 349
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 350
+   }
+  ]
+ },
+ {
+  "galaxy": 36,
+  "slots": [
+   {
+    "new": true,
+    "target": 134,
+    "lo": 125,
+    "hi": 142,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 351
+   },
+   {
+    "new": false,
+    "stage": "Chertan",
+    "moves": 141,
+    "slot": 352
+   },
+   {
+    "new": true,
+    "target": 123,
+    "lo": 115,
+    "hi": 131,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 353
+   },
+   {
+    "new": false,
+    "stage": "Denebola",
+    "moves": 105,
+    "slot": 354
+   },
+   {
+    "new": true,
+    "target": 110,
+    "lo": 103,
+    "hi": 118,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 355
+   },
+   {
+    "new": false,
+    "stage": "Alterf",
+    "moves": 116,
+    "slot": 356
+   },
+   {
+    "new": true,
+    "target": 122,
+    "lo": 115,
+    "hi": 130,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 357
+   },
+   {
+    "new": false,
+    "stage": "Rasalas",
+    "moves": 129,
+    "slot": 358
+   },
+   {
+    "new": true,
+    "target": 135,
+    "lo": 126,
+    "hi": 144,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 359
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 360
+   }
+  ]
+ },
+ {
+  "galaxy": 37,
+  "slots": [
+   {
+    "new": true,
+    "target": 135,
+    "lo": 126,
+    "hi": 144,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 361
+   },
+   {
+    "new": false,
+    "stage": "Subra",
+    "moves": 141,
+    "slot": 362
+   },
+   {
+    "new": true,
+    "target": 123,
+    "lo": 115,
+    "hi": 131,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 363
+   },
+   {
+    "new": false,
+    "stage": "Acubens",
+    "moves": 105,
+    "slot": 364
+   },
+   {
+    "new": true,
+    "target": 111,
+    "lo": 104,
+    "hi": 118,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 365
+   },
+   {
+    "new": false,
+    "stage": "Asellus",
+    "moves": 117,
+    "slot": 366
+   },
+   {
+    "new": true,
+    "target": 122,
+    "lo": 114,
+    "hi": 130,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 367
+   },
+   {
+    "new": false,
+    "stage": "Tegmine",
+    "moves": 127,
+    "slot": 368
+   },
+   {
+    "new": true,
+    "target": 134,
+    "lo": 126,
+    "hi": 143,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 369
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 370
+   }
+  ]
+ },
+ {
+  "galaxy": 38,
+  "slots": [
+   {
+    "new": true,
+    "target": 134,
+    "lo": 126,
+    "hi": 143,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 371
+   },
+   {
+    "new": false,
+    "stage": "Alhena",
+    "moves": 142,
+    "slot": 372
+   },
+   {
+    "new": true,
+    "target": 124,
+    "lo": 116,
+    "hi": 131,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 373
+   },
+   {
+    "new": false,
+    "stage": "Mebsuta",
+    "moves": 105,
+    "slot": 374
+   },
+   {
+    "new": true,
+    "target": 110,
+    "lo": 103,
+    "hi": 118,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 375
+   },
+   {
+    "new": false,
+    "stage": "Mekbuda",
+    "moves": 116,
+    "slot": 376
+   },
+   {
+    "new": true,
+    "target": 122,
+    "lo": 115,
+    "hi": 130,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 377
+   },
+   {
+    "new": false,
+    "stage": "Propus",
+    "moves": 129,
+    "slot": 378
+   },
+   {
+    "new": true,
+    "target": 136,
+    "lo": 127,
+    "hi": 145,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 379
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 380
+   }
+  ]
+ },
+ {
+  "galaxy": 39,
+  "slots": [
+   {
+    "new": true,
+    "target": 136,
+    "lo": 127,
+    "hi": 145,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 381
+   },
+   {
+    "new": false,
+    "stage": "Tejat",
+    "moves": 143,
+    "slot": 382
+   },
+   {
+    "new": true,
+    "target": 124,
+    "lo": 116,
+    "hi": 132,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 383
+   },
+   {
+    "new": false,
+    "stage": "Wasat",
+    "moves": 105,
+    "slot": 384
+   },
+   {
+    "new": true,
+    "target": 110,
+    "lo": 103,
+    "hi": 118,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 385
+   },
+   {
+    "new": false,
+    "stage": "Alzirr",
+    "moves": 116,
+    "slot": 386
+   },
+   {
+    "new": true,
+    "target": 122,
+    "lo": 115,
+    "hi": 130,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 387
+   },
+   {
+    "new": false,
+    "stage": "Elnath",
+    "moves": 129,
+    "slot": 388
+   },
+   {
+    "new": true,
+    "target": 135,
+    "lo": 126,
+    "hi": 144,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 389
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 390
+   }
+  ]
+ },
+ {
+  "galaxy": 40,
+  "slots": [
+   {
+    "new": true,
+    "target": 135,
+    "lo": 126,
+    "hi": 144,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 391
+   },
+   {
+    "new": false,
+    "stage": "Menkalinan",
+    "moves": 141,
+    "slot": 392
+   },
+   {
+    "new": true,
+    "target": 123,
+    "lo": 115,
+    "hi": 131,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 393
+   },
+   {
+    "new": false,
+    "stage": "Hassaleh",
+    "moves": 105,
+    "slot": 394
+   },
+   {
+    "new": true,
+    "target": 112,
+    "lo": 104,
+    "hi": 119,
+    "rings": 4,
+    "sectors": 14,
+    "slot": 395
+   },
+   {
+    "new": false,
+    "stage": "Saclateni",
+    "moves": 118,
+    "slot": 396
+   },
+   {
+    "new": true,
+    "target": 124,
+    "lo": 117,
+    "hi": 132,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 397
+   },
+   {
+    "new": false,
+    "stage": "Haedus",
+    "moves": 131,
+    "slot": 398
+   },
+   {
+    "new": true,
+    "target": 137,
+    "lo": 128,
+    "hi": 146,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 399
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 400
+   }
+  ]
+ },
+ {
+  "galaxy": 41,
+  "slots": [
+   {
+    "new": true,
+    "target": 137,
+    "lo": 128,
+    "hi": 146,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 401
+   },
+   {
+    "new": false,
+    "stage": "Almaaz",
+    "moves": 143,
+    "slot": 402
+   },
+   {
+    "new": true,
+    "target": 124,
+    "lo": 116,
+    "hi": 132,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 403
+   },
+   {
+    "new": false,
+    "stage": "Aspidiske",
+    "moves": 105,
+    "slot": 404
+   },
+   {
+    "new": true,
+    "target": 111,
+    "lo": 104,
+    "hi": 118,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 405
+   },
+   {
+    "new": false,
+    "stage": "Miaplacidus",
+    "moves": 117,
+    "slot": 406
+   },
+   {
+    "new": true,
+    "target": 124,
+    "lo": 116,
+    "hi": 131,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 407
+   },
+   {
+    "new": false,
+    "stage": "Suhail",
+    "moves": 130,
+    "slot": 408
+   },
+   {
+    "new": true,
+    "target": 136,
+    "lo": 128,
+    "hi": 145,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 409
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 410
+   }
+  ]
+ },
+ {
+  "galaxy": 42,
+  "slots": [
+   {
+    "new": true,
+    "target": 136,
+    "lo": 128,
+    "hi": 145,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 411
+   },
+   {
+    "new": false,
+    "stage": "Markeb",
+    "moves": 143,
+    "slot": 412
+   },
+   {
+    "new": true,
+    "target": 126,
+    "lo": 117,
+    "hi": 134,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 413
+   },
+   {
+    "new": false,
+    "stage": "Naos",
+    "moves": 108,
+    "slot": 414
+   },
+   {
+    "new": true,
+    "target": 114,
+    "lo": 106,
+    "hi": 121,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 415
+   },
+   {
+    "new": false,
+    "stage": "Tureis",
+    "moves": 119,
+    "slot": 416
+   },
+   {
+    "new": true,
+    "target": 124,
+    "lo": 116,
+    "hi": 132,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 417
+   },
+   {
+    "new": false,
+    "stage": "Regor",
+    "moves": 129,
+    "slot": 418
+   },
+   {
+    "new": true,
+    "target": 136,
+    "lo": 127,
+    "hi": 145,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 419
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 420
+   }
+  ]
+ },
+ {
+  "galaxy": 43,
+  "slots": [
+   {
+    "new": true,
+    "target": 136,
+    "lo": 127,
+    "hi": 145,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 421
+   },
+   {
+    "new": false,
+    "stage": "Alsephina",
+    "moves": 143,
+    "slot": 422
+   },
+   {
+    "new": true,
+    "target": 125,
+    "lo": 117,
+    "hi": 133,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 423
+   },
+   {
+    "new": false,
+    "stage": "Atria",
+    "moves": 107,
+    "slot": 424
+   },
+   {
+    "new": true,
+    "target": 114,
+    "lo": 106,
+    "hi": 121,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 425
+   },
+   {
+    "new": false,
+    "stage": "Peacock",
+    "moves": 120,
+    "slot": 426
+   },
+   {
+    "new": true,
+    "target": 126,
+    "lo": 117,
+    "hi": 134,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 427
+   },
+   {
+    "new": false,
+    "stage": "Alnair",
+    "moves": 131,
+    "slot": 428
+   },
+   {
+    "new": true,
+    "target": 138,
+    "lo": 129,
+    "hi": 147,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 429
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 430
+   }
+  ]
+ },
+ {
+  "galaxy": 44,
+  "slots": [
+   {
+    "new": true,
+    "target": 138,
+    "lo": 129,
+    "hi": 147,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 431
+   },
+   {
+    "new": false,
+    "stage": "Ankaa",
+    "moves": 145,
+    "slot": 432
+   },
+   {
+    "new": true,
+    "target": 126,
+    "lo": 117,
+    "hi": 134,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 433
+   },
+   {
+    "new": false,
+    "stage": "Sabik",
+    "moves": 106,
+    "slot": 434
+   },
+   {
+    "new": true,
+    "target": 113,
+    "lo": 106,
+    "hi": 120,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 435
+   },
+   {
+    "new": false,
+    "stage": "Rasalhague",
+    "moves": 120,
+    "slot": 436
+   },
+   {
+    "new": true,
+    "target": 125,
+    "lo": 117,
+    "hi": 133,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 437
+   },
+   {
+    "new": false,
+    "stage": "Cebalrai",
+    "moves": 130,
+    "slot": 438
+   },
+   {
+    "new": true,
+    "target": 138,
+    "lo": 129,
+    "hi": 146,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 439
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 440
+   }
+  ]
+ },
+ {
+  "galaxy": 45,
+  "slots": [
+   {
+    "new": true,
+    "target": 138,
+    "lo": 129,
+    "hi": 146,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 441
+   },
+   {
+    "new": false,
+    "stage": "Marfik",
+    "moves": 145,
+    "slot": 442
+   },
+   {
+    "new": true,
+    "target": 127,
+    "lo": 119,
+    "hi": 135,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 443
+   },
+   {
+    "new": false,
+    "stage": "Yed",
+    "moves": 109,
+    "slot": 444
+   },
+   {
+    "new": true,
+    "target": 115,
+    "lo": 108,
+    "hi": 122,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 445
+   },
+   {
+    "new": false,
+    "stage": "Unukalhai",
+    "moves": 121,
+    "slot": 446
+   },
+   {
+    "new": true,
+    "target": 126,
+    "lo": 118,
+    "hi": 134,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 447
+   },
+   {
+    "new": false,
+    "stage": "Kornephoros",
+    "moves": 131,
+    "slot": 448
+   },
+   {
+    "new": true,
+    "target": 138,
+    "lo": 129,
+    "hi": 146,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 449
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 450
+   }
+  ]
+ },
+ {
+  "galaxy": 46,
+  "slots": [
+   {
+    "new": true,
+    "target": 138,
+    "lo": 129,
+    "hi": 146,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 451
+   },
+   {
+    "new": false,
+    "stage": "Sarin",
+    "moves": 144,
+    "slot": 452
+   },
+   {
+    "new": true,
+    "target": 126,
+    "lo": 118,
+    "hi": 135,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 453
+   },
+   {
+    "new": false,
+    "stage": "Maasym",
+    "moves": 109,
+    "slot": 454
+   },
+   {
+    "new": true,
+    "target": 114,
+    "lo": 107,
+    "hi": 122,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 455
+   },
+   {
+    "new": false,
+    "stage": "Sulafat",
+    "moves": 120,
+    "slot": 456
+   },
+   {
+    "new": true,
+    "target": 126,
+    "lo": 118,
+    "hi": 134,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 457
+   },
+   {
+    "new": false,
+    "stage": "Sheliak",
+    "moves": 132,
+    "slot": 458
+   },
+   {
+    "new": true,
+    "target": 138,
+    "lo": 129,
+    "hi": 147,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 459
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 460
+   }
+  ]
+ },
+ {
+  "galaxy": 47,
+  "slots": [
+   {
+    "new": true,
+    "target": 138,
+    "lo": 129,
+    "hi": 147,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 461
+   },
+   {
+    "new": false,
+    "stage": "Aladfar",
+    "moves": 144,
+    "slot": 462
+   },
+   {
+    "new": true,
+    "target": 126,
+    "lo": 118,
+    "hi": 134,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 463
+   },
+   {
+    "new": false,
+    "stage": "Albaldah",
+    "moves": 108,
+    "slot": 464
+   },
+   {
+    "new": true,
+    "target": 114,
+    "lo": 106,
+    "hi": 121,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 465
+   },
+   {
+    "new": false,
+    "stage": "Arkab",
+    "moves": 119,
+    "slot": 466
+   },
+   {
+    "new": true,
+    "target": 126,
+    "lo": 118,
+    "hi": 134,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 467
+   },
+   {
+    "new": false,
+    "stage": "Rukbat",
+    "moves": 133,
+    "slot": 468
+   },
+   {
+    "new": true,
+    "target": 140,
+    "lo": 131,
+    "hi": 148,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 469
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 470
+   }
+  ]
+ },
+ {
+  "galaxy": 48,
+  "slots": [
+   {
+    "new": true,
+    "target": 140,
+    "lo": 131,
+    "hi": 148,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 471
+   },
+   {
+    "new": false,
+    "stage": "Terebellum",
+    "moves": 146,
+    "slot": 472
+   },
+   {
+    "new": true,
+    "target": 128,
+    "lo": 119,
+    "hi": 136,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 473
+   },
+   {
+    "new": false,
+    "stage": "Dabih",
+    "moves": 109,
+    "slot": 474
+   },
+   {
+    "new": true,
+    "target": 114,
+    "lo": 107,
+    "hi": 122,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 475
+   },
+   {
+    "new": false,
+    "stage": "Algedi",
+    "moves": 120,
+    "slot": 476
+   },
+   {
+    "new": true,
+    "target": 127,
+    "lo": 119,
+    "hi": 135,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 477
+   },
+   {
+    "new": false,
+    "stage": "Nashira",
+    "moves": 134,
+    "slot": 478
+   },
+   {
+    "new": true,
+    "target": 140,
+    "lo": 131,
+    "hi": 149,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 479
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 480
+   }
+  ]
+ },
+ {
+  "galaxy": 49,
+  "slots": [
+   {
+    "new": true,
+    "target": 140,
+    "lo": 131,
+    "hi": 149,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 481
+   },
+   {
+    "new": false,
+    "stage": "Sadalmelik",
+    "moves": 146,
+    "slot": 482
+   },
+   {
+    "new": true,
+    "target": 128,
+    "lo": 119,
+    "hi": 136,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 483
+   },
+   {
+    "new": false,
+    "stage": "Sadalsuud",
+    "moves": 109,
+    "slot": 484
+   },
+   {
+    "new": true,
+    "target": 115,
+    "lo": 108,
+    "hi": 122,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 485
+   },
+   {
+    "new": false,
+    "stage": "Ancha",
+    "moves": 121,
+    "slot": 486
+   },
+   {
+    "new": true,
+    "target": 127,
+    "lo": 119,
+    "hi": 135,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 487
+   },
+   {
+    "new": false,
+    "stage": "Situla",
+    "moves": 133,
+    "slot": 488
+   },
+   {
+    "new": true,
+    "target": 139,
+    "lo": 130,
+    "hi": 148,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 489
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 490
+   }
+  ]
+ },
+ {
+  "galaxy": 50,
+  "slots": [
+   {
+    "new": true,
+    "target": 139,
+    "lo": 130,
+    "hi": 148,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 491
+   },
+   {
+    "new": false,
+    "stage": "Skat",
+    "moves": 145,
+    "slot": 492
+   },
+   {
+    "new": true,
+    "target": 126,
+    "lo": 118,
+    "hi": 135,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 493
+   },
+   {
+    "new": false,
+    "stage": "Albali",
+    "moves": 108,
+    "slot": 494
+   },
+   {
+    "new": true,
+    "target": 114,
+    "lo": 107,
+    "hi": 122,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 495
+   },
+   {
+    "new": false,
+    "stage": "Biham",
+    "moves": 121,
+    "slot": 496
+   },
+   {
+    "new": true,
+    "target": 126,
+    "lo": 118,
+    "hi": 135,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 497
+   },
+   {
+    "new": false,
+    "stage": "Homam",
+    "moves": 132,
+    "slot": 498
+   },
+   {
+    "new": true,
+    "target": 139,
+    "lo": 130,
+    "hi": 148,
+    "rings": 5,
+    "sectors": 12,
+    "slot": 499
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 500
+   }
+  ]
+ },
+ {
+  "galaxy": 51,
+  "slots": [
+   {
+    "new": true,
+    "target": 139,
+    "lo": 130,
+    "hi": 148,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 501
+   },
+   {
+    "new": false,
+    "stage": "Matar",
+    "moves": 146,
+    "slot": 502
+   },
+   {
+    "new": true,
+    "target": 127,
+    "lo": 119,
+    "hi": 135,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 503
+   },
+   {
+    "new": false,
+    "stage": "Sadalbari",
+    "moves": 108,
+    "slot": 504
+   },
+   {
+    "new": true,
+    "target": 115,
+    "lo": 108,
+    "hi": 122,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 505
+   },
+   {
+    "new": false,
+    "stage": "Salm",
+    "moves": 122,
+    "slot": 506
+   },
+   {
+    "new": true,
+    "target": 128,
+    "lo": 120,
+    "hi": 137,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 507
+   },
+   {
+    "new": false,
+    "stage": "Baham",
+    "moves": 135,
+    "slot": 508
+   },
+   {
+    "new": true,
+    "target": 141,
+    "lo": 132,
+    "hi": 150,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 509
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 510
+   }
+  ]
+ },
+ {
+  "galaxy": 52,
+  "slots": [
+   {
+    "new": true,
+    "target": 141,
+    "lo": 132,
+    "hi": 150,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 511
+   },
+   {
+    "new": false,
+    "stage": "Kitalpha",
+    "moves": 147,
+    "slot": 512
+   },
+   {
+    "new": true,
+    "target": 128,
+    "lo": 120,
+    "hi": 137,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 513
+   },
+   {
+    "new": false,
+    "stage": "Sualocin",
+    "moves": 110,
+    "slot": 514
+   },
+   {
+    "new": true,
+    "target": 116,
+    "lo": 109,
+    "hi": 123,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 515
+   },
+   {
+    "new": false,
+    "stage": "Rotanev",
+    "moves": 122,
+    "slot": 516
+   },
+   {
+    "new": true,
+    "target": 128,
+    "lo": 120,
+    "hi": 136,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 517
+   },
+   {
+    "new": false,
+    "stage": "Okab",
+    "moves": 134,
+    "slot": 518
+   },
+   {
+    "new": true,
+    "target": 140,
+    "lo": 131,
+    "hi": 149,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 519
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 520
+   }
+  ]
+ },
+ {
+  "galaxy": 53,
+  "slots": [
+   {
+    "new": true,
+    "target": 140,
+    "lo": 131,
+    "hi": 149,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 521
+   },
+   {
+    "new": false,
+    "stage": "Tarazed",
+    "moves": 146,
+    "slot": 522
+   },
+   {
+    "new": true,
+    "target": 128,
+    "lo": 120,
+    "hi": 137,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 523
+   },
+   {
+    "new": false,
+    "stage": "Alshain",
+    "moves": 111,
+    "slot": 524
+   },
+   {
+    "new": true,
+    "target": 117,
+    "lo": 109,
+    "hi": 125,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 525
+   },
+   {
+    "new": false,
+    "stage": "Libertas",
+    "moves": 123,
+    "slot": 526
+   },
+   {
+    "new": true,
+    "target": 129,
+    "lo": 121,
+    "hi": 137,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 527
+   },
+   {
+    "new": false,
+    "stage": "Anser",
+    "moves": 135,
+    "slot": 528
+   },
+   {
+    "new": true,
+    "target": 141,
+    "lo": 132,
+    "hi": 150,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 529
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 530
+   }
+  ]
+ },
+ {
+  "galaxy": 54,
+  "slots": [
+   {
+    "new": true,
+    "target": 141,
+    "lo": 132,
+    "hi": 150,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 531
+   },
+   {
+    "new": false,
+    "stage": "Alcyone",
+    "moves": 147,
+    "slot": 532
+   },
+   {
+    "new": true,
+    "target": 128,
+    "lo": 120,
+    "hi": 136,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 533
+   },
+   {
+    "new": false,
+    "stage": "Maia",
+    "moves": 109,
+    "slot": 534
+   },
+   {
+    "new": true,
+    "target": 116,
+    "lo": 109,
+    "hi": 123,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 535
+   },
+   {
+    "new": false,
+    "stage": "Electra",
+    "moves": 123,
+    "slot": 536
+   },
+   {
+    "new": true,
+    "target": 129,
+    "lo": 121,
+    "hi": 137,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 537
+   },
+   {
+    "new": false,
+    "stage": "Taygeta",
+    "moves": 135,
+    "slot": 538
+   },
+   {
+    "new": true,
+    "target": 141,
+    "lo": 132,
+    "hi": 150,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 539
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 540
+   }
+  ]
+ },
+ {
+  "galaxy": 55,
+  "slots": [
+   {
+    "new": true,
+    "target": 141,
+    "lo": 132,
+    "hi": 150,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 541
+   },
+   {
+    "new": false,
+    "stage": "Merope",
+    "moves": 147,
+    "slot": 542
+   },
+   {
+    "new": true,
+    "target": 129,
+    "lo": 121,
+    "hi": 137,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 543
+   },
+   {
+    "new": false,
+    "stage": "Celaeno",
+    "moves": 111,
+    "slot": 544
+   },
+   {
+    "new": true,
+    "target": 117,
+    "lo": 109,
+    "hi": 125,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 545
+   },
+   {
+    "new": false,
+    "stage": "Sterope",
+    "moves": 123,
+    "slot": 546
+   },
+   {
+    "new": true,
+    "target": 130,
+    "lo": 121,
+    "hi": 138,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 547
+   },
+   {
+    "new": false,
+    "stage": "Atlas",
+    "moves": 136,
+    "slot": 548
+   },
+   {
+    "new": true,
+    "target": 142,
+    "lo": 133,
+    "hi": 150,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 549
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 550
+   }
+  ]
+ },
+ {
+  "galaxy": 56,
+  "slots": [
+   {
+    "new": true,
+    "target": 142,
+    "lo": 133,
+    "hi": 150,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 551
+   },
+   {
+    "new": false,
+    "stage": "Pleione",
+    "moves": 147,
+    "slot": 552
+   },
+   {
+    "new": true,
+    "target": 128,
+    "lo": 120,
+    "hi": 137,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 553
+   },
+   {
+    "new": false,
+    "stage": "Ain",
+    "moves": 110,
+    "slot": 554
+   },
+   {
+    "new": true,
+    "target": 116,
+    "lo": 109,
+    "hi": 123,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 555
+   },
+   {
+    "new": false,
+    "stage": "Hyadum",
+    "moves": 122,
+    "slot": 556
+   },
+   {
+    "new": true,
+    "target": 128,
+    "lo": 120,
+    "hi": 137,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 557
+   },
+   {
+    "new": false,
+    "stage": "Chamukuy",
+    "moves": 135,
+    "slot": 558
+   },
+   {
+    "new": true,
+    "target": 142,
+    "lo": 133,
+    "hi": 151,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 559
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 560
+   }
+  ]
+ },
+ {
+  "galaxy": 57,
+  "slots": [
+   {
+    "new": true,
+    "target": 142,
+    "lo": 133,
+    "hi": 151,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 561
+   },
+   {
+    "new": false,
+    "stage": "Tabit",
+    "moves": 149,
+    "slot": 562
+   },
+   {
+    "new": true,
+    "target": 130,
+    "lo": 121,
+    "hi": 138,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 563
+   },
+   {
+    "new": false,
+    "stage": "Alheka",
+    "moves": 110,
+    "slot": 564
+   },
+   {
+    "new": true,
+    "target": 117,
+    "lo": 109,
+    "hi": 125,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 565
+   },
+   {
+    "new": false,
+    "stage": "Meissa",
+    "moves": 124,
+    "slot": 566
+   },
+   {
+    "new": true,
+    "target": 129,
+    "lo": 121,
+    "hi": 137,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 567
+   },
+   {
+    "new": false,
+    "stage": "Hatysa",
+    "moves": 134,
+    "slot": 568
+   },
+   {
+    "new": true,
+    "target": 141,
+    "lo": 132,
+    "hi": 150,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 569
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 570
+   }
+  ]
+ },
+ {
+  "galaxy": 58,
+  "slots": [
+   {
+    "new": true,
+    "target": 141,
+    "lo": 132,
+    "hi": 150,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 571
+   },
+   {
+    "new": false,
+    "stage": "Rigil",
+    "moves": 148,
+    "slot": 572
+   },
+   {
+    "new": true,
+    "target": 130,
+    "lo": 122,
+    "hi": 138,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 573
+   },
+   {
+    "new": false,
+    "stage": "Toliman",
+    "moves": 112,
+    "slot": 574
+   },
+   {
+    "new": true,
+    "target": 118,
+    "lo": 110,
+    "hi": 125,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 575
+   },
+   {
+    "new": false,
+    "stage": "Proxima",
+    "moves": 123,
+    "slot": 576
+   },
+   {
+    "new": true,
+    "target": 130,
+    "lo": 122,
+    "hi": 138,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 577
+   },
+   {
+    "new": false,
+    "stage": "Agena",
+    "moves": 137,
+    "slot": 578
+   },
+   {
+    "new": true,
+    "target": 143,
+    "lo": 134,
+    "hi": 152,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 579
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 580
+   }
+  ]
+ },
+ {
+  "galaxy": 59,
+  "slots": [
+   {
+    "new": true,
+    "target": 143,
+    "lo": 134,
+    "hi": 152,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 581
+   },
+   {
+    "new": false,
+    "stage": "Menkent",
+    "moves": 149,
+    "slot": 582
+   },
+   {
+    "new": true,
+    "target": 130,
+    "lo": 122,
+    "hi": 138,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 583
+   },
+   {
+    "new": false,
+    "stage": "Alnasl",
+    "moves": 111,
+    "slot": 584
+   },
+   {
+    "new": true,
+    "target": 117,
+    "lo": 109,
+    "hi": 125,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 585
+   },
+   {
+    "new": false,
+    "stage": "Polis",
+    "moves": 123,
+    "slot": 586
+   },
+   {
+    "new": true,
+    "target": 129,
+    "lo": 121,
+    "hi": 137,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 587
+   },
+   {
+    "new": false,
+    "stage": "Nanto",
+    "moves": 135,
+    "slot": 588
+   },
+   {
+    "new": true,
+    "target": 142,
+    "lo": 133,
+    "hi": 151,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 589
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 590
+   }
+  ]
+ },
+ {
+  "galaxy": 60,
+  "slots": [
+   {
+    "new": true,
+    "target": 142,
+    "lo": 133,
+    "hi": 151,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 591
+   },
+   {
+    "new": false,
+    "stage": "Fang",
+    "moves": 149,
+    "slot": 592
+   },
+   {
+    "new": true,
+    "target": 130,
+    "lo": 122,
+    "hi": 138,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 593
+   },
+   {
+    "new": false,
+    "stage": "Iklil",
+    "moves": 111,
+    "slot": 594
+   },
+   {
+    "new": true,
+    "target": 118,
+    "lo": 110,
+    "hi": 125,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 595
+   },
+   {
+    "new": false,
+    "stage": "Larawag",
+    "moves": 124,
+    "slot": 596
+   },
+   {
+    "new": true,
+    "target": 130,
+    "lo": 122,
+    "hi": 139,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 597
+   },
+   {
+    "new": false,
+    "stage": "Xamidimura",
+    "moves": 137,
+    "slot": 598
+   },
+   {
+    "new": true,
+    "target": 144,
+    "lo": 134,
+    "hi": 153,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 599
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 600
+   }
+  ]
+ },
+ {
+  "galaxy": 61,
+  "slots": [
+   {
+    "new": true,
+    "target": 144,
+    "lo": 134,
+    "hi": 153,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 601
+   },
+   {
+    "new": false,
+    "stage": "Pipirima",
+    "moves": 150,
+    "slot": 602
+   },
+   {
+    "new": true,
+    "target": 132,
+    "lo": 123,
+    "hi": 140,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 603
+   },
+   {
+    "new": false,
+    "stage": "Lesath",
+    "moves": 113,
+    "slot": 604
+   },
+   {
+    "new": true,
+    "target": 118,
+    "lo": 111,
+    "hi": 126,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 605
+   },
+   {
+    "new": false,
+    "stage": "Jabbah",
+    "moves": 124,
+    "slot": 606
+   },
+   {
+    "new": true,
+    "target": 130,
+    "lo": 122,
+    "hi": 138,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 607
+   },
+   {
+    "new": false,
+    "stage": "Graffias",
+    "moves": 136,
+    "slot": 608
+   },
+   {
+    "new": true,
+    "target": 143,
+    "lo": 134,
+    "hi": 152,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 609
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 610
+   }
+  ]
+ },
+ {
+  "galaxy": 62,
+  "slots": [
+   {
+    "new": true,
+    "target": 143,
+    "lo": 134,
+    "hi": 152,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 611
+   },
+   {
+    "new": false,
+    "stage": "Acrab",
+    "moves": 150,
+    "slot": 612
+   },
+   {
+    "new": true,
+    "target": 131,
+    "lo": 123,
+    "hi": 139,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 613
+   },
+   {
+    "new": false,
+    "stage": "Paikauhale",
+    "moves": 112,
+    "slot": 614
+   },
+   {
+    "new": true,
+    "target": 118,
+    "lo": 110,
+    "hi": 126,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 615
+   },
+   {
+    "new": false,
+    "stage": "Alniyat",
+    "moves": 124,
+    "slot": 616
+   },
+   {
+    "new": true,
+    "target": 131,
+    "lo": 123,
+    "hi": 139,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 617
+   },
+   {
+    "new": false,
+    "stage": "Zubenhakrabi",
+    "moves": 138,
+    "slot": 618
+   },
+   {
+    "new": true,
+    "target": 144,
+    "lo": 135,
+    "hi": 154,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 619
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 620
+   }
+  ]
+ },
+ {
+  "galaxy": 63,
+  "slots": [
+   {
+    "new": true,
+    "target": 144,
+    "lo": 135,
+    "hi": 154,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 621
+   },
+   {
+    "new": false,
+    "stage": "Kraz",
+    "moves": 151,
+    "slot": 622
+   },
+   {
+    "new": true,
+    "target": 132,
+    "lo": 123,
+    "hi": 140,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 623
+   },
+   {
+    "new": false,
+    "stage": "Alchiba",
+    "moves": 112,
+    "slot": 624
+   },
+   {
+    "new": true,
+    "target": 118,
+    "lo": 110,
+    "hi": 126,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 625
+   },
+   {
+    "new": false,
+    "stage": "Algorab",
+    "moves": 124,
+    "slot": 626
+   },
+   {
+    "new": true,
+    "target": 130,
+    "lo": 122,
+    "hi": 138,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 627
+   },
+   {
+    "new": false,
+    "stage": "Minkar",
+    "moves": 136,
+    "slot": 628
+   },
+   {
+    "new": true,
+    "target": 143,
+    "lo": 134,
+    "hi": 152,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 629
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 630
+   }
+  ]
+ },
+ {
+  "galaxy": 64,
+  "slots": [
+   {
+    "new": true,
+    "target": 143,
+    "lo": 134,
+    "hi": 152,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 631
+   },
+   {
+    "new": false,
+    "stage": "Alkes",
+    "moves": 150,
+    "slot": 632
+   },
+   {
+    "new": true,
+    "target": 131,
+    "lo": 123,
+    "hi": 139,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 633
+   },
+   {
+    "new": false,
+    "stage": "Labrum",
+    "moves": 112,
+    "slot": 634
+   },
+   {
+    "new": true,
+    "target": 118,
+    "lo": 110,
+    "hi": 126,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 635
+   },
+   {
+    "new": false,
+    "stage": "Alphard",
+    "moves": 124,
+    "slot": 636
+   },
+   {
+    "new": true,
+    "target": 130,
+    "lo": 122,
+    "hi": 139,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 637
+   },
+   {
+    "new": false,
+    "stage": "Ukdah",
+    "moves": 137,
+    "slot": 638
+   },
+   {
+    "new": true,
+    "target": 144,
+    "lo": 135,
+    "hi": 154,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 639
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 640
+   }
+  ]
+ },
+ {
+  "galaxy": 65,
+  "slots": [
+   {
+    "new": true,
+    "target": 144,
+    "lo": 135,
+    "hi": 154,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 641
+   },
+   {
+    "new": false,
+    "stage": "Felis",
+    "moves": 152,
+    "slot": 642
+   },
+   {
+    "new": true,
+    "target": 133,
+    "lo": 125,
+    "hi": 141,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 643
+   },
+   {
+    "new": false,
+    "stage": "Praecipua",
+    "moves": 114,
+    "slot": 644
+   },
+   {
+    "new": true,
+    "target": 119,
+    "lo": 111,
+    "hi": 127,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 645
+   },
+   {
+    "new": false,
+    "stage": "Alrescha",
+    "moves": 124,
+    "slot": 646
+   },
+   {
+    "new": true,
+    "target": 130,
+    "lo": 122,
+    "hi": 139,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 647
+   },
+   {
+    "new": false,
+    "stage": "Torcular",
+    "moves": 137,
+    "slot": 648
+   },
+   {
+    "new": true,
+    "target": 144,
+    "lo": 135,
+    "hi": 153,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 649
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 650
+   }
+  ]
+ },
+ {
+  "galaxy": 66,
+  "slots": [
+   {
+    "new": true,
+    "target": 144,
+    "lo": 135,
+    "hi": 153,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 651
+   },
+   {
+    "new": false,
+    "stage": "Kullat",
+    "moves": 151,
+    "slot": 652
+   },
+   {
+    "new": true,
+    "target": 132,
+    "lo": 124,
+    "hi": 140,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 653
+   },
+   {
+    "new": false,
+    "stage": "Fumalsamakah",
+    "moves": 113,
+    "slot": 654
+   },
+   {
+    "new": true,
+    "target": 120,
+    "lo": 112,
+    "hi": 127,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 655
+   },
+   {
+    "new": false,
+    "stage": "Revati",
+    "moves": 126,
+    "slot": 656
+   },
+   {
+    "new": true,
+    "target": 132,
+    "lo": 123,
+    "hi": 140,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 657
+   },
+   {
+    "new": false,
+    "stage": "Lilii",
+    "moves": 137,
+    "slot": 658
+   },
+   {
+    "new": true,
+    "target": 145,
+    "lo": 136,
+    "hi": 154,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 659
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 660
+   }
+  ]
+ },
+ {
+  "galaxy": 67,
+  "slots": [
+   {
+    "new": true,
+    "target": 145,
+    "lo": 136,
+    "hi": 154,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 661
+   },
+   {
+    "new": false,
+    "stage": "Bharani",
+    "moves": 153,
+    "slot": 662
+   },
+   {
+    "new": true,
+    "target": 134,
+    "lo": 125,
+    "hi": 142,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 663
+   },
+   {
+    "new": false,
+    "stage": "Botein",
+    "moves": 114,
+    "slot": 664
+   },
+   {
+    "new": true,
+    "target": 119,
+    "lo": 111,
+    "hi": 127,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 665
+   },
+   {
+    "new": false,
+    "stage": "Rana",
+    "moves": 124,
+    "slot": 666
+   },
+   {
+    "new": true,
+    "target": 130,
+    "lo": 122,
+    "hi": 139,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 667
+   },
+   {
+    "new": false,
+    "stage": "Zaurak",
+    "moves": 137,
+    "slot": 668
+   },
+   {
+    "new": true,
+    "target": 144,
+    "lo": 135,
+    "hi": 154,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 669
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 670
+   }
+  ]
+ },
+ {
+  "galaxy": 68,
+  "slots": [
+   {
+    "new": true,
+    "target": 144,
+    "lo": 135,
+    "hi": 154,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 671
+   },
+   {
+    "new": false,
+    "stage": "Azha",
+    "moves": 152,
+    "slot": 672
+   },
+   {
+    "new": true,
+    "target": 133,
+    "lo": 125,
+    "hi": 141,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 673
+   },
+   {
+    "new": false,
+    "stage": "Acamar",
+    "moves": 114,
+    "slot": 674
+   },
+   {
+    "new": true,
+    "target": 120,
+    "lo": 112,
+    "hi": 127,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 675
+   },
+   {
+    "new": false,
+    "stage": "Angetenar",
+    "moves": 125,
+    "slot": 676
+   },
+   {
+    "new": true,
+    "target": 131,
+    "lo": 123,
+    "hi": 139,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 677
+   },
+   {
+    "new": false,
+    "stage": "Cursa",
+    "moves": 137,
+    "slot": 678
+   },
+   {
+    "new": true,
+    "target": 144,
+    "lo": 135,
+    "hi": 153,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 679
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 680
+   }
+  ]
+ },
+ {
+  "galaxy": 69,
+  "slots": [
+   {
+    "new": true,
+    "target": 144,
+    "lo": 135,
+    "hi": 153,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 681
+   },
+   {
+    "new": false,
+    "stage": "Beid",
+    "moves": 151,
+    "slot": 682
+   },
+   {
+    "new": true,
+    "target": 132,
+    "lo": 124,
+    "hi": 141,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 683
+   },
+   {
+    "new": false,
+    "stage": "Keid",
+    "moves": 114,
+    "slot": 684
+   },
+   {
+    "new": true,
+    "target": 120,
+    "lo": 113,
+    "hi": 128,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 685
+   },
+   {
+    "new": false,
+    "stage": "Theemin",
+    "moves": 127,
+    "slot": 686
+   },
+   {
+    "new": true,
+    "target": 132,
+    "lo": 124,
+    "hi": 141,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 687
+   },
+   {
+    "new": false,
+    "stage": "Sceptrum",
+    "moves": 138,
+    "slot": 688
+   },
+   {
+    "new": true,
+    "target": 145,
+    "lo": 136,
+    "hi": 154,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 689
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 690
+   }
+  ]
+ },
+ {
+  "galaxy": 70,
+  "slots": [
+   {
+    "new": true,
+    "target": 145,
+    "lo": 136,
+    "hi": 154,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 691
+   },
+   {
+    "new": false,
+    "stage": "Arneb",
+    "moves": 152,
+    "slot": 692
+   },
+   {
+    "new": true,
+    "target": 132,
+    "lo": 124,
+    "hi": 140,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 693
+   },
+   {
+    "new": false,
+    "stage": "Nihal",
+    "moves": 112,
+    "slot": 694
+   },
+   {
+    "new": true,
+    "target": 118,
+    "lo": 111,
+    "hi": 126,
+    "rings": 5,
+    "sectors": 14,
+    "slot": 695
+   },
+   {
+    "new": false,
+    "stage": "Phact",
+    "moves": 125,
+    "slot": 696
+   },
+   {
+    "new": true,
+    "target": 132,
+    "lo": 124,
+    "hi": 140,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 697
+   },
+   {
+    "new": false,
+    "stage": "Wazn",
+    "moves": 139,
+    "slot": 698
+   },
+   {
+    "new": true,
+    "target": 146,
+    "lo": 136,
+    "hi": 155,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 699
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 700
+   }
+  ]
+ },
+ {
+  "galaxy": 71,
+  "slots": [
+   {
+    "new": true,
+    "target": 146,
+    "lo": 136,
+    "hi": 155,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 701
+   },
+   {
+    "new": false,
+    "stage": "Furud",
+    "moves": 152,
+    "slot": 702
+   },
+   {
+    "new": true,
+    "target": 133,
+    "lo": 125,
+    "hi": 141,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 703
+   },
+   {
+    "new": false,
+    "stage": "Mirzam",
+    "moves": 114,
+    "slot": 704
+   },
+   {
+    "new": true,
+    "target": 120,
+    "lo": 112,
+    "hi": 127,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 705
+   },
+   {
+    "new": false,
+    "stage": "Unurgunite",
+    "moves": 125,
+    "slot": 706
+   },
+   {
+    "new": true,
+    "target": 132,
+    "lo": 124,
+    "hi": 141,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 707
+   },
+   {
+    "new": false,
+    "stage": "Kaffaljidhma",
+    "moves": 140,
+    "slot": 708
+   },
+   {
+    "new": true,
+    "target": 146,
+    "lo": 137,
+    "hi": 155,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 709
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 710
+   }
+  ]
+ },
+ {
+  "galaxy": 72,
+  "slots": [
+   {
+    "new": true,
+    "target": 146,
+    "lo": 137,
+    "hi": 155,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 711
+   },
+   {
+    "new": false,
+    "stage": "Errakis",
+    "moves": 152,
+    "slot": 712
+   },
+   {
+    "new": true,
+    "target": 133,
+    "lo": 125,
+    "hi": 141,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 713
+   },
+   {
+    "new": false,
+    "stage": "Azelfafage",
+    "moves": 114,
+    "slot": 714
+   },
+   {
+    "new": true,
+    "target": 120,
+    "lo": 113,
+    "hi": 128,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 715
+   },
+   {
+    "new": false,
+    "stage": "Fawaris",
+    "moves": 127,
+    "slot": 716
+   },
+   {
+    "new": true,
+    "target": 132,
+    "lo": 124,
+    "hi": 141,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 717
+   },
+   {
+    "new": false,
+    "stage": "Alruba",
+    "moves": 138,
+    "slot": 718
+   },
+   {
+    "new": true,
+    "target": 145,
+    "lo": 136,
+    "hi": 154,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 719
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 720
+   }
+  ]
+ },
+ {
+  "galaxy": 73,
+  "slots": [
+   {
+    "new": true,
+    "target": 145,
+    "lo": 136,
+    "hi": 154,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 721
+   },
+   {
+    "new": false,
+    "stage": "Giausar",
+    "moves": 152,
+    "slot": 722
+   },
+   {
+    "new": true,
+    "target": 132,
+    "lo": 124,
+    "hi": 141,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 723
+   },
+   {
+    "new": false,
+    "stage": "Tais",
+    "moves": 113,
+    "slot": 724
+   },
+   {
+    "new": true,
+    "target": 120,
+    "lo": 112,
+    "hi": 128,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 725
+   },
+   {
+    "new": false,
+    "stage": "Altais",
+    "moves": 127,
+    "slot": 726
+   },
+   {
+    "new": true,
+    "target": 133,
+    "lo": 125,
+    "hi": 141,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 727
+   },
+   {
+    "new": false,
+    "stage": "Dziban",
+    "moves": 139,
+    "slot": 728
+   },
+   {
+    "new": true,
+    "target": 146,
+    "lo": 136,
+    "hi": 155,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 729
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 730
+   }
+  ]
+ },
+ {
+  "galaxy": 74,
+  "slots": [
+   {
+    "new": true,
+    "target": 146,
+    "lo": 136,
+    "hi": 155,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 731
+   },
+   {
+    "new": false,
+    "stage": "Aldhibah",
+    "moves": 152,
+    "slot": 732
+   },
+   {
+    "new": true,
+    "target": 133,
+    "lo": 125,
+    "hi": 141,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 733
+   },
+   {
+    "new": false,
+    "stage": "Alsafi",
+    "moves": 114,
+    "slot": 734
+   },
+   {
+    "new": true,
+    "target": 120,
+    "lo": 113,
+    "hi": 128,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 735
+   },
+   {
+    "new": false,
+    "stage": "Arrakis",
+    "moves": 127,
+    "slot": 736
+   },
+   {
+    "new": true,
+    "target": 134,
+    "lo": 125,
+    "hi": 143,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 737
+   },
+   {
+    "new": false,
+    "stage": "Batentaban",
+    "moves": 141,
+    "slot": 738
+   },
+   {
+    "new": true,
+    "target": 147,
+    "lo": 138,
+    "hi": 156,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 739
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 740
+   }
+  ]
+ },
+ {
+  "galaxy": 75,
+  "slots": [
+   {
+    "new": true,
+    "target": 147,
+    "lo": 138,
+    "hi": 156,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 741
+   },
+   {
+    "new": false,
+    "stage": "Chalawan",
+    "moves": 153,
+    "slot": 742
+   },
+   {
+    "new": true,
+    "target": 134,
+    "lo": 125,
+    "hi": 143,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 743
+   },
+   {
+    "new": false,
+    "stage": "Intercrus",
+    "moves": 115,
+    "slot": 744
+   },
+   {
+    "new": true,
+    "target": 122,
+    "lo": 114,
+    "hi": 129,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 745
+   },
+   {
+    "new": false,
+    "stage": "Muscida",
+    "moves": 128,
+    "slot": 746
+   },
+   {
+    "new": true,
+    "target": 134,
+    "lo": 125,
+    "hi": 142,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 747
+   },
+   {
+    "new": false,
+    "stage": "Alkaphrah",
+    "moves": 139,
+    "slot": 748
+   },
+   {
+    "new": true,
+    "target": 146,
+    "lo": 137,
+    "hi": 155,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 749
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 750
+   }
+  ]
+ },
+ {
+  "galaxy": 76,
+  "slots": [
+   {
+    "new": true,
+    "target": 146,
+    "lo": 137,
+    "hi": 155,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 751
+   },
+   {
+    "new": false,
+    "stage": "Taiyangshou",
+    "moves": 153,
+    "slot": 752
+   },
+   {
+    "new": true,
+    "target": 134,
+    "lo": 125,
+    "hi": 142,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 753
+   },
+   {
+    "new": false,
+    "stage": "Merga",
+    "moves": 114,
+    "slot": 754
+   },
+   {
+    "new": true,
+    "target": 120,
+    "lo": 112,
+    "hi": 128,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 755
+   },
+   {
+    "new": false,
+    "stage": "Xuange",
+    "moves": 126,
+    "slot": 756
+   },
+   {
+    "new": true,
+    "target": 133,
+    "lo": 125,
+    "hi": 141,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 757
+   },
+   {
+    "new": false,
+    "stage": "Princeps",
+    "moves": 140,
+    "slot": 758
+   },
+   {
+    "new": true,
+    "target": 147,
+    "lo": 138,
+    "hi": 156,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 759
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 760
+   }
+  ]
+ },
+ {
+  "galaxy": 77,
+  "slots": [
+   {
+    "new": true,
+    "target": 147,
+    "lo": 138,
+    "hi": 156,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 761
+   },
+   {
+    "new": false,
+    "stage": "Alkalurops",
+    "moves": 154,
+    "slot": 762
+   },
+   {
+    "new": true,
+    "target": 135,
+    "lo": 126,
+    "hi": 144,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 763
+   },
+   {
+    "new": false,
+    "stage": "Ceginus",
+    "moves": 116,
+    "slot": 764
+   },
+   {
+    "new": true,
+    "target": 122,
+    "lo": 114,
+    "hi": 130,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 765
+   },
+   {
+    "new": false,
+    "stage": "Gemma",
+    "moves": 128,
+    "slot": 766
+   },
+   {
+    "new": true,
+    "target": 134,
+    "lo": 126,
+    "hi": 143,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 767
+   },
+   {
+    "new": false,
+    "stage": "Marsic",
+    "moves": 141,
+    "slot": 768
+   },
+   {
+    "new": true,
+    "target": 148,
+    "lo": 139,
+    "hi": 157,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 769
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 770
+   }
+  ]
+ },
+ {
+  "galaxy": 78,
+  "slots": [
+   {
+    "new": true,
+    "target": 148,
+    "lo": 139,
+    "hi": 157,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 771
+   },
+   {
+    "new": false,
+    "stage": "Rutilicus",
+    "moves": 155,
+    "slot": 772
+   },
+   {
+    "new": true,
+    "target": 135,
+    "lo": 126,
+    "hi": 144,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 773
+   },
+   {
+    "new": false,
+    "stage": "Cujam",
+    "moves": 115,
+    "slot": 774
+   },
+   {
+    "new": true,
+    "target": 121,
+    "lo": 113,
+    "hi": 129,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 775
+   },
+   {
+    "new": false,
+    "stage": "Atik",
+    "moves": 127,
+    "slot": 776
+   },
+   {
+    "new": true,
+    "target": 134,
+    "lo": 125,
+    "hi": 142,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 777
+   },
+   {
+    "new": false,
+    "stage": "Menkib",
+    "moves": 140,
+    "slot": 778
+   },
+   {
+    "new": true,
+    "target": 148,
+    "lo": 139,
+    "hi": 157,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 779
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 780
+   }
+  ]
+ },
+ {
+  "galaxy": 79,
+  "slots": [
+   {
+    "new": true,
+    "target": 148,
+    "lo": 139,
+    "hi": 157,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 781
+   },
+   {
+    "new": false,
+    "stage": "Misam",
+    "moves": 156,
+    "slot": 782
+   },
+   {
+    "new": true,
+    "target": 136,
+    "lo": 127,
+    "hi": 145,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 783
+   },
+   {
+    "new": false,
+    "stage": "Capulus",
+    "moves": 116,
+    "slot": 784
+   },
+   {
+    "new": true,
+    "target": 122,
+    "lo": 115,
+    "hi": 130,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 785
+   },
+   {
+    "new": false,
+    "stage": "Gorgonea",
+    "moves": 129,
+    "slot": 786
+   },
+   {
+    "new": true,
+    "target": 135,
+    "lo": 126,
+    "hi": 144,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 787
+   },
+   {
+    "new": false,
+    "stage": "Miram",
+    "moves": 141,
+    "slot": 788
+   },
+   {
+    "new": true,
+    "target": 148,
+    "lo": 139,
+    "hi": 157,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 789
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 790
+   }
+  ]
+ },
+ {
+  "galaxy": 80,
+  "slots": [
+   {
+    "new": true,
+    "target": 148,
+    "lo": 139,
+    "hi": 157,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 791
+   },
+   {
+    "new": false,
+    "stage": "Alamak",
+    "moves": 155,
+    "slot": 792
+   },
+   {
+    "new": true,
+    "target": 136,
+    "lo": 127,
+    "hi": 144,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 793
+   },
+   {
+    "new": false,
+    "stage": "Nembus",
+    "moves": 116,
+    "slot": 794
+   },
+   {
+    "new": true,
+    "target": 122,
+    "lo": 114,
+    "hi": 129,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 795
+   },
+   {
+    "new": false,
+    "stage": "Adhil",
+    "moves": 127,
+    "slot": 796
+   },
+   {
+    "new": true,
+    "target": 134,
+    "lo": 125,
+    "hi": 142,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 797
+   },
+   {
+    "new": false,
+    "stage": "Titawin",
+    "moves": 140,
+    "slot": 798
+   },
+   {
+    "new": true,
+    "target": 147,
+    "lo": 138,
+    "hi": 156,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 799
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 800
+   }
+  ]
+ },
+ {
+  "galaxy": 81,
+  "slots": [
+   {
+    "new": true,
+    "target": 147,
+    "lo": 138,
+    "hi": 156,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 801
+   },
+   {
+    "new": false,
+    "stage": "Veritate",
+    "moves": 154,
+    "slot": 802
+   },
+   {
+    "new": true,
+    "target": 134,
+    "lo": 125,
+    "hi": 143,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 803
+   },
+   {
+    "new": false,
+    "stage": "Sadachbia",
+    "moves": 114,
+    "slot": 804
+   },
+   {
+    "new": true,
+    "target": 122,
+    "lo": 114,
+    "hi": 129,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 805
+   },
+   {
+    "new": false,
+    "stage": "Lucilinburhuz",
+    "moves": 129,
+    "slot": 806
+   },
+   {
+    "new": true,
+    "target": 136,
+    "lo": 127,
+    "hi": 144,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 807
+   },
+   {
+    "new": false,
+    "stage": "Hoedus",
+    "moves": 142,
+    "slot": 808
+   },
+   {
+    "new": true,
+    "target": 149,
+    "lo": 140,
+    "hi": 158,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 809
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 810
+   }
+  ]
+ },
+ {
+  "galaxy": 82,
+  "slots": [
+   {
+    "new": true,
+    "target": 149,
+    "lo": 140,
+    "hi": 158,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 811
+   },
+   {
+    "new": false,
+    "stage": "Mahasim",
+    "moves": 156,
+    "slot": 812
+   },
+   {
+    "new": true,
+    "target": 136,
+    "lo": 127,
+    "hi": 145,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 813
+   },
+   {
+    "new": false,
+    "stage": "Kabdhilinan",
+    "moves": 116,
+    "slot": 814
+   },
+   {
+    "new": true,
+    "target": 122,
+    "lo": 114,
+    "hi": 129,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 815
+   },
+   {
+    "new": false,
+    "stage": "Elkurud",
+    "moves": 127,
+    "slot": 816
+   },
+   {
+    "new": true,
+    "target": 134,
+    "lo": 125,
+    "hi": 143,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 817
+   },
+   {
+    "new": false,
+    "stage": "Lucida",
+    "moves": 141,
+    "slot": 818
+   },
+   {
+    "new": true,
+    "target": 148,
+    "lo": 139,
+    "hi": 157,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 819
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 820
+   }
+  ]
+ },
+ {
+  "galaxy": 83,
+  "slots": [
+   {
+    "new": true,
+    "target": 148,
+    "lo": 139,
+    "hi": 157,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 821
+   },
+   {
+    "new": false,
+    "stage": "Meleph",
+    "moves": 155,
+    "slot": 822
+   },
+   {
+    "new": true,
+    "target": 136,
+    "lo": 127,
+    "hi": 144,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 823
+   },
+   {
+    "new": false,
+    "stage": "Shama",
+    "moves": 116,
+    "slot": 824
+   },
+   {
+    "new": true,
+    "target": 122,
+    "lo": 115,
+    "hi": 130,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 825
+   },
+   {
+    "new": false,
+    "stage": "Ogma",
+    "moves": 129,
+    "slot": 826
+   },
+   {
+    "new": true,
+    "target": 134,
+    "lo": 126,
+    "hi": 143,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 827
+   },
+   {
+    "new": false,
+    "stage": "Anadolu",
+    "moves": 140,
+    "slot": 828
+   },
+   {
+    "new": true,
+    "target": 148,
+    "lo": 139,
+    "hi": 157,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 829
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 830
+   }
+  ]
+ },
+ {
+  "galaxy": 84,
+  "slots": [
+   {
+    "new": true,
+    "target": 148,
+    "lo": 139,
+    "hi": 157,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 831
+   },
+   {
+    "new": false,
+    "stage": "Sansuna",
+    "moves": 156,
+    "slot": 832
+   },
+   {
+    "new": true,
+    "target": 136,
+    "lo": 128,
+    "hi": 145,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 833
+   },
+   {
+    "new": false,
+    "stage": "Achird",
+    "moves": 117,
+    "slot": 834
+   },
+   {
+    "new": true,
+    "target": 123,
+    "lo": 115,
+    "hi": 131,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 835
+   },
+   {
+    "new": false,
+    "stage": "Fulu",
+    "moves": 129,
+    "slot": 836
+   },
+   {
+    "new": true,
+    "target": 135,
+    "lo": 126,
+    "hi": 144,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 837
+   },
+   {
+    "new": false,
+    "stage": "Castula",
+    "moves": 141,
+    "slot": 838
+   },
+   {
+    "new": true,
+    "target": 148,
+    "lo": 139,
+    "hi": 158,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 839
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 840
+   }
+  ]
+ },
+ {
+  "galaxy": 85,
+  "slots": [
+   {
+    "new": true,
+    "target": 148,
+    "lo": 139,
+    "hi": 158,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 841
+   },
+   {
+    "new": false,
+    "stage": "Marfak",
+    "moves": 156,
+    "slot": 842
+   },
+   {
+    "new": true,
+    "target": 136,
+    "lo": 127,
+    "hi": 144,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 843
+   },
+   {
+    "new": false,
+    "stage": "Felixvarela",
+    "moves": 115,
+    "slot": 844
+   },
+   {
+    "new": true,
+    "target": 122,
+    "lo": 115,
+    "hi": 130,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 845
+   },
+   {
+    "new": false,
+    "stage": "Tevel",
+    "moves": 130,
+    "slot": 846
+   },
+   {
+    "new": true,
+    "target": 136,
+    "lo": 127,
+    "hi": 144,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 847
+   },
+   {
+    "new": false,
+    "stage": "Bosona",
+    "moves": 141,
+    "slot": 848
+   },
+   {
+    "new": true,
+    "target": 148,
+    "lo": 139,
+    "hi": 157,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 849
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 850
+   }
+  ]
+ },
+ {
+  "galaxy": 86,
+  "slots": [
+   {
+    "new": true,
+    "target": 148,
+    "lo": 139,
+    "hi": 157,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 851
+   },
+   {
+    "new": false,
+    "stage": "Petra",
+    "moves": 155,
+    "slot": 852
+   },
+   {
+    "new": true,
+    "target": 135,
+    "lo": 126,
+    "hi": 144,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 853
+   },
+   {
+    "new": false,
+    "stage": "Hunor",
+    "moves": 115,
+    "slot": 854
+   },
+   {
+    "new": true,
+    "target": 122,
+    "lo": 114,
+    "hi": 129,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 855
+   },
+   {
+    "new": false,
+    "stage": "Magor",
+    "moves": 128,
+    "slot": 856
+   },
+   {
+    "new": true,
+    "target": 134,
+    "lo": 126,
+    "hi": 143,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 857
+   },
+   {
+    "new": false,
+    "stage": "Bibha",
+    "moves": 141,
+    "slot": 858
+   },
+   {
+    "new": true,
+    "target": 148,
+    "lo": 139,
+    "hi": 157,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 859
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 860
+   }
+  ]
+ },
+ {
+  "galaxy": 87,
+  "slots": [
+   {
+    "new": true,
+    "target": 148,
+    "lo": 139,
+    "hi": 157,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 861
+   },
+   {
+    "new": false,
+    "stage": "Nushagak",
+    "moves": 155,
+    "slot": 862
+   },
+   {
+    "new": true,
+    "target": 136,
+    "lo": 127,
+    "hi": 145,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 863
+   },
+   {
+    "new": false,
+    "stage": "Formosa",
+    "moves": 117,
+    "slot": 864
+   },
+   {
+    "new": true,
+    "target": 124,
+    "lo": 116,
+    "hi": 131,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 865
+   },
+   {
+    "new": false,
+    "stage": "Tuiren",
+    "moves": 130,
+    "slot": 866
+   },
+   {
+    "new": true,
+    "target": 136,
+    "lo": 127,
+    "hi": 144,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 867
+   },
+   {
+    "new": false,
+    "stage": "Inquill",
+    "moves": 141,
+    "slot": 868
+   },
+   {
+    "new": true,
+    "target": 150,
+    "lo": 140,
+    "hi": 159,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 869
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 870
+   }
+  ]
+ },
+ {
+  "galaxy": 88,
+  "slots": [
+   {
+    "new": true,
+    "target": 150,
+    "lo": 140,
+    "hi": 159,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 871
+   },
+   {
+    "new": false,
+    "stage": "Dingolay",
+    "moves": 158,
+    "slot": 872
+   },
+   {
+    "new": true,
+    "target": 137,
+    "lo": 128,
+    "hi": 146,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 873
+   },
+   {
+    "new": false,
+    "stage": "Dombay",
+    "moves": 116,
+    "slot": 874
+   },
+   {
+    "new": true,
+    "target": 122,
+    "lo": 115,
+    "hi": 130,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 875
+   },
+   {
+    "new": false,
+    "stage": "Cervantes",
+    "moves": 129,
+    "slot": 876
+   },
+   {
+    "new": true,
+    "target": 136,
+    "lo": 127,
+    "hi": 145,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 877
+   },
+   {
+    "new": false,
+    "stage": "Mago",
+    "moves": 143,
+    "slot": 878
+   },
+   {
+    "new": true,
+    "target": 150,
+    "lo": 140,
+    "hi": 159,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 879
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 880
+   }
+  ]
+ },
+ {
+  "galaxy": 89,
+  "slots": [
+   {
+    "new": true,
+    "target": 150,
+    "lo": 140,
+    "hi": 159,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 881
+   },
+   {
+    "new": false,
+    "stage": "Ayeyarwady",
+    "moves": 156,
+    "slot": 882
+   },
+   {
+    "new": true,
+    "target": 136,
+    "lo": 128,
+    "hi": 145,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 883
+   },
+   {
+    "new": false,
+    "stage": "Uklun",
+    "moves": 117,
+    "slot": 884
+   },
+   {
+    "new": true,
+    "target": 124,
+    "lo": 116,
+    "hi": 131,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 885
+   },
+   {
+    "new": false,
+    "stage": "Pincoya",
+    "moves": 130,
+    "slot": 886
+   },
+   {
+    "new": true,
+    "target": 136,
+    "lo": 128,
+    "hi": 145,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 887
+   },
+   {
+    "new": false,
+    "stage": "Sika",
+    "moves": 143,
+    "slot": 888
+   },
+   {
+    "new": true,
+    "target": 150,
+    "lo": 141,
+    "hi": 159,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 889
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 890
+   }
+  ]
+ },
+ {
+  "galaxy": 90,
+  "slots": [
+   {
+    "new": true,
+    "target": 150,
+    "lo": 141,
+    "hi": 159,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 891
+   },
+   {
+    "new": false,
+    "stage": "Aldulfin",
+    "moves": 157,
+    "slot": 892
+   },
+   {
+    "new": true,
+    "target": 137,
+    "lo": 128,
+    "hi": 146,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 893
+   },
+   {
+    "new": false,
+    "stage": "Alsciaukat",
+    "moves": 117,
+    "slot": 894
+   },
+   {
+    "new": true,
+    "target": 123,
+    "lo": 115,
+    "hi": 131,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 895
+   },
+   {
+    "new": false,
+    "stage": "Amadioha",
+    "moves": 129,
+    "slot": 896
+   },
+   {
+    "new": true,
+    "target": 136,
+    "lo": 127,
+    "hi": 145,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 897
+   },
+   {
+    "new": false,
+    "stage": "Anetlhuila",
+    "moves": 143,
+    "slot": 898
+   },
+   {
+    "new": true,
+    "target": 150,
+    "lo": 140,
+    "hi": 159,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 899
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 900
+   }
+  ]
+ },
+ {
+  "galaxy": 91,
+  "slots": [
+   {
+    "new": true,
+    "target": 150,
+    "lo": 140,
+    "hi": 159,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 901
+   },
+   {
+    "new": false,
+    "stage": "Arcalis",
+    "moves": 156,
+    "slot": 902
+   },
+   {
+    "new": true,
+    "target": 136,
+    "lo": 127,
+    "hi": 145,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 903
+   },
+   {
+    "new": false,
+    "stage": "Ashkhur",
+    "moves": 116,
+    "slot": 904
+   },
+   {
+    "new": true,
+    "target": 122,
+    "lo": 115,
+    "hi": 130,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 905
+   },
+   {
+    "new": false,
+    "stage": "Atakoraka",
+    "moves": 129,
+    "slot": 906
+   },
+   {
+    "new": true,
+    "target": 136,
+    "lo": 127,
+    "hi": 144,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 907
+   },
+   {
+    "new": false,
+    "stage": "Axolotl",
+    "moves": 142,
+    "slot": 908
+   },
+   {
+    "new": true,
+    "target": 149,
+    "lo": 140,
+    "hi": 158,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 909
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 910
+   }
+  ]
+ },
+ {
+  "galaxy": 92,
+  "slots": [
+   {
+    "new": true,
+    "target": 149,
+    "lo": 140,
+    "hi": 158,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 911
+   },
+   {
+    "new": false,
+    "stage": "Baekdu",
+    "moves": 156,
+    "slot": 912
+   },
+   {
+    "new": true,
+    "target": 136,
+    "lo": 128,
+    "hi": 145,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 913
+   },
+   {
+    "new": false,
+    "stage": "Belel",
+    "moves": 117,
+    "slot": 914
+   },
+   {
+    "new": true,
+    "target": 123,
+    "lo": 115,
+    "hi": 131,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 915
+   },
+   {
+    "new": false,
+    "stage": "Bubup",
+    "moves": 129,
+    "slot": 916
+   },
+   {
+    "new": true,
+    "target": 136,
+    "lo": 128,
+    "hi": 145,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 917
+   },
+   {
+    "new": false,
+    "stage": "Buna",
+    "moves": 144,
+    "slot": 918
+   },
+   {
+    "new": true,
+    "target": 152,
+    "lo": 142,
+    "hi": 161,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 919
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 920
+   }
+  ]
+ },
+ {
+  "galaxy": 93,
+  "slots": [
+   {
+    "new": true,
+    "target": 152,
+    "lo": 142,
+    "hi": 161,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 921
+   },
+   {
+    "new": false,
+    "stage": "Citala",
+    "moves": 159,
+    "slot": 922
+   },
+   {
+    "new": true,
+    "target": 138,
+    "lo": 130,
+    "hi": 147,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 923
+   },
+   {
+    "new": false,
+    "stage": "Cocibolca",
+    "moves": 118,
+    "slot": 924
+   },
+   {
+    "new": true,
+    "target": 124,
+    "lo": 117,
+    "hi": 132,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 925
+   },
+   {
+    "new": false,
+    "stage": "Dalim",
+    "moves": 131,
+    "slot": 926
+   },
+   {
+    "new": true,
+    "target": 137,
+    "lo": 128,
+    "hi": 146,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 927
+   },
+   {
+    "new": false,
+    "stage": "Diya",
+    "moves": 143,
+    "slot": 928
+   },
+   {
+    "new": true,
+    "target": 150,
+    "lo": 141,
+    "hi": 160,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 929
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 930
+   }
+  ]
+ },
+ {
+  "galaxy": 94,
+  "slots": [
+   {
+    "new": true,
+    "target": 150,
+    "lo": 141,
+    "hi": 160,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 931
+   },
+   {
+    "new": false,
+    "stage": "Dofida",
+    "moves": 158,
+    "slot": 932
+   },
+   {
+    "new": true,
+    "target": 138,
+    "lo": 129,
+    "hi": 146,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 933
+   },
+   {
+    "new": false,
+    "stage": "Emiw",
+    "moves": 117,
+    "slot": 934
+   },
+   {
+    "new": true,
+    "target": 124,
+    "lo": 116,
+    "hi": 131,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 935
+   },
+   {
+    "new": false,
+    "stage": "Funi",
+    "moves": 130,
+    "slot": 936
+   },
+   {
+    "new": true,
+    "target": 138,
+    "lo": 129,
+    "hi": 146,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 937
+   },
+   {
+    "new": false,
+    "stage": "Gakyid",
+    "moves": 145,
+    "slot": 938
+   },
+   {
+    "new": true,
+    "target": 152,
+    "lo": 142,
+    "hi": 161,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 939
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 940
+   }
+  ]
+ },
+ {
+  "galaxy": 95,
+  "slots": [
+   {
+    "new": true,
+    "target": 152,
+    "lo": 142,
+    "hi": 161,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 941
+   },
+   {
+    "new": false,
+    "stage": "Haik",
+    "moves": 158,
+    "slot": 942
+   },
+   {
+    "new": true,
+    "target": 138,
+    "lo": 129,
+    "hi": 146,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 943
+   },
+   {
+    "new": false,
+    "stage": "Halla",
+    "moves": 117,
+    "slot": 944
+   },
+   {
+    "new": true,
+    "target": 124,
+    "lo": 117,
+    "hi": 132,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 945
+   },
+   {
+    "new": false,
+    "stage": "Hoggar",
+    "moves": 132,
+    "slot": 946
+   },
+   {
+    "new": true,
+    "target": 138,
+    "lo": 129,
+    "hi": 146,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 947
+   },
+   {
+    "new": false,
+    "stage": "Horna",
+    "moves": 143,
+    "slot": 948
+   },
+   {
+    "new": true,
+    "target": 150,
+    "lo": 141,
+    "hi": 159,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 949
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 950
+   }
+  ]
+ },
+ {
+  "galaxy": 96,
+  "slots": [
+   {
+    "new": true,
+    "target": 150,
+    "lo": 141,
+    "hi": 159,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 951
+   },
+   {
+    "new": false,
+    "stage": "Illyrian",
+    "moves": 157,
+    "slot": 952
+   },
+   {
+    "new": true,
+    "target": 138,
+    "lo": 129,
+    "hi": 147,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 953
+   },
+   {
+    "new": false,
+    "stage": "Imai",
+    "moves": 119,
+    "slot": 954
+   },
+   {
+    "new": true,
+    "target": 125,
+    "lo": 117,
+    "hi": 133,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 955
+   },
+   {
+    "new": false,
+    "stage": "Intan",
+    "moves": 131,
+    "slot": 956
+   },
+   {
+    "new": true,
+    "target": 137,
+    "lo": 128,
+    "hi": 146,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 957
+   },
+   {
+    "new": false,
+    "stage": "Irena",
+    "moves": 143,
+    "slot": 958
+   },
+   {
+    "new": true,
+    "target": 150,
+    "lo": 141,
+    "hi": 160,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 959
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 960
+   }
+  ]
+ },
+ {
+  "galaxy": 97,
+  "slots": [
+   {
+    "new": true,
+    "target": 150,
+    "lo": 141,
+    "hi": 160,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 961
+   },
+   {
+    "new": false,
+    "stage": "Itonda",
+    "moves": 158,
+    "slot": 962
+   },
+   {
+    "new": true,
+    "target": 138,
+    "lo": 129,
+    "hi": 146,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 963
+   },
+   {
+    "new": false,
+    "stage": "Kalausi",
+    "moves": 117,
+    "slot": 964
+   },
+   {
+    "new": true,
+    "target": 124,
+    "lo": 116,
+    "hi": 131,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 965
+   },
+   {
+    "new": false,
+    "stage": "Kamuy",
+    "moves": 130,
+    "slot": 966
+   },
+   {
+    "new": true,
+    "target": 136,
+    "lo": 128,
+    "hi": 145,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 967
+   },
+   {
+    "new": false,
+    "stage": "Karaka",
+    "moves": 143,
+    "slot": 968
+   },
+   {
+    "new": true,
+    "target": 151,
+    "lo": 141,
+    "hi": 161,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 969
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 970
+   }
+  ]
+ },
+ {
+  "galaxy": 98,
+  "slots": [
+   {
+    "new": true,
+    "target": 151,
+    "lo": 141,
+    "hi": 161,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 971
+   },
+   {
+    "new": false,
+    "stage": "Kaewkosin",
+    "moves": 159,
+    "slot": 972
+   },
+   {
+    "new": true,
+    "target": 138,
+    "lo": 130,
+    "hi": 147,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 973
+   },
+   {
+    "new": false,
+    "stage": "Kang",
+    "moves": 118,
+    "slot": 974
+   },
+   {
+    "new": true,
+    "target": 125,
+    "lo": 117,
+    "hi": 133,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 975
+   },
+   {
+    "new": false,
+    "stage": "Lerna",
+    "moves": 132,
+    "slot": 976
+   },
+   {
+    "new": true,
+    "target": 138,
+    "lo": 130,
+    "hi": 147,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 977
+   },
+   {
+    "new": false,
+    "stage": "Liesma",
+    "moves": 145,
+    "slot": 978
+   },
+   {
+    "new": true,
+    "target": 152,
+    "lo": 142,
+    "hi": 161,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 979
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 980
+   }
+  ]
+ },
+ {
+  "galaxy": 99,
+  "slots": [
+   {
+    "new": true,
+    "target": 152,
+    "lo": 142,
+    "hi": 161,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 981
+   },
+   {
+    "new": false,
+    "stage": "Macondo",
+    "moves": 158,
+    "slot": 982
+   },
+   {
+    "new": true,
+    "target": 138,
+    "lo": 129,
+    "hi": 146,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 983
+   },
+   {
+    "new": false,
+    "stage": "Malmok",
+    "moves": 117,
+    "slot": 984
+   },
+   {
+    "new": true,
+    "target": 124,
+    "lo": 117,
+    "hi": 132,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 985
+   },
+   {
+    "new": false,
+    "stage": "Mazaalai",
+    "moves": 132,
+    "slot": 986
+   },
+   {
+    "new": true,
+    "target": 138,
+    "lo": 129,
+    "hi": 146,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 987
+   },
+   {
+    "new": false,
+    "stage": "Mouhoun",
+    "moves": 143,
+    "slot": 988
+   },
+   {
+    "new": true,
+    "target": 152,
+    "lo": 142,
+    "hi": 161,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 989
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 990
+   }
+  ]
+ },
+ {
+  "galaxy": 100,
+  "slots": [
+   {
+    "new": true,
+    "target": 152,
+    "lo": 142,
+    "hi": 161,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 991
+   },
+   {
+    "new": false,
+    "stage": "Mpingo",
+    "moves": 160,
+    "slot": 992
+   },
+   {
+    "new": true,
+    "target": 138,
+    "lo": 130,
+    "hi": 147,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 993
+   },
+   {
+    "new": false,
+    "stage": "Muspelheim",
+    "moves": 117,
+    "slot": 994
+   },
+   {
+    "new": true,
+    "target": 124,
+    "lo": 116,
+    "hi": 132,
+    "rings": 6,
+    "sectors": 14,
+    "slot": 995
+   },
+   {
+    "new": false,
+    "stage": "Nahn",
+    "moves": 131,
+    "slot": 996
+   },
+   {
+    "new": true,
+    "target": 138,
+    "lo": 129,
+    "hi": 147,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 997
+   },
+   {
+    "new": false,
+    "stage": "Natasha",
+    "moves": 145,
+    "slot": 998
+   },
+   {
+    "new": true,
+    "target": 148,
+    "lo": 139,
+    "hi": 158,
+    "rings": 6,
+    "sectors": 12,
+    "slot": 999
+   },
+   {
+    "new": false,
+    "stage": "Prima",
+    "finale": true,
+    "placeholder": true,
+    "moves": 13,
+    "slot": 1000
+   }
+  ]
+ }
+]
