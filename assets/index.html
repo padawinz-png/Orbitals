@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="187">
+<meta name="content-version" content="188">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -228,7 +228,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 #trailList .gf .t{font-size:14px}#trailList .gf .odd{font-size:11px;opacity:.8;line-height:1.3}#trailList .gf .own{font-size:11px;font-style:italic;color:var(--uL)}
 #gift #giftDbg{text-align:left;font-size:12px;margin:2px 0 6px}#gift #giftDbg label{display:flex;align-items:center;gap:8px;margin:3px 0}#gift #giftDbg label span{flex:0 0 120px}#gift #giftDbg input{flex:1;accent-color:var(--uL)}#gift .box{max-height:96vh;overflow-y:auto}#gift #giftDbg b{flex:0 0 42px;text-align:right;font-weight:normal;color:var(--uL)}
 #gift .castep{display:flex;align-items:center;gap:8px;margin:4px 0}#gift .castep span{flex:1}#gift .castep button{width:40px;height:34px;padding:0;margin:0;font-size:20px;border:1px solid var(--uL);background:transparent;color:var(--uL);border-radius:6px}#gift .castep b{width:52px;text-align:center;font-weight:normal;color:var(--uL);font-size:15px}
-#gift .catext{font-size:11px;opacity:.75;margin:4px 0;user-select:text;-webkit-user-select:text}#gift .carow{display:flex;gap:6px}#gift .carow button{padding:7px;font-size:13px;margin:0}
+#gift .catext{white-space:pre-line;font-size:11px;opacity:.75;margin:4px 0;user-select:text;-webkit-user-select:text}#gift .carow{display:flex;gap:6px}#gift .carow button{padding:7px;font-size:13px;margin:0}
 #gift .gtier{display:flex;gap:6px;justify-content:center;margin:2px 0 8px;flex-wrap:wrap}#gift .gtier button{width:auto;padding:4px 10px;font-size:12px;margin:0;border:1px solid rgba(var(--uLr),.5);background:transparent;color:var(--uC);border-radius:14px}#gift .gtier button.on{border-color:var(--uL);color:var(--uL);background:rgba(var(--uLr),.15)}
 #shop .done{padding:12px;border:1px dashed rgba(var(--uLr),.35);border-radius:10px;text-align:center;color:rgba(var(--uCr),.7);font-size:13px;margin-bottom:8px}
 #shop .eq:disabled{border-color:rgba(var(--uLr),.35);color:rgba(var(--uCr),.6)}
@@ -4294,13 +4294,13 @@ function drawGiftBox(c,tier,opt){opt=opt||{};const G=GIFT_TIERS[tier],t=Math.max
   (t?[[x0+3,y0+6],[x1-3,y0+6],[x0+3.5,y1-6],[x1-3.5,y1-6],[50,y1-5]]:[[x0+3,y0+6],[x1-3,y0+6]]).forEach(([x,y])=>dot(x,y,0.8));
   const lr=t?5:4.4;g.fillStyle=NAVY;ln(0.8);g.beginPath();g.arc(50,y0+5,lr,0,TAU);g.fill();g.stroke();star(50,y0+5,lr*0.72,t?col:CREAM);
   // the lid (with its gem) last: when opening it lifts and tips back on its left hinge
-  if(opt.lid==1&&op>0){
+  if(op>0){ // the lid always opens backwards
     // opening backwards like a real chest: the lid swings up on its back hinge, showing its inside panel
     const th=op*1.9,L=15,ry=y0-L*Math.sin(th),c=Math.cos(th),domeH=dh*1.3*c;
     const panel=()=>{g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y0);g.lineTo(x1+1,ry);g.lineTo(x0-1,ry);g.closePath();g.fillStyle=NAVY;g.fill();g.fillStyle=G.hex;g.globalAlpha=0.18;g.fill();g.globalAlpha=1;ln(1.1);g.stroke()};
     const dome=()=>{g.beginPath();g.moveTo(x0-1,ry);g.bezierCurveTo(x0-1,ry-domeH,x1+1,ry-domeH,x1+1,ry);g.closePath();g.fillStyle=NAVY;g.fill();if(t==2){g.fillStyle='rgba(240,210,140,.13)';g.fill()}ln(1.1);g.stroke();if(t>0&&c>0)gem(50,ry-dh*0.95*c,2.6+t*0.6)};
     if(c>0){panel();dome()}else{dome();panel()}}
-  else{g.save();if(op>0){g.translate(x0-1,y0);g.rotate(-0.55*op);g.translate(-(x0-1),-y0-op*5)}paint(lid);if(t>0)gem(50,y0-dh*0.95,2.6+t*0.6);g.restore()}
+  else{paint(lid);if(t>0)gem(50,y0-dh*0.95,2.6+t*0.6)}
   g=saved}
 // the shop sells gifts, not cosmetics. Three classes: the rarer the gift, the better its odds of rare shards.
 function renderTrails(){
@@ -4651,24 +4651,23 @@ const giftNeedPool=()=>TRAILS.filter(t=>trailUpgradable(t)&&trailOwned(t.id)&&sh
 function fmtWait(ms){const m=Math.ceil(ms/60000),h=Math.floor(m/60);return h?h+'h '+(m%60)+'m':m+'m'}
 // chest-opening settings (device-wide, tuned in the debug Cache test window): spill speed, how many cosmetics spill out, total time
 const CA={spd:[0.3,3,1,0.1,'Spill speed','×'],cnt:[5,80,24,1,'Spill amount',''],dur:[1.5,12,4.5,0.25,'Pull duration','s'],first:[0.6,6,0.95,0.05,'First pull after','s'],int:[0.3,2.5,1,0.1,'Intensity','×']};
-const caGet=k=>{const v=parseFloat(LS.get('orbitals.cache.'+k));return isNaN(v)?CA[k][2]:v};
+// each cache type (Free, Common, Rare, Epic) has its own settings; unset ones fall back to the old shared value, then the default
+const caGet=(k,t=giftTier)=>{let v=parseFloat(LS.get('orbitals.cache.t'+t+'.'+k));if(isNaN(v))v=parseFloat(LS.get('orbitals.cache.'+k));return isNaN(v)?CA[k][2]:v};
 let giftDebug=false; // the test window: every cache type, unlimited, nothing is saved
-function caText(){return 'Cache settings: style '+CSTYLES[cacheStyle()]+', '+(cacheLid()?'lid backwards':'lid sideways')+', '+Object.keys(CA).map(k=>CA[k][4].toLowerCase()+' '+caGet(k)+CA[k][5]).join(', ')}
+function caText(){return 'Cache settings:\n'+GIFT_TIERS.map((G,t)=>G.name+': style '+CSTYLES[cacheStyle(t)]+', '+Object.keys(CA).map(k=>CA[k][4].toLowerCase()+' '+caGet(k,t)+CA[k][5]).join(', ')).join('\n')}
 function copyText(t){const done=()=>showToast('Settings copied',1500),fb=()=>{const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();ok?done():showToast('Couldn\'t copy: press and hold the text to copy it',2500)};
   try{navigator.clipboard.writeText(t).then(done,fb)}catch(e){fb()}}
 function renderGiftDbg(){const el=document.getElementById('giftDbg');el.style.display=giftDebug?'':'none';if(!giftDebug)return;
   // big − / + buttons instead of sliders, so each setting can be set precisely
-  el.innerHTML=Object.keys(CA).map(k=>{const [,,,,name,u]=CA[k];
+  el.innerHTML='<div class="nm"><b style="color:'+GIFT_TIERS[giftTier].hex+'">'+GIFT_TIERS[giftTier].name+' cache settings</b></div>'+Object.keys(CA).map(k=>{const [,,,,name,u]=CA[k];
     return '<div class="castep"><span>'+name+'</span><button data-cd="'+k+'" data-dir="-1">−</button><b>'+caGet(k)+u+'</b><button data-cd="'+k+'" data-dir="1">+</button></div>'}).join('')+
     '<div class="gtier" style="justify-content:flex-start;margin:4px 0">'+CSTYLE_SHOWN.map(i=>'<button data-cs="'+i+'"'+(i==cacheStyle()?' class="on"':'')+'>'+CSTYLES[i]+'</button>').join('')+'</div>'+
-    '<div class="gtier" style="justify-content:flex-start;margin:4px 0">'+LIDS.map((n,i)=>'<button data-lid="'+i+'"'+(i==cacheLid()?' class="on"':'')+'>'+n+'</button>').join('')+'</div>'+
-    '<div class="catext">'+caText()+'</div><div class="carow"><button class="close" id="caCopy">Copy settings</button><button class="close" id="caReset">Reset to defaults</button></div>';
+        '<div class="catext">'+caText()+'</div><div class="carow"><button class="close" id="caCopy">Copy settings</button><button class="close" id="caReset">Reset this cache</button></div>';
   el.querySelectorAll('[data-cd]').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.dataset.cd,[mn,mx,,st]=CA[k],v=Math.round((caGet(k)+st*(+b.dataset.dir))/st)*st;
-    LS.set('orbitals.cache.'+k,String(+Math.min(mx,Math.max(mn,v)).toFixed(2)));renderGiftDbg()});
-  el.querySelectorAll('[data-cs]').forEach(b=>b.onclick=e=>{e.stopPropagation();LS.set('orbitals.cache.style',b.dataset.cs);renderGiftDbg()});
-  el.querySelectorAll('[data-lid]').forEach(b=>b.onclick=e=>{e.stopPropagation();LS.set('orbitals.cache.lid',b.dataset.lid);renderGiftDbg()});
+    LS.set('orbitals.cache.t'+giftTier+'.'+k,String(+Math.min(mx,Math.max(mn,v)).toFixed(2)));renderGiftDbg()});
+  el.querySelectorAll('[data-cs]').forEach(b=>b.onclick=e=>{e.stopPropagation();LS.set('orbitals.cache.t'+giftTier+'.style',b.dataset.cs);renderGiftDbg()});
   document.getElementById('caCopy').onclick=e=>{e.stopPropagation();copyText(caText())};
-  document.getElementById('caReset').onclick=e=>{e.stopPropagation();for(const k in CA)LS.set('orbitals.cache.'+k,String(CA[k][2]));LS.set('orbitals.cache.style','0');LS.set('orbitals.cache.lid','0');renderGiftDbg()}}
+  document.getElementById('caReset').onclick=e=>{e.stopPropagation();for(const k of [...Object.keys(CA),'style'])LS.set('orbitals.cache.t'+giftTier+'.'+k,k=='style'?'0':String(CA[k][2]));renderGiftDbg()}}
 function openGift(debug){giftDebug=!!debug;giftSpin=null;{const go=document.getElementById('giftGo');if(giftDebug)document.getElementById('giftDbg').before(go);else document.getElementById('giftRes').after(go)} // test window: open button above the controls
   document.getElementById('giftStep').textContent=giftDebug?'STAR CACHE · TEST':'STAR CACHE';renderGiftDbg();renderGift();giftEl.style.display='flex';const me=++giftLoop;
   let last=0;const lp=now=>{if(giftEl.style.display!='flex'||me!=giftLoop)return;now=now||performance.now();
@@ -4676,7 +4675,7 @@ function openGift(debug){giftDebug=!!debug;giftSpin=null;{const go=document.getE
     const spinning=giftSpin&&!giftSpin.done;if(spinning||now-last>=50){last=now;drawGift()}
     if(giftSpin&&!giftSpin.done&&(performance.now()-giftSpin.t0)/1000>giftSpin.D+0.1){giftSpin.done=true;renderGift()}
     if(!giftSpin)renderGift(true);requestAnimationFrame(lp)};lp()}
-function renderGift(tickOnly){if(!giftDebug&&giftTier&&!giftsHeld(giftTier)&&!giftSpin)giftTier=0;if(!tickOnly){document.getElementById('giftLv').innerHTML=giftLvHtml();document.querySelectorAll('#giftLv [data-gt]').forEach(b=>b.onclick=e=>{e.stopPropagation();if(giftSpin&&!giftSpin.done)return;giftTier=+b.dataset.gt;giftSpin=null;renderGift()})}const ready=giftDebug||(giftTier?giftsHeld(giftTier)>0:giftReady()),go=document.getElementById('giftGo'),res=document.getElementById('giftRes');
+function renderGift(tickOnly){if(!giftDebug&&giftTier&&!giftsHeld(giftTier)&&!giftSpin)giftTier=0;if(!tickOnly){document.getElementById('giftLv').innerHTML=giftLvHtml();document.querySelectorAll('#giftLv [data-gt]').forEach(b=>b.onclick=e=>{e.stopPropagation();if(giftSpin&&!giftSpin.done)return;giftTier=+b.dataset.gt;giftSpin=null;renderGiftDbg();renderGift()})}const ready=giftDebug||(giftTier?giftsHeld(giftTier)>0:giftReady()),go=document.getElementById('giftGo'),res=document.getElementById('giftRes');
   if(giftSpin&&!giftSpin.done){go.disabled=true;go.textContent='Opening…';res.innerHTML='<div class="nm"><span>Five shards for your trails</span></div>';return}
   if(giftSpin){
     res.innerHTML=(giftSpin.test?[]:giftSpin.res).map(x=>{const R=RARITY[x.r];if(x.L==1)return '<div class="nm"><b>+1 '+TRAILS.find(t=>t.id==x.id).name+' · Unlock shard</b> <span>· '+(x.unlocked?'</span><b style="color:var(--uL)">trail unlocked!</b>':x.prog+' / '+UNLOCK_SHARDS+' to unlock</span>')+'</div>';return '<div class="nm"><b'+(R.col?' style="color:'+R.col+'"':'')+'>+1 '+(x.neutral?'Neutral':TRAILS.find(t=>t.id==x.id).name)+' · '+R.name+' shard</b> <span>· '+(x.neutral?'any trail, ':'')+'for Lv '+R.L+'</span></div>'}).join('')+
@@ -4706,24 +4705,23 @@ function startGift(){const T=giftTier,test=giftDebug;if(!test&&(T?giftsHeld(T)<1
   if(!T)store.set('giftNext',Date.now()+giftCooldown());giftSpin={...anim,res,done:false,total,up:L1>L0?L1:0};renderGift();checkAchievements();draw()}
 // Chest opening: the chest shakes, the lid lifts and a burst of cosmetics spills out. One at a time the pulls
 // freeze in the air on a half circle above the chest, lowest rarity first; the rest fall away.
-function cacheAnim(res,pick,T){const spd=caGet('spd'),cnt=Math.round(caGet('cnt')),D=Math.max(1.5,caGet('dur')),N=res.length;
-  const OPEN=0.5,win=Math.max(0.4,(D-OPEN)*0.6),f0=Math.max(OPEN+0.1,caGet('first')),f1=Math.max(f0+0.2*N,D-0.45),
-    st=cacheStyle(),R=Math.random,
+function cacheAnim(res,pick,T){const spd=caGet('spd',T),cnt=Math.round(caGet('cnt',T)),D=Math.max(1.5,caGet('dur',T)),N=res.length;
+  const OPEN=0.5,win=Math.max(0.4,(D-OPEN)*0.6),f0=Math.max(OPEN+0.1,caGet('first',T)),f1=Math.max(f0+0.2*N,D-0.45),
+    st=cacheStyle(T),R=Math.random,
     launch=(t0,x)=>{const p={t0,x:150+(R()-0.5)*20,spin:(R()-0.5)*4,it:x,gr:260*spd*spd,vx:(R()-0.5)*150*spd,vy:-(150+R()*95)*spd};
       if(st==1){const a=-Math.PI/2+(R()-0.5)*Math.PI*1.6,v=(150+R()*110)*spd;p.vx=Math.cos(a)*v;p.vy=Math.sin(a)*v;p.gr*=0.45}       // burst: every direction at once
       else if(st==2){p.vx=(R()-0.5)*40*spd;p.vy=-(225+R()*70)*spd}                                                                  // geyser: a tall narrow column
       else if(st==3){p.a0=R()*Math.PI*2;p.w=(3+R()*1.5)*spd*(R()<0.5?-1:1);p.rise=(70+R()*40)*spd;p.grow=(40+R()*35)*spd}          // spiral: swirls up and outward
       else if(st==4){const d=R()<0.5?-1:1;p.x=150+d*(30+R()*8);p.vx=d*(55+R()*85)*spd;p.vy=-(45+R()*60)*spd}                         // cascade: tumbles over the sides
       return p},
-    I=caGet('int'),inten=p=>{p.vx*=I;p.vy*=I;if(p.rise){p.rise*=I;p.grow*=I;p.w*=Math.sqrt(I)}return p}; // intensity: faster launches fly higher
+    I=caGet('int',T),inten=p=>{p.vx*=I;p.vy*=I;if(p.rise){p.rise*=I;p.grow*=I;p.w*=Math.sqrt(I)}return p}; // intensity: faster launches fly higher
   const order=res.map((x,i)=>i).sort((a,b)=>res[a].r-res[b].r||a-b),pulls=[];
   order.forEach((ri,k)=>{const ft=f0+(f1-f0)*(N>1?k/(N-1):0),p=launch(Math.max(OPEN+0.05,ft-0.55/Math.sqrt(spd)),res[ri]);if(st==0)p.vy=-(175+Math.random()*40)*spd;if(st==4)p.vy=-(120+Math.random()*40)*spd;inten(p);
     // slots fill from the outside in: left, right, left, right, then the middle
     const sl=k%2==0?k/2:N-1-(k-1)/2,a=Math.PI*(0.1+0.8*(N>1?sl/(N-1):0.5));p.ft=ft;p.sx=150-Math.cos(a)*112;p.sy=168-Math.sin(a)*112;pulls.push(p)});
   const spill=[];for(let i=0;i<cnt;i++)spill.push(inten(launch(OPEN+0.05+win*(i/cnt)+Math.random()*0.08,pick())));
   return {t0:performance.now(),D:Math.max(D,f1+0.4),OPEN,spill,pulls,tier:T,buzzed:0,st}}
-const LIDS=['Lid tips sideways','Lid opens backwards'],cacheLid=()=>+(LS.get('orbitals.cache.lid')||0)==1?1:0;
-const CSTYLES=['Fountain','Burst','Geyser','Spiral','Cascade'],CSTYLE_SHOWN=[0,2,3],cacheStyle=()=>{const v=+(LS.get('orbitals.cache.style')||0);return CSTYLE_SHOWN.includes(v)?v:0}; // Burst and Cascade are switched off
+const CSTYLES=['Fountain','Burst','Geyser','Spiral','Cascade'],CSTYLE_SHOWN=[0,2,3],cacheStyle=(t=giftTier)=>{const v=+(LS.get('orbitals.cache.t'+t+'.style')||LS.get('orbitals.cache.style')||0);return CSTYLE_SHOWN.includes(v)?v:0}; // Burst and Cascade are switched off
 const giftChestCv=document.createElement('canvas');giftChestCv.width=giftChestCv.height=420;
 function drawGift(){const saved=g;g=giftCv.getContext('2d');g.setTransform(3,0,0,3,0,0);const W=300,H=262;g.clearRect(0,0,W,H);
   const sp=giftSpin,now=performance.now(),u=sp?(now-sp.t0)/1000:0,tier=sp?sp.tier:giftTier,MY=228;
@@ -4741,22 +4739,33 @@ function drawGift(){const saved=g;g=giftCv.getContext('2d');g.setTransform(3,0,0
   const op=sp?Math.min(1,Math.max(0,(u-sp.OPEN)/0.25)):0,shake=sp&&u<sp.OPEN?Math.sin(u*70)*2.2*(u/sp.OPEN):0;
   // the chest (lid included) first, then the spilled cosmetics coming out of it, then the chest's front again
   // over them so they rise from inside the box, and the frozen pulls on top
-  drawGiftBox(giftChestCv,tier,{open:op,lid:cacheLid()});g.drawImage(giftChestCv,80+shake,147,140,140);
-  // Falling back down: over the chest's opening they drop inside (hidden by the front wall, gone at the bottom);
-  // beside it they fall past entirely in front of the chest, never through its sides or bottom.
-  const front=[],cw=[22,24,25][Math.max(0,tier-1)]*1.4,mouth=147+58*1.4,floor=147+77*1.4,inside=x=>Math.abs(x-150-shake)<cw;
+  drawGiftBox(giftChestCv,tier,{open:op,lid:1});g.drawImage(giftChestCv,80+shake,147,140,140);
+  // on the way up they rise out of the box (behind its front wall); falling back down they pass in front of the chest
+  const front=[],mouth=147+58*1.4;
   const place=(p,r,al)=>{const [x,y,rot]=pos(p,u),d=u-p.t0,falling=sp.st!=3&&p.vy+p.gr*d>0;if(y>H+20||y<-30)return;
-    if(falling&&inside(x)&&y>=mouth-2){if(y<floor-r)token(x,y,r,p.it,rot,al);return}   // inside the box: behind the front wall until it reaches the bottom
     if(falling)front.push([x,y,r,p.it,rot,al]);else token(x,y,r,p.it,rot,al)};
   if(sp){for(const p of sp.spill){if(u<p.t0)continue;const age=u-p.t0,fade=sp.st==3?Math.max(0,1-Math.max(0,age-1.1)/0.6):1;if(fade<=0)continue;place(p,8,Math.min(1,age*5)*fade)}
     for(const p of sp.pulls){if(u<p.t0||u>=p.ft)continue;place(p,9,1)}}
   if(sp&&op>0){g.save();g.beginPath();g.rect(0,mouth,W,H);g.clip();g.drawImage(giftChestCv,80+shake,147,140,140);g.restore()}
   for(const f of front)token(...f);
   if(sp){let fz=0;for(const p of sp.pulls){if(u<p.ft)continue;fz++;const [fx,fy]=pos(p,p.ft),k=Math.min(1,(u-p.ft)/0.35),e=1-Math.pow(1-k,3),x=fx+(p.sx-fx)*e,y=fy+(p.sy-fy)*e,r=9+5*e;
-      if(k<1){g.globalAlpha=(1-k)*0.8;g.strokeStyle=RCOL(p.it);g.lineWidth=1.2;g.beginPath();g.arc(x,y,r+k*16,0,Math.PI*2);g.stroke();g.globalAlpha=1}
-      token(x,y,r,p.it,0,1,true);g.globalAlpha=e;g.fillStyle=RCOL(p.it);g.font='bold 8px Georgia,serif';g.textAlign='center';g.fillText(p.it.L==1?'Unlock':p.it.neutral?'Any · Lv '+p.it.L:'Lv '+p.it.L,x,y+r+9);g.globalAlpha=1}
-    if(fz>sp.buzzed){sp.buzzed=fz;buzz()}}
+      lockFx(p.it.r,x,y,r,u-p.ft,RCOL(p.it),e);
+      const pop=p.it.r>=2?1+Math.max(0,Math.sin(Math.min(1,(u-p.ft)/0.5)*Math.PI))*0.12*p.it.r:1;token(x,y,r*pop,p.it,0,1,true);g.globalAlpha=e;g.fillStyle=RCOL(p.it);g.font='bold 8px Georgia,serif';g.textAlign='center';g.fillText(p.it.L==1?'Unlock':p.it.neutral?'Any · Lv '+p.it.L:'Lv '+p.it.L,x,y+r+9);g.globalAlpha=1}
+    if(fz>sp.buzzed){sp.buzzed=fz;buzz();const top=sp.pulls[fz-1].it.r;if(top>=3)setTimeout(buzz,90);if(top>=4)setTimeout(buzz,180)}}
+  // Ascended (and Stardust, softer): the whole window flashes when it locks in
+  if(sp)for(const p of sp.pulls){const a=u-p.ft;if(p.it.r>=3&&a>=0&&a<0.5){g.globalAlpha=(1-a/0.5)*(p.it.r==4?0.45:0.2);g.fillStyle=RCOL(p.it);g.fillRect(0,0,W,H);g.globalAlpha=1}}
   g=saved}
+// Lock-in effects, growing with rarity. a = seconds since it locked in.
+//  Shimmer: one ring. Sparks: ring + a few sparkles. Echo: two rings, more sparkles, a pop.
+//  Stardust: slowly turning rays behind it, a sparkle burst, a flash. Ascended: big rays, shockwave, orbiting stars, a bright flash.
+function lockFx(r,x,y,rad,a,col,e){const TAU=Math.PI*2,st=(sx,sy,s,c)=>{g.fillStyle=c;g.beginPath();for(let k=0;k<8;k++){const an=k*Math.PI/4-Math.PI/2,rr=k%2?s*0.3:s;g.lineTo(sx+Math.cos(an)*rr,sy+Math.sin(an)*rr)}g.closePath();g.fill()};
+  const ring=(t,max,w)=>{if(t<0||t>1)return;g.globalAlpha=(1-t)*0.85;g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.arc(x,y,rad+t*max,0,TAU);g.stroke();g.globalAlpha=1};
+  if(r>=3){const n=r==4?12:8,len=rad*(r==4?3.2:2.3)*Math.min(1,a*3);g.save();g.translate(x,y);g.rotate(a*(r==4?0.9:0.5));
+    for(let k=0;k<n;k++){g.rotate(TAU/n);const q=g.createLinearGradient(0,0,0,-len);q.addColorStop(0,col);q.addColorStop(1,'rgba(0,0,0,0)');g.globalAlpha=r==4?0.55:0.35;g.fillStyle=q;g.beginPath();g.moveTo(-rad*0.28,0);g.lineTo(0,-len);g.lineTo(rad*0.28,0);g.closePath();g.fill()}g.restore();g.globalAlpha=1}
+  ring(a/0.4,16,1.2);if(r>=2)ring((a-0.12)/0.45,24,1);if(r==4){ring(a/0.7,70,2.2);ring((a-0.2)/0.7,50,1.4)}
+  if(r>=1){const n=[0,4,7,12,16][r],dur=r>=3?0.9:0.6;if(a<dur)for(let k=0;k<n;k++){const an=k*TAU/n+r,d=rad+(a/dur)*(14+r*7);g.globalAlpha=1-a/dur;st(x+Math.cos(an)*d,y+Math.sin(an)*d,1.6+r*0.4,k%2?CREAM:col)}g.globalAlpha=1}
+  if(r==4){for(let k=0;k<3;k++){const an=a*2.2+k*TAU/3;g.globalAlpha=e;st(x+Math.cos(an)*(rad+7),y+Math.sin(an)*(rad+7)*0.85,2.2,k?CREAM:col)}g.globalAlpha=1}
+  if(r>=2&&a>0.5){g.globalAlpha=0.25+0.15*Math.sin(a*3+r);g.strokeStyle=col;g.lineWidth=0.8;g.beginPath();g.arc(x,y,rad+3,0,TAU);g.stroke();g.globalAlpha=1}}
 document.getElementById('giftGo').onclick=()=>{if(giftSpin&&giftSpin.done&&giftSpin.test){startGift();return}if(giftSpin&&giftSpin.done){hide(giftEl);showToast(giftSpin.total+' shards added. Upgrade trails in Inventory',2500);return}startGift()};
 document.getElementById('giftClose').onclick=()=>hide(giftEl);
 // testing: jump the gift level down or up (sets XP to the start of that level)
