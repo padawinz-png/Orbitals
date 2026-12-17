@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="173">
+<meta name="content-version" content="174">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -224,7 +224,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 #shop #headList .buy,#shop #trailList .buy{padding:4px 10px;font-size:12px;align-self:center}
 #headList .done,#trailList .done{grid-column:1/-1;margin:0}
 #shop h4.gifth{margin:6px 0 8px;font-weight:normal;color:var(--uL);font-size:17px;text-align:center}
-#trailList .gf{padding:8px 4px 10px;border-width:1.5px}#trailList .gf canvas.gbx{position:static;width:100%;max-width:110px;margin:0 auto;height:auto;aspect-ratio:1;display:block}
+#trailList .gf{padding:8px 4px 10px;border-width:1.5px}#trailList .gf canvas.gbx{position:static;width:100%;max-width:130px;margin:0 auto;height:auto;aspect-ratio:1;display:block}
 #trailList .gf .t{font-size:14px}#trailList .gf .odd{font-size:11px;opacity:.8;line-height:1.3}#trailList .gf .own{font-size:11px;font-style:italic;color:var(--uL)}
 #gift .gtier{display:flex;gap:6px;justify-content:center;margin:2px 0 8px;flex-wrap:wrap}#gift .gtier button{width:auto;padding:4px 10px;font-size:12px;margin:0;border:1px solid rgba(var(--uLr),.5);background:transparent;color:var(--uC);border-radius:14px}#gift .gtier button.on{border-color:var(--uL);color:var(--uL);background:rgba(var(--uLr),.15)}
 #shop .done{padding:12px;border:1px dashed rgba(var(--uLr),.35);border-radius:10px;text-align:center;color:rgba(var(--uCr),.7);font-size:13px;margin-bottom:8px}
@@ -252,7 +252,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <canvas id="c"></canvas>
 <div id="dbg"><div class="box">
 <button class="xbtn" aria-label="Close">×</button><h3>Debug menu</h3><div class="sub" id="dbgInfo"></div>
-<h4>This stage</h4><div class="dg"><button data-a="complete"><i>✓</i><span>Complete stage</span></button><button data-a="autosolve"><i>▶</i><span>Auto-solve</span></button><button data-a="givehint"><i>✦</i><span>Refill hint & undos</span></button><button id="dbgPick"><i>⌖</i><span>Test stages</span></button><button data-a="galdone"><i>✺</i><span>Travel animation</span></button><button data-a="resettut"><i>?</i><span>Mechanic popups again</span></button></div><h4>Unlocks & coins</h4><div class="dg"><button data-a="unlock"><i>✷</i><span>Unlock everything</span></button><button data-a="infcoins" id="dbgCoins"><i>◎</i><span><b id="dbgCoinsL">Unlimited coins: off</b></span></button><button data-a="giftnow"><i>❖</i><span>Gift ready now</span></button><button data-a="giftcd"><i>◷</i><span><b id="dbgCdL">Gift cooldown: none</b></span></button></div><div class="oddsc">Gift odds scale <b id="oddsVal"></b><input type="range" id="oddsScale" min="0" max="200" step="5"><span class="d">Scales every gift level's Sparks–Ascended odds; Shimmer takes the rest. 100% = as designed.</span></div><h4>Resets</h4><div class="dg"><button data-a="reset" class="warn"><i>⟲</i><span>Reset all progress</span></button><button data-a="unowntrails" class="warn"><i>☄</i><span>Reset cosmetics</span></button><button data-a="unpremium" class="warn"><i>∞</i><span>Remove unlimited undos</span></button></div><h4>Device & info</h4><div class="dg"><button data-a="buzztest"><i>〰</i><span>Test vibration</span></button><button data-a="checkupd"><i>⇣</i><span>Check for update</span></button><button id="dbgStatsBtn"><i>▤</i><span>Game stats</span></button></div><div id="dbgStats" style="display:none"></div>
+<h4>This stage</h4><div class="dg"><button data-a="complete"><i>✓</i><span>Complete stage</span></button><button data-a="autosolve"><i>▶</i><span>Auto-solve</span></button><button data-a="givehint"><i>✦</i><span>Refill hint & undos</span></button><button id="dbgPick"><i>⌖</i><span>Test stages</span></button><button data-a="galdone"><i>✺</i><span>Travel animation</span></button><button data-a="resettut"><i>?</i><span>Mechanic popups again</span></button></div><h4>Unlocks & coins</h4><div class="dg"><button data-a="unlock"><i>✷</i><span>Unlock everything</span></button><button data-a="infcoins" id="dbgCoins"><i>◎</i><span><b id="dbgCoinsL">Unlimited coins: off</b></span></button><button data-a="giftnow"><i>❖</i><span>Cache ready now</span></button><button data-a="giftcd"><i>◷</i><span><b id="dbgCdL">Cache cooldown: none</b></span></button></div><div class="oddsc">Cache odds scale <b id="oddsVal"></b><input type="range" id="oddsScale" min="0" max="200" step="5"><span class="d">Scales every gift level's Sparks–Ascended odds; Shimmer takes the rest. 100% = as designed.</span></div><h4>Resets</h4><div class="dg"><button data-a="reset" class="warn"><i>⟲</i><span>Reset all progress</span></button><button data-a="unowntrails" class="warn"><i>☄</i><span>Reset cosmetics</span></button><button data-a="unpremium" class="warn"><i>∞</i><span>Remove unlimited undos</span></button></div><h4>Device & info</h4><div class="dg"><button data-a="buzztest"><i>〰</i><span>Test vibration</span></button><button data-a="checkupd"><i>⇣</i><span>Check for update</span></button><button id="dbgStatsBtn"><i>▤</i><span>Game stats</span></button></div><div id="dbgStats" style="display:none"></div>
 <button data-a="close" class="close">Close</button>
 </div></div>
 <div id="lb"><div class="box">
@@ -273,7 +273,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <button class="xbtn" aria-label="Close">×</button><h3>Shop</h3><div class="bal"><span class="coin"></span><span id="shopBal"></span></div>
 <div id="premium"></div>
 <div id="shopList"></div>
-<h4 class="gifth">Gifts</h4><div id="headList" style="display:none"></div><div id="trailList"></div><div id="orbitList" style="display:none"></div>
+<h4 class="gifth">Star Caches</h4><div id="headList" style="display:none"></div><div id="trailList"></div><div id="orbitList" style="display:none"></div>
 <button class="close" id="shopClose">Close</button>
 </div></div>
 <div id="custom"><div class="box"><button class="xbtn" aria-label="Close">×</button>
@@ -312,7 +312,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
 <button class="next" id="nsShop">Open the shop</button><button class="close" id="nsClose">Continue</button>
 </div></div>
 <div id="gift"><div class="box" style="position:relative"><button class="glv" id="giftPrev" aria-label="Previous gift level">‹</button><button class="glv" id="giftNextLv" aria-label="Next gift level" style="left:auto;right:10px">›</button>
-<div class="step">GIFT</div><h3>Shard roulette</h3><div id="giftLv"></div><canvas id="giftCv" width="900" height="786"></canvas><div id="giftRes"></div>
+<div class="step">STAR CACHE</div><h3>Shard roulette</h3><div id="giftLv"></div><canvas id="giftCv" width="900" height="786"></canvas><div id="giftRes"></div>
 <button class="next" id="giftGo"></button><button class="close" id="giftClose">Close</button>
 </div></div>
 <div id="trPick"><div class="box">
@@ -3908,7 +3908,7 @@ function openDbg(){oddsShow();
   // jump to any stage: pick a galaxy, then one of its stages
   document.getElementById('dbgPick').onclick=()=>{closeDbg();openStages(true)};
   document.getElementById('dbgCoinsL').textContent='Unlimited coins: '+(infCoins()?'on':'off');
-  document.getElementById('dbgCdL').textContent='Gift cooldown: '+(giftCd24()?'24h':'none');
+  document.getElementById('dbgCdL').textContent='Cache cooldown: '+(giftCd24()?'24h':'none');
   dbg.style.display='flex'}
 function closeDbg(){dbg.style.display='none'}
 // Game stats: how much content the game holds (totals, not what this player owns)
@@ -3921,7 +3921,7 @@ document.getElementById('dbgStatsBtn').onclick=e=>{e.stopPropagation();const el=
 document.querySelectorAll('.xbtn').forEach(x=>x.onclick=e=>{e.stopPropagation();x.closest('.box').querySelector('.close').click()});
 dbg.addEventListener('click',e=>{const bt=e.target.closest&&e.target.closest('[data-a]'),a=bt&&bt.dataset.a;if(e.target==dbg){closeDbg();return}if(!a)return;closeDbg();
   if(a=='checkupd')checkUpdateNow();
-  else if(a=='giftnow'){store.set('giftNext',0);draw();showToast('Gift is ready',1500)}
+  else if(a=='giftnow'){store.set('giftNext',0);draw();showToast('Cache is ready',1500)}
   else if(a=='buzztest'){const v=appVer(),has=window.Android&&Android.haptic;
     if(has){try{Android.haptic()}catch(e){}}else if(navigator.vibrate)navigator.vibrate(60);
     showToast(!window.Android?'Browser: vibration only where the browser allows it':!has?'App v'+v+' can\'t vibrate. Install app v5: tap Download on the update banner.':(v<5?'App v'+v+': if you felt nothing, install app v5.':'Vibration sent (app v'+v+').')+(setting('haptics')?'':' Moves won\'t vibrate: the Vibration setting is off.'),4500)}
@@ -3932,7 +3932,7 @@ dbg.addEventListener('click',e=>{const bt=e.target.closest&&e.target.closest('[d
   else if(a=='resettut'){TUT_FLAGS.forEach(f=>store.set(f,0));closeDbg();load(level)}
   else if(a=='givehint'){resetAids(level);draw();showToast('Hint and undos refilled')}
   else if(a=='unowntrails'){wipePlayer(isCosmeticKey);showToast('Cosmetics reset');setTimeout(restartGame,600)}
-  else if(a=='giftcd'){LS.set('orbitals.giftCd',giftCd24()?'0':'1');document.getElementById('dbgCdL').textContent='Gift cooldown: '+(giftCd24()?'24h':'none');draw();showToast(giftCd24()?'Gift cooldown: 24 hours':'Gift cooldown: none')}
+  else if(a=='giftcd'){LS.set('orbitals.giftCd',giftCd24()?'0':'1');document.getElementById('dbgCdL').textContent='Cache cooldown: '+(giftCd24()?'24h':'none');draw();showToast(giftCd24()?'Cache cooldown: 24 hours':'Cache cooldown: none')}
   else if(a=='infcoins'){LS.set('orbitals.infCoins',infCoins()?'0':'1');coinPop=performance.now();draw();showToast(infCoins()?'Unlimited coins on':'Unlimited coins off')}
   else if(a=='unpremium'){LS.set('orbitals.premiumUndo','0');draw();showToast('Unlimited undos removed')}
   else if(a=='reset'){wipePlayer(()=>true);showToast('All progress reset');setTimeout(restartGame,600)}});
@@ -4123,7 +4123,7 @@ const ACHIEVEMENTS=[
   {id:'trailblazer',icon:'≋',name:'Trailblazer',desc:'Every 10 comet trails you own.',step:10,
    tiers:Math.floor(TRAILS.filter(t=>t.price&&!t.retired).length/10),reward:15,progress:()=>TRAILS.filter(t=>t.price&&trailOwned(t.id)).length},
   // trail upgrades: worked out from the trails' levels and spare shards, so nothing extra is stored
-  {id:'shards',icon:'◇',name:'Shard Collector',desc:'Collect trail shards from gifts.',thresholds:[10,25,50,100,250,500,1000,TRAIL_SHARDS_MAX],tiers:8,reward:10,progress:shardsBought},
+  {id:'shards',icon:'◇',name:'Shard Collector',desc:'Collect trail shards from Star Caches.',thresholds:[10,25,50,100,250,500,1000,TRAIL_SHARDS_MAX],tiers:8,reward:10,progress:shardsBought},
   {id:'upgrades',icon:'△',name:'Trail Smith',desc:'Upgrade trails, one level at a time.',thresholds:[1,5,10,25,50,100,150,200,TRAIL_UPS_MAX],tiers:9,reward:10,progress:upgradesMade},
   ...TRAIL_LV_NAMES.slice(1,-1).map((nm,j)=>({id:'trailLv'+(j+2),icon:'✶',name:nm+' Collection',desc:'Trails at level '+(j+2)+' or higher.',thresholds:oneThenFive(upTrails().length),tiers:oneThenFive(upTrails().length).length,reward:10+5*j,progress:()=>trailsAtLv(j+2)})),
   {id:'ascended',icon:'✷',name:'Fully Ascended',desc:'Trails upgraded to the top level ('+TRAIL_MAX_LV+').',thresholds:oneThenFive(upTrails().length),tiers:oneThenFive(upTrails().length).length,reward:30,progress:()=>trailsAtLv(TRAIL_MAX_LV)},
@@ -4258,30 +4258,47 @@ function renderShop(){showShopTab();
   renderTrails();
 }
 // the shop sells gifts, not trails or shards. Three classes: the rarer the gift, the better its odds of rare shards.
-// gift box picture: the rarer the gift, the more it glows (rays, sparkles, gold bow)
-function drawGiftBox(c,t){const G=GIFT_TIERS[t],x=c.getContext('2d'),W=c.width,tm=setting('trailAnim')?performance.now()/1000:0;x.setTransform(W/100,0,0,W/100,0,0);x.clearRect(0,0,100,100);
-  const col=G.hex,cx=50,cy=56;
-  if(t>=2){x.save();x.translate(cx,cy-2);x.rotate(tm*0.4);const n=t==3?12:8;for(let i=0;i<n;i++){x.rotate(Math.PI*2/n);const gr=x.createLinearGradient(0,0,0,-48);gr.addColorStop(0,col+'aa');gr.addColorStop(1,col+'00');x.fillStyle=gr;x.beginPath();x.moveTo(-4,0);x.lineTo(0,-48);x.lineTo(4,0);x.closePath();x.fill()}x.restore()}
-  const gl=x.createRadialGradient(cx,cy,4,cx,cy,44);gl.addColorStop(0,col+(t==1?'40':'70'));gl.addColorStop(1,col+'00');x.fillStyle=gl;x.fillRect(0,0,100,100);
-  const bob=Math.sin(tm*2+t)*1.5*(t>=2?1:0.4);x.save();x.translate(0,bob);
-  // box, lid, ribbon, bow
-  const body=x.createLinearGradient(26,50,74,84);body.addColorStop(0,col);body.addColorStop(1,shade(col,-0.35));x.fillStyle=body;rr(x,28,50,44,32,3);x.fill();
-  const lid=x.createLinearGradient(24,40,76,52);lid.addColorStop(0,shade(col,0.2));lid.addColorStop(1,col);x.fillStyle=lid;rr(x,24,40,52,12,3);x.fill();
-  const rb=t==3?'#ffd75a':t==2?'#ffffff':'#c9a24a';x.fillStyle=rb;x.fillRect(46,40,8,42);x.fillRect(24,44,52,4);
-  x.strokeStyle=rb;x.lineWidth=4;x.lineCap='round';x.beginPath();x.ellipse(42,35,8,5,-0.5,0,Math.PI*2);x.stroke();x.beginPath();x.ellipse(58,35,8,5,0.5,0,Math.PI*2);x.stroke();x.fillStyle=rb;x.beginPath();x.arc(50,38,4,0,Math.PI*2);x.fill();
-  x.fillStyle='rgba(255,255,255,.25)';x.fillRect(30,52,4,28);x.restore();
-  // sparkles
-  const ns=t==1?2:t==2?5:9;for(let i=0;i<ns;i++){const a=i*2.4+tm*0.6,r=30+((i*13)%14),px=cx+Math.cos(a)*r,py=cy-4+Math.sin(a)*r*0.85,s=(1.5+(i%3))*(0.6+0.4*Math.sin(tm*3+i*1.7));
-    x.fillStyle=i%2?'#ffffff':col;x.beginPath();x.moveTo(px,py-s*2);x.lineTo(px+s*0.5,py-s*0.5);x.lineTo(px+s*2,py);x.lineTo(px+s*0.5,py+s*0.5);x.lineTo(px,py+s*2);x.lineTo(px-s*0.5,py+s*0.5);x.lineTo(px-s*2,py);x.lineTo(px-s*0.5,py-s*0.5);x.closePath();x.fill()}
-  function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
-  function shade(h,k){const n=parseInt(h.slice(1),16);let r=n>>16,g2=n>>8&255,b=n&255;const f=v=>Math.max(0,Math.min(255,Math.round(k<0?v*(1+k):v+(255-v)*k)));return 'rgb('+f(r)+','+f(g2)+','+f(b)+')'}}
+// Star Cache picture, drawn like the rest of the chart: thin engraved lines in the theme's own colours on the night sky.
+// Rarity shows in the gem on the lid, the orbits around the cache and the moons riding them (Common 1 ring, Rare 2 + a moon, Epic 3 + two moons).
+function drawGiftBox(c,t){const G=GIFT_TIERS[t],saved=g;g=c.getContext('2d');const W=c.width;g.setTransform(W/100,0,0,W/100,0,0);g.clearRect(0,0,100,100);
+  const tm=setting('trailAnim')?performance.now()/1000:0,cx=50,cy=56,acc=G.hex;
+  // orbits: dashed engraved ellipses, tilted like the board's rings
+  g.lineWidth=0.7;g.setLineDash([1.6,2.2]);
+  const rings=[[40,15],[45,19],[48,24]].slice(0,t);rings.forEach(([rx,ry],i)=>{g.strokeStyle=i==t-1&&t>1?acc:DIM;g.globalAlpha=i==t-1&&t>1?0.75:0.9;g.beginPath();g.ellipse(cx,cy+4,rx,ry,-0.18,0,Math.PI*2);g.stroke()});
+  g.setLineDash([]);g.globalAlpha=1;
+  const moon=(i,front)=>{const [rx,ry]=rings[i],a=tm*(0.5+i*0.15)+i*2.1,s=Math.sin(a);if((s>0)!=front)return;const ct=Math.cos(-0.18),st=Math.sin(-0.18),ex=Math.cos(a)*rx,ey=s*ry,px=cx+ex*ct-ey*st,py=cy+4+ex*st+ey*ct;
+    g.fillStyle=CREAM;g.beginPath();g.arc(px,py,2.6,0,Math.PI*2);g.fill();g.strokeStyle=GOLD;g.lineWidth=0.6;g.stroke();g.fillStyle=SHADE;g.globalAlpha=0.5;g.beginPath();g.arc(px+0.8,py+0.5,1.6,0,Math.PI*2);g.fill();g.globalAlpha=1};
+  const moons=t==3?[1,2]:t==2?[1]:[];moons.forEach(i=>moon(i,false));
+  // the cache: a small domed chest, outlined in the chart's line colour
+  const x0=30,x1=70,y0=50,y1=74,ly=40;
+  g.fillStyle=NAVY;g.strokeStyle=GOLD;g.lineWidth=1.1;
+  g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y0);g.lineTo(x1-1.5,y1);g.lineTo(x0+1.5,y1);g.closePath();g.fill();g.stroke();
+  g.beginPath();g.moveTo(x0-1,y0);g.bezierCurveTo(x0-1,ly-2,x1+1,ly-2,x1+1,y0);g.closePath();g.fill();g.stroke();
+  // engraved bands and corner rivets
+  g.lineWidth=0.6;g.strokeStyle=DIM;g.beginPath();g.moveTo(x0+1,y0+3);g.lineTo(x1-1,y0+3);g.moveTo(x0+2,y1-3);g.lineTo(x1-2,y1-3);g.stroke();
+  g.beginPath();g.moveTo(39,y0);g.bezierCurveTo(39,ly+2.5,39,ly+1,40,ly+0.6);g.moveTo(61,y0);g.bezierCurveTo(61,ly+2.5,61,ly+1,60,ly+0.6);g.stroke();
+  g.beginPath();g.moveTo(39,y0);g.lineTo(39.4,y1);g.moveTo(61,y0);g.lineTo(60.6,y1);g.stroke();
+  g.fillStyle=GOLD;for(const [px,py] of [[x0+3,y0+6],[x1-3,y0+6],[x0+3.5,y1-6],[x1-3.5,y1-6]]){g.beginPath();g.arc(px,py,0.8,0,Math.PI*2);g.fill()}
+  // lock plate: the four-point compass star of the board's targets
+  g.fillStyle=NAVY;g.strokeStyle=GOLD;g.lineWidth=0.8;g.beginPath();g.arc(50,y0+2,5.2,0,Math.PI*2);g.fill();g.stroke();
+  const star=(x,y,r,col)=>{g.fillStyle=col;g.beginPath();for(let k=0;k<8;k++){const a=k*Math.PI/4-Math.PI/2,rr=k%2?r*0.28:r;g.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}g.closePath();g.fill()};
+  star(50,y0+2,3.8,t>1?acc:CREAM);
+  // the gem on the dome, in the rarity's colour, with a slow twinkle for Rare and Epic
+  const gy=ly+3.5,tw=t>1?0.75+0.25*Math.sin(tm*2.2+t):1;
+  g.globalAlpha=tw;g.fillStyle=acc;g.beginPath();g.moveTo(50,gy-3.4);g.lineTo(52.8,gy);g.lineTo(50,gy+3.4);g.lineTo(47.2,gy);g.closePath();g.fill();g.globalAlpha=1;
+  g.strokeStyle=GOLD;g.lineWidth=0.6;g.stroke();
+  if(t==3){g.globalAlpha=0.35+0.35*Math.sin(tm*2.2);star(50,gy,7,acc);g.globalAlpha=1}
+  moons.forEach(i=>moon(i,true));
+  // a few small stars in the sky around it, more for rarer caches
+  const ss=[[16,22],[84,26],[20,82],[82,80],[50,12],[12,52]].slice(0,t*2);ss.forEach(([px,py],i)=>{g.globalAlpha=0.55+0.45*Math.sin(tm*1.6+i*1.9);star(px,py,1.8,i%2?CREAM:acc)});g.globalAlpha=1;
+  g=saved}
 // the shop sells gifts, not cosmetics. Three classes: the rarer the gift, the better its odds of rare shards.
 function renderTrails(){
   const el=document.getElementById('trailList'),gl=giftLevel().l;
   el.innerHTML=GIFT_TIERS.slice(1).map((G,i)=>{const t=i+1,n=giftsHeld(t),rare=100-giftOdds(gl,t)[0];
     return '<div class="it gf" style="border-color:'+G.hex+'"><canvas class="gbx" data-g="'+t+'" width="200" height="200"></canvas><div class="t" style="color:'+G.hex+'">'+G.name+'</div><div class="odd">'+rare+'% rare shards</div>'+(n?'<div class="own">'+n+' unopened</div>':'')+
       '<button class="buy gb" data-g="'+t+'"'+(coins()>=G.price?'':' disabled')+'><span class="coin"></span>'+G.price+'</button></div>'}).join('')+
-    '<div class="done"><i>Each gift spins 5 shards for your trails. Comets, trails and orbits come from galaxy rewards.</i></div>';
+    '<div class="done"><i>Each Star Cache spins 5 shards for your trails. Comets, trails and orbits come from galaxy rewards.</i></div>';
   el.querySelectorAll('canvas.gbx').forEach(c=>drawGiftBox(c,+c.dataset.g));
   el.querySelectorAll('.gb').forEach(b=>b.onclick=()=>{const t=+b.dataset.g,G=GIFT_TIERS[t];if(coins()<G.price)return;
     addCoins(-G.price);store.set('gifts.'+t,giftsHeld(t)+1);coinPop=performance.now();draw();shopEl.style.display='none';giftTier=t;openGift()});
@@ -4601,8 +4618,8 @@ const giftEl=document.getElementById('gift'),giftCv=document.getElementById('gif
 const RARITY=[{L:2,col:null},{L:3,col:'#6fb0ff'},{L:4,col:'#c48bff'},{L:5,col:'#ffcf4a'},{L:6,col:'#ff6f91'}].map(r=>({...r,n:1,name:TRAIL_LV_NAMES[r.L-1]}));
 const GIFT_ODDS=[[100,0,0,0,0],[96,3,1,0,0],[93,5,2,0,0],[89,7,3,1,0],[86,9,4,1,0],[82,10,5,2,1],[79,12,6,2,1],[77,13,7,2,1],[73,15,8,3,1],[68,17,9,4,2],[66,18,10,4,2],[63,19,11,5,2],[59,21,12,5,3],[56,22,13,6,3],[53,23,14,7,3],[49,25,15,7,4],[45,26,17,8,4],[41,27,18,9,5],[38,29,19,9,5],[34,30,20,10,6]];
 // gift classes: 0 is the free gift; bought gifts multiply the odds of the rarer shards (prices to be rescaled)
-const GIFT_TIERS=[{name:'Free',lv:0,mult:1,col:'var(--uC)',icon:'◇'},{name:'Common',lv:2,mult:1,price:30,col:'#7fd48a',hex:'#7fd48a',icon:'◆',desc:'Better odds than the free gift: like a gift 2 levels higher.'},
-  {name:'Rare',lv:5,mult:1.5,price:80,col:'#6fb0ff',hex:'#6fb0ff',icon:'◆',desc:'Good odds of rare shards: 5 gift levels higher, then 1.5× the rare odds.'},{name:'Epic',lv:10,mult:2.5,price:200,col:'#c48bff',hex:'#c48bff',icon:'◆',desc:'The best odds: 10 gift levels higher, then 2.5× the rare odds.'}];
+const GIFT_TIERS=[{name:'Free',lv:0,hex:'#e8dcc0',mult:1,col:'var(--uC)',icon:'◇'},{name:'Common',lv:2,mult:1,price:30,col:'#a8c99a',hex:'#a8c99a',icon:'◆',desc:'Better odds than the free cache: like a cache 2 levels higher.'},
+  {name:'Rare',lv:5,mult:1.5,price:80,col:'#7fa8d8',hex:'#7fa8d8',icon:'◆',desc:'Good odds of rare shards: 5 cache levels higher, then 1.5× the rare odds.'},{name:'Epic',lv:10,mult:2.5,price:200,col:'#b58ad8',hex:'#b58ad8',icon:'◆',desc:'The best odds: 10 cache levels higher, then 2.5× the rare odds.'}];
 const giftsHeld=t=>store.get('gifts.'+t,0);let giftTier=0;
 const giftXpNeed=l=>10*l; // XP from level l to l+1: 10, 20, ... 190 (1,900 in all to reach level 20)
 function giftLevel(){let xp=store.get('giftXp',0),l=1;while(l<GIFT_ODDS.length&&xp>=giftXpNeed(l)){xp-=giftXpNeed(l);l++}return {l,xp,need:l<GIFT_ODDS.length?giftXpNeed(l):0}}
@@ -4614,7 +4631,7 @@ function giftOdds(l,tier){const G=GIFT_TIERS[tier||0],b=GIFT_ODDS[Math.min(GIFT_
   return [100-rest.reduce((a,v)=>a+v,0),...rest]}
 function rollRarity(l,tier){let x=Math.random()*100;const o=giftOdds(l,tier);for(let r=0;r<o.length;r++){if(x<o[r])return r;x-=o[r]}return 0}
 function giftLvHtml(){const L=giftLevel(),o=giftOdds(L.l,giftTier),owned=[1,2,3].filter(t=>giftsHeld(t)>0);
-  return '<div class="nm" style="margin:0"><b>Gift level '+L.l+'</b> <span>· '+(L.need?L.xp+' / '+L.need+' XP':'max level')+'</span></div><div class="bar"><i style="width:'+(L.need?L.xp/L.need*100:100)+'%"></i></div>'+
+  return '<div class="nm" style="margin:0"><b>Cache level '+L.l+'</b> <span>· '+(L.need?L.xp+' / '+L.need+' XP':'max level')+'</span></div><div class="bar"><i style="width:'+(L.need?L.xp/L.need*100:100)+'%"></i></div>'+
     (owned.length||giftTier?'<div class="gtier">'+[0,...owned].map(t=>'<button data-gt="'+t+'"'+(t==giftTier?' class="on"':'')+' style="color:'+GIFT_TIERS[t].col+'">'+GIFT_TIERS[t].name+(t?' ×'+giftsHeld(t):'')+'</button>').join('')+'</div>':'')+
     '<div class="odds">'+RARITY.map((r,i)=>'<span><b style="color:'+(r.col||'inherit')+'">'+r.name+'</b> '+o[i]+'%</span>').join('')+'</div>'}
 function giftPool(){const own=TRAILS.filter(t=>trailUpgradable(t)&&trailOwned(t.id));const p=own.filter(t=>trailLv(t.id)<TRAIL_MAX_LV);return p.length?p:own}
@@ -4633,11 +4650,11 @@ function renderGift(tickOnly){if(giftTier&&!giftsHeld(giftTier)&&!giftSpin)giftT
   if(giftSpin&&!giftSpin.done){go.disabled=true;go.textContent='Spinning…';res.innerHTML='<div class="nm"><span>Five shards for your trails</span></div>';return}
   if(giftSpin){
     res.innerHTML=giftSpin.res.map(x=>{const R=RARITY[x.r];if(x.L==1)return '<div class="nm"><b>+1 '+TRAILS.find(t=>t.id==x.id).name+' · Unlock shard</b> <span>· '+(x.unlocked?'</span><b style="color:var(--uL)">trail unlocked!</b>':x.prog+' / '+UNLOCK_SHARDS+' to unlock</span>')+'</div>';return '<div class="nm"><b'+(R.col?' style="color:'+R.col+'"':'')+'>+1 '+(x.neutral?'Neutral':TRAILS.find(t=>t.id==x.id).name)+' · '+R.name+' shard</b> <span>· '+(x.neutral?'any trail, ':'')+'for Lv '+R.L+'</span></div>'}).join('')+
-      '<div class="nm"><span>+'+giftSpin.total+' XP'+(giftSpin.up?' · Gift level '+giftSpin.up+'!':'')+'</span></div>';
+      '<div class="nm"><span>+'+giftSpin.total+' XP'+(giftSpin.up?' · Cache level '+giftSpin.up+'!':'')+'</span></div>';
     go.disabled=false;go.textContent='Collect';return}
   if(tickOnly&&ready)return;
-  res.innerHTML='<div class="nm"><span>'+(ready?'Spin for 5 random shards. 3 Shimmer shards for a trail you don\'t own unlock it':'Next gift in '+fmtWait(store.get('giftNext',0)-Date.now()))+'</span></div>';
-  go.disabled=!ready;go.textContent=ready?'Open '+(giftTier?GIFT_TIERS[giftTier].name+' gift':'gift'):'Come back later'}
+  res.innerHTML='<div class="nm"><span>'+(ready?'Spin for 5 random shards. 3 Shimmer shards for a trail you don\'t own unlock it':'Next free cache in '+fmtWait(store.get('giftNext',0)-Date.now()))+'</span></div>';
+  go.disabled=!ready;go.textContent=ready?'Open '+(giftTier?GIFT_TIERS[giftTier].name+' cache':'free cache'):'Come back later'}
 const UNLOCK_SHARDS=3; // Shimmer (common) shards that unlock a trail you don't own
 function startGift(){const T=giftTier;if((T?giftsHeld(T)<1:!giftReady())||giftSpin)return;if(T)store.set('gifts.'+T,giftsHeld(T)-1);const pool=upTrails(),L0=giftLevel().l,pick=()=>({id:pool[Math.floor(Math.random()*pool.length)].id,r:rollRarity(L0,T)});
   // the odds always apply. A pull is a shard for a trail that hasn't reached that level and still needs shards for it;
@@ -4701,7 +4718,7 @@ function renderTrailUp(){const t=TRAILS[tuIdx],lv=trailLv(t.id),sh=trailShards(t
   const nb=document.getElementById('tuNeu'),nn=max?0:neutralAt(lv+1);nb.style.display=nn&&sh<need?'':'none';if(nn)nb.textContent='Use neutral '+TRAIL_LV_NAMES[lv]+' shard ('+nn+' held)';
   const bb=document.getElementById('tuBuy'),ub=document.getElementById('tuUp');
   // shards can't be bought: this sends you to the gift instead
-  bb.textContent='Get shards from the gift';bb.disabled=false;bb.style.display=max||sh>=need?'none':'';
+  bb.textContent='Get shards from a Star Cache';bb.disabled=false;bb.style.display=max||sh>=need?'none':'';
   ub.style.display=max?'none':'';ub.textContent='Upgrade to Lv '+(lv+1);ub.disabled=sh<need}
 document.getElementById('tuBuy').onclick=()=>{hide(tuEl);customEl.style.display='none';openGift()};
 document.getElementById('tuUp').onclick=()=>{const t=TRAILS[tuIdx],lv=trailLv(t.id),need=shardsNeed(lv);if(lv>=TRAIL_MAX_LV||trailShards(t.id)<need)return;
