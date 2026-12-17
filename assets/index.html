@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="178">
+<meta name="content-version" content="179">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -4275,7 +4275,7 @@ function drawGiftBox(c,tier){const G=GIFT_TIERS[tier],t=Math.max(0,tier-1),saved
   const w=[22,24,25][t],x0=50-w,x1=50+w,y0=58,y1=77,dh=[8,9,10][t],bob=t==2?Math.sin(tm*1.8)*1.2:0;
   // Deco wings (Rare, Epic): stepped bars, big and lifted, with their roots tucked behind the chest; Epic's are longer with tinted bars
   if(t>=1){const e=t-1,n=4+e,tn=(()=>{const v=parseInt(col.slice(1),16);return 'rgba('+(v>>16)+','+(v>>8&255)+','+(v&255)+',.35)'})(),fl=Math.sin(tm*2.4)*0.04;
-    for(const d of [-1,1]){g.save();g.translate(d<0?x0+6:x1-6,y0+7);g.scale(d,1);g.rotate(-0.3+fl);g.scale(1.25,1.25);
+    for(const d of [-1,1]){g.save();g.translate(d<0?x0+6:x1-6,y0+(e?7:11));g.scale(d,1);g.rotate(-0.3+fl);g.scale(1.25,1.25);
       for(let i=0;i<n;i++){const L=(18+e*4)*(1-i*0.15),y=-8+i*3.2;g.fillStyle=e&&i%2==0?tn:NAVY;g.beginPath();g.moveTo(0,y);g.lineTo(L,y-2+i*0.3);g.lineTo(L-2,y+1.8);g.lineTo(0,y+1.8);g.closePath();g.fill();ln(0.7);g.stroke()}
       g.restore()}}
   if(t==2){glow(50,40,26,0.4);ln(0.9,col);g.beginPath();g.ellipse(50,40+bob,15,4,0,0,TAU);g.stroke();ln(0.6);g.beginPath();g.ellipse(50,35+bob,10,2.6,0,0,TAU);g.stroke()}
