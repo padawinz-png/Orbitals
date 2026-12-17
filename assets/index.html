@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="153">
+<meta name="content-version" content="154">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -1106,9 +1106,9 @@ const A=[{name:'Ink & Vellum',idea:'A light theme: sepia pen sketches on old vel
  pal:{bg:'#12061e',line:'#ff4fd8',light:'#ffe8ff',dim:'rgba(255,79,216,.3)',shade:'#9a5ac8'},
  bg(){vbg('#1a0630','#3a0a3a');g.strokeStyle='rgba(80,220,255,.35)';g.lineWidth=1;const hz=H*0.78;for(let i=-10;i<=10;i++)line(W/2+i*20,hz,W/2+i*90,H);for(let y=hz;y<H;y+=(y-hz)*0.25+5)line(0,y,W,y);dots(4,60,'rgba(255,230,255,.7)',1)},
  sun(){const q=g.createLinearGradient(0,cy-sunR,0,cy+sunR);q.addColorStop(0,'#ffe04a');q.addColorStop(1,'#ff3aa0');g.fillStyle=q;circ(cx,cy,sunR*0.9);g.fill();g.fillStyle='#12061e';for(let i=0;i<5;i++){const y=cy+sunR*(0.05+i*0.18);g.fillRect(cx-sunR,y,sunR*2,1.5+i*0.9)}},
- rings(){g.shadowColor='#ff4fd8';g.shadowBlur=8;rings1('#ff4fd8',1.2);g.shadowBlur=0},
+ rings(){g.globalAlpha=0.18;rings1('#ff4fd8',6);g.globalAlpha=0.3;rings1('#ff4fd8',3);g.globalAlpha=1;rings1('#ff4fd8',1.2)}, // neon glow without shadowBlur (slow on phones)
  moon(x,y,k,on){const m=k*0.85;const q=g.createLinearGradient(x,y-m,x,y+m);q.addColorStop(0,'#ffffff');q.addColorStop(0.45,'#8ab0e0');q.addColorStop(0.5,'#2a2a5a');q.addColorStop(1,'#e0a0ff');g.fillStyle=q;circ(x,y,m);g.fill();g.strokeStyle='#50dcff';g.lineWidth=1;g.stroke();if(on)onRing(x,y,k,'#50dcff')},
- rock(x,y,k){g.fillStyle='#200a30';g.beginPath();g.moveTo(x-k,y+k*0.7);g.lineTo(x,y-k*0.9);g.lineTo(x+k,y+k*0.7);g.closePath();g.fill();g.shadowColor='#50dcff';g.shadowBlur=6;g.strokeStyle='#50dcff';g.lineWidth=1.2;g.stroke();line(x,y-k*0.9,x+k*0.2,y+k*0.7);g.shadowBlur=0},
+ rock(x,y,k){g.fillStyle='#200a30';g.beginPath();g.moveTo(x-k,y+k*0.7);g.lineTo(x,y-k*0.9);g.lineTo(x+k,y+k*0.7);g.closePath();g.fill();g.strokeStyle='#50dcff';g.globalAlpha=0.25;g.lineWidth=4;g.stroke();g.globalAlpha=1;g.lineWidth=1.2;g.stroke();line(x,y-k*0.9,x+k*0.2,y+k*0.7)},
  target(x,y,k){dtarget(x,y,k,'#50dcff','#ffe04a')}},
 {name:'Chalkboard',idea:'Everything drawn in chalk on a slate board',
  pal:{bg:'#1e2a24',line:'#f0f0e8',light:'#ffffff',dim:'rgba(240,240,232,.3)',shade:'#a8b0a8'},
@@ -3502,6 +3502,7 @@ function drawTrailPreviews(){
 const popupOpen=()=>['newShop','pcard','tut','dbg','lb','ach','shop','ad','custom','settings','stages'].some(id=>getComputedStyle(document.getElementById(id)).display!='none');
 let lastTrailFrame=0;
 (function trailLoop(now){requestAnimationFrame(trailLoop);
+  if(document.getElementById('title'))return; // the title screen covers the board: don't redraw it underneath
   if(document.hidden||now-lastTrailFrame<50)return;lastTrailFrame=now;
   if(!setting('trailAnim'))return;
   if(shopEl.style.display=='flex'){drawTrailPreviews();return}
