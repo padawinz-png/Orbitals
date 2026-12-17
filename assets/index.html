@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="158">
+<meta name="content-version" content="159">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -21,7 +21,7 @@ canvas{display:block;width:100vw;height:100vh;position:fixed;left:0;top:0}
  background:var(--uC);color:var(--uB);font:15px Georgia,serif;padding:10px 12px;border-radius:8px;box-shadow:0 2px 10px #0008}
 #upd button{font:bold 15px Georgia,serif;background:var(--uB);color:var(--uC);border:0;border-radius:6px;padding:9px 14px}
 #dbg{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,10,22,.7)}
-#dbg .box{background:var(--uB);border:1.5px solid var(--uL);border-radius:10px;padding:16px;width:min(320px,86vw);color:var(--uC);font:14px Georgia,serif}
+#dbg .box{background:var(--uB);border:1.5px solid var(--uL);border-radius:10px;padding:16px;width:min(320px,86vw);color:var(--uC);font:14px Georgia,serif;max-height:86vh;max-height:86dvh;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;box-sizing:border-box}
 #dbg h3{margin:0 0 4px;color:var(--uL);font-weight:normal;font-size:19px}
 #dbg .sub{color:rgba(var(--uLr),.6);font-size:12px;margin-bottom:12px}
 #dbg button{display:block;width:100%;margin:6px 0;padding:10px;font:15px Georgia,serif;background:transparent;color:var(--uL);border:1px solid var(--uL);border-radius:6px;text-align:left}
