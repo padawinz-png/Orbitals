@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <!-- Bump content-version on every change so installed apps pick it up.
      min-app-version = lowest APK versionCode this page works with. -->
-<meta name="content-version" content="182">
+<meta name="content-version" content="183">
 <meta name="min-app-version" content="5">
 <title>Orbitals</title>
 <style>
@@ -4644,7 +4644,7 @@ const shardsToMax=id=>{let n=0;for(let L=trailLv(id)+1;L<=TRAIL_MAX_LV;L++)n+=Ma
 const giftNeedPool=()=>TRAILS.filter(t=>trailUpgradable(t)&&trailOwned(t.id)&&shardsToMax(t.id)>0);
 function fmtWait(ms){const m=Math.ceil(ms/60000),h=Math.floor(m/60);return h?h+'h '+(m%60)+'m':m+'m'}
 // chest-opening settings (device-wide, tuned in the debug Cache test window): spill speed, how many cosmetics spill out, total time
-const CA={spd:[0.3,3,1,0.1,'Spill speed','×'],cnt:[5,80,24,1,'Spill amount',''],dur:[1.5,12,4.5,0.25,'Pull duration','s'],first:[0.6,6,0.95,0.05,'First pull after','s']};
+const CA={spd:[0.3,3,1,0.1,'Spill speed','×'],cnt:[5,80,24,1,'Spill amount',''],dur:[1.5,12,4.5,0.25,'Pull duration','s'],first:[0.6,6,0.95,0.05,'First pull after','s'],int:[0.3,2.5,1,0.1,'Intensity','×']};
 const caGet=k=>{const v=parseFloat(LS.get('orbitals.cache.'+k));return isNaN(v)?CA[k][2]:v};
 let giftDebug=false; // the test window: every cache type, unlimited, nothing is saved
 function caText(){return 'Cache settings: style '+CSTYLES[cacheStyle()]+', '+Object.keys(CA).map(k=>CA[k][4].toLowerCase()+' '+caGet(k)+CA[k][5]).join(', ')}
@@ -4705,12 +4705,13 @@ function cacheAnim(res,pick,T){const spd=caGet('spd'),cnt=Math.round(caGet('cnt'
       else if(st==2){p.vx=(R()-0.5)*40*spd;p.vy=-(225+R()*70)*spd}                                                                  // geyser: a tall narrow column
       else if(st==3){p.a0=R()*Math.PI*2;p.w=(3+R()*1.5)*spd*(R()<0.5?-1:1);p.rise=(70+R()*40)*spd;p.grow=(40+R()*35)*spd}          // spiral: swirls up and outward
       else if(st==4){const d=R()<0.5?-1:1;p.x=150+d*(30+R()*8);p.vx=d*(55+R()*85)*spd;p.vy=-(45+R()*60)*spd}                         // cascade: tumbles over the sides
-      return p};
+      return p},
+    I=caGet('int'),inten=p=>{p.vx*=I;p.vy*=I;if(p.rise){p.rise*=I;p.grow*=I;p.w*=Math.sqrt(I)}return p}; // intensity: faster launches fly higher
   const order=res.map((x,i)=>i).sort((a,b)=>res[a].r-res[b].r||a-b),pulls=[];
-  order.forEach((ri,k)=>{const ft=f0+(f1-f0)*(N>1?k/(N-1):0),p=launch(Math.max(OPEN+0.05,ft-0.55/Math.sqrt(spd)),res[ri]);if(st==0)p.vy=-(175+Math.random()*40)*spd;if(st==4)p.vy=-(120+Math.random()*40)*spd;
+  order.forEach((ri,k)=>{const ft=f0+(f1-f0)*(N>1?k/(N-1):0),p=launch(Math.max(OPEN+0.05,ft-0.55/Math.sqrt(spd)),res[ri]);if(st==0)p.vy=-(175+Math.random()*40)*spd;if(st==4)p.vy=-(120+Math.random()*40)*spd;inten(p);
     // slots fill from the outside in: left, right, left, right, then the middle
     const sl=k%2==0?k/2:N-1-(k-1)/2,a=Math.PI*(0.1+0.8*(N>1?sl/(N-1):0.5));p.ft=ft;p.sx=150-Math.cos(a)*112;p.sy=168-Math.sin(a)*112;pulls.push(p)});
-  const spill=[];for(let i=0;i<cnt;i++)spill.push(launch(OPEN+0.05+win*(i/cnt)+Math.random()*0.08,pick()));
+  const spill=[];for(let i=0;i<cnt;i++)spill.push(inten(launch(OPEN+0.05+win*(i/cnt)+Math.random()*0.08,pick())));
   return {t0:performance.now(),D:Math.max(D,f1+0.4),OPEN,spill,pulls,tier:T,buzzed:0,st}}
 const CSTYLES=['Fountain','Burst','Geyser','Spiral','Cascade'],CSTYLE_SHOWN=[0,2,3],cacheStyle=()=>{const v=+(LS.get('orbitals.cache.style')||0);return CSTYLE_SHOWN.includes(v)?v:0}; // Burst and Cascade are switched off
 const giftChestCv=document.createElement('canvas');giftChestCv.width=giftChestCv.height=420;
